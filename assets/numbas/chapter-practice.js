@@ -21,18 +21,46 @@ function makeArrow(direction, label) {
   return button;
 }
 
-function addRelatedQuestions(section, questionId, catalog) {
-  const ids = catalog?.[questionId]?.related;
-  if (!Array.isArray(ids) || !section.isConnected || host.dataset.historyQuestionId !== questionId) return;
+function difficultyMarks(rank) {
+  if (!Number.isSafeInteger(rank) || rank < 1) return null;
+  const marks = document.createElement("span");
+  marks.className = "chapter-difficulty-marks";
+  marks.setAttribute("role", "img");
+  marks.setAttribute("aria-label", "グループ内の難易度順 " + rank);
+  marks.style.setProperty("--rank", String(rank));
+  return marks;
+}
+
+function addRelatedQuestions(section, questionId, catalog, preferredGroup) {
+  const groups = catalog?.[questionId]?.groups;
+  if (!groups || !section.isConnected || host.dataset.historyQuestionId !== questionId) return;
+  const groupId = Object.hasOwn(groups, preferredGroup) ? preferredGroup : Object.keys(groups)[0];
+  const membership = groups[groupId];
+  const currentMarks = difficultyMarks(membership?.rank);
+  if (!currentMarks || !Array.isArray(membership.related)) return;
+
+  const rating = document.createElement("div");
+  rating.className = "chapter-current-difficulty";
+  rating.append("この問題の難易度", currentMarks);
+  section.querySelector(".classroom-question-card")?.append(rating);
+
   const list = document.createElement("ul");
-  for (const id of new Set(ids)) {
+  for (const id of new Set(membership.related)) {
     const target = catalog[id];
-    if (id === questionId || typeof target?.page !== "string" || typeof target.label !== "string") continue;
+    const marks = difficultyMarks(target?.groups?.[groupId]?.rank);
+    if (id === questionId || !marks || !target.grade || !target.title || typeof target.page !== "string") continue;
     const url = new URL("../../" + target.page, import.meta.url);
     url.searchParams.set("question", id);
+    if (Object.keys(target.groups).length > 1) url.searchParams.set("relatedGroup", groupId);
     const link = document.createElement("a");
     link.href = url.href;
-    link.textContent = target.label;
+    const grade = document.createElement("span");
+    grade.className = "chapter-related-grade";
+    grade.textContent = target.grade;
+    const title = document.createElement("span");
+    title.className = "chapter-related-title";
+    title.textContent = target.title;
+    link.append(grade, title, marks);
     const item = document.createElement("li");
     item.append(link);
     list.append(item);
@@ -44,8 +72,13 @@ function addRelatedQuestions(section, questionId, catalog) {
   const heading = document.createElement("h2");
   heading.id = "chapter-related-heading";
   heading.textContent = "関連問題";
+  const legend = document.createElement("span");
+  legend.textContent = "易しい → 難しい";
+  const header = document.createElement("div");
+  header.className = "chapter-related-header";
+  header.append(heading, legend);
   nav.setAttribute("aria-labelledby", heading.id);
-  nav.append(heading, list);
+  nav.append(header, list);
   section.after(nav);
 }
 
@@ -122,8 +155,8 @@ try {
   }
   const ids = fixedSet ? fixedSet.ids : await questionIds(questions);
   if (new Set(ids).size !== ids.length) throw new Error("問題の識別が重複しています。");
-  const requestedId = new URLSearchParams(location.search).get("question");
-  const requestedIndex = fixedSet ? ids.indexOf(requestedId) : -1;
+  const params = new URLSearchParams(location.search);
+  const requestedIndex = fixedSet ? ids.indexOf(params.get("question")) : -1;
   // Keep this optional request off the exercise loading and marking path.
   const relatedCatalog = fixedSet && fetch(new URL("./chapter-related.json", import.meta.url))
     .then(response => response.ok ? response.json() : null)
@@ -161,7 +194,7 @@ try {
     const section = await part.display.html_promise;
     section.append(previous, next);
     const questionId = ids[index];
-    if (relatedCatalog) void relatedCatalog.then(catalog => addRelatedQuestions(section, questionId, catalog));
+    if (relatedCatalog) void relatedCatalog.then(catalog => addRelatedQuestions(section, questionId, catalog, params.get("relatedGroup")));
     const group = questions[index].group;
     const isCurrent = () => !busy && !exam.inert && exam.isConnected && host.dataset.historyQuestionId === questionId;
     const input = section.querySelector("input.numberentry");
