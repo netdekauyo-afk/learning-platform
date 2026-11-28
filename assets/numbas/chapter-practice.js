@@ -21,6 +21,34 @@ function makeArrow(direction, label) {
   return button;
 }
 
+function addRelatedQuestions(section, questionId, catalog) {
+  const ids = catalog?.[questionId]?.related;
+  if (!Array.isArray(ids) || !section.isConnected || host.dataset.historyQuestionId !== questionId) return;
+  const list = document.createElement("ul");
+  for (const id of new Set(ids)) {
+    const target = catalog[id];
+    if (id === questionId || typeof target?.page !== "string" || typeof target.label !== "string") continue;
+    const url = new URL("../../" + target.page, import.meta.url);
+    url.searchParams.set("question", id);
+    const link = document.createElement("a");
+    link.href = url.href;
+    link.textContent = target.label;
+    const item = document.createElement("li");
+    item.append(link);
+    list.append(item);
+    if (list.childElementCount === 2) break;
+  }
+  if (!list.childElementCount) return;
+  const nav = document.createElement("nav");
+  nav.className = "chapter-related";
+  const heading = document.createElement("h2");
+  heading.id = "chapter-related-heading";
+  heading.textContent = "関連問題";
+  nav.setAttribute("aria-labelledby", heading.id);
+  nav.append(heading, list);
+  section.after(nav);
+}
+
 function mountProgress(questions, show) {
   const progress = document.createElement("div");
   progress.className = "continuous-progress";
@@ -94,6 +122,12 @@ try {
   }
   const ids = fixedSet ? fixedSet.ids : await questionIds(questions);
   if (new Set(ids).size !== ids.length) throw new Error("問題の識別が重複しています。");
+  const requestedId = new URLSearchParams(location.search).get("question");
+  const requestedIndex = fixedSet ? ids.indexOf(requestedId) : -1;
+  // Keep this optional request off the exercise loading and marking path.
+  const relatedCatalog = fixedSet && fetch(new URL("./chapter-related.json", import.meta.url))
+    .then(response => response.ok ? response.json() : null)
+    .catch(() => null);
   const urls = questions.map(({ group, question }) => URL.createObjectURL(new Blob([
     JSON.stringify({ ...data, question_groups: [{ ...group, questionNames: [""], variable_overrides: [], questions: [question] }] })
   ], { type: "application/json" })));
@@ -127,6 +161,7 @@ try {
     const section = await part.display.html_promise;
     section.append(previous, next);
     const questionId = ids[index];
+    if (relatedCatalog) void relatedCatalog.then(catalog => addRelatedQuestions(section, questionId, catalog));
     const group = questions[index].group;
     const isCurrent = () => !busy && !exam.inert && exam.isConnected && host.dataset.historyQuestionId === questionId;
     const input = section.querySelector("input.numberentry");
@@ -178,7 +213,18 @@ try {
       await bootExam(host, status, "basic", false);
       const exam = host.querySelector("numbas-exam");
       await waitForControls(exam);
+      if (requestedIndex >= 0) {
+        // show() has already loaded the requested item as a single-question exam.
+        // A deep link opens its card even when the source normally starts at a menu.
+        await exam.exam.signals.on("begin");
+        if (!exam.exam.currentQuestion) exam.exam.tryChangeQuestion(0);
+      }
       if (continuous) await connectQuestion(exam, index, focusPrompt);
+      if (requestedIndex >= 0 && focusPrompt) {
+        const url = new URL(location.href);
+        url.searchParams.set("question", ids[index]);
+        history.replaceState(history.state, "", url);
+      }
       status.textContent = "";
     } catch (error) {
       console.error(error);
@@ -191,7 +237,7 @@ try {
   previous.addEventListener("click", () => { if (canMove(-1)) void show(current - 1); });
   next.addEventListener("click", () => { if (canMove(1)) void show(current + 1); });
   if (continuous) window.addEventListener("pagehide", cancelAdvance);
-  await show(0);
+  await show(Math.max(0, requestedIndex));
 } catch (error) {
   console.error(error);
   status.textContent = "もんだいを よみこめませんでした。";
