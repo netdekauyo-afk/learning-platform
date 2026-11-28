@@ -132,15 +132,16 @@
     const folder = new URL("lessons/" + row.dataset.lessonId + "/", course);
     if (source.origin !== root.origin || !source.pathname.startsWith(folder.pathname) ||
         requested.origin !== source.origin || requested.pathname !== source.pathname) return null;
-    const { mainQuestionSet, readExamSource, allMainAnswersCorrect } =
+    const { mainQuestionSet, readExamSource, allMainAnswersCorrect, mainSetHistory } =
       await import(new URL("assets/numbas/question-progress.js?v=fixed-parts-1", root).href);
     const set = mainQuestionSet(await readExamSource(source.href));
     if (set.lessonId !== row.dataset.lessonId || set.ids.length !== pending.ids.length ||
         !set.ids.every((id) => pending.ids.includes(id))) return null;
-    const key = "classroom:practice-history:v1:" + new URL("questions.html", folder).pathname;
+    const pathname = new URL("questions.html", folder).pathname;
+    const key = "classroom:practice-history:v1:" + pathname;
     // Called after the final asynchronous fetch, immediately before updating the resume position.
     return () => {
-      try { return allMainAnswersCorrect(JSON.parse(localStorage.getItem(key) || "[]"), set.ids); }
+      try { return allMainAnswersCorrect(mainSetHistory(JSON.parse(localStorage.getItem(key) || "[]"), set, pathname), set.ids); }
       catch (_) { return false; }
     };
   }

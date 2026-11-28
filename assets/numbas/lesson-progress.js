@@ -1,4 +1,4 @@
-import { examQuestions, questionIds, questionProgress, isRecognizedCorrect, initializeRecognitionRule, readExamSource, mainQuestionSet, subjectQuestionTypes } from "./question-progress.js?v=shared-design-1";
+import { examQuestions, questionIds, questionProgress, isRecognizedCorrect, initializeRecognitionRule, readExamSource, mainQuestionSet, subjectQuestionTypes, mainSetHistory } from "./question-progress.js?v=shared-design-1";
 
 const prefix = "classroom:practice-history:v1:";
 const marks = Object.freeze({ single: "○", oneOfTwo: "◯", both: "◎" });
@@ -128,7 +128,8 @@ async function prepareMainMarks(row) {
   if (!link?.dataset.target || !actions) return;
   const set = mainQuestionSet(await readExamSource(new URL(row.dataset.mainQuestionSet, location.href)));
   if (set.lessonId !== row.dataset.lessonId) throw new Error("授業と教材のIDが一致しません。");
-  const key = prefix + new URL(link.dataset.target, location.href).pathname;
+  const pathname = new URL(link.dataset.target, location.href).pathname;
+  const key = prefix + pathname;
   const progress = document.createElement("span");
   progress.className = "difficulty-progress";
   progress.setAttribute("role", "img");
@@ -145,6 +146,7 @@ async function prepareMainMarks(row) {
   function update() {
     let records = [];
     try { records = JSON.parse(localStorage.getItem(key) || "[]"); } catch { /* Unavailable history. */ }
+    records = mainSetHistory(records, set, pathname);
     const labels = set.mains.map(({ id, label }, index) => {
       const recognized = isRecognizedCorrect(records, id, recognitionStartedAt);
       nodes[index].textContent = recognized ? marks.single : "";
@@ -154,7 +156,7 @@ async function prepareMainMarks(row) {
   }
   update();
   window.addEventListener("pageshow", update);
-  window.addEventListener("storage", (event) => { if (event.key === key || event.key === null) update(); });
+  window.addEventListener("storage", (event) => { if (event.key === key || event.key === null || set.mains.some((main) => main.historyFrom)) update(); });
 }
 
 for (const row of document.querySelectorAll(".lesson-item[data-main-question-set]")) {

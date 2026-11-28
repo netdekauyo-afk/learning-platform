@@ -1,6 +1,6 @@
 import {
   examQuestions, questionIds, questionTypeLabel, subjectQuestionTypes, mainQuestionSet, readExamSource,
-  definitionId, isRecognizedCorrect, initializeRecognitionRule
+  definitionId, isRecognizedCorrect, initializeRecognitionRule, mainSetHistory
 } from "./question-progress.js?v=shared-design-1";
 
 try {
@@ -98,6 +98,7 @@ try {
       const saved = JSON.parse(localStorage.getItem(historyKey) || "[]");
       if (Array.isArray(saved)) records = saved;
     } catch { /* Unavailable history leaves the marks unrecognized. */ }
+    if (set) records = mainSetHistory(records, set);
     buttons.forEach((button, index) => {
       const recognized = !!ids[index] && isRecognizedCorrect(records, ids[index], recognitionStartedAt);
       button.querySelector(".question-type-mark").classList.toggle("is-recognized", recognized);
@@ -199,7 +200,7 @@ try {
   host.addEventListener("classroom:history-changed", refreshMarks);
   window.addEventListener("pageshow", refreshMarks);
   window.addEventListener("storage", (event) => {
-    if (event.key === historyKey || event.key === null) refreshMarks();
+    if (event.key === historyKey || event.key === null || set?.mains.some((main) => main.historyFrom)) refreshMarks();
   });
 
   setQuestionSource();

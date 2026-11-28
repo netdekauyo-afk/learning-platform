@@ -74,10 +74,47 @@ export function mainQuestionSet(exam, defaults = subjectQuestionTypes()) {
       seen.add(partId);
     }
     const label = questionTypeLabel(question, index, true, { defaults, examName: exam.name, groupName: group.questionNames?.[groupIndex] });
-    return { id, label, parts };
+    // A verified relocation can retain its previous attempts without rewriting storage.
+    const historyTags = (question.tags || []).filter((tag) => typeof tag === "string" && tag.startsWith("classroom:history-from:"));
+    if (historyTags.length > 1) throw new Error("移動前の問題IDが重複しています。");
+    const historyFrom = historyTags[0]?.slice("classroom:history-from:".length);
+    if (historyFrom && !(historyFrom === "legacy-basic" && index === 0) &&
+        !/^m[1-3]-c\d{3}-M[1-9]\d*$/.test(historyFrom)) {
+      throw new Error("移動前の問題IDを確認できませんでした。");
+    }
+    return historyFrom ? { id, label, parts, historyFrom } : { id, label, parts };
   });
   if (!mains.length) throw new Error("教材に主問題がありません。");
+  const formerIds = mains.map((main) => main.historyFrom).filter(Boolean);
+  if (new Set(formerIds).size !== formerIds.length) throw new Error("移動前の問題IDが重複しています。");
   return { lessonId, mains, ids: mains.map((main) => main.id) };
+}
+
+// Use the same recognition/history readers for moved main questions. This is a
+// read-only compatibility view: original localStorage records and keys remain intact.
+export function mainSetHistory(records, set, pathname = globalThis.location?.pathname, storage = globalThis.localStorage) {
+  const aliases = set?.mains?.filter((main) => main.historyFrom) || [];
+  if (!aliases.length || !Array.isArray(records)) return records;
+  const course = String(pathname || "").match(/^(.*\/junior-high\/grade-([1-3])\/math)\/lessons\/(m[1-3]-l\d{3})\/questions\.html$/);
+  if (!course || course[3] !== set.lessonId) return records;
+  const mainRecord = (record) => record && ["correct", "wrong", "reveal"].includes(record.kind) &&
+    (record.role == null || record.role === "main");
+  const remap = (record, id) => ({ ...record, questionId: id, lessonId: set.lessonId, role: "main" });
+  const legacy = aliases.find((main) => main.historyFrom === "legacy-basic");
+  const result = records.map((record) => legacy && mainRecord(record) && record.questionId == null &&
+    (record.lessonId == null || record.lessonId === set.lessonId) ? remap(record, legacy.id) : record);
+  for (const main of aliases) {
+    const former = main.historyFrom.match(/^m([1-3])-c(\d{3})-M[1-9]\d*$/);
+    if (!former || former[1] !== course[2]) continue;
+    const formerPath = course[1] + "/chapters/chapter-" + Number(former[2]) + "/questions.html";
+    try {
+      const previous = JSON.parse(storage?.getItem("classroom:practice-history:v1:" + formerPath) || "[]");
+      if (!Array.isArray(previous)) continue;
+      result.push(...previous.filter((record) => mainRecord(record) && record.questionId === main.historyFrom)
+        .map((record) => remap(record, main.id)));
+    } catch { /* Unreadable earlier records must not invalidate current attempts. */ }
+  }
+  return result.sort((left, right) => (Date.parse(left?.at) || 0) - (Date.parse(right?.at) || 0));
 }
 
 export function definitionId(part) {
