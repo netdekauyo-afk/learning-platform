@@ -92,7 +92,7 @@ export function mainQuestionSet(exam, defaults = subjectQuestionTypes()) {
 
 // Use the same recognition/history readers for moved main questions. This is a
 // read-only compatibility view: original localStorage records and keys remain intact.
-export function mainSetHistory(records, set, pathname = globalThis.location?.pathname, storage = globalThis.localStorage) {
+export function mainSetHistory(records, set, pathname = globalThis.location?.pathname, storage) {
   const aliases = set?.mains?.filter((main) => main.historyFrom) || [];
   if (!aliases.length || !Array.isArray(records)) return records;
   const course = String(pathname || "").match(/^(.*\/junior-high\/grade-([1-3])\/math)\/lessons\/(m[1-3]-l\d{3})\/questions\.html$/);
@@ -108,7 +108,7 @@ export function mainSetHistory(records, set, pathname = globalThis.location?.pat
     if (!former || former[1] !== course[2]) continue;
     const formerPath = course[1] + "/chapters/chapter-" + Number(former[2]) + "/questions.html";
     try {
-      const previous = JSON.parse(storage?.getItem("classroom:practice-history:v1:" + formerPath) || "[]");
+      const previous = JSON.parse((storage ?? globalThis.localStorage)?.getItem("classroom:practice-history:v1:" + formerPath) || "[]");
       if (!Array.isArray(previous)) continue;
       result.push(...previous.filter((record) => mainRecord(record) && record.questionId === main.historyFrom)
         .map((record) => remap(record, main.id)));

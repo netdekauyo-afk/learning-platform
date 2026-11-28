@@ -133,7 +133,7 @@
     if (source.origin !== root.origin || !source.pathname.startsWith(folder.pathname) ||
         requested.origin !== source.origin || requested.pathname !== source.pathname) return null;
     const { mainQuestionSet, readExamSource, allMainAnswersCorrect, mainSetHistory } =
-      await import(new URL("assets/numbas/question-progress.js?v=fixed-parts-1", root).href);
+      await import(new URL("assets/numbas/question-progress.js?v=relocated-main-1", root).href);
     const set = mainQuestionSet(await readExamSource(source.href));
     if (set.lessonId !== row.dataset.lessonId || set.ids.length !== pending.ids.length ||
         !set.ids.every((id) => pending.ids.includes(id))) return null;

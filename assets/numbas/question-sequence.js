@@ -1,7 +1,7 @@
 import {
   examQuestions, questionIds, questionTypeLabel, subjectQuestionTypes, mainQuestionSet, readExamSource,
   definitionId, isRecognizedCorrect, initializeRecognitionRule, mainSetHistory
-} from "./question-progress.js?v=shared-design-1";
+} from "./question-progress.js?v=relocated-main-1";
 
 try {
   const host = document.getElementById("numbas-host");
@@ -205,7 +205,7 @@ try {
 
   setQuestionSource();
   updateControls();
-  const loader = await import("./loader.js?v=shared-design-1");
+  const loader = await import("./loader.js?v=relocated-main-1");
   bootExam = loader.bootExam;
   const basicPanel = document.getElementById("difficulty-basic-panel") || host.parentElement;
   basicPanel.insertBefore(tabs, status);

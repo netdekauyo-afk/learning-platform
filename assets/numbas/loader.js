@@ -1,7 +1,7 @@
 import { prepareAnswerControl, hasCheckedAnswer, setExerciseLanguage } from "./worksheet-controls.js?v=continuous-1";
 import { createDifficultyTabs } from "./difficulty-tabs.js?v=main-question-types-1";
 import { exerciseSettings, applyExerciseSettings } from "./exercise-settings.js?v=continuous-feedback-1";
-import { initializeRecognitionRule, isRecognizedCorrect, canRecordRepeatedCorrect, bindSelectedChoiceRetry, latestGradedKind, definitionId, allMainAnswersCorrect, readExerciseText, mainSetHistory } from "./question-progress.js?v=continuous-3";
+import { initializeRecognitionRule, isRecognizedCorrect, canRecordRepeatedCorrect, bindSelectedChoiceRetry, latestGradedKind, definitionId, allMainAnswersCorrect, readExerciseText, mainSetHistory } from "./question-progress.js?v=relocated-main-1";
 import { createLessonPassTracker, lessonHistoryKey } from "./lesson-pass.js";
 /* One source of Numbas bootstrapping for all Classroom exercise pages. */
 const host = document.querySelector("#numbas-host");
@@ -14,7 +14,7 @@ const stylesheetURLs = [
 ];
 
 // Load the shared home/list storage helper without delaying or changing Numbas.
-const studyProgressReady = import(new URL("../curriculum-page.js?v=fixed-parts-1", import.meta.url).href)
+const studyProgressReady = import(new URL("../curriculum-page.js?v=relocated-main-1", import.meta.url).href)
   .then(() => globalThis.ClassroomStudyProgress || null)
   .catch((error) => { console.error("進み具合の準備に失敗しました。", error); return null; });
 
