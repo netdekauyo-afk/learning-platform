@@ -254,6 +254,13 @@
       border-top: none;
     }
 
+    .lesson-item[data-main-question-set] { grid-template-columns: 2.6rem minmax(0, 1fr) auto auto; }
+    .difficulty-progress { display: inline-flex; gap: 3px; white-space: nowrap; font-weight: 700; }
+    .difficulty-progress-mark { width: 1em; text-align: center; }
+    .difficulty-progress-mark[data-level="basic"] { color: #FF5A62; }
+    .difficulty-progress-mark[data-level="standard"] { color: #FFD447; }
+    .difficulty-progress-mark[data-level="advanced"] { color: #FF79B0; }
+
     .lesson-num {
       font-size: 0.85rem;
       font-variant-numeric: tabular-nums;
@@ -368,6 +375,8 @@
         row-gap: 4px;
         padding: 8px 2px;
       }
+      .lesson-item[data-main-question-set] { grid-template-columns: 2.1rem minmax(0, 1fr) auto; }
+      .lesson-item[data-main-question-set] .lesson-links { grid-column: 2 / -1; }
 
       .lesson-links {
         grid-column: 2;
@@ -1583,7 +1592,7 @@
           </ol>
         </details>
           <ol class="lesson-list" data-original-section-id="m3-s018" data-original-section-name="２ 三平方の定理の利用">
-            <li class="lesson-item" data-lesson-id="m3-l113" data-seq="113">
+            <li class="lesson-item" data-lesson-id="m3-l113" data-seq="113" data-main-question-set="lessons/m3-l113/m3-l113.exam">
               <span class="lesson-num">113</span>
               <a class="text-link lesson-title-link is-unpublished" role="link" tabindex="0" aria-disabled="true" data-lesson-id="m3-l113" data-kind="summary" data-target="lessons/m3-l113/summary.html" data-published="true">7章「三平方の定理」のまとめ演習</a>
               <span class="lesson-links">
@@ -1665,6 +1674,7 @@
   <div class="status-toast" id="status-toast" role="status" aria-live="polite"></div>
 
   <script src="../../../assets/curriculum-actions.js?v=20261122"></script>
+  <script type="module" src="../../../assets/numbas/lesson-progress.js?v=relocated-main-1"></script>
   <script src="../../../assets/curriculum-page.js?v=20261124-grade-nav" data-summary-return-key="classroom:math3:summary-return"></script>
 </body>
 </html>

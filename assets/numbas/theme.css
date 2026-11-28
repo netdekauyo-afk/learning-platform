@@ -737,8 +737,7 @@
   }
 }
 
-:host([data-exercise-mode="continuous"]) {
-  .dead-end { display: none; }
+:host([data-exercise-mode="continuous"]), :host([data-main-question-set]) {
   .chapter-difficulty-marks {
     --square: .65rem;
     --gap: .2rem;
@@ -802,6 +801,10 @@
   .chapter-related a .chapter-difficulty-marks { grid-area: 1 / 2 / 3 / 3; align-self: center; }
   .chapter-related a:hover .chapter-related-title { text-decoration-thickness: 2px; }
   .chapter-related a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+}
+
+:host([data-exercise-mode="continuous"]) {
+  .dead-end { display: none; }
   /* The explicit Classroom answer-review control remains available. */
   .correct.answer, .adviceDisplay, .feedbackMessages { display: none !important; }
   .continuous-inline-hint {

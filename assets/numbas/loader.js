@@ -1,7 +1,7 @@
 import { prepareAnswerControl, hasCheckedAnswer, setExerciseLanguage } from "./worksheet-controls.js?v=continuous-1";
 import { createDifficultyTabs } from "./difficulty-tabs.js?v=main-question-types-1";
 import { exerciseSettings, applyExerciseSettings } from "./exercise-settings.js?v=continuous-feedback-1";
-import { initializeRecognitionRule, isRecognizedCorrect, canRecordRepeatedCorrect, bindSelectedChoiceRetry, latestGradedKind, definitionId, allMainAnswersCorrect, readExerciseText } from "./question-progress.js?v=continuous-3";
+import { initializeRecognitionRule, isRecognizedCorrect, canRecordRepeatedCorrect, bindSelectedChoiceRetry, latestGradedKind, definitionId, allMainAnswersCorrect, readExerciseText, mainSetHistory } from "./question-progress.js?v=relocated-main-1";
 import { createLessonPassTracker, lessonHistoryKey } from "./lesson-pass.js";
 /* One source of Numbas bootstrapping for all Classroom exercise pages. */
 const host = document.querySelector("#numbas-host");
@@ -14,7 +14,7 @@ const stylesheetURLs = [
 ];
 
 // Load the shared home/list storage helper without delaying or changing Numbas.
-const studyProgressReady = import(new URL("../curriculum-page.js?v=fixed-parts-1", import.meta.url).href)
+const studyProgressReady = import(new URL("../curriculum-page.js?v=relocated-main-1", import.meta.url).href)
   .then(() => globalThis.ClassroomStudyProgress || null)
   .catch((error) => { console.error("進み具合の準備に失敗しました。", error); return null; });
 
@@ -196,6 +196,7 @@ async function installPracticeReview(examElement, examHost, historyKey, level, {
   // new attempts belong to this page, and unrelated questions stay separate.
   function questionHistory(records) {
     if (!questionId) return records;
+    if (set) return mainSetHistory(records, set).filter((item) => item?.questionId === questionId);
     const current = records.filter((item) => item?.questionId === questionId);
     if (!previousKey || previousKey === historyKey) return current;
     const earlier = readPracticeHistory(previousKey).filter((item) => item?.questionId === questionId);
@@ -281,7 +282,7 @@ async function installPracticeReview(examElement, examHost, historyKey, level, {
       const signature = JSON.stringify([part.path, answer, score, maximum, retry?.round]);
       const kind = score >= maximum ? "correct" : "wrong";
       if (lastSubmission.get(part) === signature && !(score >= maximum && repeatCanCount()) &&
-          (!set || support || latestGradedKind(readPracticeHistory(historyKey), questionId) === kind)) return;
+          (!set || support || latestGradedKind(questionHistory(readPracticeHistory(historyKey)), questionId) === kind)) return;
       const saved = save({
         kind,
         part: String(part.path),
@@ -294,7 +295,7 @@ async function installPracticeReview(examElement, examHost, historyKey, level, {
       if (set && !support && (saved || score < maximum)) {
         const context = lessonContext();
         if (context && context.lessonId === set.lessonId) {
-          const ready = saved && score >= maximum && allMainAnswersCorrect(readPracticeHistory(historyKey), set.ids);
+          const ready = saved && score >= maximum && allMainAnswersCorrect(mainSetHistory(readPracticeHistory(historyKey), set), set.ids);
           const source = new URL(examHost.dataset.sequenceSource, location.href).href;
           if (queueStudyAdvance(context, set.ids, source, ready)) {
             void studyProgressReady.then((api) => api?.resolvePending(context.grade, context.subject));
@@ -460,7 +461,7 @@ async function installPracticeReview(examElement, examHost, historyKey, level, {
     summary.textContent = prefix + "誤答" + wrong + "回" + revealCount;
     renderHistory(list, history);
     if (questionId) {
-      const older = allHistory.filter((item) => !item.questionId || !activeQuestionIds.includes(item.questionId));
+      const older = (set ? mainSetHistory(allHistory, set) : allHistory).filter((item) => !item.questionId || !activeQuestionIds.includes(item.questionId));
       if (set) {
         for (const level of ["standard", "advanced"]) older.push(...readPracticeHistory(practiceHistoryKey(level)));
         older.push(...readPracticeHistory(supportHistoryKey).filter((item) => !activeQuestionIds.includes(item.parentId)));
@@ -813,6 +814,9 @@ async function installLessonHints(examElement, question = examElement.exam?.ques
       section.classList.add("written-question");
     }
     arrangeQuestionCard(part, question, section, prompt, attachArrow, retry);
+    if (classroomExplore && part === question.parts[0]) {
+      void import("./related-questions.js").then(module => module.showRelatedQuestions(section, definitionId(part))).catch(() => {});
+    }
     const button = section.querySelector(":scope > .stepsBtn");
     const content = section.querySelector(":scope > .steps.well");
     if (!button || !content) return;
@@ -1028,8 +1032,8 @@ export async function bootExam(examHost, examStatus, level, lessonLayout, author
         }
         const historyKey = practiceHistoryKey(level);
         const retry = retryIds.has(main.id) ? choiceRetryAttempt(question, main.parts,
-          () => isRecognizedCorrect(readPracticeHistory(historyKey), main.id, recognitionStartedAt),
-          () => canRecordRepeatedCorrect(readPracticeHistory(historyKey), main.id, recognitionStartedAt)) : null;
+          () => isRecognizedCorrect(mainSetHistory(readPracticeHistory(historyKey), authored.set), main.id, recognitionStartedAt),
+          () => canRecordRepeatedCorrect(mainSetHistory(readPracticeHistory(historyKey), authored.set), main.id, recognitionStartedAt)) : null;
         void installPracticeReview(exam, examHost, historyKey, level, { set: authored.set, main, question, retry })
           .catch((error) => { console.error(error); examStatus.textContent = "学習履歴を準備できませんでした。"; });
         void installNumericAutoSubmit(exam, question).catch((error) => console.error("数値入力の準備に失敗しました。", error));
@@ -1097,17 +1101,20 @@ async function boot() {
   preparePageFrame();
   const lessonMatch = location.pathname.match(/\/junior-high\/grade-1\/math\/lessons\/m1-l(\d{3})\/questions\.html$/);
   const legacyMathLesson = Boolean(lessonMatch) || /\/junior-high\/grade-2\/math\/lessons\/m2-l\d{3}\/questions\.html$/.test(location.pathname);
-  const lessonLayout = legacyMathLesson || host.hasAttribute("data-difficulty-tabs");
+  // All junior-high maths lessons with a single legacy basic exam use the same type tab.
+  const singleQuestionMath = /\/junior-high\/grade-([1-3])\/math\/lessons\/m\1-l\d{3}\/questions\.html$/.test(location.pathname);
+  const lessonLayout = singleQuestionMath || host.hasAttribute("data-difficulty-tabs");
   if (lessonMatch) prepareLessonNavigation(Number(lessonMatch[1]));
   if (host.hasAttribute("data-main-question-set")) return; // The type tabs boot the intact exam once.
   const runtime = prepareRuntime();
   const initialLoad = host.dataset.sequenceSource === host.dataset.examSource ? runtime : runtime.then(() => bootExam(host, status, "basic", lessonLayout));
 
   if (lessonLayout) {
-    // The old grade-one and grade-two maths lessons each have a single basic question.
-    // Keep the old basic history key, and do not expose the old difficulty files.
-    const singleQuestionLabel = legacyMathLesson ? exerciseSettings.questionTypesBySubject["junior-high/math"][0] : "";
-    if (!singleQuestionLabel && !host.dataset.sequenceSource) connectLessonPass(lessonContext());
+    // The old junior-high maths lessons each have a single basic question.
+    // Keep their basic history keys and use the shared question type name.
+    const singleQuestionLabel = singleQuestionMath ? exerciseSettings.questionTypesBySubject["junior-high/math"][0] : "";
+    // Keep the existing pass-tracker connection unchanged by the visual change.
+    if (!legacyMathLesson && !host.dataset.sequenceSource) connectLessonPass(lessonContext());
     createDifficultyTabs(host, status, async (examHost, examStatus, level) => {
       try {
         const response = await fetch(new URL(examHost.dataset.examSource, location.href));

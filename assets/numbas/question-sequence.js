@@ -1,7 +1,7 @@
 import {
   examQuestions, questionIds, questionTypeLabel, subjectQuestionTypes, mainQuestionSet, readExamSource,
-  definitionId, isRecognizedCorrect, initializeRecognitionRule
-} from "./question-progress.js?v=shared-design-1";
+  definitionId, isRecognizedCorrect, initializeRecognitionRule, mainSetHistory
+} from "./question-progress.js?v=relocated-main-1";
 
 try {
   const host = document.getElementById("numbas-host");
@@ -31,8 +31,11 @@ try {
       variable_overrides: (group.variable_overrides || []).slice(groupIndex, groupIndex + 1)
     }] })
   ], { type: "application/json" })));
-  const requested = Number(new URLSearchParams(location.search).get("question") || 1);
-  let current = Number.isInteger(requested) && requested >= 1 && requested <= questions.length ? requested - 1 : 0;
+  const requested = new URLSearchParams(location.search).get("question");
+  const fixedIndex = set ? ids.indexOf(requested) : -1;
+  const ordinal = Number(requested || 1);
+  let current = Number.isInteger(ordinal) && ordinal >= 1 && ordinal <= questions.length ? ordinal - 1 : 0;
+  if (fixedIndex >= 0) current = fixedIndex;
   let switching = true;
   let bootExam;
   const questionHosts = new Map();
@@ -98,6 +101,7 @@ try {
       const saved = JSON.parse(localStorage.getItem(historyKey) || "[]");
       if (Array.isArray(saved)) records = saved;
     } catch { /* Unavailable history leaves the marks unrecognized. */ }
+    if (set) records = mainSetHistory(records, set);
     buttons.forEach((button, index) => {
       const recognized = !!ids[index] && isRecognizedCorrect(records, ids[index], recognitionStartedAt);
       button.querySelector(".question-type-mark").classList.toggle("is-recognized", recognized);
@@ -181,7 +185,7 @@ try {
     updateControls();
     setQuestionSource();
     const currentUrl = new URL(location.href);
-    currentUrl.searchParams.set("question", String(current + 1));
+    currentUrl.searchParams.set("question", fixedIndex >= 0 ? ids[current] : String(current + 1));
     history.replaceState(history.state, "", currentUrl);
     if (set) return;
     status.textContent = "問題を読み込んでいます。";
@@ -199,12 +203,12 @@ try {
   host.addEventListener("classroom:history-changed", refreshMarks);
   window.addEventListener("pageshow", refreshMarks);
   window.addEventListener("storage", (event) => {
-    if (event.key === historyKey || event.key === null) refreshMarks();
+    if (event.key === historyKey || event.key === null || set?.mains.some((main) => main.historyFrom)) refreshMarks();
   });
 
   setQuestionSource();
   updateControls();
-  const loader = await import("./loader.js?v=shared-design-1");
+  const loader = await import("./loader.js?v=relocated-main-1");
   bootExam = loader.bootExam;
   const basicPanel = document.getElementById("difficulty-basic-panel") || host.parentElement;
   basicPanel.insertBefore(tabs, status);

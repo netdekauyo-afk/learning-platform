@@ -269,7 +269,7 @@ test('国語は２問の最新正答が必要で、誤答後の再正答で進�
 });
 
 test('固定ID教材の進行予約は確定直前の主問題履歴を再確認し、旧予約を破棄する', async () => {
-  const { mainQuestionSet, allMainAnswersCorrect } = await import('../assets/numbas/question-progress.js');
+  const { mainQuestionSet, allMainAnswersCorrect, mainSetHistory } = await import('../assets/numbas/question-progress.js');
   const raw = await readFile(new URL('../junior-high/grade-1/math/lessons/m1-l009/m1-l009.exam', import.meta.url), 'utf8');
   const exam = JSON.parse(raw.slice(raw.indexOf('\n') + 1));
   const set = mainQuestionSet(exam);
@@ -287,7 +287,7 @@ test('固定ID教材の進行予約は確定直前の主問題履歴を再確認
     const ctx = {
       URL, localStorage, location: new URL(root + 'study-home/'),
       DOMParser: class { parseFromString() { return { querySelectorAll: () => rows }; } },
-      __fixed: { mainQuestionSet, allMainAnswersCorrect, readExamSource: async (url) => { assert.equal(url, typed.source); return exam; } },
+      __fixed: { mainQuestionSet, allMainAnswersCorrect, mainSetHistory, readExamSource: async (url) => { assert.equal(url, typed.source); return exam; } },
       fetch: async (url) => {
         if (String(url).endsWith('/math/')) return { ok: true, text: async () => '' };
         assert.ok(String(url).endsWith('junior-high-grade-1-timing.json'));
@@ -298,7 +298,7 @@ test('固定ID教材の進行予約は確定直前の主問題履歴を再確認
           days: rows.map((row, i) => ({ dateNumber: i + 1, math: [row.dataset.lessonId] })) }) };
       },
     };
-    vm.runInNewContext(commonSource.replace('await import(new URL("assets/numbas/question-progress.js?v=fixed-parts-1", root).href)', 'globalThis.__fixed'), ctx);
+    vm.runInNewContext(commonSource.replace('await import(new URL("assets/numbas/question-progress.js?v=relocated-main-1", root).href)', 'globalThis.__fixed'), ctx);
     assert.equal(await ctx.ClassroomStudyProgress.resolvePending('1', 'math'), scenario === 'correct', scenario);
     const result = ctx.ClassroomStudyProgress.read();
     assert.equal(result.lessons[key], scenario === 'correct' ? 'm1-l010' : set.lessonId, scenario);

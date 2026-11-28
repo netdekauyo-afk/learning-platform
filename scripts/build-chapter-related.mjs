@@ -30,21 +30,27 @@ function rows(source, tab, required) {
   return values.map(row => Object.fromEntries(headers.map((name, i) => [name, row[i]])));
 }
 
-async function chapterPage(id) {
-  const match = /^(em|m)([1-9]\d*)-c(\d{3})-M[1-9]\d*$/.exec(id);
-  if (!match) throw new Error("章別問題の固定IDを確認してください: " + id);
-  const [, prefix, grade, number] = match;
-  const chapter = prefix + grade + "-c" + number;
+async function questionDestination(id) {
+  const match = /^(em|m)([1-9]\d*)-([cl])(\d{3})-M[1-9]\d*$/.exec(id);
+  if (!match) throw new Error("問題の固定IDを確認してください: " + id);
+  const [, prefix, grade, kind, number] = match;
+  const material = prefix + grade + "-" + kind + number;
   const elementary = prefix === "em";
-  const directory = (elementary ? "elementary" : "junior-high") + "/grade-" + grade +
-    "/math/chapters/" + (elementary ? chapter : "chapter-" + Number(number)) + "/";
-  const text = await readFile(new URL(directory + chapter + ".exam", root), "utf8");
+  const course = (elementary ? "elementary" : "junior-high") + "/grade-" + grade + "/math/";
+  const directory = kind === "l" ? course + "lessons/" + material + "/" :
+    course + "chapters/" + (elementary ? material : "chapter-" + Number(number)) + "/";
+  const text = await readFile(new URL(directory + material + ".exam", root), "utf8");
   const exam = JSON.parse(text.replace(/^\s*\/\/[^\n]*\n/, ""));
-  if (!mainQuestionSet(exam).ids.includes(id)) throw new Error("教材に固定IDがありません: " + id);
+  const main = mainQuestionSet(exam).mains.find(question => question.id === id);
+  if (!main) throw new Error("教材に固定IDがありません: " + id);
   const page = directory + "questions.html";
   const html = await readFile(new URL(page, root), "utf8");
-  if (!html.includes('data-chapter-fixed-ids="' + chapter + '"')) throw new Error("章IDとページが一致しません: " + page);
-  return page;
+  const canOpen = kind === "c" ? html.includes('data-chapter-fixed-ids="' + material + '"') :
+    html.includes("data-main-question-set") && html.includes('data-sequence-source="./' + material + '.exam"');
+  if (!canOpen) throw new Error("固定IDで開ける教材か確認してください: " + page);
+  const destination = { page };
+  if (main.historyFrom && main.historyFrom !== "legacy-basic") destination.previousId = main.historyFrom;
+  return destination;
 }
 
 const source = await readSource();
@@ -67,7 +73,7 @@ for (const groupId of previewGroups) {
       const matches = questions.filter(row => row["問題ID"] === id);
       const [row] = matches;
       if (matches.length !== 1 || !row["問題名"] || !row["学年"]) throw new Error("問題データベースを確認してください: " + id);
-      catalog[id] = { grade: row["学年"], title: row["問題名"], page: await chapterPage(id), groups: {} };
+      catalog[id] = { grade: row["学年"], title: row["問題名"], ...await questionDestination(id), groups: {} };
     }
     // Rank belongs to this membership. The two closest neighbours can be on
     // the same side when the current question is at either end of the group.
