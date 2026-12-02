@@ -21,7 +21,7 @@ function makeArrow(direction, label) {
   return button;
 }
 
-function mountProgress(questions, show) {
+function mountProgress(questions, ids, show) {
   const progress = document.createElement("div");
   progress.className = "continuous-progress";
   const line = document.createElement("div");
@@ -37,25 +37,30 @@ function mountProgress(questions, show) {
   line.append(counter, score);
   progress.append(line, meter);
 
-  const groupStarts = new Map();
-  for (const [index, { group }] of questions.entries()) {
-    if (!groupStarts.has(group)) groupStarts.set(group, index);
-  }
+  const groups = [...new Set(questions.map(({ group }) => group))];
+  const namedGroups = new Set(groups.filter((group) => group.questions.every((_, i) =>
+    typeof group.questionNames?.[i] === "string" && group.questionNames[i].trim()
+  )));
   const tabs = new Map();
-  if (groupStarts.size > 1) {
+  if (groups.length > 1 || namedGroups.size > 0) {
     const tabList = document.createElement("div");
     tabList.className = "question-type-tabs";
     tabList.setAttribute("role", "tablist");
     host.setAttribute("role", "tabpanel");
-    for (const [group, index] of groupStarts) {
+    for (const [index, { group, groupIndex }] of questions.entries()) {
+      const individual = namedGroups.has(group);
+      if (!individual && groupIndex !== 0) continue;
+      const target = individual ? ids[index] : group;
       const tab = document.createElement("button");
       tab.type = "button";
       tab.id = `chapter-practice-tab-${tabs.size + 1}`;
       tab.setAttribute("role", "tab");
       tab.setAttribute("aria-controls", host.id);
-      tab.textContent = group.name;
-      tab.addEventListener("click", () => { void show(index); });
-      tabs.set(group, tab);
+      tab.textContent = individual ? group.questionNames[groupIndex] : group.name;
+      tab.addEventListener("click", () => {
+        if (target !== ids[current]) void show(index);
+      });
+      tabs.set(target, tab);
       tabList.append(tab);
     }
     progress.before(tabList);
@@ -104,7 +109,7 @@ try {
   ], { type: "application/json" })));
   const { prepareRuntime, bootExam } = await import("./loader.js?v=continuous-feedback-1");
   await prepareRuntime({ retryResources: continuous });
-  const progress = continuous ? mountProgress(questions, show) : null;
+  const progress = continuous ? mountProgress(questions, ids, show) : null;
   const correctIds = new Set();
   let advanceTimer;
   const cancelAdvance = () => clearTimeout(advanceTimer);
@@ -119,8 +124,8 @@ try {
     previous.disabled = !canMove(-1);
     next.disabled = !canMove(1);
     if (!progress) return;
-    for (const [group, tab] of progress.tabs) {
-      const selected = group === questions[current].group;
+    for (const [target, tab] of progress.tabs) {
+      const selected = target === ids[current] || target === questions[current].group;
       tab.setAttribute("aria-selected", String(selected));
       tab.disabled = busy;
       if (selected) host.setAttribute("aria-labelledby", tab.id);
