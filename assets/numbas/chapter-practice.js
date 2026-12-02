@@ -189,9 +189,9 @@ try {
       await bootExam(host, status, "basic", false);
       const exam = host.querySelector("numbas-exam");
       await waitForControls(exam);
-      if (requestedIndex >= 0) {
-        // show() has already loaded the requested item as a single-question exam.
-        // A deep link opens its card even when the source normally starts at a menu.
+      const switchingToNamedQuestion = focusPrompt && progress?.tabs.has(ids[index]);
+      if (requestedIndex >= 0 || switchingToNamedQuestion) {
+        // The destination is already selected. Open its card in exams that start at a menu.
         await exam.exam.signals.on("begin");
         if (!exam.exam.currentQuestion) exam.exam.tryChangeQuestion(0);
       }
