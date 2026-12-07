@@ -3,7 +3,7 @@
   "name": "m1-l033 文字式での累乗と商の表し方",
   "metadata": {
     "licence": "None specified",
-    "description": "中学1年数学 第33時限「文字式での累乗と商の表し方」の宿題用確認問題"
+    "description": "中学1年数学・第33時限。主問題3問（確認・文章題・使い分け）。補助問題は未収録。"
   },
   "extensions": [],
   "custom_part_types": [],
@@ -22,7 +22,9 @@
     },
     "reverse": true,
     "browse": true,
-    "enterreviewmode": true
+    "enterreviewmode": true,
+    "navigatemode": "menu",
+    "autoSubmit": true
   },
   "timing": {
     "allowPause": false,
@@ -42,46 +44,90 @@
     "allowrevealanswer": true,
     "messages": [],
     "advice": "",
-    "intro": ""
+    "intro": "",
+    "showactualmarkwhen": "always",
+    "showtotalmarkwhen": "always",
+    "showanswerstatewhen": "always",
+    "showpartfeedbackmessageswhen": "always"
   },
   "duration": 0,
   "question_groups": [
     {
-      "name": "問題",
+      "name": "第33時限",
       "pickingStrategy": "all-ordered",
       "pickQuestions": 0,
       "questionNames": [
-        ""
+        "M1　確認",
+        "M2　文章題",
+        "M3　使い分け"
       ],
       "variable_overrides": [],
       "questions": [
         {
-          "name": "文字式での累乗と商の表し方",
+          "name": "M1　確認",
           "extensions": [],
           "custom_part_types": [],
           "variable_groups": [],
-          "variables": {},
-          "ungrouped_variables": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
           "tags": [
             "2章 数学のことばを身につけよう［文字と式］",
             "１ 文字を使った式",
-            "level:basic"
+            "level:basic",
+            "m1-l033-M1",
+            "classroom:retry-by-choice",
+            "ability:基本",
+            "classroom:history-from:legacy-basic"
           ],
           "metadata": {
             "licence": "None specified",
             "description": ""
           },
-          "statement": "<p>同じ文字を何回もかけた積は、累乗を使って表すことができます。また、商（わり算）は分数の形に表します。</p>",
+          "statement": "<p>同じ文字を何回もかけた積は、累乗を使って表すことができます。また、商（わり算）は分数の形に表します。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
           "advice": "",
           "rulesets": {},
           "parts": [
             {
               "type": "1_n_2",
-              "useCustomName": false,
-              "customName": "",
+              "useCustomName": true,
+              "customName": "m1-l033-M1",
+              "prompt": "<p><math xmlns='http://www.w3.org/1998/Math/MathML'><mi>x</mi><mo>×</mo><mi>x</mi><mo>×</mo><mi>y</mi></math> を、累乗を使って表したものを1つ選びなさい。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
               "marks": 1,
+              "choices": [
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><msup><mi>x</mi><mn>2</mn></msup><mi>y</mi></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>2</mn><mi>x</mi><mi>y</mi></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>x</mi><mn>2</mn><mi>y</mi></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>x</mi><msup><mi>y</mi><mn>2</mn></msup></math>"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "正解です。<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>x</mi></math> は2回かけられているので <math xmlns='http://www.w3.org/1998/Math/MathML'><msup><mi>x</mi><mn>2</mn></msup></math> と書き、<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>y</mi></math> は1回なのでそのまま書きます。",
+                "誤答です。<math xmlns='http://www.w3.org/1998/Math/MathML'><msup><mi>x</mi><mn>2</mn></msup></math> は <math xmlns='http://www.w3.org/1998/Math/MathML'><mi>x</mi></math> を2回かける意味で、<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>x</mi></math> に2をかけることとは違います。かけた回数をどこに書くか確認しましょう。",
+                "誤答です。かけた回数（指数）は、文字の右上に小さく書きます。書き方のきまりを確認しましょう。",
+                "誤答です。2回かけられているのは、<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>x</mi></math> と <math xmlns='http://www.w3.org/1998/Math/MathML'><mi>y</mi></math> のどちらですか。数え直してみましょう。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
               "showCorrectAnswer": true,
               "showFeedbackIcon": true,
+              "showCellAnswerState": true,
               "stepsPenalty": 0,
               "steps": [
                 {
@@ -98,54 +144,29 @@
                   "customMarkingAlgorithm": "",
                   "extendBaseMarkingAlgorithm": true,
                   "unitTests": [],
-                  "prompt": "<p>ヒント：x は何回かけられているか数えてみよう。その回数を、x の右上に小さく書きます。</p>"
+                  "prompt": "<p>ヒント：<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>x</mi></math> は何回かけられているか数えてみよう。その回数を、<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>x</mi></math> の右上に小さく書きます。</p>"
                 }
               ],
-              "scripts": {},
-              "variableReplacements": [],
-              "variableReplacementStrategy": "originalfirst",
-              "adaptiveMarkingPenalty": 0,
-              "customMarkingAlgorithm": "",
-              "extendBaseMarkingAlgorithm": true,
-              "unitTests": [],
-              "prompt": "<p>x×x×y を、累乗を使って表したものを1つ選びなさい。</p>",
-              "minMarks": 0,
-              "maxMarks": 1,
-              "shuffleChoices": true,
-              "displayType": "radiogroup",
-              "displayColumns": 1,
-              "showCellAnswerState": true,
-              "choices": [
-                "x<sup>2</sup>y",
-                "2xy",
-                "x2y",
-                "xy<sup>2</sup>"
-              ],
-              "matrix": [
-                1,
-                0,
-                0,
-                0
-              ],
-              "distractors": [
-                "",
-                "",
-                "",
-                ""
-              ]
+              "nextParts": [],
+              "exploreObjective": "確認"
             }
           ],
           "preamble": {
-            "js": "",
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm1-l009', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
             "css": ""
           },
           "variablesTest": {
             "condition": "",
             "maxRuns": 100
           },
-          "partsMode": "all",
-          "maxMarks": 0,
-          "objectives": [],
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "確認",
+              "limit": 1
+            }
+          ],
           "penalties": [],
           "showObjectivesNames": "when-active",
           "showPenaltiesNames": "when-active",
@@ -154,7 +175,208 @@
             "pi,π": true,
             "i": true
           },
-          "constants": []
+          "constants": [],
+          "customName": "M1　確認",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M2　文章題",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
+          "tags": [
+            "2章 数学のことばを身につけよう［文字と式］",
+            "１ 文字を使った式",
+            "level:basic",
+            "m1-l033-M2",
+            "classroom:retry-by-choice",
+            "ability:文章題"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>同じ文字を何回もかけた積は、累乗を使って表すことができます。また、商（わり算）は分数の形に表します。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
+          "advice": "",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m1-l033-M2",
+              "prompt": "<p>あめが <math xmlns='http://www.w3.org/1998/Math/MathML'><mi>a</mi></math> こ、ガムが <math xmlns='http://www.w3.org/1998/Math/MathML'><mi>b</mi></math> こあります。これらをすべて合わせて、5人で同じ数ずつ分けるとき、1人分の個数を文字式の表し方にしたがって表した式はどれですか。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
+              "marks": 1,
+              "choices": [
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mfrac><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mn>5</mn></mfrac></math> こ",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>a</mi><mo>+</mo><mfrac><mi>b</mi><mn>5</mn></mfrac></math> こ",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mfrac><mn>5</mn><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></mfrac></math> こ",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mfrac><mrow><mi>a</mi><mi>b</mi></mrow><mn>5</mn></mfrac></math> こ"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "正解です。あめとガムを合わせた個数は <math xmlns='http://www.w3.org/1998/Math/MathML'><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo></math> こです。これを5人で同じ数ずつ分けると <math xmlns='http://www.w3.org/1998/Math/MathML'><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo><mo>÷</mo><mn>5</mn></math> となり、かっこのある式をわるときはかっこ全体を分子に書くため、<math xmlns='http://www.w3.org/1998/Math/MathML'><mfrac><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mn>5</mn></mfrac></math> こになります。",
+                "誤答です。この式では <math xmlns='http://www.w3.org/1998/Math/MathML'><mi>b</mi></math> だけを5でわっています。あめとガムを「すべて合わせて」から分けるときの分子を確認しましょう。",
+                "誤答です。わり算を分数で表すとき、わられる数とわる数のどちらが分子でどちらが分母になるか確かめましょう。",
+                "誤答です。あめとガムを「合わせる」ときの計算は、かけ算とたし算のどちらになるか見直してみましょう。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": true,
+              "stepsPenalty": 0,
+              "steps": [],
+              "nextParts": [],
+              "exploreObjective": "文章題"
+            }
+          ],
+          "preamble": {
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm1-l009', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "確認",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M2　文章題",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M3　使い分け",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
+          "tags": [
+            "2章 数学のことばを身につけよう［文字と式］",
+            "１ 文字を使った式",
+            "level:basic",
+            "m1-l033-M3",
+            "classroom:retry-by-choice",
+            "ability:使い分け"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>同じ文字を何回もかけた積は、累乗を使って表すことができます。また、商（わり算）は分数の形に表します。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
+          "advice": "",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m1-l033-M3",
+              "prompt": "<p>次の4つの式のうち、左辺と右辺が同じ数量を表しているものはどれですか。1つ選びなさい。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
+              "marks": 1,
+              "choices": [
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>a</mi><mo>×</mo><mi>a</mi><mo>×</mo><mi>a</mi><mo>=</mo><mn>3</mn><mi>a</mi></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>a</mi><mo>+</mo><mi>a</mi><mo>+</mo><mi>a</mi><mo>=</mo><msup><mi>a</mi><mn>3</mn></msup></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>a</mi><mo>÷</mo><mi>b</mi><mo>=</mo><mfrac><mi>b</mi><mi>a</mi></mfrac></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>b</mi><mo>×</mo><mi>a</mi><mo>×</mo><mi>b</mi><mo>=</mo><mi>a</mi><msup><mi>b</mi><mn>2</mn></msup></math>"
+              ],
+              "matrix": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "distractors": [
+                "誤答です。同じ文字を3回かけた積は、3をかけることと同じではありません。かけた回数をどこに書くか確認しましょう。",
+                "誤答です。これはかけ算ではなくたし算です。同じ文字を3回たした式をどう表すか見直してみましょう。",
+                "誤答です。わり算を分数に直すとき、わられる数とわる数のどちらを分子に書くか確認しましょう。",
+                "正解です。<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>b</mi></math> は2回かけられているので <math xmlns='http://www.w3.org/1998/Math/MathML'><msup><mi>b</mi><mn>2</mn></msup></math>、<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>a</mi></math> は1回なのでそのまま書き、アルファベット順に並べると <math xmlns='http://www.w3.org/1998/Math/MathML'><mi>a</mi><msup><mi>b</mi><mn>2</mn></msup></math> になります。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": true,
+              "stepsPenalty": 0,
+              "steps": [],
+              "nextParts": [],
+              "exploreObjective": "使い分け"
+            }
+          ],
+          "preamble": {
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm1-l009', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "確認",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M3　使い分け",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
         }
       ]
     }
