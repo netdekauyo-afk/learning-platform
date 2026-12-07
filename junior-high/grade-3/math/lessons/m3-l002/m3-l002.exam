@@ -3,7 +3,7 @@
   "name": "m3-l002 単項式と多項式の乗法・除法",
   "metadata": {
     "licence": "None specified",
-    "description": "中学3年数学 第2時限「単項式と多項式の乗法・除法」の宿題用確認問題"
+    "description": "中学3年数学・第2時限「単項式と多項式の乗法・除法」。主問題3問（確認・文章題・使い分け）。補助問題は未収録。"
   },
   "extensions": [],
   "custom_part_types": [],
@@ -22,7 +22,9 @@
     },
     "reverse": true,
     "browse": true,
-    "enterreviewmode": true
+    "enterreviewmode": true,
+    "navigatemode": "menu",
+    "autoSubmit": true
   },
   "timing": {
     "allowPause": false,
@@ -42,60 +44,89 @@
     "allowrevealanswer": true,
     "messages": [],
     "advice": "",
-    "intro": ""
+    "intro": "",
+    "showactualmarkwhen": "always",
+    "showtotalmarkwhen": "always",
+    "showanswerstatewhen": "always",
+    "showpartfeedbackmessageswhen": "always"
   },
   "duration": 0,
   "question_groups": [
     {
-      "name": "問題",
+      "name": "第2時限",
       "pickingStrategy": "all-ordered",
       "pickQuestions": 0,
       "questionNames": [
-        ""
+        "M1　確認",
+        "M2　文章題",
+        "M3　使い分け"
       ],
       "variable_overrides": [],
       "questions": [
         {
-          "name": "単項式と多項式の乗法・除法",
+          "name": "M1　確認",
           "extensions": [],
           "custom_part_types": [],
           "variable_groups": [],
-          "variables": {},
-          "ungrouped_variables": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
           "tags": [
             "1章 多項式",
             "１ 多項式の計算",
-            "level:basic"
+            "level:basic",
+            "m3-l002-M1",
+            "classroom:retry-by-choice",
+            "ability:基本"
           ],
           "metadata": {
             "licence": "None specified",
-            "description": ""
+            "description": "既存の単項式の乗法を式全体の四択に改める。誤答：指数を掛ける（2×1、1×2）、係数の符号を落とす、係数を足す（3−2）。従来問は係数のみの採点だったため、旧正解を新しい式全体の認定へ移行しない。"
           },
-          "statement": "<p>単項式どうしの乗法では、係数は係数どうし、文字は文字どうしをかけます。除法では、係数をわり、文字は指数の差をとります。</p>",
+          "statement": "<p>単項式どうしの乗法では、係数は係数どうし、文字は文字どうしをかけます。除法では、係数をわり、文字は指数の差をとります。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
           "advice": "",
           "rulesets": {},
           "parts": [
             {
-              "type": "numberentry",
-              "useCustomName": false,
-              "customName": "",
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m3-l002-M1",
+              "prompt": "<p>次の式を計算しなさい。</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>(</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mi>y</mi><mo>)</mo><mo>×</mo><mo>(</mo><mo>−</mo><mn>2</mn><mi>x</mi><msup><mi>y</mi><mn>2</mn></msup><mo>)</mo></mrow></math></p><p>正しい式をこのうちから1つ選びなさい。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
               "marks": 1,
+              "choices": [
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>−</mo><mn>6</mn><msup><mi>x</mi><mn>2</mn></msup><msup><mi>y</mi><mn>2</mn></msup></mrow></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>−</mo><mn>6</mn><msup><mi>x</mi><mn>3</mn></msup><msup><mi>y</mi><mn>3</mn></msup></mrow></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>6</mn><msup><mi>x</mi><mn>3</mn></msup><msup><mi>y</mi><mn>3</mn></msup></mrow></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>x</mi><mn>3</mn></msup><msup><mi>y</mi><mn>3</mn></msup></mrow></math>"
+              ],
+              "matrix": [
+                0,
+                1,
+                0,
+                0
+              ],
+              "distractors": [
+                "誤答です。同じ文字どうしをかけるとき、指数をどのように計算するか思い出しましょう。",
+                "正解です。<p>係数どうしをかけ、同じ文字の指数を足します。</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>3</mn><mo>×</mo><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo><mo>=</mo><mo>−</mo><mn>6</mn></mrow></math></p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>×</mo><mi>x</mi><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup></mrow></math></p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>×</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><msup><mi>y</mi><mn>3</mn></msup></mrow></math></p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>(</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mi>y</mi><mo>)</mo><mo>×</mo><mo>(</mo><mo>−</mo><mn>2</mn><mi>x</mi><msup><mi>y</mi><mn>2</mn></msup><mo>)</mo><mo>=</mo><mo>−</mo><mn>6</mn><msup><mi>x</mi><mn>3</mn></msup><msup><mi>y</mi><mn>3</mn></msup></mrow></math></p>",
+                "誤答です。正の数と負の数をかけたとき、係数の符号はどうなるか考えましょう。",
+                "誤答です。係数どうしは足すのではなく、どのような計算をするのか確認しましょう。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
               "showCorrectAnswer": true,
               "showFeedbackIcon": true,
-              "allowFractions": false,
-              "mustBeReduced": false,
-              "mustBeReducedPC": 0,
-              "displayAnswer": "-6",
-              "notationStyles": [
-                "plain",
-                "en",
-                "si-en"
-              ],
-              "correctAnswerStyle": "plain",
-              "minValue": -6,
-              "maxValue": -6,
-              "correctAnswerFraction": false,
-              "showFractionHint": true,
+              "showCellAnswerState": true,
               "stepsPenalty": 0,
               "steps": [
                 {
@@ -112,36 +143,29 @@
                   "customMarkingAlgorithm": "",
                   "extendBaseMarkingAlgorithm": true,
                   "unitTests": [],
-                  "prompt": "<p>ヒント：係数は 3×(−2)、x の指数は 2＋1、y の指数は 1＋2 を計算しよう。</p>"
+                  "prompt": "<p>ヒント：係数は <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>3</mn><mo>×</mo><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo></mrow></math>、<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi></mrow></math> の指数は <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>2</mn><mo>+</mo><mn>1</mn></mrow></math>、<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi></mrow></math> の指数は <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>1</mn><mo>+</mo><mn>2</mn></mrow></math> を計算しよう。</p>"
                 }
               ],
-              "scripts": {},
-              "variableReplacements": [],
-              "variableReplacementStrategy": "originalfirst",
-              "adaptiveMarkingPenalty": 0,
-              "customMarkingAlgorithm": "",
-              "extendBaseMarkingAlgorithm": true,
-              "unitTests": [],
-              "prompt": "<p>(3x<sup>2</sup>y)×(−2xy<sup>2</sup>) を計算すると、係数はいくつですか。答えを数値で入力しなさい。</p>",
-              "precisionType": "none",
-              "precision": 0,
-              "precisionPartialCredit": 0,
-              "precisionMessage": "You have not given your answer to the correct precision.",
-              "requirePrecision": false,
-              "showPrecisionHint": true
+              "nextParts": [],
+              "exploreObjective": "確認"
             }
           ],
           "preamble": {
-            "js": "",
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm3-l002', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
             "css": ""
           },
           "variablesTest": {
             "condition": "",
             "maxRuns": 100
           },
-          "partsMode": "all",
-          "maxMarks": 0,
-          "objectives": [],
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "確認",
+              "limit": 1
+            }
+          ],
           "penalties": [],
           "showObjectivesNames": "when-active",
           "showPenaltiesNames": "when-active",
@@ -150,7 +174,208 @@
             "pi,π": true,
             "i": true
           },
-          "constants": []
+          "constants": [],
+          "customName": "M1　確認",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M2　文章題",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
+          "tags": [
+            "1章 多項式",
+            "１ 多項式の計算",
+            "level:basic",
+            "m3-l002-M2",
+            "classroom:retry-by-choice",
+            "ability:文章題"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": "長方形の面積と幅から長さを立式。誤答：係数2だけで除す、文字xだけで除す、第1項だけを2xで除す。x,y>0。"
+          },
+          "statement": "<p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
+          "advice": "",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m3-l002-M2",
+              "prompt": "<p>幅が <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>2</mn><mi>x</mi></mrow></math> m、面積が <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>(</mo><mn>6</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>8</mn><mi>x</mi><mi>y</mi><mo>)</mo></mrow></math> <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi mathvariant=\"normal\">m</mi><mn>2</mn></msup></math> の長方形の花壇があります。ただし、<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi></mrow></math>、<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi></mrow></math> は正の数とします。</p><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"174\" viewBox=\"0 0 340 174\" style=\"display:block;max-width:100%;height:auto;margin:0.6em auto\" role=\"img\" aria-label=\"幅が2xメートル、面積が6xの2乗たす8xy平方メートルの長方形。長さを求める。\"><rect x=\"65\" y=\"20\" width=\"250\" height=\"112\" fill=\"currentColor\" fill-opacity=\"0.07\" stroke=\"currentColor\" stroke-width=\"2\"/><g fill=\"currentColor\" font-family=\"sans-serif\" text-anchor=\"middle\"><text x=\"32\" y=\"82\" font-size=\"19\">2x</text><text x=\"190\" y=\"82\" font-size=\"21\">6x² + 8xy</text><text x=\"190\" y=\"157\" font-size=\"21\">?</text></g></svg><p>この花壇の長さを表す式は、このうちのどれですか。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
+              "marks": 1,
+              "choices": [
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi><mi>y</mi></mrow></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>6</mn><mi>x</mi><mo>+</mo><mn>8</mn><mi>y</mi></mrow></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>3</mn><mi>x</mi><mo>+</mo><mn>4</mn><mi>y</mi></mrow></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>3</mn><mi>x</mi><mo>+</mo><mn>8</mn><mi>x</mi><mi>y</mi></mrow></math>"
+              ],
+              "matrix": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "distractors": [
+                "誤答です。幅には数の係数だけでなく、文字も含まれています。文字の割り算も考えましょう。",
+                "誤答です。文字だけでなく、係数も幅の分だけ割る必要があります。",
+                "正解です。<p>長方形の長さは、面積を幅で割ると求められます。</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>(</mo><mn>6</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>8</mn><mi>x</mi><mi>y</mi><mo>)</mo><mo>÷</mo><mn>2</mn><mi>x</mi></mrow></math></p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><mfrac><mrow><mn>6</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><mi>x</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>8</mn><mi>x</mi><mi>y</mi></mrow><mrow><mn>2</mn><mi>x</mi></mrow></mfrac></mrow></math></p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>4</mn><mi>y</mi></mrow></math></p>",
+                "誤答です。面積の式のうち、どの項を幅で割る必要があるか考えましょう。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": true,
+              "stepsPenalty": 0,
+              "steps": [],
+              "nextParts": [],
+              "exploreObjective": "文章題"
+            }
+          ],
+          "preamble": {
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm3-l002', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "文章題",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M2　文章題",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M3　使い分け",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
+          "tags": [
+            "1章 多項式",
+            "１ 多項式の計算",
+            "level:basic",
+            "m3-l002-M3",
+            "classroom:retry-by-choice",
+            "ability:使い分け"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": "分配法則が使えない除法の条件を区別する。掛け算の両方の順序、多項式÷単項式は分配可能。単項式÷多項式は不可。x,y>0。"
+          },
+          "statement": "<p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
+          "advice": "",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m3-l002-M3",
+              "prompt": "<p>次の式のうち、分配法則を使って括弧の中の各項に分けて計算することが<strong>できない</strong>ものはどれですか。</p><p>ただし、<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi></mrow></math>、<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi></mrow></math> は正の数とします。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
+              "marks": 1,
+              "choices": [
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>4</mn><mo>(</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>2</mn><mi>y</mi><mo>)</mo></mrow></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>(</mo><mn>12</mn><mi>x</mi><mo>+</mo><mn>8</mn><mi>y</mi><mo>)</mo><mo>÷</mo><mn>4</mn></mrow></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>24</mn><mo>÷</mo><mo>(</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>2</mn><mi>y</mi><mo>)</mo></mrow></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>(</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>2</mn><mi>y</mi><mo>)</mo><mo>×</mo><mn>4</mn></mrow></math>"
+              ],
+              "matrix": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "distractors": [
+                "誤答です。括弧の外の数を括弧内のそれぞれの項にかけられるか考えましょう。",
+                "誤答です。割られる数が多項式、割る数が単項式の場合にどう計算できるか考えましょう。",
+                "正解です。<p>掛け算では、</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>4</mn><mo>(</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>2</mn><mi>y</mi><mo>)</mo><mo>=</mo><mn>12</mn><mi>x</mi><mo>+</mo><mn>8</mn><mi>y</mi></mrow></math></p><p>多項式を単項式で割る場合は、</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>(</mo><mn>12</mn><mi>x</mi><mo>+</mo><mn>8</mn><mi>y</mi><mo>)</mo><mo>÷</mo><mn>4</mn><mo>=</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>2</mn><mi>y</mi></mrow></math></p><p>と分配法則を使えます。</p><p>しかし、割る数のほうに足し算がある場合には、同じように各項に分けることはできません。</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mn>24</mn></mrow><mrow><mn>3</mn><mi>x</mi><mo>+</mo><mn>2</mn><mi>y</mi></mrow></mfrac><mo>≠</mo><mfrac><mrow><mn>24</mn></mrow><mrow><mn>3</mn><mi>x</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>24</mn></mrow><mrow><mn>2</mn><mi>y</mi></mrow></mfrac></mrow></math></p>",
+                "誤答です。掛け算では、括弧が前にあっても後ろにあっても、各項に分けて計算できるか考えましょう。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": true,
+              "stepsPenalty": 0,
+              "steps": [],
+              "nextParts": [],
+              "exploreObjective": "使い分け"
+            }
+          ],
+          "preamble": {
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm3-l002', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "使い分け",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M3　使い分け",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
         }
       ]
     }
