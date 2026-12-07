@@ -14,11 +14,15 @@
     }
     #numbas-host, numbas-exam { display: block; min-width: 0; }
     #numbas-status { min-height: 1.5em; color: var(--color-muted); }
+    .question-summary-link { word-break: keep-all; overflow-wrap: anywhere; word-spacing: .2em; }
+    [data-main-question-set] > .practice-panel[hidden] { display: none; }
+    .question-switcher { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 18px; }
+    .question-switcher button:disabled { opacity: .5; cursor: default; }
   </style>
   <script src="../../../../../assets/numbas/math-config.js"></script>
   <script defer src="../../../../../assets/numbas/engine/mathjax/tex-svg.js"></script>
   <script defer src="../../../../../assets/numbas/engine/numbas-runtime/numbas.js"></script>
-  <script type="module" src="../../../../../assets/numbas/loader.js"></script>
+  <script type="module" src="../../../../../assets/numbas/question-sequence.js?v=ordered-support-1"></script>
 </head>
 <body>
   <div class="site-shell">
@@ -29,15 +33,19 @@
       <a href="../../">数学</a><span aria-hidden="true"> / </span>
       <span aria-current="page">問題</span>
     </nav>
-    <nav class="problem-toolbar lesson-navigation" aria-label="問題ページの移動">
-      <span class="problem-previous problem-previous-pending" aria-label="前の問題はありません">前の問題へ</span>
-      <a class="problem-list" href="../../">学習一覧に戻る</a>
+    <nav class="problem-toolbar" aria-label="問題ページの移動">
+      <a href="../../">学習一覧に戻る</a>
       <a class="problem-next" href="../m3-l002/questions.html">次の問題へ</a>
     </nav>
     <main>
       <h1><a class="question-summary-link" href="./summary.html">コースの長さ比較と文字式を使うよさ</a></h1>
+      <p id="question-progress" aria-live="polite"></p>
       <p id="numbas-status" role="status">問題を読み込んでいます。</p>
-      <div id="numbas-host" data-exam-source="./m3-l001.exam" data-difficulty-tabs></div>
+      <div id="numbas-host" data-main-question-set data-sequence-source="./m3-l001.exam?v=3q-20261207-1"></div>
+      <div id="question-switcher" class="question-switcher" role="group" aria-label="この時限の設問の移動">
+        <button id="question-previous" class="practice-reveal-button" type="button" disabled>前の設問へ</button>
+        <button id="question-next" class="practice-reveal-button" type="button" disabled>次の設問へ</button>
+      </div>
     </main>
   </div>
 </body>
