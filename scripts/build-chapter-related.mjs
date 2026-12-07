@@ -8,7 +8,7 @@ const root = new URL("../", import.meta.url);
 const spreadsheetId = "1bx2vi8kS03AnrsEi59g0ZyJiWDHrHllQO1eK3BLOG6Q";
 const questionsTab = "問題データベース";
 const relationsTab = "関連問題リスト";
-const previewGroups = ["R001", "R002", "R003", "R004", "R005", "R006", "R007", "R008", "R009", "R010"];
+const previewGroups = ["R001", "R002", "R003", "R004", "R005", "R006", "R007", "R008", "R009", "R010", "R011"];
 
 async function readSource() {
   if (process.argv[2]) return JSON.parse(await readFile(process.argv[2], "utf8"));
