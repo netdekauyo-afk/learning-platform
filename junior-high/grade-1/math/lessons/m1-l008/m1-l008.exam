@@ -3,7 +3,7 @@
   "name": "m1-l008 絶対値と数の大小",
   "metadata": {
     "licence": "None specified",
-    "description": "中学1年数学 第8時限「絶対値と数の大小」の宿題用確認問題"
+    "description": "中学1年数学・第8時限。主問題3問（確認・文章題・使い分け）。補助問題は未収録。"
   },
   "extensions": [],
   "custom_part_types": [],
@@ -22,7 +22,9 @@
     },
     "reverse": true,
     "browse": true,
-    "enterreviewmode": true
+    "enterreviewmode": true,
+    "navigatemode": "menu",
+    "autoSubmit": true
   },
   "timing": {
     "allowPause": false,
@@ -42,60 +44,90 @@
     "allowrevealanswer": true,
     "messages": [],
     "advice": "",
-    "intro": ""
+    "intro": "",
+    "showactualmarkwhen": "always",
+    "showtotalmarkwhen": "always",
+    "showanswerstatewhen": "always",
+    "showpartfeedbackmessageswhen": "always"
   },
   "duration": 0,
   "question_groups": [
     {
-      "name": "問題",
+      "name": "第8時限",
       "pickingStrategy": "all-ordered",
       "pickQuestions": 0,
       "questionNames": [
-        ""
+        "M1　確認",
+        "M2　文章題",
+        "M3　使い分け"
       ],
       "variable_overrides": [],
       "questions": [
         {
-          "name": "絶対値と数の大小",
+          "name": "M1　確認",
           "extensions": [],
           "custom_part_types": [],
           "variable_groups": [],
-          "variables": {},
-          "ungrouped_variables": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
           "tags": [
             "1章 数の世界をひろげよう［正負の数］",
             "１ 正負の数",
-            "level:basic"
+            "level:basic",
+            "m1-l008-M1",
+            "classroom:retry-by-choice",
+            "ability:基本",
+            "classroom:history-from:legacy-basic"
           ],
           "metadata": {
             "licence": "None specified",
             "description": ""
           },
-          "statement": "<p>絶対値とは、数直線上で、その数と原点との距離のことです。絶対値は0以上になります。</p>",
+          "statement": "<p>絶対値とは、数直線上で、その数と原点との距離のことです。絶対値は0以上になります。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
           "advice": "",
           "rulesets": {},
           "parts": [
             {
-              "type": "numberentry",
-              "useCustomName": false,
-              "customName": "",
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m1-l008-M1",
+              "prompt": "<p>絶対値が6である負の数として正しいものを、1つ選びなさい。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
               "marks": 1,
+              "choices": [
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>6</mn></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>6</mn></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>0</mn></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>6</mn></math>と<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>6</mn></math>の両方"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "正解です。原点から距離が6だけ離れた点は、数直線の右側と左側に1つずつあります。そのうち負の数のほうは <math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>6</mn></math> です。",
+                "誤答です。それは絶対値が6である数のうち、正の数のほうです。問題で求められているのはどちらの符号の数か確認しましょう。",
+                "誤答です。0の絶対値は0です。原点から距離が6だけ離れた点がどこにあるか考えましょう。",
+                "誤答です。絶対値が6である数は2つありますが、問題で求められているのは「負の数」だけです。2つのうち負の数はどちらか考えましょう。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
               "showCorrectAnswer": true,
               "showFeedbackIcon": true,
-              "allowFractions": false,
-              "mustBeReduced": false,
-              "mustBeReducedPC": 0,
-              "displayAnswer": "-6",
-              "notationStyles": [
-                "plain",
-                "en",
-                "si-en"
-              ],
-              "correctAnswerStyle": "plain",
-              "minValue": -6,
-              "maxValue": -6,
-              "correctAnswerFraction": false,
-              "showFractionHint": true,
+              "showCellAnswerState": true,
               "stepsPenalty": 0,
               "steps": [
                 {
@@ -115,33 +147,26 @@
                   "prompt": "<p>ヒント：原点から距離が6だけ離れた点は、数直線の右側と左側に1つずつあります。そのうち負の数のほうを答えよう。</p>"
                 }
               ],
-              "scripts": {},
-              "variableReplacements": [],
-              "variableReplacementStrategy": "originalfirst",
-              "adaptiveMarkingPenalty": 0,
-              "customMarkingAlgorithm": "",
-              "extendBaseMarkingAlgorithm": true,
-              "unitTests": [],
-              "prompt": "<p>絶対値が6である負の数を求め、数値で入力しなさい。</p>",
-              "precisionType": "none",
-              "precision": 0,
-              "precisionPartialCredit": 0,
-              "precisionMessage": "You have not given your answer to the correct precision.",
-              "requirePrecision": false,
-              "showPrecisionHint": true
+              "nextParts": [],
+              "exploreObjective": "確認"
             }
           ],
           "preamble": {
-            "js": "",
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm1-l009', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
             "css": ""
           },
           "variablesTest": {
             "condition": "",
             "maxRuns": 100
           },
-          "partsMode": "all",
-          "maxMarks": 0,
-          "objectives": [],
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "確認",
+              "limit": 1
+            }
+          ],
           "penalties": [],
           "showObjectivesNames": "when-active",
           "showPenaltiesNames": "when-active",
@@ -150,7 +175,208 @@
             "pi,π": true,
             "i": true
           },
-          "constants": []
+          "constants": [],
+          "customName": "M1　確認",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M2　文章題",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
+          "tags": [
+            "1章 数の世界をひろげよう［正負の数］",
+            "１ 正負の数",
+            "level:basic",
+            "m1-l008-M2",
+            "classroom:retry-by-choice",
+            "ability:文章題"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>絶対値とは、数直線上で、その数と原点との距離のことです。絶対値は0以上になります。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
+          "advice": "",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m1-l008-M2",
+              "prompt": "<p>数直線の整数が書かれたマスを使ってゲームをしています。スタート地点の0のマスから、左右どちら向きに進んでもよいとして、0のマスからの距離が4より小さい整数（絶対値が4より小さい整数）のマスは、0のマス自身も含めて全部で何個ありますか。1つ選びなさい。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
+              "marks": 1,
+              "choices": [
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn></math> 個",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>6</mn></math> 個",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>7</mn></math> 個",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>9</mn></math> 個"
+              ],
+              "matrix": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "distractors": [
+                "誤答です。問題文には「左右どちら向きに進んでもよい」と書かれています。また、0のマス自身も含まれるか確認しましょう。",
+                "誤答です。左右のマスは数えられていますが、スタート地点の0のマスは条件に当てはまるかどうか見直してみましょう。",
+                "正解です。0からの距離（絶対値）が4より小さい整数は、負の側に <math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>3</mn></math>、<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>2</mn></math>、<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>1</mn></math> の3個、原点に <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>0</mn></math> の1個、正の側に <math xmlns='http://www.w3.org/1998/Math/MathML'><mo>+</mo><mn>1</mn></math>、<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>+</mo><mn>2</mn></math>、<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>+</mo><mn>3</mn></math> の3個あります。あわせて <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>7</mn></math> 個です。",
+                "誤答です。「4より小さい」という条件に、距離がちょうど4のマスが含まれるかどうか確認しましょう。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": true,
+              "stepsPenalty": 0,
+              "steps": [],
+              "nextParts": [],
+              "exploreObjective": "文章題"
+            }
+          ],
+          "preamble": {
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm1-l009', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "確認",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M2　文章題",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M3　使い分け",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
+          "tags": [
+            "1章 数の世界をひろげよう［正負の数］",
+            "１ 正負の数",
+            "level:basic",
+            "m1-l008-M3",
+            "classroom:retry-by-choice",
+            "ability:使い分け"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>絶対値とは、数直線上で、その数と原点との距離のことです。絶対値は0以上になります。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
+          "advice": "",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m1-l008-M3",
+              "prompt": "<p>2つの数 <math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>8</mn></math> と <math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>3</mn></math> について、「数そのものの大小」と「絶対値の大小」を比べた文として、正しいものはどれですか。1つ選びなさい。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
+              "marks": 1,
+              "choices": [
+                "数としては <math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>8</mn></math> のほうが大きく、絶対値も <math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>8</mn></math> のほうが大きい。",
+                "数としては <math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>8</mn></math> のほうが小さく、絶対値は <math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>8</mn></math> のほうが大きい。",
+                "数としては <math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>8</mn></math> のほうが小さく、絶対値も <math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>8</mn></math> のほうが小さい。",
+                "数としては <math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>8</mn></math> のほうが小さく、絶対値は負の数になるため比べられない。"
+              ],
+              "matrix": [
+                0,
+                1,
+                0,
+                0
+              ],
+              "distractors": [
+                "誤答です。数直線の上で <math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>8</mn></math> と <math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>3</mn></math> がそれぞれどこにあるか考え、右にあるほうが大きいというルールで数の大小を確かめましょう。",
+                "正解です。負の数どうしでは、絶対値が大きいほうが数としては小さくなります。<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>8</mn></math> の絶対値は <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>8</mn></math>、<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>3</mn></math> の絶対値は <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn></math> なので、絶対値は <math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>8</mn></math> のほうが大きく、数そのものは <math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>8</mn></math> のほうが小さくなります。",
+                "誤答です。絶対値とは「原点からの距離」のことです。<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>8</mn></math> と <math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>3</mn></math> はそれぞれ原点からどれだけ離れているか比べてみましょう。",
+                "誤答です。絶対値は距離を表すので、負の数になることはありません。まずそれぞれの絶対値がいくつになるか考えてみましょう。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": true,
+              "stepsPenalty": 0,
+              "steps": [],
+              "nextParts": [],
+              "exploreObjective": "使い分け"
+            }
+          ],
+          "preamble": {
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm1-l009', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "確認",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M3　使い分け",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
         }
       ]
     }

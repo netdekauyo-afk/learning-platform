@@ -3,7 +3,7 @@
   "name": "m1-l015 加法と減法の混じった式の計算",
   "metadata": {
     "licence": "None specified",
-    "description": "中学1年数学 第15時限「加法と減法の混じった式の計算」の宿題用確認問題"
+    "description": "中学1年数学・第15時限。主問題3問（確認・文章題・使い分け）。補助問題は未収録。"
   },
   "extensions": [],
   "custom_part_types": [],
@@ -22,7 +22,9 @@
     },
     "reverse": true,
     "browse": true,
-    "enterreviewmode": true
+    "enterreviewmode": true,
+    "navigatemode": "menu",
+    "autoSubmit": true
   },
   "timing": {
     "allowPause": false,
@@ -42,60 +44,90 @@
     "allowrevealanswer": true,
     "messages": [],
     "advice": "",
-    "intro": ""
+    "intro": "",
+    "showactualmarkwhen": "always",
+    "showtotalmarkwhen": "always",
+    "showanswerstatewhen": "always",
+    "showpartfeedbackmessageswhen": "always"
   },
   "duration": 0,
   "question_groups": [
     {
-      "name": "問題",
+      "name": "第15時限",
       "pickingStrategy": "all-ordered",
       "pickQuestions": 0,
       "questionNames": [
-        ""
+        "M1　確認",
+        "M2　文章題",
+        "M3　使い分け"
       ],
       "variable_overrides": [],
       "questions": [
         {
-          "name": "加法と減法の混じった式の計算",
+          "name": "M1　確認",
           "extensions": [],
           "custom_part_types": [],
           "variable_groups": [],
-          "variables": {},
-          "ungrouped_variables": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
           "tags": [
             "1章 数の世界をひろげよう［正負の数］",
             "２ 加法と減法",
-            "level:basic"
+            "level:basic",
+            "m1-l015-M1",
+            "classroom:retry-by-choice",
+            "ability:基本",
+            "classroom:history-from:legacy-basic"
           ],
           "metadata": {
             "licence": "None specified",
             "description": ""
           },
-          "statement": "<p>加法と減法の混じった式は、項の和とみて、正の数の項と負の数の項に分けて計算できます。</p>",
+          "statement": "<p>加法と減法の混じった式は、項の和とみて、正の数の項と負の数の項に分けて計算できます。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
           "advice": "",
           "rulesets": {},
           "parts": [
             {
-              "type": "numberentry",
-              "useCustomName": false,
-              "customName": "",
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m1-l015-M1",
+              "prompt": "<p>次の計算の答えとして正しいものを、1つ選びなさい。<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>(</mo><mo>−</mo><mn>3</mn><mo>)</mo><mo>−</mo><mo>(</mo><mo>−</mo><mn>8</mn><mo>)</mo><mo>+</mo><mo>(</mo><mo>+</mo><mn>2</mn><mo>)</mo></math></p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
               "marks": 1,
+              "choices": [
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>7</mn></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>9</mn></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>13</mn></math>"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "正解です。減法を加法になおすと、<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>(</mo><mo>−</mo><mn>3</mn><mo>)</mo><mo>+</mo><mo>(</mo><mo>+</mo><mn>8</mn><mo>)</mo><mo>+</mo><mo>(</mo><mo>+</mo><mn>2</mn><mo>)</mo></math> です。正の項の和は <math xmlns='http://www.w3.org/1998/Math/MathML'><mo>+</mo><mn>10</mn></math>、負の項は <math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>3</mn></math> なので、答えは <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>7</mn></math> となります。",
+                "誤答です。減法の部分を加法になおすとき、符号を変え忘れているところがないか、式全体を見直してから計算しましょう。",
+                "誤答です。式の最後の部分は、たす計算ですか、ひく計算ですか。記号を1つずつ確かめてから計算しましょう。",
+                "誤答です。それぞれの項の符号を考えて、正の項と負の項に分けて計算してみましょう。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
               "showCorrectAnswer": true,
               "showFeedbackIcon": true,
-              "allowFractions": false,
-              "mustBeReduced": false,
-              "mustBeReducedPC": 0,
-              "displayAnswer": "7",
-              "notationStyles": [
-                "plain",
-                "en",
-                "si-en"
-              ],
-              "correctAnswerStyle": "plain",
-              "minValue": 7,
-              "maxValue": 7,
-              "correctAnswerFraction": false,
-              "showFractionHint": true,
+              "showCellAnswerState": true,
               "stepsPenalty": 0,
               "steps": [
                 {
@@ -115,33 +147,26 @@
                   "prompt": "<p>ヒント：まず減法を加法になおして、項の和の形にしよう。</p>"
                 }
               ],
-              "scripts": {},
-              "variableReplacements": [],
-              "variableReplacementStrategy": "originalfirst",
-              "adaptiveMarkingPenalty": 0,
-              "customMarkingAlgorithm": "",
-              "extendBaseMarkingAlgorithm": true,
-              "unitTests": [],
-              "prompt": "<p>次の計算をし、答えを数値で入力しなさい。(−3)−(−8)＋(+2)</p>",
-              "precisionType": "none",
-              "precision": 0,
-              "precisionPartialCredit": 0,
-              "precisionMessage": "You have not given your answer to the correct precision.",
-              "requirePrecision": false,
-              "showPrecisionHint": true
+              "nextParts": [],
+              "exploreObjective": "確認"
             }
           ],
           "preamble": {
-            "js": "",
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm1-l009', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
             "css": ""
           },
           "variablesTest": {
             "condition": "",
             "maxRuns": 100
           },
-          "partsMode": "all",
-          "maxMarks": 0,
-          "objectives": [],
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "確認",
+              "limit": 1
+            }
+          ],
           "penalties": [],
           "showObjectivesNames": "when-active",
           "showPenaltiesNames": "when-active",
@@ -150,7 +175,208 @@
             "pi,π": true,
             "i": true
           },
-          "constants": []
+          "constants": [],
+          "customName": "M1　確認",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M2　文章題",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
+          "tags": [
+            "1章 数の世界をひろげよう［正負の数］",
+            "２ 加法と減法",
+            "level:basic",
+            "m1-l015-M2",
+            "classroom:retry-by-choice",
+            "ability:文章題"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>加法と減法の混じった式は、項の和とみて、正の数の項と負の数の項に分けて計算できます。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
+          "advice": "",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m1-l015-M2",
+              "prompt": "<p>あるゲームで、持ち点0点からスタートして、4回の得点変化を式で表すと <math xmlns='http://www.w3.org/1998/Math/MathML'><mo>(</mo><mo>−</mo><mn>5</mn><mo>)</mo><mo>−</mo><mo>(</mo><mo>−</mo><mn>8</mn><mo>)</mo><mo>+</mo><mo>(</mo><mo>+</mo><mn>4</mn><mo>)</mo><mo>−</mo><mo>(</mo><mo>+</mo><mn>9</mn><mo>)</mo></math> になりました。4回目が終わったあとの持ち点は、0点を基準にして何点になりますか。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
+              "marks": 1,
+              "choices": [
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>18</mn></math> 点",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>+</mo><mn>2</mn></math> 点",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>+</mo><mn>26</mn></math> 点",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>2</mn></math> 点"
+              ],
+              "matrix": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "distractors": [
+                "誤答です。式の中の減法の部分をすべて加法になおしてから、符号を見直して計算してみましょう。",
+                "誤答です。正の項の合計と負の項の合計で、どちらの絶対値が大きいかを比べて符号を決め直しましょう。",
+                "誤答です。それぞれの数の前についた符号やひき算の意味を無視せず、正の項と負の項に分けて計算してみましょう。",
+                "正解です。減法を加法になおすと、<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>(</mo><mo>−</mo><mn>5</mn><mo>)</mo><mo>+</mo><mo>(</mo><mo>+</mo><mn>8</mn><mo>)</mo><mo>+</mo><mo>(</mo><mo>+</mo><mn>4</mn><mo>)</mo><mo>+</mo><mo>(</mo><mo>−</mo><mn>9</mn><mo>)</mo></math> となります。正の数の項をまとめると <math xmlns='http://www.w3.org/1998/Math/MathML'><mo>(</mo><mo>+</mo><mn>8</mn><mo>)</mo><mo>+</mo><mo>(</mo><mo>+</mo><mn>4</mn><mo>)</mo><mo>=</mo><mo>+</mo><mn>12</mn></math>、負の数の項をまとめると <math xmlns='http://www.w3.org/1998/Math/MathML'><mo>(</mo><mo>−</mo><mn>5</mn><mo>)</mo><mo>+</mo><mo>(</mo><mo>−</mo><mn>9</mn><mo>)</mo><mo>=</mo><mo>−</mo><mn>14</mn></math> です。よって、<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>(</mo><mo>+</mo><mn>12</mn><mo>)</mo><mo>+</mo><mo>(</mo><mo>−</mo><mn>14</mn><mo>)</mo><mo>=</mo><mo>−</mo><mn>2</mn></math> 点になります。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": true,
+              "stepsPenalty": 0,
+              "steps": [],
+              "nextParts": [],
+              "exploreObjective": "文章題"
+            }
+          ],
+          "preamble": {
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm1-l009', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "確認",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M2　文章題",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M3　使い分け",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
+          "tags": [
+            "1章 数の世界をひろげよう［正負の数］",
+            "２ 加法と減法",
+            "level:basic",
+            "m1-l015-M3",
+            "classroom:retry-by-choice",
+            "ability:使い分け"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>加法と減法の混じった式は、項の和とみて、正の数の項と負の数の項に分けて計算できます。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
+          "advice": "",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m1-l015-M3",
+              "prompt": "<p>式 <math xmlns='http://www.w3.org/1998/Math/MathML'><mo>(</mo><mo>−</mo><mn>4</mn><mo>)</mo><mo>−</mo><mo>(</mo><mo>−</mo><mn>7</mn><mo>)</mo><mo>+</mo><mo>(</mo><mo>−</mo><mn>3</mn><mo>)</mo><mo>−</mo><mo>(</mo><mo>+</mo><mn>5</mn><mo>)</mo></math> を、減法を加法になおして「正の数の項」と「負の数の項」にまとめた式として、正しいものはどれですか。1つ選びなさい。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
+              "marks": 1,
+              "choices": [
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>(</mo><mo>+</mo><mn>7</mn><mo>)</mo><mo>+</mo><mo>(</mo><mo>(</mo><mo>−</mo><mn>4</mn><mo>)</mo><mo>+</mo><mo>(</mo><mo>−</mo><mn>3</mn><mo>)</mo><mo>+</mo><mo>(</mo><mo>−</mo><mn>5</mn><mo>)</mo><mo>)</mo></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>(</mo><mo>(</mo><mo>+</mo><mn>7</mn><mo>)</mo><mo>+</mo><mo>(</mo><mo>+</mo><mn>5</mn><mo>)</mo><mo>)</mo><mo>+</mo><mo>(</mo><mo>(</mo><mo>−</mo><mn>4</mn><mo>)</mo><mo>+</mo><mo>(</mo><mo>−</mo><mn>3</mn><mo>)</mo><mo>)</mo></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>(</mo><mo>(</mo><mo>+</mo><mn>7</mn><mo>)</mo><mo>+</mo><mo>(</mo><mo>+</mo><mn>4</mn><mo>)</mo><mo>)</mo><mo>+</mo><mo>(</mo><mo>(</mo><mo>−</mo><mn>3</mn><mo>)</mo><mo>+</mo><mo>(</mo><mo>−</mo><mn>5</mn><mo>)</mo><mo>)</mo></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>(</mo><mo>+</mo><mn>7</mn><mo>)</mo><mo>−</mo><mo>(</mo><mo>(</mo><mo>−</mo><mn>4</mn><mo>)</mo><mo>+</mo><mo>(</mo><mo>−</mo><mn>3</mn><mo>)</mo><mo>+</mo><mo>(</mo><mo>−</mo><mn>5</mn><mo>)</mo><mo>)</mo></math>"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "正解です。減法を加法になおすと、<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>(</mo><mo>−</mo><mn>4</mn><mo>)</mo><mo>+</mo><mo>(</mo><mo>+</mo><mn>7</mn><mo>)</mo><mo>+</mo><mo>(</mo><mo>−</mo><mn>3</mn><mo>)</mo><mo>+</mo><mo>(</mo><mo>−</mo><mn>5</mn><mo>)</mo></math> となります。正の数の項は <math xmlns='http://www.w3.org/1998/Math/MathML'><mo>+</mo><mn>7</mn></math>、負の数の項は <math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>4</mn></math>、<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>3</mn></math>、<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>5</mn></math> なので、それぞれをまとめると <math xmlns='http://www.w3.org/1998/Math/MathML'><mo>(</mo><mo>+</mo><mn>7</mn><mo>)</mo><mo>+</mo><mo>(</mo><mo>(</mo><mo>−</mo><mn>4</mn><mo>)</mo><mo>+</mo><mo>(</mo><mo>−</mo><mn>3</mn><mo>)</mo><mo>+</mo><mo>(</mo><mo>−</mo><mn>5</mn><mo>)</mo><mo>)</mo></math> になります。",
+                "誤答です。式全体を加法だけの式になおしたあと、<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>(</mo><mo>+</mo><mn>5</mn><mo>)</mo></math> をひく部分がどの項になるか確認しましょう。",
+                "誤答です。もとの式の先頭にある <math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>4</mn></math> が、正の数の項か負の数の項かを見直してみましょう。",
+                "誤答です。項の和としてまとめるとき、正の数の項のまとまりと負の数の項のまとまりは、何算でつなぐか確認しましょう。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": true,
+              "stepsPenalty": 0,
+              "steps": [],
+              "nextParts": [],
+              "exploreObjective": "使い分け"
+            }
+          ],
+          "preamble": {
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm1-l009', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "確認",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M3　使い分け",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
         }
       ]
     }
