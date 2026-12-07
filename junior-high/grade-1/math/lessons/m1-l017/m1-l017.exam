@@ -3,7 +3,7 @@
   "name": "m1-l017 東西への移動と正負の数の乗法",
   "metadata": {
     "licence": "None specified",
-    "description": "中学1年数学 第17時限「東西への移動と正負の数の乗法」の宿題用確認問題"
+    "description": "中学1年数学・第17時限。主問題3問（確認・文章題・使い分け）。補助問題は未収録。"
   },
   "extensions": [],
   "custom_part_types": [],
@@ -22,7 +22,9 @@
     },
     "reverse": true,
     "browse": true,
-    "enterreviewmode": true
+    "enterreviewmode": true,
+    "navigatemode": "menu",
+    "autoSubmit": true
   },
   "timing": {
     "allowPause": false,
@@ -42,60 +44,90 @@
     "allowrevealanswer": true,
     "messages": [],
     "advice": "",
-    "intro": ""
+    "intro": "",
+    "showactualmarkwhen": "always",
+    "showtotalmarkwhen": "always",
+    "showanswerstatewhen": "always",
+    "showpartfeedbackmessageswhen": "always"
   },
   "duration": 0,
   "question_groups": [
     {
-      "name": "問題",
+      "name": "第17時限",
       "pickingStrategy": "all-ordered",
       "pickQuestions": 0,
       "questionNames": [
-        ""
+        "M1　確認",
+        "M2　文章題",
+        "M3　使い分け"
       ],
       "variable_overrides": [],
       "questions": [
         {
-          "name": "東西への移動と正負の数の乗法",
+          "name": "M1　確認",
           "extensions": [],
           "custom_part_types": [],
           "variable_groups": [],
-          "variables": {},
-          "ungrouped_variables": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
           "tags": [
             "1章 数の世界をひろげよう［正負の数］",
             "３ 乗法と除法",
-            "level:basic"
+            "level:basic",
+            "m1-l017-M1",
+            "classroom:retry-by-choice",
+            "ability:基本",
+            "classroom:history-from:legacy-basic"
           ],
           "metadata": {
             "licence": "None specified",
             "description": ""
           },
-          "statement": "<p>東西への移動は、速さと時間のかけ算で考えることができます。時間の経過も正負の数で表します。</p>",
+          "statement": "<p>東西への移動は、速さと時間のかけ算で考えることができます。時間の経過も正負の数で表します。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
           "advice": "",
           "rulesets": {},
           "parts": [
             {
-              "type": "numberentry",
-              "useCustomName": false,
-              "customName": "",
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m1-l017-M1",
+              "prompt": "<p>東へ毎分<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn><mtext>m</mtext></math>の速さで進んでいる人がいます。今いる場所を基準とし、東へ進む向きと、時間がたつ向きをそれぞれ正とします。この人の4分前の位置は、基準から何mのところですか。1つ選びなさい。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
               "marks": 1,
+              "choices": [
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>12</mn><mtext>m</mtext></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>+</mo><mn>12</mn><mtext>m</mtext></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>4</mn><mtext>m</mtext></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>1</mn><mtext>m</mtext></math>"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "正解です。4分前は、時間では<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>4</mn></math>分と表せます。速さと時間のかけ算は<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>(</mo><mo>+</mo><mn>3</mn><mo>)</mo><mo>×</mo><mo>(</mo><mo>−</mo><mn>4</mn><mo>)</mo></math>で、異符号の積なので符号は負になり、絶対値どうしをかけると<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn><mo>×</mo><mn>4</mn><mo>=</mo><mn>12</mn></math>なので、答えは<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>12</mn><mtext>m</mtext></math>です。",
+                "誤答です。「4分前」は今より前の時間です。時間がたつ向きを正としたとき、前の時間の符号がどうなるか確かめましょう。",
+                "誤答です。それは時間の値を表す数です。位置は速さと時間のかけ算で求めます。速さがいくらだったか確認しましょう。",
+                "誤答です。位置を求める計算は、たし算ではありません。速さと時間の関係が何算になるか考え直しましょう。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
               "showCorrectAnswer": true,
               "showFeedbackIcon": true,
-              "allowFractions": false,
-              "mustBeReduced": false,
-              "mustBeReducedPC": 0,
-              "displayAnswer": "-12",
-              "notationStyles": [
-                "plain",
-                "en",
-                "si-en"
-              ],
-              "correctAnswerStyle": "plain",
-              "minValue": -12,
-              "maxValue": -12,
-              "correctAnswerFraction": false,
-              "showFractionHint": true,
+              "showCellAnswerState": true,
               "stepsPenalty": 0,
               "steps": [
                 {
@@ -112,36 +144,29 @@
                   "customMarkingAlgorithm": "",
                   "extendBaseMarkingAlgorithm": true,
                   "unitTests": [],
-                  "prompt": "<p>ヒント：4分前は、時間では−4分と表せます。速さ×時間の計算をしてみよう。</p>"
+                  "prompt": "<p>ヒント：4分前は、時間では<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>4</mn></math>分と表せます。<math xmlns='http://www.w3.org/1998/Math/MathML'><mtext>速さ</mtext><mo>×</mo><mtext>時間</mtext></math>の計算をしてみよう。</p>"
                 }
               ],
-              "scripts": {},
-              "variableReplacements": [],
-              "variableReplacementStrategy": "originalfirst",
-              "adaptiveMarkingPenalty": 0,
-              "customMarkingAlgorithm": "",
-              "extendBaseMarkingAlgorithm": true,
-              "unitTests": [],
-              "prompt": "<p>東へ毎分3mの速さで進んでいる人がいます。今いる場所を基準とし、東へ進む向きと、時間がたつ向きをそれぞれ正とします。この人の4分前の位置は、基準から何mのところですか。数値で入力しなさい。</p>",
-              "precisionType": "none",
-              "precision": 0,
-              "precisionPartialCredit": 0,
-              "precisionMessage": "You have not given your answer to the correct precision.",
-              "requirePrecision": false,
-              "showPrecisionHint": true
+              "nextParts": [],
+              "exploreObjective": "確認"
             }
           ],
           "preamble": {
-            "js": "",
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm1-l009', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
             "css": ""
           },
           "variablesTest": {
             "condition": "",
             "maxRuns": 100
           },
-          "partsMode": "all",
-          "maxMarks": 0,
-          "objectives": [],
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "確認",
+              "limit": 1
+            }
+          ],
           "penalties": [],
           "showObjectivesNames": "when-active",
           "showPenaltiesNames": "when-active",
@@ -150,7 +175,208 @@
             "pi,π": true,
             "i": true
           },
-          "constants": []
+          "constants": [],
+          "customName": "M1　確認",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M2　文章題",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
+          "tags": [
+            "1章 数の世界をひろげよう［正負の数］",
+            "３ 乗法と除法",
+            "level:basic",
+            "m1-l017-M2",
+            "classroom:retry-by-choice",
+            "ability:文章題"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>東西への移動は、速さと時間のかけ算で考えることができます。時間の経過も正負の数で表します。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
+          "advice": "",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m1-l017-M2",
+              "prompt": "<p>東へ進む向きを正、西へ進む向きを負とし、今よりあとの時間を正、前の時間を負とします。今いる場所（<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>0</mn><mtext>m</mtext></math>）を通過して、西へ毎分<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>5</mn><mtext>m</mtext></math>の速さで歩き続けている人がいます。この人の3分前の位置を求める式と答えの組み合わせとして、正しいものはどれですか。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
+              "marks": 1,
+              "choices": [
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>(</mo><mo>−</mo><mn>5</mn><mo>)</mo><mo>×</mo><mo>(</mo><mo>−</mo><mn>3</mn><mo>)</mo><mo>=</mo><mo>−</mo><mn>15</mn></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>(</mo><mo>−</mo><mn>5</mn><mo>)</mo><mo>×</mo><mo>(</mo><mo>+</mo><mn>3</mn><mo>)</mo><mo>=</mo><mo>−</mo><mn>15</mn></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>(</mo><mo>−</mo><mn>5</mn><mo>)</mo><mo>×</mo><mo>(</mo><mo>−</mo><mn>3</mn><mo>)</mo><mo>=</mo><mo>+</mo><mn>15</mn></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>(</mo><mo>+</mo><mn>5</mn><mo>)</mo><mo>×</mo><mo>(</mo><mo>−</mo><mn>3</mn><mo>)</mo><mo>=</mo><mo>−</mo><mn>15</mn></math>"
+              ],
+              "matrix": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "distractors": [
+                "誤答です。西に向かって歩き続けて今<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>0</mn><mtext>m</mtext></math>の地点にいる人が、3分前にいたのは東側と西側のどちらか、実際の動きをイメージしてみましょう。",
+                "誤答です。問題文の「今よりあとの時間を正、前の時間を負とします」という決め方に注目して、時間の符号を確認しましょう。",
+                "正解です。西へ毎分<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>5</mn><mtext>m</mtext></math>の速さは<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>5</mn></math>、3分前は<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>3</mn></math>と表せます。今<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>0</mn><mtext>m</mtext></math>にいて西へ進み続けているので、3分前には今より東へ<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>15</mn><mtext>m</mtext></math>の位置にいました。よって式と答えは<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>(</mo><mo>−</mo><mn>5</mn><mo>)</mo><mo>×</mo><mo>(</mo><mo>−</mo><mn>3</mn><mo>)</mo><mo>=</mo><mo>+</mo><mn>15</mn></math>となります。",
+                "誤答です。問題文では東と西のどちらを正としているか、進む向きの符号を見直してみましょう。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": true,
+              "stepsPenalty": 0,
+              "steps": [],
+              "nextParts": [],
+              "exploreObjective": "文章題"
+            }
+          ],
+          "preamble": {
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm1-l009', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "確認",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M2　文章題",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M3　使い分け",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
+          "tags": [
+            "1章 数の世界をひろげよう［正負の数］",
+            "３ 乗法と除法",
+            "level:basic",
+            "m1-l017-M3",
+            "classroom:retry-by-choice",
+            "ability:使い分け"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>東西への移動は、速さと時間のかけ算で考えることができます。時間の経過も正負の数で表します。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
+          "advice": "",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m1-l017-M3",
+              "prompt": "<p>東へ進む向きを正、西へ進む向きを負とし、今よりあとの時間を正、前の時間を負とします。今いる場所を基準（<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>0</mn><mtext>m</mtext></math>）とするとき、その位置が基準より東側（正の数）になるものは次のうちどれですか。1つ選びなさい。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
+              "marks": 1,
+              "choices": [
+                "東へ毎分<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>4</mn><mtext>m</mtext></math>で進む人の、2分前の位置",
+                "西へ毎分<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>4</mn><mtext>m</mtext></math>で進む人の、2分後の位置",
+                "西へ毎分<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>4</mn><mtext>m</mtext></math>で進む人の、2分前の位置",
+                "毎分<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>0</mn><mtext>m</mtext></math>（止まっている）の人の、2分後の位置"
+              ],
+              "matrix": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "distractors": [
+                "誤答です。東に向かって歩いて今<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>0</mn><mtext>m</mtext></math>の地点に着いた人は、2分前にはどちら側にいたか考えてみましょう。",
+                "誤答です。今<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>0</mn><mtext>m</mtext></math>の地点から西へ歩き続けると、2分後には基準よりどちら側にいるか考えてみましょう。",
+                "正解です。西へ毎分<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>4</mn><mtext>m</mtext></math>（<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>4</mn></math>）で進み続けて今基準にいる人は、2分前（<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>2</mn></math>）には今より東へ<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>8</mn><mtext>m</mtext></math>の位置にいたので、<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>(</mo><mo>−</mo><mn>4</mn><mo>)</mo><mo>×</mo><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo><mo>=</mo><mo>+</mo><mn>8</mn></math>となり東側です。（東へ進む人の2分前と、西へ進む人の2分後は、どちらも西側で<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>8</mn></math>になり、止まっている人は<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>0</mn></math>のままです。）",
+                "誤答です。止まっている人は基準の<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>0</mn><mtext>m</mtext></math>から動きません。0は「基準より東側（正の数）」と言えるかどうか確認しましょう。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": true,
+              "stepsPenalty": 0,
+              "steps": [],
+              "nextParts": [],
+              "exploreObjective": "使い分け"
+            }
+          ],
+          "preamble": {
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm1-l009', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "確認",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M3　使い分け",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
         }
       ]
     }

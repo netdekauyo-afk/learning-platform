@@ -3,7 +3,7 @@
   "name": "m1-l025 数の範囲と四則計算の可能性",
   "metadata": {
     "licence": "None specified",
-    "description": "中学1年数学 第25時限「数の範囲と四則計算の可能性」の宿題用確認問題"
+    "description": "中学1年数学・第25時限。主問題3問（確認・文章題・使い分け）。補助問題は未収録。"
   },
   "extensions": [],
   "custom_part_types": [],
@@ -22,7 +22,9 @@
     },
     "reverse": true,
     "browse": true,
-    "enterreviewmode": true
+    "enterreviewmode": true,
+    "navigatemode": "menu",
+    "autoSubmit": true
   },
   "timing": {
     "allowPause": false,
@@ -42,46 +44,90 @@
     "allowrevealanswer": true,
     "messages": [],
     "advice": "",
-    "intro": ""
+    "intro": "",
+    "showactualmarkwhen": "always",
+    "showtotalmarkwhen": "always",
+    "showanswerstatewhen": "always",
+    "showpartfeedbackmessageswhen": "always"
   },
   "duration": 0,
   "question_groups": [
     {
-      "name": "問題",
+      "name": "第25時限",
       "pickingStrategy": "all-ordered",
       "pickQuestions": 0,
       "questionNames": [
-        ""
+        "M1　確認",
+        "M2　文章題",
+        "M3　使い分け"
       ],
       "variable_overrides": [],
       "questions": [
         {
-          "name": "数の範囲と四則計算の可能性",
+          "name": "M1　確認",
           "extensions": [],
           "custom_part_types": [],
           "variable_groups": [],
-          "variables": {},
-          "ungrouped_variables": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
           "tags": [
             "1章 数の世界をひろげよう［正負の数］",
             "３ 乗法と除法",
-            "level:basic"
+            "level:basic",
+            "m1-l025-M1",
+            "classroom:retry-by-choice",
+            "ability:基本",
+            "classroom:history-from:legacy-basic"
           ],
           "metadata": {
             "licence": "None specified",
             "description": ""
           },
-          "statement": "<p>計算の結果がいつも同じ数の範囲におさまるとは限りません。数の範囲によって、できる計算とできない計算があります。</p>",
+          "statement": "<p>計算の結果がいつも同じ数の範囲におさまるとは限りません。数の範囲によって、できる計算とできない計算があります。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
           "advice": "",
           "rulesets": {},
           "parts": [
             {
               "type": "1_n_2",
-              "useCustomName": false,
-              "customName": "",
+              "useCustomName": true,
+              "customName": "m1-l025-M1",
+              "prompt": "<p>自然数どうしの計算で、答えがいつでも自然数になるものを、1つ選びなさい。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
               "marks": 1,
+              "choices": [
+                "加法と乗法",
+                "減法と除法",
+                "加法と減法",
+                "乗法と除法"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "正解です。自然数どうしの加法と乗法は、答えもいつでも自然数になります。一方、減法は小さい数から大きい数をひくとき、除法はわり切れないときに、自然数の範囲では答えが出せません。",
+                "誤答です。その組の計算は、どちらも自然数の範囲では答えが出せない場合があります。たとえば <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>2</mn><mo>−</mo><mn>5</mn></math> や <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn><mo>÷</mo><mn>2</mn></math> の答えが自然数になるか考えてみましょう。",
+                "誤答です。加法は問題ありませんが、減法が含まれています。小さい数から大きい数をひく場合の答えを考えてみましょう。",
+                "誤答です。乗法は問題ありませんが、除法が含まれています。わり切れない場合の答えを考えてみましょう。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
               "showCorrectAnswer": true,
               "showFeedbackIcon": true,
+              "showCellAnswerState": true,
               "stepsPenalty": 0,
               "steps": [
                 {
@@ -98,54 +144,29 @@
                   "customMarkingAlgorithm": "",
                   "extendBaseMarkingAlgorithm": true,
                   "unitTests": [],
-                  "prompt": "<p>ヒント：たとえば 2−5 や 3÷2 の答えは、自然数になるかな。ならない計算がまじっている組は消そう。</p>"
+                  "prompt": "<p>ヒント：たとえば <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>2</mn><mo>−</mo><mn>5</mn></math> や <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn><mo>÷</mo><mn>2</mn></math> の答えは、自然数になるかな。ならない計算がまじっている組は消そう。</p>"
                 }
               ],
-              "scripts": {},
-              "variableReplacements": [],
-              "variableReplacementStrategy": "originalfirst",
-              "adaptiveMarkingPenalty": 0,
-              "customMarkingAlgorithm": "",
-              "extendBaseMarkingAlgorithm": true,
-              "unitTests": [],
-              "prompt": "<p>自然数どうしの計算で、答えがいつでも自然数になるものを、1つ選びなさい。</p>",
-              "minMarks": 0,
-              "maxMarks": 1,
-              "shuffleChoices": true,
-              "displayType": "radiogroup",
-              "displayColumns": 1,
-              "showCellAnswerState": true,
-              "choices": [
-                "加法と乗法",
-                "減法と除法",
-                "加法と減法",
-                "乗法と除法"
-              ],
-              "matrix": [
-                1,
-                0,
-                0,
-                0
-              ],
-              "distractors": [
-                "",
-                "",
-                "",
-                ""
-              ]
+              "nextParts": [],
+              "exploreObjective": "確認"
             }
           ],
           "preamble": {
-            "js": "",
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm1-l009', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
             "css": ""
           },
           "variablesTest": {
             "condition": "",
             "maxRuns": 100
           },
-          "partsMode": "all",
-          "maxMarks": 0,
-          "objectives": [],
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "確認",
+              "limit": 1
+            }
+          ],
           "penalties": [],
           "showObjectivesNames": "when-active",
           "showPenaltiesNames": "when-active",
@@ -154,7 +175,208 @@
             "pi,π": true,
             "i": true
           },
-          "constants": []
+          "constants": [],
+          "customName": "M1　確認",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M2　文章題",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
+          "tags": [
+            "1章 数の世界をひろげよう［正負の数］",
+            "３ 乗法と除法",
+            "level:basic",
+            "m1-l025-M2",
+            "classroom:retry-by-choice",
+            "ability:文章題"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>計算の結果がいつも同じ数の範囲におさまるとは限りません。数の範囲によって、できる計算とできない計算があります。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
+          "advice": "",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m1-l025-M2",
+              "prompt": "<p>あるクラスで、「整数（正の整数・0・負の整数）どうしの計算で、答えがいつでも整数になるものはどれか」を話し合いました。次の4人のうち、正しいことを言っているのは誰ですか。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
+              "marks": 1,
+              "choices": [
+                "ゆいさん：「加法と乗法はいつでも整数になるけれど、減法は小さい数から大きい数をひくと整数にならない。」",
+                "れんさん：「加法・減法・乗法の3つはいつでも整数になるけれど、除法はわり切れないことがあるのでいつでも整数になるとは限らない。」",
+                "あおいさん：「加法・減法・乗法・除法の4つとも、負の数と分数を使えば計算できるので、いつでも答えは整数になる。」",
+                "たくみさん：「たとえば <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>8</mn><mo>÷</mo><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo><mo>=</mo><mo>−</mo><mn>4</mn></math> のように整数になる例があるから、除法もいつでも答えは整数になる。」"
+              ],
+              "matrix": [
+                0,
+                1,
+                0,
+                0
+              ],
+              "distractors": [
+                "誤答です。今の問題では負の整数も含めて考えています。たとえば <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn><mo>−</mo><mn>5</mn></math> の答えが「整数」に含まれるかどうか確かめてみましょう。",
+                "正解です。整数の範囲では、負の数も含まれるため、小さい数から大きい数をひく減法もいつでも答えが整数になります。一方、除法（例：<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn><mo>÷</mo><mn>2</mn></math> など）はわり切れず整数にならないことがあるため、「いつでも整数になる」のは加法・減法・乗法の3つです。",
+                "誤答です。計算の答えが分数になったとき、その分数は「整数」と言えるかどうか考えてみましょう。",
+                "誤答です。「いつでも整数になる」と言えるのは、どんな整数の組でも成り立つときだけです。整数にならないわり算の例が1つでも見つからないか考えてみましょう。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": true,
+              "stepsPenalty": 0,
+              "steps": [],
+              "nextParts": [],
+              "exploreObjective": "文章題"
+            }
+          ],
+          "preamble": {
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm1-l009', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "確認",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M2　文章題",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M3　使い分け",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
+          "tags": [
+            "1章 数の世界をひろげよう［正負の数］",
+            "３ 乗法と除法",
+            "level:basic",
+            "m1-l025-M3",
+            "classroom:retry-by-choice",
+            "ability:使い分け"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>計算の結果がいつも同じ数の範囲におさまるとは限りません。数の範囲によって、できる計算とできない計算があります。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
+          "advice": "",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m1-l025-M3",
+              "prompt": "<p>2つの計算「<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn><mo>−</mo><mn>7</mn></math>」と「<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn><mo>÷</mo><mn>7</mn></math>」について、それぞれの計算ができて答えがその範囲におさまる「数の範囲」の説明として、正しいものはどれですか。1つ選びなさい。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
+              "marks": 1,
+              "choices": [
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn><mo>−</mo><mn>7</mn></math> も <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn><mo>÷</mo><mn>7</mn></math> も、どちらも自然数の範囲で計算できる。",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn><mo>−</mo><mn>7</mn></math> は整数の範囲でもできないが、<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn><mo>÷</mo><mn>7</mn></math> は整数の範囲で計算できる。",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn><mo>−</mo><mn>7</mn></math> は自然数の範囲ではできないが整数の範囲ならでき、<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn><mo>÷</mo><mn>7</mn></math> は整数の範囲でもできない。",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn><mo>−</mo><mn>7</mn></math> も <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn><mo>÷</mo><mn>7</mn></math> も、どちらも整数の範囲で計算できる。"
+              ],
+              "matrix": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "distractors": [
+                "誤答です。自然数とは <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mo>…</mo></math> の正の整数のことです。<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn><mo>−</mo><mn>7</mn></math> や <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn><mo>÷</mo><mn>7</mn></math> の答えがこの中に含まれるか確かめましょう。",
+                "誤答です。<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>4</mn></math> と <math xmlns='http://www.w3.org/1998/Math/MathML'><mfrac><mn>3</mn><mn>7</mn></mfrac></math> のうち、どちらが「整数」でどちらが「整数ではない数」か、言葉の意味を見直してみましょう。",
+                "正解です。<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn><mo>−</mo><mn>7</mn><mo>=</mo><mo>−</mo><mn>4</mn></math> なので、自然数（正の整数）の範囲では答えが出せませんが、負の数を含めた整数の範囲なら計算できます。<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn><mo>÷</mo><mn>7</mn></math> は整数の範囲ではわり切れず分数になるため、整数の範囲でも答えが出せません。",
+                "誤答です。<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn><mo>÷</mo><mn>7</mn></math> を分数で表すと整数になるかどうか、具体的に考えてみましょう。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": true,
+              "stepsPenalty": 0,
+              "steps": [],
+              "nextParts": [],
+              "exploreObjective": "使い分け"
+            }
+          ],
+          "preamble": {
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm1-l009', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "確認",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M3　使い分け",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
         }
       ]
     }
