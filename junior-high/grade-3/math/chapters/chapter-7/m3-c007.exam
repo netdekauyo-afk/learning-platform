@@ -707,6 +707,463 @@
           "penaltyVisibility": "when-active"
         }
       ]
+    },
+    {
+      "name": "立方体の切断と最短距離",
+      "tabMode": "group",
+      "autoAdvance": false,
+      "pickingStrategy": "all-ordered",
+      "pickQuestions": 0,
+      "questionNames": [
+        "(1) 切断面の三角形の面積",
+        "(2) 三角すいの体積",
+        "(3) 点から切断面までの距離",
+        "(4) 展開図を使う最短距離",
+        "(5) 切断した三角すいの体積"
+      ],
+      "variable_overrides": [],
+      "questions": [
+        {
+          "name": "M9 切断面の三角形の面積",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "7章 三平方の定理",
+            "m3-c007-M9",
+            "ability:組み合わせ",
+            "ability:補助線"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": "出典：2019年度 帝塚山高等学校 数学入試 大問7(1)（図・解答形式を改編）"
+          },
+          "statement": "",
+          "advice": "<p>MNの中点をTとします。BMとBNはどちらも4 cmで垂直なので、三角形BMNは直角二等辺三角形です。</p><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 228\" width=\"310\" height=\"228\" style=\"display:block;max-width:100%;height:auto;margin:0.6em auto;\" role=\"img\" aria-label=\"BMとBNが4cmの直角二等辺三角形。MNの中点TをBと結ぶ。\"><path d=\"M54 30 H226 V202 Z\" fill=\"currentColor\" fill-opacity=\".045\" stroke=\"currentColor\" stroke-width=\"1.7\"/><path d=\"M226 30 L140 116\" stroke=\"#5E97C8\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\"/><path d=\"M214 30 V42 H226\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M132 108 L140 100 L148 108\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><g font-family=\"sans-serif\" font-size=\"17\" fill=\"currentColor\"><text x=\"37\" y=\"28\">M</text><text x=\"233\" y=\"26\">B</text><text x=\"235\" y=\"217\">N</text><text x=\"121\" y=\"134\">T</text><text x=\"140\" y=\"22\" text-anchor=\"middle\">4 cm</text><text x=\"232\" y=\"117\">4 cm</text></g></svg><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi mathvariant=\"normal\">MN</mi><mo>=</mo><msqrt><msup><mrow><mn>4</mn></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mn>4</mn></mrow><mn>2</mn></msup></msqrt><mo>=</mo><mn>4</mn><msqrt><mn>2</mn></msqrt></math> cm、<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi mathvariant=\"normal\">BT</mi><mo>=</mo><mi mathvariant=\"normal\">MN</mi><mo>÷</mo><mn>2</mn><mo>=</mo><mn>2</mn><msqrt><mn>2</mn></msqrt></math> cmです。</p><p>BFは上面に垂直です。また三角形BFMとBFNは合同なので、FMとFNは等しく、FTはMNに垂直です。直角三角形BTFから、</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi mathvariant=\"normal\">FT</mi><mo>=</mo><msqrt><msup><mrow><mn>8</mn></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo>(</mo><mn>2</mn><msqrt><mn>2</mn></msqrt><mo>)</mo></mrow><mn>2</mn></msup></msqrt><mo>=</mo><msqrt><mn>72</mn></msqrt><mo>=</mo><mn>6</mn><msqrt><mn>2</mn></msqrt></math> cm</p><p><strong><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>4</mn><msqrt><mn>2</mn></msqrt><mo>×</mo><mn>6</mn><msqrt><mn>2</mn></msqrt><mo>÷</mo><mn>2</mn><mo>=</mo><mn>24</mn></math> cm²</strong></p><p>出典：2019年度 帝塚山高等学校 数学入試 大問7(1)（図・解答形式を改編）</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "numberentry",
+              "useCustomName": true,
+              "customName": "m3-c007-M9",
+              "marks": 1,
+              "showCorrectAnswer": false,
+              "showFeedbackIcon": true,
+              "allowFractions": true,
+              "mustBeReduced": false,
+              "mustBeReducedPC": 0,
+              "displayAnswer": "24",
+              "notationStyles": [
+                "plain",
+                "en",
+                "si-en"
+              ],
+              "correctAnswerStyle": "plain",
+              "minValue": 24,
+              "maxValue": 24,
+              "correctAnswerFraction": false,
+              "showFractionHint": false,
+              "stepsPenalty": 0,
+              "steps": [],
+              "scripts": {},
+              "variableReplacements": [],
+              "variableReplacementStrategy": "originalfirst",
+              "adaptiveMarkingPenalty": 0,
+              "customMarkingAlgorithm": "",
+              "extendBaseMarkingAlgorithm": true,
+              "unitTests": [],
+              "prompt": "<p>図のように、1辺の長さが8 cmの立方体ABCD−EFGHがあり、AB、BCの中点をそれぞれM、Nとします。3点M、N、Fを通る平面でこの立方体を切り取ります。</p><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 318\" width=\"340\" height=\"318\" style=\"display:block;max-width:100%;height:auto;margin:0.6em auto;\" role=\"img\" aria-label=\"上面ABCD、下面EFGHの立方体。ABの中点MとBCの中点N、Fを結ぶ断面。\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linejoin=\"round\"><path d=\"M42 104 L218 104 L294 46 L118 46 Z M42 104 V280 H218 V104 M218 280 L294 222 V46\"/><path d=\"M118 46 V222 L42 280 M118 222 H294\" stroke-dasharray=\"5 4\" opacity=\".65\"/></g><path d=\"M130 104 L256 75 L218 280 Z\" fill=\"#5E97C8\" fill-opacity=\".22\" stroke=\"#5E97C8\" stroke-width=\"2.2\"/><g fill=\"#5E97C8\"><circle cx=\"130\" cy=\"104\" r=\"3.5\"/><circle cx=\"256\" cy=\"75\" r=\"3.5\"/><circle cx=\"218\" cy=\"280\" r=\"3.5\"/></g><g font-family=\"sans-serif\" font-size=\"17\" fill=\"currentColor\"><text x=\"24\" y=\"101\">A</text><text x=\"226\" y=\"123\">B</text><text x=\"302\" y=\"43\">C</text><text x=\"110\" y=\"36\">D</text><text x=\"24\" y=\"296\">E</text><text x=\"218\" y=\"304\">F</text><text x=\"302\" y=\"226\">G</text><text x=\"107\" y=\"216\">H</text><text x=\"122\" y=\"94\">M</text><text x=\"267\" y=\"91\">N</text><text x=\"130\" y=\"304\" text-anchor=\"middle\">8 cm</text></g></svg><p>（1）三角形MNFの面積を求めなさい。単位はcm²とし、数だけを答えなさい。</p><p><strong>関連する授業要約</strong></p><p><a href=\"https://netdekauyo-afk.github.io/learning-platform/junior-high/grade-3/math/lessons/m3-l102/summary.html\" target=\"_blank\" rel=\"noopener noreferrer\">中3 第102時限 三平方の定理の証明と辺の長さの求め方</a></p><p><a href=\"https://netdekauyo-afk.github.io/learning-platform/junior-high/grade-3/math/lessons/m3-l108/summary.html\" target=\"_blank\" rel=\"noopener noreferrer\">中3 第108時限 直方体の対角線や錐体の高さへの三平方の定理の利用</a></p>",
+              "precisionType": "none",
+              "precision": 0,
+              "precisionPartialCredit": 0,
+              "precisionMessage": "You have not given your answer to the correct precision.",
+              "requirePrecision": false,
+              "showPrecisionHint": true,
+              "exploreObjective": "章別問題"
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "章別問題",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M9 切断面の三角形の面積",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M10 三角すいの体積",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "7章 三平方の定理",
+            "m3-c007-M10",
+            "ability:組み合わせ"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": "出典：2019年度 帝塚山高等学校 数学入試 大問7(2)（図・解答形式を改編）"
+          },
+          "statement": "",
+          "advice": "<p>三角形BMNを底面、BFを高さとして考えます。BMとBNはともに4 cmで垂直、BFは8 cmです。</p><p>底面積は <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>4</mn><mo>×</mo><mn>4</mn><mo>÷</mo><mn>2</mn><mo>=</mo><mn>8</mn></math> cm²。</p><p><strong><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>×</mo><mn>8</mn><mo>×</mo><mn>8</mn><mo>=</mo><mfrac><mrow><mn>64</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math> cm³</strong></p><p>出典：2019年度 帝塚山高等学校 数学入試 大問7(2)（図・解答形式を改編）</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m3-c007-M10",
+              "prompt": "<p>図のように、1辺の長さが8 cmの立方体ABCD−EFGHがあり、AB、BCの中点をそれぞれM、Nとします。3点M、N、Fを通る平面でこの立方体を切り取ります。</p><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 318\" width=\"340\" height=\"318\" style=\"display:block;max-width:100%;height:auto;margin:0.6em auto;\" role=\"img\" aria-label=\"上面ABCD、下面EFGHの立方体。ABの中点MとBCの中点N、Fを結ぶ断面。\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linejoin=\"round\"><path d=\"M42 104 L218 104 L294 46 L118 46 Z M42 104 V280 H218 V104 M218 280 L294 222 V46\"/><path d=\"M118 46 V222 L42 280 M118 222 H294\" stroke-dasharray=\"5 4\" opacity=\".65\"/></g><path d=\"M130 104 L256 75 L218 280 Z\" fill=\"#5E97C8\" fill-opacity=\".22\" stroke=\"#5E97C8\" stroke-width=\"2.2\"/><g fill=\"#5E97C8\"><circle cx=\"130\" cy=\"104\" r=\"3.5\"/><circle cx=\"256\" cy=\"75\" r=\"3.5\"/><circle cx=\"218\" cy=\"280\" r=\"3.5\"/></g><g font-family=\"sans-serif\" font-size=\"17\" fill=\"currentColor\"><text x=\"24\" y=\"101\">A</text><text x=\"226\" y=\"123\">B</text><text x=\"302\" y=\"43\">C</text><text x=\"110\" y=\"36\">D</text><text x=\"24\" y=\"296\">E</text><text x=\"218\" y=\"304\">F</text><text x=\"302\" y=\"226\">G</text><text x=\"107\" y=\"216\">H</text><text x=\"122\" y=\"94\">M</text><text x=\"267\" y=\"91\">N</text><text x=\"130\" y=\"304\" text-anchor=\"middle\">8 cm</text></g></svg><p>（2）三角すいBMNFの体積を選びなさい。単位：cm³</p><p><strong>関連する授業要約</strong></p><p><a href=\"https://netdekauyo-afk.github.io/learning-platform/junior-high/grade-1/math/lessons/m1-l114/summary.html\" target=\"_blank\" rel=\"noopener noreferrer\">中1 第114時限 角錐と円錐の体積の求め方</a></p><p><a href=\"https://netdekauyo-afk.github.io/learning-platform/junior-high/grade-3/math/lessons/m3-l108/summary.html\" target=\"_blank\" rel=\"noopener noreferrer\">中3 第108時限 直方体の対角線や錐体の高さへの三平方の定理の利用</a></p>",
+              "marks": 1,
+              "choices": [
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><mrow><mn>32</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>64</mn></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><mrow><mn>64</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><mrow><mn>128</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math>"
+              ],
+              "matrix": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "distractors": [
+                "底面の三角形の面積を求めるとき、半分にする回数を確かめましょう。",
+                "角柱と角錐の体積の違いに注目しましょう。",
+                "<p>正解です。</p><p>三角形BMNを底面、BFを高さとして考えます。BMとBNはともに4 cmで垂直、BFは8 cmです。</p><p>底面積は <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>4</mn><mo>×</mo><mn>4</mn><mo>÷</mo><mn>2</mn><mo>=</mo><mn>8</mn></math> cm²。</p><p><strong><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>×</mo><mn>8</mn><mo>×</mo><mn>8</mn><mo>=</mo><mfrac><mrow><mn>64</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math> cm³</strong></p><p>出典：2019年度 帝塚山高等学校 数学入試 大問7(2)（図・解答形式を改編）</p>",
+                "底面は正方形ではなく、三角形BMNです。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": false,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": false,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": false,
+              "stepsPenalty": 0,
+              "steps": [],
+              "nextParts": [],
+              "exploreObjective": "章別問題"
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "章別問題",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M10 三角すいの体積",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M11 点から切断面までの距離",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "7章 三平方の定理",
+            "m3-c007-M11",
+            "ability:組み合わせ",
+            "ability:使い分け"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": "出典：2019年度 帝塚山高等学校 数学入試 大問7(3)（図・解答形式を改編）"
+          },
+          "statement": "",
+          "advice": "<p>同じ三角すいを、三角形MNFを底面、点Bを頂点とする角錐として考えます。求めたい高さを<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>h</mi></math> cmとします。</p><p>（1）の底面積は24 cm²、（2）の体積は <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><mrow><mn>64</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math> cm³ です。</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>×</mo><mn>24</mn><mo>×</mo><mi>h</mi><mo>=</mo><mfrac><mrow><mn>64</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math></p><p><strong><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>h</mi><mo>=</mo><mfrac><mrow><mn>64</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>÷</mo><mn>8</mn><mo>=</mo><mfrac><mrow><mn>8</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math> cm</strong></p><p>出典：2019年度 帝塚山高等学校 数学入試 大問7(3)（図・解答形式を改編）</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m3-c007-M11",
+              "prompt": "<p>図のように、1辺の長さが8 cmの立方体ABCD−EFGHがあり、AB、BCの中点をそれぞれM、Nとします。3点M、N、Fを通る平面でこの立方体を切り取ります。</p><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 318\" width=\"340\" height=\"318\" style=\"display:block;max-width:100%;height:auto;margin:0.6em auto;\" role=\"img\" aria-label=\"上面ABCD、下面EFGHの立方体。ABの中点MとBCの中点N、Fを結ぶ断面。\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linejoin=\"round\"><path d=\"M42 104 L218 104 L294 46 L118 46 Z M42 104 V280 H218 V104 M218 280 L294 222 V46\"/><path d=\"M118 46 V222 L42 280 M118 222 H294\" stroke-dasharray=\"5 4\" opacity=\".65\"/></g><path d=\"M130 104 L256 75 L218 280 Z\" fill=\"#5E97C8\" fill-opacity=\".22\" stroke=\"#5E97C8\" stroke-width=\"2.2\"/><g fill=\"#5E97C8\"><circle cx=\"130\" cy=\"104\" r=\"3.5\"/><circle cx=\"256\" cy=\"75\" r=\"3.5\"/><circle cx=\"218\" cy=\"280\" r=\"3.5\"/></g><g font-family=\"sans-serif\" font-size=\"17\" fill=\"currentColor\"><text x=\"24\" y=\"101\">A</text><text x=\"226\" y=\"123\">B</text><text x=\"302\" y=\"43\">C</text><text x=\"110\" y=\"36\">D</text><text x=\"24\" y=\"296\">E</text><text x=\"218\" y=\"304\">F</text><text x=\"302\" y=\"226\">G</text><text x=\"107\" y=\"216\">H</text><text x=\"122\" y=\"94\">M</text><text x=\"267\" y=\"91\">N</text><text x=\"130\" y=\"304\" text-anchor=\"middle\">8 cm</text></g></svg><p>（3）点Bから三角形MNFに垂線を下ろすとき、その垂線の長さを選びなさい。単位：cm</p><p><strong>関連する授業要約</strong></p><p><a href=\"https://netdekauyo-afk.github.io/learning-platform/junior-high/grade-1/math/lessons/m1-l114/summary.html\" target=\"_blank\" rel=\"noopener noreferrer\">中1 第114時限 角錐と円錐の体積の求め方</a></p><p><a href=\"https://netdekauyo-afk.github.io/learning-platform/junior-high/grade-3/math/lessons/m3-l108/summary.html\" target=\"_blank\" rel=\"noopener noreferrer\">中3 第108時限 直方体の対角線や錐体の高さへの三平方の定理の利用</a></p>",
+              "marks": 1,
+              "choices": [
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><mrow><mn>8</mn></mrow><mrow><mn>9</mn></mrow></mfrac></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><mrow><mn>8</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>8</mn></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><mrow><mn>16</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math>"
+              ],
+              "matrix": [
+                0,
+                1,
+                0,
+                0
+              ],
+              "distractors": [
+                "体積を底面積で割るだけではなく、角錐の公式を高さについて解きましょう。",
+                "<p>正解です。</p><p>同じ三角すいを、三角形MNFを底面、点Bを頂点とする角錐として考えます。求めたい高さを<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>h</mi></math> cmとします。</p><p>（1）の底面積は24 cm²、（2）の体積は <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><mrow><mn>64</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math> cm³ です。</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>×</mo><mn>24</mn><mo>×</mo><mi>h</mi><mo>=</mo><mfrac><mrow><mn>64</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math></p><p><strong><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>h</mi><mo>=</mo><mfrac><mrow><mn>64</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>÷</mo><mn>8</mn><mo>=</mo><mfrac><mrow><mn>8</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math> cm</strong></p><p>出典：2019年度 帝塚山高等学校 数学入試 大問7(3)（図・解答形式を改編）</p>",
+                "立方体の辺BFと、切断面MNFに垂直な長さは異なります。",
+                "体積と底面積の値をもう一度確認しましょう。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": false,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": false,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": false,
+              "stepsPenalty": 0,
+              "steps": [],
+              "nextParts": [],
+              "exploreObjective": "章別問題"
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "章別問題",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M11 点から切断面までの距離",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M12 展開図を使う最短距離",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "7章 三平方の定理",
+            "m3-c007-M12",
+            "ability:組み合わせ",
+            "ability:補助線"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": "出典：2019年度 帝塚山高等学校 数学入試 大問7(4)（図・解答形式を改編）"
+          },
+          "statement": "",
+          "advice": "<p>3つの面をFの周りに開いた展開図で、2つのBの位置を求め、直線で結びます。</p><p><strong><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi mathvariant=\"normal\">B₁B₂</mi><mo>=</mo><mn>8</mn><msqrt><mn>2</mn></msqrt></math> cm</strong></p><p><a href=\"./explanations/m3-c007-M12.html\">徹底解説を見る</a></p><p>出典：2019年度 帝塚山高等学校 数学入試 大問7(4)（図・解答形式を改編）</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m3-c007-M12",
+              "prompt": "<p>図のように、1辺の長さが8 cmの立方体ABCD−EFGHがあり、AB、BCの中点をそれぞれM、Nとします。3点M、N、Fを通る平面でこの立方体を切り取ります。</p><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 318\" width=\"340\" height=\"318\" style=\"display:block;max-width:100%;height:auto;margin:0.6em auto;\" role=\"img\" aria-label=\"上面ABCD、下面EFGHの立方体。ABの中点MとBCの中点N、Fを結ぶ断面。\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linejoin=\"round\"><path d=\"M42 104 L218 104 L294 46 L118 46 Z M42 104 V280 H218 V104 M218 280 L294 222 V46\"/><path d=\"M118 46 V222 L42 280 M118 222 H294\" stroke-dasharray=\"5 4\" opacity=\".65\"/></g><path d=\"M130 104 L256 75 L218 280 Z\" fill=\"#5E97C8\" fill-opacity=\".22\" stroke=\"#5E97C8\" stroke-width=\"2.2\"/><g fill=\"#5E97C8\"><circle cx=\"130\" cy=\"104\" r=\"3.5\"/><circle cx=\"256\" cy=\"75\" r=\"3.5\"/><circle cx=\"218\" cy=\"280\" r=\"3.5\"/></g><g font-family=\"sans-serif\" font-size=\"17\" fill=\"currentColor\"><text x=\"24\" y=\"101\">A</text><text x=\"226\" y=\"123\">B</text><text x=\"302\" y=\"43\">C</text><text x=\"110\" y=\"36\">D</text><text x=\"24\" y=\"296\">E</text><text x=\"218\" y=\"304\">F</text><text x=\"302\" y=\"226\">G</text><text x=\"107\" y=\"216\">H</text><text x=\"122\" y=\"94\">M</text><text x=\"267\" y=\"91\">N</text><text x=\"130\" y=\"304\" text-anchor=\"middle\">8 cm</text></g></svg><p>三角すいBMNFについて、点Bから、平面BFM、平面MNF、平面BFNをこの順に通り、点Bまで最短距離で結ぶ折れ線を考えます。</p><p>（4）この最短経路の長さを選びなさい。単位：cm</p><p><strong>関連する授業要約</strong></p><p><a href=\"https://netdekauyo-afk.github.io/learning-platform/junior-high/grade-3/math/lessons/m3-l110/summary.html\" target=\"_blank\" rel=\"noopener noreferrer\">中3 第110時限 展開図を使った直方体上の最短距離の求め方</a></p><p><a href=\"https://netdekauyo-afk.github.io/learning-platform/junior-high/grade-3/math/lessons/m3-l102/summary.html\" target=\"_blank\" rel=\"noopener noreferrer\">中3 第102時限 三平方の定理の証明と辺の長さの求め方</a></p>",
+              "marks": 1,
+              "choices": [
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>4</mn><msqrt><mn>2</mn></msqrt></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>4</mn><msqrt><mn>5</mn></msqrt></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>12</mn><msqrt><mn>2</mn></msqrt></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>8</mn><msqrt><mn>2</mn></msqrt></math>"
+              ],
+              "matrix": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "distractors": [
+                "展開図で最初のBから最後のBまで、経路全体の長さを考えましょう。",
+                "側面の辺の長さではなく、展開図上の直線の長さを求めましょう。",
+                "最短経路と三角形MNFの高さを混同していないか確かめましょう。",
+                "<p>正解です。</p><p>3つの面をFの周りに開いた展開図で、2つのBの位置を求め、直線で結びます。</p><p><strong><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi mathvariant=\"normal\">B₁B₂</mi><mo>=</mo><mn>8</mn><msqrt><mn>2</mn></msqrt></math> cm</strong></p><p><a href=\"./explanations/m3-c007-M12.html\">徹底解説を見る</a></p><p>出典：2019年度 帝塚山高等学校 数学入試 大問7(4)（図・解答形式を改編）</p>"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": false,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": false,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": false,
+              "stepsPenalty": 0,
+              "steps": [],
+              "nextParts": [],
+              "exploreObjective": "章別問題"
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "章別問題",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M12 展開図を使う最短距離",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M13 切断した三角すいの体積",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "7章 三平方の定理",
+            "m3-c007-M13",
+            "ability:組み合わせ"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": "出典：2019年度 帝塚山高等学校 数学入試 大問7(5)（図・解答形式を改編）"
+          },
+          "statement": "",
+          "advice": "<p>経路とFM、FNとの交点をそれぞれP、Qとすると、求める立体は三角すいFBPQです。三角形FPQとFMNは相似で、相似比は <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>2</mn><mo>：</mo><mn>3</mn></math>。頂点Bから底面への高さは共通です。</p><p><strong><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><mrow><mn>64</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>×</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>9</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>256</mn></mrow><mrow><mn>27</mn></mrow></mfrac></math> cm³</strong></p><p><a href=\"./explanations/m3-c007-M13.html\">徹底解説を見る</a></p><p>出典：2019年度 帝塚山高等学校 数学入試 大問7(5)（図・解答形式を改編）</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m3-c007-M13",
+              "prompt": "<p>図のように、1辺の長さが8 cmの立方体ABCD−EFGHがあり、AB、BCの中点をそれぞれM、Nとします。3点M、N、Fを通る平面でこの立方体を切り取ります。</p><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 318\" width=\"340\" height=\"318\" style=\"display:block;max-width:100%;height:auto;margin:0.6em auto;\" role=\"img\" aria-label=\"上面ABCD、下面EFGHの立方体。ABの中点MとBCの中点N、Fを結ぶ断面。\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linejoin=\"round\"><path d=\"M42 104 L218 104 L294 46 L118 46 Z M42 104 V280 H218 V104 M218 280 L294 222 V46\"/><path d=\"M118 46 V222 L42 280 M118 222 H294\" stroke-dasharray=\"5 4\" opacity=\".65\"/></g><path d=\"M130 104 L256 75 L218 280 Z\" fill=\"#5E97C8\" fill-opacity=\".22\" stroke=\"#5E97C8\" stroke-width=\"2.2\"/><g fill=\"#5E97C8\"><circle cx=\"130\" cy=\"104\" r=\"3.5\"/><circle cx=\"256\" cy=\"75\" r=\"3.5\"/><circle cx=\"218\" cy=\"280\" r=\"3.5\"/></g><g font-family=\"sans-serif\" font-size=\"17\" fill=\"currentColor\"><text x=\"24\" y=\"101\">A</text><text x=\"226\" y=\"123\">B</text><text x=\"302\" y=\"43\">C</text><text x=\"110\" y=\"36\">D</text><text x=\"24\" y=\"296\">E</text><text x=\"218\" y=\"304\">F</text><text x=\"302\" y=\"226\">G</text><text x=\"107\" y=\"216\">H</text><text x=\"122\" y=\"94\">M</text><text x=\"267\" y=\"91\">N</text><text x=\"130\" y=\"304\" text-anchor=\"middle\">8 cm</text></g></svg><p>三角すいBMNFについて、点Bから、平面BFM、平面MNF、平面BFNをこの順に通り、点Bまで最短距離で結ぶ折れ線を考えます。</p><p>（5）この経路を境界とする平面で三角すいBMNFを切り取るとき、点Fを含む方の立体の体積を選びなさい。単位：cm³</p><p><strong>関連する授業要約</strong></p><p><a href=\"https://netdekauyo-afk.github.io/learning-platform/junior-high/grade-3/math/lessons/m3-l085/summary.html\" target=\"_blank\" rel=\"noopener noreferrer\">中3 第85時限 相似な三角形の相似比と面積比の関係</a></p><p><a href=\"https://netdekauyo-afk.github.io/learning-platform/junior-high/grade-1/math/lessons/m1-l114/summary.html\" target=\"_blank\" rel=\"noopener noreferrer\">中1 第114時限 角錐と円錐の体積の求め方</a></p><p><a href=\"https://netdekauyo-afk.github.io/learning-platform/junior-high/grade-3/math/lessons/m3-l110/summary.html\" target=\"_blank\" rel=\"noopener noreferrer\">中3 第110時限 展開図を使った直方体上の最短距離の求め方</a></p>",
+              "marks": 1,
+              "choices": [
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><mrow><mn>128</mn></mrow><mrow><mn>9</mn></mrow></mfrac></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><mrow><mn>512</mn></mrow><mrow><mn>81</mn></mrow></mfrac></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><mrow><mn>256</mn></mrow><mrow><mn>27</mn></mrow></mfrac></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><mrow><mn>320</mn></mrow><mrow><mn>27</mn></mrow></mfrac></math>"
+              ],
+              "matrix": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "distractors": [
+                "底面の面積比は、辺の比をそのまま使うのではありません。",
+                "切り取られた立体では頂点Bが共通です。すべての長さが同じ割合で縮むわけではありません。",
+                "<p>正解です。</p><p>経路とFM、FNとの交点をそれぞれP、Qとすると、求める立体は三角すいFBPQです。三角形FPQとFMNは相似で、相似比は <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>2</mn><mo>：</mo><mn>3</mn></math>。頂点Bから底面への高さは共通です。</p><p><strong><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><mrow><mn>64</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>×</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>9</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>256</mn></mrow><mrow><mn>27</mn></mrow></mfrac></math> cm³</strong></p><p><a href=\"./explanations/m3-c007-M13.html\">徹底解説を見る</a></p><p>出典：2019年度 帝塚山高等学校 数学入試 大問7(5)（図・解答形式を改編）</p>",
+                "切断後の2つの立体のうち、点Fを含む方を選びましょう。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": false,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": false,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": false,
+              "stepsPenalty": 0,
+              "steps": [],
+              "nextParts": [],
+              "exploreObjective": "章別問題"
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "章別問題",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M13 切断した三角すいの体積",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        }
+      ]
     }
   ],
   "functions": {},
