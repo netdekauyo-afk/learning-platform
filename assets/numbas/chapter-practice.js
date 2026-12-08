@@ -195,9 +195,8 @@ try {
       await bootExam(host, status, "basic", false);
       const exam = host.querySelector("numbas-exam");
       await waitForControls(exam);
-      const switchingToNamedQuestion = focusPrompt && progress?.tabs.has(ids[index]);
-      if (requestedIndex >= 0 || switchingToNamedQuestion || (continuous && questions[index].group.tabMode === "group")) {
-        // The destination is already selected. Open its card in exams that start at a menu.
+      if (requestedIndex >= 0 || progress?.tabs.size) {
+        // A deep link or the selected chapter tab already identifies the question, including on first load.
         await exam.exam.signals.on("begin");
         if (!exam.exam.currentQuestion) exam.exam.tryChangeQuestion(0);
       }
