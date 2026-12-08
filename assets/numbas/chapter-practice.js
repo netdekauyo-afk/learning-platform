@@ -38,17 +38,19 @@ function mountProgress(questions, ids, show) {
   progress.append(line, meter);
 
   const groups = [...new Set(questions.map(({ group }) => group))];
-  const namedGroups = new Set(groups.filter((group) => group.questions.every((_, i) =>
-    typeof group.questionNames?.[i] === "string" && group.questionNames[i].trim()
-  )));
+  const individualGroups = new Set(groups.filter((group) => {
+    if (group.tabMode === "group") return false;
+    if (group.tabMode === "question") return true;
+    return group.questions.every((_, i) => typeof group.questionNames?.[i] === "string" && group.questionNames[i].trim());
+  }));
   const tabs = new Map();
-  if (groups.length > 1 || namedGroups.size > 0) {
+  if (groups.length > 1 || individualGroups.size > 0 || groups[0].tabMode === "group") {
     const tabList = document.createElement("div");
     tabList.className = "question-type-tabs";
     tabList.setAttribute("role", "tablist");
     host.setAttribute("role", "tabpanel");
-    for (const [index, { group, groupIndex }] of questions.entries()) {
-      const individual = namedGroups.has(group);
+    for (const [index, { group, groupIndex, question }] of questions.entries()) {
+      const individual = individualGroups.has(group);
       if (!individual && groupIndex !== 0) continue;
       const target = individual ? ids[index] : group;
       const tab = document.createElement("button");
@@ -56,8 +58,11 @@ function mountProgress(questions, ids, show) {
       tab.id = `chapter-practice-tab-${tabs.size + 1}`;
       tab.setAttribute("role", "tab");
       tab.setAttribute("aria-controls", host.id);
-      tab.textContent = individual ? group.questionNames[groupIndex] : group.name;
+      const name = group.questionNames?.[groupIndex];
+      const questionLabel = typeof name === "string" && name.trim() ? name : question.name || `問題 ${groupIndex + 1}`;
+      tab.textContent = individual ? questionLabel : group.name;
       tab.addEventListener("click", () => {
+        if (group.tabMode === "group" && group === questions[current]?.group) return;
         if (target !== ids[current]) void show(index);
       });
       tabs.set(target, tab);
@@ -153,6 +158,7 @@ try {
         progress.meter.value = correctIds.size;
         progress.score.textContent = `${correctIds.size} / ${questions.length}問 正解`;
       }
+      if (group.autoAdvance === false) return;
       const following = questions[index + 1];
       if (!following || correctIds.size === questions.length) return;
       if (following.group !== group && questions.some((item, offset) =>
@@ -190,7 +196,7 @@ try {
       const exam = host.querySelector("numbas-exam");
       await waitForControls(exam);
       const switchingToNamedQuestion = focusPrompt && progress?.tabs.has(ids[index]);
-      if (requestedIndex >= 0 || switchingToNamedQuestion) {
+      if (requestedIndex >= 0 || switchingToNamedQuestion || (continuous && questions[index].group.tabMode === "group")) {
         // The destination is already selected. Open its card in exams that start at a menu.
         await exam.exam.signals.on("begin");
         if (!exam.exam.currentQuestion) exam.exam.tryChangeQuestion(0);
