@@ -143,6 +143,51 @@ function appendPracticeHistory(key, entry) {
   }
 }
 
+// Copy only notation and inline text from a choice, both when saving and when
+// reading a snapshot. Parsed source nodes and their attributes stay inert.
+const historyMathNS = "http://www.w3.org/1998/Math/MathML";
+const historyMathTags = new Set((
+  "math mrow mi mn mo mtext mspace ms mfrac msqrt mroot msup msub msubsup " +
+  "mover munder munderover mmultiscripts mprescripts none mfenced menclose " +
+  "mtable mtr mtd mstyle semantics"
+).split(" "));
+const historyMathAttributes = new Set("mathvariant linethickness bevelled open close separators notation width".split(" "));
+const historyTextTags = new Set("p div br wbr sup sub ruby rb rt rp b strong i em u".split(" "));
+
+function historyChoiceTemplate(markup) {
+  const source = document.createElement("template");
+  source.innerHTML = markup;
+  const result = document.createElement("template");
+  function copyChildren(from, to) {
+    for (const node of from.childNodes) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        to.append(node.data);
+        continue;
+      }
+      if (node.nodeType !== Node.ELEMENT_NODE) continue;
+      const name = node.localName;
+      let child;
+      if (node.namespaceURI === historyMathNS && historyMathTags.has(name)) {
+        child = document.createElementNS(historyMathNS, name);
+        for (const attr of node.attributes) {
+          if (historyMathAttributes.has(attr.name)) child.setAttribute(attr.name, attr.value);
+        }
+      } else if (node.namespaceURI === "http://www.w3.org/1999/xhtml") {
+        if (name === "span" || name === "a") {
+          copyChildren(node, to);
+          continue;
+        }
+        if (!historyTextTags.has(name)) continue;
+        child = document.createElement(name);
+      } else continue;
+      copyChildren(node, child);
+      to.append(child);
+    }
+  }
+  copyChildren(source.content, result.content);
+  return result;
+}
+
 function readPartAnswer(part) {
   if (part.type === "numberentry" && typeof part.displayAnswer === "string") {
     // Numbas may store a display answer as a quoted JME string literal.
@@ -271,15 +316,24 @@ async function installPracticeReview(examElement, examHost, historyKey, level, {
       const score = Number(part.score);
       const maximum = Number(part.marks);
       if (!Number.isFinite(maximum) || maximum <= 0) return;
-      const choiceIndex = defined && part.type === "1_n_2" ? part.ticks.findIndex((row) => row[0]) : -1;
+      const choiceIndex = part.type === "1_n_2" ? part.ticks.findIndex((row) => row[0]) : -1;
       let answer = String(part.display?.studentAnswer?.() ?? "");
+      let answerMarkup;
       if (choiceIndex >= 0) {
-        const label = document.createElement("template");
-        label.innerHTML = defined.choices[choiceIndex];
-        answer = label.content.textContent.trim();
+        // The radio value is the authored index even after shuffling. The
+        // rendered label also includes any variables substituted by Numbas.
+        const section = part.display?.html;
+        const radio = section?.querySelector(`input.choice[name="${part.path}-choice"][value="${choiceIndex}"]`);
+        const markup = radio?.closest("label")?.innerHTML ?? defined?.choices?.[choiceIndex] ??
+          section?.querySelector(`.student.answer select.dropdownlist option[value="${choiceIndex}"]`)?.innerHTML;
+        if (typeof markup === "string") {
+          const snapshot = historyChoiceTemplate(markup);
+          answer = snapshot.content.textContent.trim() || answer;
+          if (snapshot.content.firstElementChild) answerMarkup = snapshot.innerHTML.trim();
+        }
       }
       if (!answer.trim()) return;
-      const signature = JSON.stringify([part.path, answer, score, maximum, retry?.round]);
+      const signature = JSON.stringify([part.path, choiceIndex, answerMarkup ?? answer, score, maximum, retry?.round]);
       const kind = score >= maximum ? "correct" : "wrong";
       if (lastSubmission.get(part) === signature && !(score >= maximum && repeatCanCount()) &&
           (!set || support || latestGradedKind(questionHistory(readPracticeHistory(historyKey)), questionId) === kind)) return;
@@ -287,6 +341,7 @@ async function installPracticeReview(examElement, examHost, historyKey, level, {
         kind,
         part: String(part.path),
         answer,
+        ...(answerMarkup ? { answerMarkup } : {}),
         score,
         maximum,
         ...(choiceIndex >= 0 ? { choiceIndex } : {}),
@@ -446,8 +501,12 @@ async function installPracticeReview(examElement, examHost, historyKey, level, {
       const when = Number.isNaN(time.valueOf()) ? "" : time.toLocaleString("ja-JP");
       const branch = record.role === "supplement" ? (supportLabels.get(record.questionId) || "補助問題") +
         (record.route === "wrong" ? "（誤答から）" : "（任意）") + "　" : "";
-      item.textContent = branch + label + (record.answer ? "（" + record.answer + "）" : "") +
-        (when ? "　" + when : "");
+      item.append(branch + label);
+      if (record.answer) {
+        const content = typeof record.answerMarkup === "string" ? historyChoiceTemplate(record.answerMarkup).content : null;
+        item.append("（", content?.hasChildNodes() ? content : String(record.answer), "）");
+      }
+      if (when) item.append("　" + when);
       target.append(item);
     }
   }
