@@ -3,7 +3,7 @@
   "name": "m1-l080 行列の待ち時間と比例とみなした問題解決",
   "metadata": {
     "licence": "None specified",
-    "description": "中学1年数学 第80時限「行列の待ち時間と比例とみなした問題解決」の宿題用確認問題"
+    "description": "中学1年数学・第80時限。主問題3問（確認・文章題・使い分け）。補助問題は未収録。"
   },
   "extensions": [],
   "custom_part_types": [],
@@ -22,7 +22,9 @@
     },
     "reverse": true,
     "browse": true,
-    "enterreviewmode": true
+    "enterreviewmode": true,
+    "navigatemode": "menu",
+    "autoSubmit": true
   },
   "timing": {
     "allowPause": false,
@@ -42,60 +44,90 @@
     "allowrevealanswer": true,
     "messages": [],
     "advice": "",
-    "intro": ""
+    "intro": "",
+    "showactualmarkwhen": "always",
+    "showtotalmarkwhen": "always",
+    "showanswerstatewhen": "always",
+    "showpartfeedbackmessageswhen": "always"
   },
   "duration": 0,
   "question_groups": [
     {
-      "name": "問題",
+      "name": "第80時限",
       "pickingStrategy": "all-ordered",
       "pickQuestions": 0,
       "questionNames": [
-        ""
+        "M1　確認",
+        "M2　文章題",
+        "M3　使い分け"
       ],
       "variable_overrides": [],
       "questions": [
         {
-          "name": "行列の待ち時間と比例とみなした問題解決",
+          "name": "M1　確認",
           "extensions": [],
           "custom_part_types": [],
           "variable_groups": [],
-          "variables": {},
-          "ungrouped_variables": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
           "tags": [
             "4章 数量の関係を調べて問題を解決しよう［比例と反比例］",
             "４ 比例と反比例の利用",
-            "level:basic"
+            "level:basic",
+            "m1-l080-M1",
+            "classroom:retry-by-choice",
+            "ability:基本",
+            "classroom:history-from:legacy-basic"
           ],
           "metadata": {
             "licence": "None specified",
             "description": ""
           },
-          "statement": "<p>行列の待ち時間は、1人が買うのにかかる時間がほぼ一定なら、並んでいる人数に比例するとみなして予想することができます。</p>",
+          "statement": "<p>行列の待ち時間を予想するときは、自分の番までに何人が利用するかと、ひとりの利用にかかる時間に注目します。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
           "advice": "",
           "rulesets": {},
           "parts": [
             {
-              "type": "numberentry",
-              "useCustomName": false,
-              "customName": "",
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m1-l080-M1",
+              "prompt": "<p>ポップコーンを買うのに、<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>1</mn></math>人あたり<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>40</mn></math>秒かかります。自分の前に<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>12</mn></math>人が並んでいるとき、待ち時間は約何分ですか。1つ選びなさい。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
               "marks": 1,
+              "choices": [
+                "約<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>8</mn></math>分",
+                "約<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>480</mn></math>分",
+                "約<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>9</mn></math>分",
+                "約<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>5</mn></math>分"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "正解です。待ち時間は、<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>1</mn></math>人にかかる時間に、自分の前に並んでいる人数をかけて求められます。<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>40</mn><mo>×</mo><mn>12</mn><mo>=</mo><mn>480</mn></math>秒で、<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>480</mn><mo>÷</mo><mn>60</mn><mo>=</mo><mn>8</mn></math>分になるので、約<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>8</mn></math>分です。",
+                "誤答です。<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>1</mn></math>人あたりの時間と人数をかけて求めた値の単位は「秒」です。「約何分ですか」と聞かれているので、<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>60</mn><mtext>秒</mtext><mo>=</mo><mn>1</mn><mtext>分</mtext></math>を使って分に直しましょう。",
+                "誤答です。かける人数は「自分の前に並んでいる人数」です。自分が含まれているかどうか、問題文を確かめましょう。",
+                "誤答です。秒を分に直すときは、<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>1</mn></math>分が何秒であるかを基準にします。<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>1</mn></math>分が何秒かを確認して、わり算をやり直しましょう。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
               "showCorrectAnswer": true,
               "showFeedbackIcon": true,
-              "allowFractions": false,
-              "mustBeReduced": false,
-              "mustBeReducedPC": 0,
-              "displayAnswer": "8",
-              "notationStyles": [
-                "plain",
-                "en",
-                "si-en"
-              ],
-              "correctAnswerStyle": "plain",
-              "minValue": 8,
-              "maxValue": 8,
-              "correctAnswerFraction": false,
-              "showFractionHint": true,
+              "showCellAnswerState": true,
               "stepsPenalty": 0,
               "steps": [
                 {
@@ -112,36 +144,29 @@
                   "customMarkingAlgorithm": "",
                   "extendBaseMarkingAlgorithm": true,
                   "unitTests": [],
-                  "prompt": "<p>ヒント：まず、40秒×（人数）で待ち時間を秒で求め、それを分に直そう。</p>"
+                  "prompt": "<p>ヒント：まず、<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>40</mn><mtext>秒</mtext><mo>×</mo><mo>(</mo><mtext>人数</mtext><mo>)</mo></math>で待ち時間を秒で求め、それを分に直そう。</p>"
                 }
               ],
-              "scripts": {},
-              "variableReplacements": [],
-              "variableReplacementStrategy": "originalfirst",
-              "adaptiveMarkingPenalty": 0,
-              "customMarkingAlgorithm": "",
-              "extendBaseMarkingAlgorithm": true,
-              "unitTests": [],
-              "prompt": "<p>ポップコーンを買うのに、1人あたり40秒かかります。自分の前に12人が並んでいるとき、待ち時間は約何分ですか。数値で入力しなさい。</p>",
-              "precisionType": "none",
-              "precision": 0,
-              "precisionPartialCredit": 0,
-              "precisionMessage": "You have not given your answer to the correct precision.",
-              "requirePrecision": false,
-              "showPrecisionHint": true
+              "nextParts": [],
+              "exploreObjective": "確認"
             }
           ],
           "preamble": {
-            "js": "",
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm1-l080', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
             "css": ""
           },
           "variablesTest": {
             "condition": "",
             "maxRuns": 100
           },
-          "partsMode": "all",
-          "maxMarks": 0,
-          "objectives": [],
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "確認",
+              "limit": 1
+            }
+          ],
           "penalties": [],
           "showObjectivesNames": "when-active",
           "showPenaltiesNames": "when-active",
@@ -150,7 +175,208 @@
             "pi,π": true,
             "i": true
           },
-          "constants": []
+          "constants": [],
+          "customName": "M1　確認",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M2　文章題",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
+          "tags": [
+            "4章 数量の関係を調べて問題を解決しよう［比例と反比例］",
+            "４ 比例と反比例の利用",
+            "level:basic",
+            "m1-l080-M2",
+            "classroom:retry-by-choice",
+            "ability:文章題"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>行列の待ち時間を予想するときは、自分の番までに何人が利用するかと、ひとりの利用にかかる時間に注目します。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
+          "advice": "",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m1-l080-M2",
+              "prompt": "<p>ある券売機では、<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>1</mn></math>人あたり<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>30</mn></math>秒かかります。自分が最後尾に並んだとき、行列の人数を数えたところ、自分を含めて<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>15</mn></math>人でした。自分の番が来るまでの待ち時間は約何分ですか。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
+              "marks": 1,
+              "choices": [
+                "約<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>7.5</mn></math>分",
+                "約<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>7</mn></math>分",
+                "約<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>420</mn></math>分",
+                "約<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>4.2</mn></math>分"
+              ],
+              "matrix": [
+                0,
+                1,
+                0,
+                0
+              ],
+              "distractors": [
+                "誤答です。待ち時間を計算するときにかけるのは「自分の前に並んでいる人数」です。問題文の「自分を含めて<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>15</mn></math>人」を確認しましょう。",
+                "正解です。自分の前に並んでいる人数は、自分を除いた<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>15</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>14</mn></math>人です。待ち時間は<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>30</mn><mo>×</mo><mn>14</mn><mo>=</mo><mn>420</mn></math>秒で、<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>420</mn><mo>÷</mo><mn>60</mn><mo>=</mo><mn>7</mn></math>分です。",
+                "誤答です。<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>1</mn></math>人あたりの時間と人数をかけて求めた値の単位は「秒」です。「約何分ですか」に合わせて、単位を分に直しましょう。",
+                "誤答です。秒から分に直すときは、<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>1</mn></math>分が何秒であるかを確認して、わり算をやり直しましょう。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": true,
+              "stepsPenalty": 0,
+              "steps": [],
+              "nextParts": [],
+              "exploreObjective": "文章題"
+            }
+          ],
+          "preamble": {
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm1-l080', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "文章題",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M2　文章題",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M3　使い分け",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
+          "tags": [
+            "4章 数量の関係を調べて問題を解決しよう［比例と反比例］",
+            "４ 比例と反比例の利用",
+            "level:basic",
+            "m1-l080-M3",
+            "classroom:retry-by-choice",
+            "ability:使い分け"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>行列の待ち時間を予想するときは、自分の番までに何人が利用するかと、ひとりの利用にかかる時間に注目します。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
+          "advice": "",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m1-l080-M3",
+              "prompt": "<p>行列の待ち時間を予想するとき、「待ち時間は自分の前に並んでいる人数に比例するとみなす」という考え方について、正しい説明はどれですか。1つ選びなさい。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
+              "marks": 1,
+              "choices": [
+                "全員が<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>1</mn></math>秒のずれもなくまったく同じ時間しかかからない場合にだけ使える。",
+                "人数が増えるほど待ち時間は短くなるので、反比例の式を使って計算する。",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>1</mn></math>人にかかる時間が実際には多少ばらついても、ほぼ一定と仮定して計算する。",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>1</mn></math>人あたりの時間に関係なく、並んでいる人数をそのまま待ち時間（分）にする。"
+              ],
+              "matrix": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "distractors": [
+                "誤答です。待ち時間を「予想する」とき、実際にかかった時間と予想が少しずれると、予想は役に立たなくなるでしょうか。",
+                "誤答です。前に並んでいる人数が<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>2</mn></math>倍、<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn></math>倍になると、待ち時間はどう変わるか考えてみましょう。",
+                "正解です。「比例とみなす」とは、現実の場面では多少のばらつきがあっても、<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>1</mn></math>人あたりの時間を一定と仮定して、比例の考え方で予想することです。",
+                "誤答です。<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>1</mn></math>人にかかる時間が変われば、同じ人数でも待ち時間は変わります。待ち時間を求めるには、<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>1</mn></math>人あたりの時間も必要です。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": true,
+              "stepsPenalty": 0,
+              "steps": [],
+              "nextParts": [],
+              "exploreObjective": "使い分け"
+            }
+          ],
+          "preamble": {
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm1-l080', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "使い分け",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M3　使い分け",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
         }
       ]
     }
