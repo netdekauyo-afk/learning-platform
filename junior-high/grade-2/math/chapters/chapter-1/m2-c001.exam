@@ -60,6 +60,8 @@
         "偶数・奇数と2数の和",
         "暗算の工夫を文字式で説明する",
         "3・9・11の倍数の判定法の使い分け",
+        "2けたの整数の位の入れかえと全候補",
+        "3けたの整数の1回の循環",
         "3けたの整数の数字の循環と文字式"
       ],
       "variable_overrides": [],
@@ -318,6 +320,232 @@
                 "<p>正解です。</p><p>3と9の倍数を判定するときは、各位の数字の和を調べます。</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>2</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>8</mn><mo>=</mo><mn>15</mn></mrow></math></p><p>15は3の倍数ですが、9の倍数ではありません。数字をどのように並べかえても、この性質は変わりません。</p><p>一方、11の倍数の判定では、各位の数字を交互に足したり引いたりします。</p><p>528の場合、</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>5</mn><mo>−</mo><mn>2</mn><mo>+</mo><mn>8</mn><mo>=</mo><mn>11</mn></mrow></math></p><p>なので11の倍数です。</p><p>258の場合、</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>2</mn><mo>−</mo><mn>5</mn><mo>+</mo><mn>8</mn><mo>=</mo><mn>5</mn></mrow></math></p><p>なので11の倍数ではありません。</p><p><strong>3・9の倍数かどうかは数字の並べ方に関係ありませんが、11の倍数かどうかは並べ方によって変わることがあります。</strong></p>",
                 "<p>各位の数字を交互に足したり引いたりして、11の倍数になるか確かめましょう。</p>",
                 "<p>528のような数についても、11の倍数になるか確かめましょう。</p>"
+              ],
+              "exploreObjective": "章別問題",
+              "nextParts": []
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "章別問題",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active",
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": []
+        },
+        {
+          "name": "M5 2けたの整数の位の入れかえと全候補",
+          "customName": "M5 2けたの整数の位の入れかえと全候補",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "1章 式の計算",
+            "m2-c001-M5",
+            "ability:組み合わせ"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": "数字の入れかえ・循環の関連問題（R012）。"
+          },
+          "statement": "",
+          "advice": "<p>十の位を <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>a</mi></mrow></math>、一の位を <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>b</mi></mrow></math> とすると、もとの整数は <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>10</mn><mi>a</mi><mo>+</mo><mi>b</mi></mrow></math>、入れかえた整数は <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>10</mn><mi>b</mi><mo>+</mo><mi>a</mi></mrow></math> です。</p><p>条件を式にして、両辺を7倍します。</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>4</mn><mo>(</mo><mn>10</mn><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo><mo>=</mo><mn>7</mn><mo>(</mo><mn>10</mn><mi>b</mi><mo>+</mo><mi>a</mi><mo>)</mo></mrow></math></p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>40</mn><mi>a</mi><mo>+</mo><mn>4</mn><mi>b</mi><mo>=</mo><mn>70</mn><mi>b</mi><mo>+</mo><mn>7</mn><mi>a</mi></mrow></math></p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>33</mn><mi>a</mi><mo>=</mo><mn>66</mn><mi>b</mi></mrow></math></p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>a</mi><mo>=</mo><mn>2</mn><mi>b</mi></mrow></math></p><p>a、bは1から9までの整数なので、aはbの2倍となる組に限られます。</p><p>bが1、2、3、4のとき、aはそれぞれ2、4、6、8です。bが5以上ではaが2けたになるため、条件を満たしません。</p><p><strong>答え：21、42、63、84</strong></p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m2-c001-M5",
+              "marks": 1,
+              "showCorrectAnswer": false,
+              "showFeedbackIcon": true,
+              "scripts": {},
+              "variableReplacements": [],
+              "variableReplacementStrategy": "originalfirst",
+              "adaptiveMarkingPenalty": 0,
+              "customMarkingAlgorithm": "",
+              "extendBaseMarkingAlgorithm": true,
+              "unitTests": [],
+              "prompt": "<p>2けたの整数を <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><mn>4</mn><mn>7</mn></mfrac></math> 倍すると、十の位と一の位を入れかえた2けたの整数になります。</p><p>このような整数をすべて選び出した組は、次のうちどれですか。</p>",
+              "stepsPenalty": 0,
+              "steps": [
+                {
+                  "type": "information",
+                  "useCustomName": false,
+                  "customName": "",
+                  "marks": 0,
+                  "showCorrectAnswer": true,
+                  "showFeedbackIcon": true,
+                  "scripts": {},
+                  "variableReplacements": [],
+                  "variableReplacementStrategy": "originalfirst",
+                  "adaptiveMarkingPenalty": 0,
+                  "customMarkingAlgorithm": "",
+                  "extendBaseMarkingAlgorithm": true,
+                  "unitTests": [],
+                  "prompt": "<p>ヒント：十の位を <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>a</mi></mrow></math>、一の位を <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>b</mi></mrow></math> として、もとの整数と位を入れかえた整数を文字式で表しましょう。</p>"
+                }
+              ],
+              "minMarks": 0,
+              "maxMarks": 1,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "shuffleChoices": false,
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "showCellAnswerState": false,
+              "choices": [
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>21</mn></mrow></math>、<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>42</mn></mrow></math>、<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>63</mn></mrow></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>12</mn></mrow></math>、<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>24</mn></mrow></math>、<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>36</mn></mrow></math>、<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>48</mn></mrow></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>21</mn></mrow></math>、<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>42</mn></mrow></math>、<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>63</mn></mrow></math>、<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>84</mn></mrow></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>21</mn></mrow></math>、<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>42</mn></mrow></math>、<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>63</mn></mrow></math>、<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>84</mn></mrow></math>、<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>96</mn></mrow></math>"
+              ],
+              "matrix": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "distractors": [
+                "<p>条件を満たす一の位の数字を、1から9まで漏れなく調べましょう。</p>",
+                "<p>もとの数の方が分数倍した数より大きくなることを確かめましょう。</p>",
+                "<p>正解です。</p><p>十の位を <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>a</mi></mrow></math>、一の位を <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>b</mi></mrow></math> とすると、もとの整数は <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>10</mn><mi>a</mi><mo>+</mo><mi>b</mi></mrow></math>、入れかえた整数は <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>10</mn><mi>b</mi><mo>+</mo><mi>a</mi></mrow></math> です。</p><p>条件を式にして、両辺を7倍します。</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>4</mn><mo>(</mo><mn>10</mn><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo><mo>=</mo><mn>7</mn><mo>(</mo><mn>10</mn><mi>b</mi><mo>+</mo><mi>a</mi><mo>)</mo></mrow></math></p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>40</mn><mi>a</mi><mo>+</mo><mn>4</mn><mi>b</mi><mo>=</mo><mn>70</mn><mi>b</mi><mo>+</mo><mn>7</mn><mi>a</mi></mrow></math></p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>33</mn><mi>a</mi><mo>=</mo><mn>66</mn><mi>b</mi></mrow></math></p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>a</mi><mo>=</mo><mn>2</mn><mi>b</mi></mrow></math></p><p>a、bは1から9までの整数なので、aはbの2倍となる組に限られます。</p><p>bが1、2、3、4のとき、aはそれぞれ2、4、6、8です。bが5以上ではaが2けたになるため、条件を満たしません。</p><p><strong>答え：21、42、63、84</strong></p>",
+                "<p>十の位の数字と一の位の数字の関係を整理し、96も条件に合うか確かめましょう。</p>"
+              ],
+              "exploreObjective": "章別問題",
+              "nextParts": []
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "章別問題",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active",
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": []
+        },
+        {
+          "name": "M6 3けたの整数の1回の循環",
+          "customName": "M6 3けたの整数の1回の循環",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "1章 式の計算",
+            "m2-c001-M6",
+            "ability:組み合わせ"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": "数字の入れかえ・循環の関連問題（R012）。"
+          },
+          "statement": "",
+          "advice": "<p>ABCとBCAを文字式で表し、両辺を4倍します。</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>3</mn><mo>(</mo><mn>100</mn><mi>A</mi><mo>+</mo><mn>10</mn><mi>B</mi><mo>+</mo><mi>C</mi><mo>)</mo><mo>=</mo><mn>4</mn><mo>(</mo><mn>100</mn><mi>B</mi><mo>+</mo><mn>10</mn><mi>C</mi><mo>+</mo><mi>A</mi><mo>)</mo></mrow></math></p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>300</mn><mi>A</mi><mo>+</mo><mn>30</mn><mi>B</mi><mo>+</mo><mn>3</mn><mi>C</mi><mo>=</mo><mn>400</mn><mi>B</mi><mo>+</mo><mn>40</mn><mi>C</mi><mo>+</mo><mn>4</mn><mi>A</mi></mrow></math></p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>296</mn><mi>A</mi><mo>=</mo><mn>370</mn><mi>B</mi><mo>+</mo><mn>37</mn><mi>C</mi></mrow></math></p><p>両辺を37で割ると、</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>8</mn><mi>A</mi><mo>=</mo><mn>10</mn><mi>B</mi><mo>+</mo><mi>C</mi></mrow></math></p><p>Aを1から9まで変えると、8Aの値は8、16、24、32、40、48、56、64、72となります。</p><p>8は08と考えると十の位が0、40は一の位が0になるため、この2つを除きます。</p><p>条件を満たす整数は216、324、432、648、756、864、972です。</p><p><strong>答え：7個</strong></p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m2-c001-M6",
+              "marks": 1,
+              "showCorrectAnswer": false,
+              "showFeedbackIcon": true,
+              "scripts": {},
+              "variableReplacements": [],
+              "variableReplacementStrategy": "originalfirst",
+              "adaptiveMarkingPenalty": 0,
+              "customMarkingAlgorithm": "",
+              "extendBaseMarkingAlgorithm": true,
+              "unitTests": [],
+              "prompt": "<p>百の位の数字をA、十の位の数字をB、一の位の数字をCとする3けたの整数があります。</p><p>3けたの整数 ABC を <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><mn>3</mn><mn>4</mn></mfrac></math> 倍すると、3けたの整数 BCA になります。</p><p>ただし、どの位の数字も0ではありません。</p><p>このような整数は全部で何個ありますか。</p>",
+              "stepsPenalty": 0,
+              "steps": [
+                {
+                  "type": "information",
+                  "useCustomName": false,
+                  "customName": "",
+                  "marks": 0,
+                  "showCorrectAnswer": true,
+                  "showFeedbackIcon": true,
+                  "scripts": {},
+                  "variableReplacements": [],
+                  "variableReplacementStrategy": "originalfirst",
+                  "adaptiveMarkingPenalty": 0,
+                  "customMarkingAlgorithm": "",
+                  "extendBaseMarkingAlgorithm": true,
+                  "unitTests": [],
+                  "prompt": "<p>ヒント：ABCを <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>100</mn><mi>A</mi><mo>+</mo><mn>10</mn><mi>B</mi><mo>+</mo><mi>C</mi></mrow></math>、BCAを <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>100</mn><mi>B</mi><mo>+</mo><mn>10</mn><mi>C</mi><mo>+</mo><mi>A</mi></mrow></math> と表して条件を式にしましょう。</p>"
+                }
+              ],
+              "minMarks": 0,
+              "maxMarks": 1,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "shuffleChoices": false,
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "showCellAnswerState": false,
+              "choices": [
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>6</mn></mrow></math>個",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>7</mn></mrow></math>個",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>8</mn></mrow></math>個",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>9</mn></mrow></math>個"
+              ],
+              "matrix": [
+                0,
+                1,
+                0,
+                0
+              ],
+              "distractors": [
+                "<p>Aが1から9までのすべての場合を調べたか確認しましょう。</p>",
+                "<p>正解です。</p><p>ABCとBCAを文字式で表し、両辺を4倍します。</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>3</mn><mo>(</mo><mn>100</mn><mi>A</mi><mo>+</mo><mn>10</mn><mi>B</mi><mo>+</mo><mi>C</mi><mo>)</mo><mo>=</mo><mn>4</mn><mo>(</mo><mn>100</mn><mi>B</mi><mo>+</mo><mn>10</mn><mi>C</mi><mo>+</mo><mi>A</mi><mo>)</mo></mrow></math></p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>300</mn><mi>A</mi><mo>+</mo><mn>30</mn><mi>B</mi><mo>+</mo><mn>3</mn><mi>C</mi><mo>=</mo><mn>400</mn><mi>B</mi><mo>+</mo><mn>40</mn><mi>C</mi><mo>+</mo><mn>4</mn><mi>A</mi></mrow></math></p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>296</mn><mi>A</mi><mo>=</mo><mn>370</mn><mi>B</mi><mo>+</mo><mn>37</mn><mi>C</mi></mrow></math></p><p>両辺を37で割ると、</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>8</mn><mi>A</mi><mo>=</mo><mn>10</mn><mi>B</mi><mo>+</mo><mi>C</mi></mrow></math></p><p>Aを1から9まで変えると、8Aの値は8、16、24、32、40、48、56、64、72となります。</p><p>8は08と考えると十の位が0、40は一の位が0になるため、この2つを除きます。</p><p>条件を満たす整数は216、324、432、648、756、864、972です。</p><p><strong>答え：7個</strong></p>",
+                "<p>どの位の数字も0ではないという条件を確認しましょう。</p>",
+                "<p>十の位または一の位が0になる場合を除きましょう。</p>"
               ],
               "exploreObjective": "章別問題",
               "nextParts": []
