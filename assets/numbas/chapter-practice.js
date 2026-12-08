@@ -73,6 +73,22 @@ function mountProgress(questions, ids, show) {
   return { score, meter, tabs };
 }
 
+function selectChapterView(data, anchorList, requestedId, requestedMode) {
+  if (anchorList === undefined) return { data, split: false, entrance: false };
+  const anchors = new Set(anchorList.trim().split(/\s+/).filter(Boolean));
+  const groups = data.question_groups || [];
+  const idOf = (question) => question.parts?.[0]?.customName;
+  const entranceGroups = new Set(groups.filter(group => group.questions.some(q => anchors.has(idOf(q)))));
+  const found = new Set(groups.flatMap(group => group.questions.map(idOf)));
+  if (!anchors.size || [...anchors].some(id => !found.has(id)) || entranceGroups.size === groups.length) {
+    throw new Error("入試問題演習のグループ指定を確認できませんでした。");
+  }
+  // A direct fixed-ID link takes precedence over the view parameter.
+  const requestedGroup = groups.find(group => group.questions.some(q => idOf(q) === requestedId));
+  const entrance = requestedGroup ? entranceGroups.has(requestedGroup) : requestedMode === "entrance";
+  return { data: { ...data, question_groups: groups.filter(group => entranceGroups.has(group) === entrance) }, split: true, entrance };
+}
+
 async function waitForControls(exam) {
   if (exam.shadowRoot.querySelector(".check-answers")) return;
   await new Promise((resolve, reject) => {
@@ -90,22 +106,38 @@ async function waitForControls(exam) {
 
 try {
   const original = host.dataset.examSource;
-  const data = await readExamSource(original, { retry: continuous });
+  const originalData = await readExamSource(original, { retry: continuous });
+  const chapterId = host.dataset.chapterFixedIds;
+  const params = new URLSearchParams(location.search);
+  const requestedId = params.get("question");
+  const fixedSet = chapterId ? mainQuestionSet(originalData) : null;
+  if (fixedSet && fixedSet.lessonId !== chapterId) {
+    throw new Error("章IDが教材と一致しません。");
+  }
+  const view = selectChapterView(originalData, host.dataset.entranceGroups, requestedId, params.get("mode"));
+  if (view.split && !fixedSet) throw new Error("入試問題演習には固定IDが必要です。");
+  const data = view.data;
   const questions = examQuestions(data);
+  if (view.split) {
+    const url = new URL(location.href);
+    if (view.entrance) url.searchParams.set("mode", "entrance");
+    else url.searchParams.delete("mode");
+    if (url.href !== location.href) history.replaceState(history.state, "", url);
+    if (view.entrance) {
+      const heading = document.querySelector(".site-shell > main h1");
+      if (heading) heading.textContent += "・入試問題演習";
+      document.title = document.title.replace("・問題", "・入試問題演習");
+      const breadcrumb = document.querySelector('.breadcrumb [aria-current="page"]');
+      if (breadcrumb) breadcrumb.textContent = "入試問題演習";
+    }
+  }
   if (!questions.length) throw new Error("問題がありません。");
   if (continuous && questions.some(({ question }) => question.parts?.length !== 1 ||
       !["numberentry", "1_n_2"].includes(question.parts[0].type))) {
     throw new Error("連続練習には数値入力か単一選択の問題を1問ずつ指定してください。");
   }
-  const chapterId = host.dataset.chapterFixedIds;
-  const fixedSet = chapterId ? mainQuestionSet(data) : null;
-  if (fixedSet && fixedSet.lessonId !== chapterId) {
-    throw new Error("章IDが教材と一致しません。");
-  }
-  const ids = fixedSet ? fixedSet.ids : await questionIds(questions);
+  const ids = fixedSet ? (view.split ? questions.map(({ question }) => question.parts[0].customName) : fixedSet.ids) : await questionIds(questions);
   if (new Set(ids).size !== ids.length) throw new Error("問題の識別が重複しています。");
-  const params = new URLSearchParams(location.search);
-  const requestedId = params.get("question");
   const requestedIndex = fixedSet ? ids.indexOf(requestedId) : -1;
   // Keep this optional request off the exercise loading and marking path.
   const related = fixedSet && import("./related-questions.js").catch(() => null);
