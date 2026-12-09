@@ -5,6 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第1時限 コースの長さ比較と文字式を使うよさ｜中学3年数学 要約</title>
 <link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<style>
+:root { color-scheme:dark; --color-bg:#0D1622; --color-text:#FFFFFF; --color-surface:#1A2A3D; --color-border:#466A8C; --color-surface-hover:#22374F; --color-accent:#5E97C8; background:var(--color-bg); color:var(--color-text); }
+* { box-sizing:border-box; }
+body.lesson-summary { margin:0; padding:16px; background:var(--color-bg); color:var(--color-text); font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif; line-height:1.8; }
+.lesson-summary main { max-width:720px; margin:0 auto; }
+.lesson-summary h1 { margin:.67em 0; padding-bottom:8px; border-bottom:2px solid var(--color-border); color:var(--color-text); font-size:1.3rem; }
+.lesson-summary section { margin:14px 0; padding:12px 16px; border:1px solid var(--color-border); border-radius:10px; background:var(--color-surface); }
+.lesson-summary h2 { margin:0 0 6px; padding-left:10px; border-left:3px solid var(--color-text); color:var(--color-text); font-size:1.125rem; font-weight:700; }
+h3 { font-size:1rem; margin:1.2em 0 .35em; }
+p { margin:.65em 0; }
+.lesson-summary ul { margin:6px 0 6px 1.2em; padding:0; }
+.lesson-summary .example .answer { color:var(--color-text); font-weight:bold; }
+.lesson-summary footer { color:var(--color-text); font-size:.9rem; }
+.lesson-summary a { color:var(--color-text); text-underline-offset:3px; }
+.lesson-summary .summary-nav { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:8px 10px; align-items:center; margin:0 0 20px; }
+.lesson-summary #summary-back { grid-column:2; grid-row:1; justify-self:center; text-align:center; }
+.lesson-summary .summary-next { grid-column:3; grid-row:1; justify-self:end; text-align:right; }
+.lesson-summary .summary-question { grid-column:2; grid-row:2; justify-self:center; text-align:center; }
+a:focus-visible { outline:2px solid white; outline-offset:3px; }
+.math-line { padding:8px 4px; text-align:center; display:grid; justify-items:center; row-gap:16px; }
+math { font-size:1.08em; color:inherit; }
+.math-line > math[display="block"] { margin:0; }
+.lesson-summary .summary-previous { grid-column:1; grid-row:1; justify-self:start; }
+@media(max-width:420px) { .lesson-summary .summary-nav { font-size:.875rem; gap:8px; } .lesson-summary section { padding:12px 10px; } }
+.course-diagram { display:block; width:100%; max-width:360px; height:auto; margin:12px auto; }
+.course-table { width:100%; max-width:540px; margin:14px auto; border-collapse:collapse; table-layout:fixed; }
+.course-table th,.course-table td { padding:10px 3px; border:1px solid var(--color-border); text-align:center; line-height:1.5; overflow-wrap:anywhere; }
+.course-table th { background:var(--color-bg); font-weight:700; }
+.course-table math { font-size:1em; }
+.course-table .same { background:#244B70; }
+.lesson-summary strong { color:var(--color-text); }
+</style>
 </head>
 <body class="lesson-summary">
 <main>
@@ -14,40 +46,73 @@
   <a class="summary-question" href="./questions.html">この時間の問題</a>
 </nav>
 <h1>第1時限「コースの長さ比較と文字式を使うよさ」</h1>
-
 <section class="goal">
 <h2>この時間の目標</h2>
-<p>点Pの位置を変えたときのコースの長さを文字式で表す活動を通して、どんな位置でも成り立つ性質を見いだせる文字式のよさを理解することが目標です。</p>
+<p>点Pの位置を変えたときのコースの長さを文字式で表し、どんな位置でも成り立つ性質を見いだす文字式のよさを理解しましょう。</p>
 </section>
-
 <section class="points">
 <h2>大事なポイント</h2>
-<ul>
-<li>半円などを組み合わせたコースでは、途中の点Pの位置を変えて具体的な数で計算すると、いつも同じ長さになることに気づきます。</li>
-<li>半円の直径を a、b のように文字で表すと、コースの長さは πa/2＋πb/2＝π(a＋b)/2 となり、a＋b（全体の長さ）だけで決まることが一目でわかります。</li>
-<li>中3の1章では、多項式どうしのかけ算（展開）やその逆（因数分解）を学び、より複雑な性質を文字式で証明できるようになります。</li>
-<li>文字式で表した長さは、文字に具体的な数を代入すれば実際の長さが数値として求められるので、長さの大小を数値で比べて確かめることもできます。</li>
-</ul>
+<h3>① 半円の弧の長さ</h3>
+<p>直径が <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi></mrow></math> の円の円周は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>π</mi><mi>d</mi></mrow></math> です。半円の弧の長さは、円周の半分になります。直径の部分は含めません。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi>π</mi><mi>d</mi></mrow><mo>×</mo><mfrac><mrow><mn>1</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mfrac><mrow><mi>π</mi><mi>d</mi></mrow><mn>2</mn></mfrac></mrow></math></div>
+<h3>② 点Pを動かすと、コースの長さは変わる？</h3>
+<p>線分ABの長さを12 cmとします。APとPBを直径とする2つの半円の弧をつないだコースを考えましょう。</p>
+<svg class="course-diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 155" role="img" aria-label="全体12センチメートル。APは4センチメートル、PBは8センチメートル。2つの半円の弧。">
+<path d="M24 110 A48 48 0 0 1 120 110" stroke="#68B5F2" stroke-width="4" fill="none"/><path d="M120 110 A96 96 0 0 1 312 110" stroke="#F3AD64" stroke-width="4" fill="none"/><path d="M24 110 H312" stroke="#FFFFFF" stroke-dasharray="4 4" fill="none"/><g fill="#FFFFFF"><circle cx="24" cy="110" r="3.5"/><circle cx="120" cy="110" r="3.5"/><circle cx="312" cy="110" r="3.5"/></g><g fill="#FFFFFF" font-family="sans-serif" font-size="18" text-anchor="middle"><text x="24" y="132">A</text><text x="120" y="132">P</text><text x="312" y="132">B</text><text x="72.0" y="152">4 cm</text><text x="216.0" y="152">8 cm</text></g></svg>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>π</mi><mo>×</mo><mn>4</mn></mrow><mn>2</mn></mfrac><mo>+</mo><mfrac><mrow><mi>π</mi><mo>×</mo><mn>8</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>6</mn><mi>π</mi></mrow></math></div>
+<svg class="course-diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 155" role="img" aria-label="全体12センチメートル。APは6センチメートル、PBは6センチメートル。2つの半円の弧。">
+<path d="M24 110 A72 72 0 0 1 168 110" stroke="#68B5F2" stroke-width="4" fill="none"/><path d="M168 110 A72 72 0 0 1 312 110" stroke="#F3AD64" stroke-width="4" fill="none"/><path d="M24 110 H312" stroke="#FFFFFF" stroke-dasharray="4 4" fill="none"/><g fill="#FFFFFF"><circle cx="24" cy="110" r="3.5"/><circle cx="168" cy="110" r="3.5"/><circle cx="312" cy="110" r="3.5"/></g><g fill="#FFFFFF" font-family="sans-serif" font-size="18" text-anchor="middle"><text x="24" y="132">A</text><text x="168" y="132">P</text><text x="312" y="132">B</text><text x="96.0" y="152">6 cm</text><text x="240.0" y="152">6 cm</text></g></svg>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>π</mi><mo>×</mo><mn>6</mn></mrow><mn>2</mn></mfrac><mo>+</mo><mfrac><mrow><mi>π</mi><mo>×</mo><mn>6</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>6</mn><mi>π</mi></mrow></math></div>
+<p>点Pを動かしても、どちらのコースも <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>6</mn><mi>π</mi></mrow></math> cm です。ほかの位置でも同じ長さになるのでしょうか。文字式で確かめてみましょう。</p>
 </section>
-
 <section class="example">
-<h2>例題</h2>
-<p>直径がそれぞれ a cm、b cm の2つの半円の弧をつないだコースの長さは、直径が (a＋b) cm の大きな半円の弧の長さと等しいことを式で確かめましょう。</p>
-<p>考え方：2つの半円の弧の和は πa/2＋πb/2＝π(a＋b)/2 です。一方、直径 (a＋b) cm の半円の弧の長さも π(a＋b)/2 となり、完全に一致します。</p>
-<p class="answer">答え：どちらも π(a＋b)/2 cm となり、a、b の分け方によらず等しい</p>
+<h2>例題：文字式で長さが等しいことを確かめる</h2>
+<p>APの長さを <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi></mrow></math> cm、PBの長さを <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>b</mi></mrow></math> cm とします。青とオレンジの弧をつないだコースと、白の破線で示す大きな半円の弧の長さを比べます。</p>
+<svg class="course-diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 218" role="img" aria-label="線分AB上の点P。APを直径とする青の半円とPBを直径とするオレンジの半円、ABを直径とする白の破線の半円。APの長さはa、PBの長さはb。">
+  <path d="M24 158 A144 144 0 0 1 312 158" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="7 6" fill="none"/>
+  <path d="M24 158 A48 48 0 0 1 120 158" stroke="#68B5F2" stroke-width="4" fill="none"/>
+  <path d="M120 158 A96 96 0 0 1 312 158" stroke="#F3AD64" stroke-width="4" fill="none"/>
+  <path d="M24 158 H312" stroke="#FFFFFF" stroke-width="1.4" stroke-dasharray="4 4" fill="none"/>
+  <g fill="#FFFFFF"><circle cx="24" cy="158" r="3.5"/><circle cx="120" cy="158" r="3.5"/><circle cx="312" cy="158" r="3.5"/></g>
+  <g fill="#FFFFFF" font-family="sans-serif" font-size="18" text-anchor="middle"><text x="24" y="181">A</text><text x="120" y="181">P</text><text x="312" y="181">B</text></g>
+  <g stroke="#FFFFFF" fill="none" stroke-width="1.5"><path d="M24 187 v6 H120 v-6"/><path d="M120 187 v6 H312 v-6"/></g>
+  <g fill="#FFFFFF" font-family="serif" font-style="italic" font-size="20" text-anchor="middle"><text x="72" y="213">a</text><text x="216" y="213">b</text></g>
+</svg>
+<p>2つの半円の弧を合わせた長さは、</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>π</mi><mi>a</mi></mrow><mn>2</mn></mfrac><mo>+</mo><mfrac><mrow><mi>π</mi><mi>b</mi></mrow><mn>2</mn></mfrac></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>=</mo><mfrac><mrow><mi>π</mi><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo></mrow></mrow><mn>2</mn></mfrac></mrow></math></div>
+<p>一方、大きな半円の直径は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></math> cm なので、弧の長さは、</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>π</mi><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo></mrow></mrow><mn>2</mn></mfrac></mrow></math></div>
+<p class="answer">答え：どちらも <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><mi>π</mi><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo></mrow></mrow><mn>2</mn></mfrac></mrow></math> cm で等しくなります。</p>
+<p>点Pを動かしてもABの長さは変わらないため、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></math> は一定です。したがって、コースの長さも変わりません。</p>
+<p>例えばABが12 cmで、APの長さを <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi></mrow></math> cm とすると、PBの長さは残りの <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>12</mn><mo>−</mo><mi>x</mi></mrow></math> cm です。このように、一方の長さを文字で表せば、もう一方の長さも文字式で表せます。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>π</mi><mi>x</mi></mrow><mn>2</mn></mfrac><mo>+</mo><mfrac><mrow><mi>π</mi><mrow><mo>(</mo><mn>12</mn><mo>−</mo><mi>x</mi><mo>)</mo></mrow></mrow><mn>2</mn></mfrac></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>=</mo><mn>6</mn><mi>π</mi></mrow></math></div>
 </section>
-
+<section class="points">
+<h2>文字式でコースの長さを比べる</h2>
+<h3>① 数を代入して長さの差を求める</h3>
+<p>コースA、Bの1周の長さが次の式で表されるとします。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>A</mi><mo>：</mo><mrow><mo>(</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>12</mn><mo>)</mo></mrow><mi>m</mi></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>B</mi><mo>：</mo><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>18</mn><mo>)</mo></mrow><mi>m</mi></mrow></math></div>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>=</mo><mn>8</mn></mrow></math> のとき、それぞれの式に8を代入します。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>A</mi><mo>：</mo><mn>3</mn><mo>×</mo><mn>8</mn><mo>+</mo><mn>12</mn><mo>=</mo><mn>36</mn></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>B</mi><mo>：</mo><mn>2</mn><mo>×</mo><mn>8</mn><mo>+</mo><mn>18</mn><mo>=</mo><mn>34</mn></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>36</mn><mo>−</mo><mn>34</mn><mo>=</mo><mn>2</mn></mrow></math></div>
+<p>コースAはコースBより2 m長くなります。差を求めるときは、2つの長さを引き算します。</p>
+<h3>② 1つの値で等しいことと、いつも等しいことは違う</h3>
+<p>今度はコースCを加えます。コースCの長さは <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3</mn><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo></mrow></mrow></math> m です。</p>
+<table class="course-table" aria-label="コースA、B、Cの長さをxの値ごとに比較"><thead><tr><th scope="col"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi></mrow></math></th><th scope="col">A (m)</th><th scope="col">B (m)</th><th scope="col">C (m)</th></tr></thead><tbody><tr><th scope="row">4</th><td>24</td><td>26</td><td>24</td></tr><tr><th scope="row">6</th><td class="same">30</td><td class="same">30</td><td class="same">30</td></tr><tr><th scope="row">8</th><td>36</td><td>34</td><td>36</td></tr></tbody></table>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>=</mo><mn>6</mn></mrow></math> のときは3つとも同じ長さですが、AとBはほかの値では等しくありません。</p>
+<p>AとCは、分配法則でCの式を整理すると、</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>3</mn><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo></mrow></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>=</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>12</mn></mrow></math></div>
+<p>Aの式と完全に同じになります。<strong>文字式を整理して同じ式になることを示せば、どんな値でも等しいことが分かります。</strong></p>
+<p>中3の第1章では、多項式どうしのかけ算（展開）や、その逆（因数分解）を学び、さらに複雑な性質を文字式で証明できるようになります。</p>
+</section>
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <ul>
-<li>円周の公式（π×直径）と半円の弧（1/2倍）を混同しないようにしましょう。</li>
-<li>「a＋b が一定なら長さも一定」という見方が文字式の強みです。</li>
+<li>円周の公式 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>π</mi><mi>d</mi></mrow></math> と、半円の弧の長さ <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><mi>π</mi><mi>d</mi></mrow><mn>2</mn></mfrac></mrow></math> を混同しないようにしましょう。</li>
+<li>半円の弧の長さには、直径の直線部分を加えません。</li>
+<li>ある数を代入して長さが等しくなっても、どんな値でも等しいとは限りません。文字式を整理して確かめましょう。</li>
 </ul>
 </section>
-
-<footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
-</footer>
+<footer><p>この要約の内容が分かれば、この時間の<a href="https://netdekauyo-afk.github.io/learning-platform/junior-high/grade-3/math/lessons/m3-l001/questions.html">確認問題</a>に取り組めます。</p></footer>
 </main>
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
