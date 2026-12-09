@@ -5,6 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第3時限 素因数分解の一意性｜中学1年数学 要約</title>
 <link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<style>
+:root { color-scheme:dark; --color-bg:#0D1622; --color-text:#FFFFFF; --color-surface:#1A2A3D; --color-border:#466A8C; --color-surface-hover:#22374F; --color-accent:#5E97C8; background:var(--color-bg); color:var(--color-text); }
+* { box-sizing:border-box; }
+body.lesson-summary { margin:0; padding:16px; background:var(--color-bg); color:var(--color-text); font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif; line-height:1.8; }
+.lesson-summary main { max-width:720px; margin:0 auto; }
+.lesson-summary h1 { margin:.67em 0; padding-bottom:8px; border-bottom:2px solid var(--color-border); color:var(--color-text); font-size:1.3rem; }
+.lesson-summary section { margin:14px 0; padding:12px 16px; border:1px solid var(--color-border); border-radius:10px; background:var(--color-surface); }
+.lesson-summary h2 { margin:0 0 6px; padding-left:10px; border-left:3px solid var(--color-text); color:var(--color-text); font-size:1.125rem; font-weight:700; }
+h3 { font-size:1rem; margin:1.2em 0 .35em; }
+p { margin:.65em 0; }
+.lesson-summary ul { margin:6px 0 6px 1.2em; padding:0; }
+.lesson-summary .example .answer { color:var(--color-text); font-weight:bold; }
+.lesson-summary footer { color:var(--color-text); font-size:.9rem; }
+.lesson-summary a { color:var(--color-text); text-underline-offset:3px; }
+.lesson-summary .summary-nav { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:8px 10px; align-items:center; margin:0 0 20px; }
+.lesson-summary #summary-back { grid-column:2; grid-row:1; justify-self:center; text-align:center; }
+.lesson-summary .summary-next { grid-column:3; grid-row:1; justify-self:end; text-align:right; }
+.lesson-summary .summary-question { grid-column:2; grid-row:2; justify-self:center; text-align:center; }
+a:focus-visible { outline:2px solid white; outline-offset:3px; }
+.math-line { padding:8px 4px; text-align:center; display:grid; justify-items:center; row-gap:16px; }
+math { font-size:1.08em; color:inherit; }
+.math-line > math[display="block"] { margin:0; }
+.lesson-summary .summary-previous { grid-column:1; grid-row:1; justify-self:start; }
+@media(max-width:420px) { .lesson-summary .summary-nav { font-size:.875rem; gap:8px; } .lesson-summary section { padding:12px 10px; } }
+
+.tree-compare { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; max-width:600px; margin:16px auto; }
+.tree-panel { min-width:0; text-align:center; }
+.tree-panel svg { display:block; width:100%; max-width:280px; height:auto; margin:8px auto 0; }
+.tree-panel math { font-size:1em; }
+.doubling { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; max-width:440px; margin:16px auto; text-align:center; }
+.doubling > div { min-width:0; display:grid; gap:8px; align-items:end; justify-items:center; }
+.doubling svg { width:100%; max-width:84px; height:auto; display:block; }
+.doubling math { font-size:1em; }
+.power-table { width:100%; max-width:440px; margin:16px auto; table-layout:fixed; border-collapse:collapse; }
+.power-table th,.power-table td { border:1px solid var(--color-border); text-align:center; padding:9px 2px; line-height:1.5; }
+.power-table th { background:var(--color-bg); font-weight:700; }
+.power-table td math { font-size:1em; }
+@media(max-width:520px) { .tree-compare { grid-template-columns:1fr; gap:24px; } }
+</style>
 </head>
 <body class="lesson-summary">
 <main>
@@ -15,48 +54,57 @@
   <a class="summary-question" href="./questions.html">この時間の問題</a>
 </nav>
 <h1>第3時限「素因数分解の一意性」</h1>
-
 <section class="goal">
 <h2>この時間の目標</h2>
 <p>素因数分解の一意性と累乗の意味を理解し、自然数を素因数分解できるようになることが目標です。</p>
 </section>
-
 <section class="points">
 <h2>大事なポイント</h2>
-<ul>
-<li>素因数分解の結果は、かける順序を考えなければ、どんな自然数でも1通りだけに決まります。これを素因数分解の一意性といいます。</li>
-<li>同じ数を何回もかけることは、累乗を使って短く書けます。たとえば2×2×2は2<sup>3</sup>と書き、「2の3乗」と読みます。右上の小さい数が、かける回数を表します。</li>
-<li>素因数分解を累乗で書くと、どの素数が何回出てくるかが一目で分かります。</li>
-</ul>
+<h3>① 素因数分解の一意性</h3>
+<p>36を素因数分解するとき、最初に4と9に分けても、6と6に分けても、最後に出てくる素数は同じです。</p>
+<div class="tree-compare">
+<div class="tree-panel"><strong>4と9に分ける</strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 185" role="img" aria-label="36を4と9に分け、最後に2、2、3、3に分解する。"><path d="M140 48 L70 70 M140 48 L210 70 M70 113 L35 136 M70 113 L105 136 M210 113 L175 136 M210 113 L245 136" fill="none" stroke="#9CB9D2" stroke-width="2.5"/><g stroke="#9CB9D2" stroke-width="2"><circle cx="140" cy="27" r="22" fill="#0D1622"/><circle cx="70" cy="92" r="22" fill="#0D1622"/><circle cx="210" cy="92" r="22" fill="#0D1622"/><circle cx="35" cy="157" r="22" fill="#244B70"/><circle cx="105" cy="157" r="22" fill="#244B70"/><circle cx="175" cy="157" r="22" fill="#684B26"/><circle cx="245" cy="157" r="22" fill="#684B26"/></g><g fill="#FFFFFF" font-size="23" font-weight="700" text-anchor="middle" dominant-baseline="central"><text x="140" y="27">36</text><text x="70" y="92">4</text><text x="210" y="92">9</text><text x="35" y="157">2</text><text x="105" y="157">2</text><text x="175" y="157">3</text><text x="245" y="157">3</text></g></svg><div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>36</mn><mo>=</mo><mn>2</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>3</mn><mo>×</mo><mn>3</mn></mrow></math></div></div>
+<div class="tree-panel"><strong>6と6に分ける</strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 185" role="img" aria-label="36を6と6に分け、最後に2、3、2、3に分解する。"><path d="M140 48 L70 70 M140 48 L210 70 M70 113 L35 136 M70 113 L105 136 M210 113 L175 136 M210 113 L245 136" fill="none" stroke="#9CB9D2" stroke-width="2.5"/><g stroke="#9CB9D2" stroke-width="2"><circle cx="140" cy="27" r="22" fill="#0D1622"/><circle cx="70" cy="92" r="22" fill="#0D1622"/><circle cx="210" cy="92" r="22" fill="#0D1622"/><circle cx="35" cy="157" r="22" fill="#244B70"/><circle cx="105" cy="157" r="22" fill="#684B26"/><circle cx="175" cy="157" r="22" fill="#244B70"/><circle cx="245" cy="157" r="22" fill="#684B26"/></g><g fill="#FFFFFF" font-size="23" font-weight="700" text-anchor="middle" dominant-baseline="central"><text x="140" y="27">36</text><text x="70" y="92">6</text><text x="210" y="92">6</text><text x="35" y="157">2</text><text x="105" y="157">3</text><text x="175" y="157">2</text><text x="245" y="157">3</text></g></svg><div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>36</mn><mo>=</mo><mn>2</mn><mo>×</mo><mn>3</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>3</mn></mrow></math></div></div>
+</div>
+<p>どちらも2が2個、3が2個です。2以上の自然数の素因数分解の結果は、かける順序を考えなければ、必ず1通りに決まります。これを<strong>素因数分解の一意性</strong>といいます。</p>
+<h3>② 累乗とは</h3>
+<p>同じ数を何回もかけることは、累乗を使って短く書けます。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>2</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>2</mn><mo>=</mo><msup><mn>2</mn><mn>3</mn></msup></mrow></math></div>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mn>2</mn><mn>3</mn></msup></mrow></math>は「2の3乗」と読みます。かける数の2を<strong>底</strong>、右上の小さい数の3を<strong>指数</strong>といいます。指数は、同じ数を何回かけるかを表します。</p>
+<p>素因数分解を累乗で書くと、どの素数が何回出てくるかが一目で分かります。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>36</mn><mo>=</mo><mn>2</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>3</mn><mo>×</mo><mn>3</mn></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>=</mo><msup><mn>2</mn><mn>2</mn></msup><mo>×</mo><msup><mn>3</mn><mn>2</mn></msup></mrow></math></div>
 </section>
-
 <section class="points">
-  <h2>よく使う2の累乗</h2>
-  <p>2の累乗は素因数分解などによく出てきます。次の数を覚えましょう。</p><p>2<sup>1</sup>＝2、2<sup>2</sup>＝4、2<sup>3</sup>＝8、2<sup>4</sup>＝16、2<sup>5</sup>＝32</p><p>2<sup>6</sup>＝64、2<sup>7</sup>＝128、2<sup>8</sup>＝256、2<sup>9</sup>＝512、2<sup>10</sup>＝1024</p>
-  <p>1つ先の値は、前の値を2倍すれば求められます。逆に128を見て2<sup>7</sup>と分かると、素因数分解も速くなります。</p>
-  <p>確認：256を2の累乗で表しましょう。答え：2<sup>8</sup>。</p>
+<h2>よく使う2の累乗</h2>
+<p>1個から始めて、1回ごとに2倍にすると、次のように増えていきます。</p>
+<div class="doubling"><div><span>0回</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 100" role="img" aria-label="1個の点"><g fill="#5E97C8" stroke="#FFFFFF" stroke-width="1.5"><circle cx="42.0" cy="88" r="9"/></g></svg><span>1個</span></div><div><span>1回</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 100" role="img" aria-label="2個の点"><g fill="#5E97C8" stroke="#FFFFFF" stroke-width="1.5"><circle cx="29.5" cy="88" r="9"/><circle cx="54.5" cy="88" r="9"/></g></svg><span>2個</span></div><div><span>2回</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 100" role="img" aria-label="4個の点"><g fill="#5E97C8" stroke="#FFFFFF" stroke-width="1.5"><circle cx="29.5" cy="88" r="9"/><circle cx="54.5" cy="88" r="9"/><circle cx="29.5" cy="63" r="9"/><circle cx="54.5" cy="63" r="9"/></g></svg><span>4個</span></div><div><span>3回</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 100" role="img" aria-label="8個の点"><g fill="#5E97C8" stroke="#FFFFFF" stroke-width="1.5"><circle cx="29.5" cy="88" r="9"/><circle cx="54.5" cy="88" r="9"/><circle cx="29.5" cy="63" r="9"/><circle cx="54.5" cy="63" r="9"/><circle cx="29.5" cy="38" r="9"/><circle cx="54.5" cy="38" r="9"/><circle cx="29.5" cy="13" r="9"/><circle cx="54.5" cy="13" r="9"/></g></svg><span>8個</span></div></div>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>1</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>2</mn><mo>=</mo><msup><mn>2</mn><mn>3</mn></msup><mo>=</mo><mn>8</mn></mrow></math></div>
+<p>2の累乗は素因数分解などによく出てきます。次の数を覚えましょう。</p>
+<table class="power-table" aria-label="2の1乗から10乗までの値"><thead><tr><th scope="col">累乗</th><th scope="col">値</th><th scope="col">累乗</th><th scope="col">値</th></tr></thead><tbody><tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mn>2</mn><mn>1</mn></msup></mrow></math></td><td>2</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mn>2</mn><mn>6</mn></msup></mrow></math></td><td>64</td></tr><tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mn>2</mn><mn>2</mn></msup></mrow></math></td><td>4</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mn>2</mn><mn>7</mn></msup></mrow></math></td><td>128</td></tr><tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mn>2</mn><mn>3</mn></msup></mrow></math></td><td>8</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mn>2</mn><mn>8</mn></msup></mrow></math></td><td>256</td></tr><tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mn>2</mn><mn>4</mn></msup></mrow></math></td><td>16</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mn>2</mn><mn>9</mn></msup></mrow></math></td><td>512</td></tr><tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mn>2</mn><mn>5</mn></msup></mrow></math></td><td>32</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mn>2</mn><mn>10</mn></msup></mrow></math></td><td>1024</td></tr></tbody></table>
+<p>1つ先の値は、前の値を2倍すれば求められます。逆に128を見て<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mn>2</mn><mn>7</mn></msup></mrow></math>と分かると、素因数分解も速くなります。</p>
+<p>確認：256を2の累乗で表しましょう。</p>
+<p>答え：<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mn>2</mn><mn>8</mn></msup></mrow></math></p>
 </section>
-
 <section class="example">
 <h2>例題</h2>
 <p>36を素因数分解し、累乗を使って表しなさい。また、2の指数と3の指数の和を求めなさい。</p>
-<p>考え方：36÷2＝18、18÷2＝9、9÷3＝3。よって36＝2×2×3×3＝2<sup>2</sup>×3<sup>2</sup>。2の指数は2、3の指数は2です。</p>
-<p class="answer">答え：36＝2<sup>2</sup>×3<sup>2</sup>、指数の和は4</p>
+<p>考え方：小さい素数から順に割ります。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>36</mn><mo>÷</mo><mn>2</mn><mo>=</mo><mn>18</mn></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>18</mn><mo>÷</mo><mn>2</mn><mo>=</mo><mn>9</mn></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>9</mn><mo>÷</mo><mn>3</mn><mo>=</mo><mn>3</mn></mrow></math></div>
+<p>最後の商の3も素数です。割った素数と最後の商をすべてかけ合わせ、同じ素数を累乗で表します。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>36</mn><mo>=</mo><mn>2</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>3</mn><mo>×</mo><mn>3</mn></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>=</mo><msup><mn>2</mn><mn>2</mn></msup><mo>×</mo><msup><mn>3</mn><mn>2</mn></msup></mrow></math></div>
+<p>2の指数は2、3の指数も2です。指数の和は<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>4</mn></mrow></math>になります。</p>
+<p class="answer">答え：<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>36</mn><mo>=</mo><msup><mn>2</mn><mn>2</mn></msup><mo>×</mo><msup><mn>3</mn><mn>2</mn></msup></mrow></math>、指数の和は4</p>
 </section>
-
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <ul>
-<li>2<sup>3</sup>は「2を3回かける」という意味で、2×3＝6ではありません。</li>
-<li>指数は「その素数が何回出てきたか」を数えたものです。割り算の回数と対応させて数えましょう。</li>
+<li>指数をかける数と間違えないようにしましょう。<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mn>2</mn><mn>3</mn></msup></mrow></math>は2を3回かけることです。</li>
 </ul>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mn>2</mn><mn>3</mn></msup><mo>=</mo><mn>2</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>8</mn></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>2</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>6</mn></mrow></math></div>
+<ul><li>指数は、その素数が積の中に何個出てくるかを表します。素因数分解で割った数だけでなく、最後の商も数え忘れないようにしましょう。</li></ul>
 </section>
-
-<footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
-</footer>
+<footer><p>この要約の内容が分かれば、この時間の<a href="https://netdekauyo-afk.github.io/learning-platform/junior-high/grade-1/math/lessons/m1-l003/questions.html">確認問題</a>に取り組めます。</p></footer>
 </main>
-
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
 </html>
