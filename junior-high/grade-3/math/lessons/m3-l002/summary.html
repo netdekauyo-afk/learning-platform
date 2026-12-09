@@ -5,6 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第2時限 単項式と多項式の乗法・除法｜中学3年数学 要約</title>
 <link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<style>
+:root { color-scheme:dark; --color-bg:#0D1622; --color-text:#FFFFFF; --color-surface:#1A2A3D; --color-border:#466A8C; --color-surface-hover:#22374F; --color-accent:#5E97C8; background:var(--color-bg); color:var(--color-text); }
+* { box-sizing:border-box; }
+body.lesson-summary { margin:0; padding:16px; background:var(--color-bg); color:var(--color-text); font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif; line-height:1.8; }
+.lesson-summary main { max-width:720px; margin:0 auto; }
+.lesson-summary h1 { margin:.67em 0; padding-bottom:8px; border-bottom:2px solid var(--color-border); color:var(--color-text); font-size:1.3rem; }
+.lesson-summary section { margin:14px 0; padding:12px 16px; border:1px solid var(--color-border); border-radius:10px; background:var(--color-surface); }
+.lesson-summary h2 { margin:0 0 6px; padding-left:10px; border-left:3px solid var(--color-text); color:var(--color-text); font-size:1.125rem; font-weight:700; }
+h3 { font-size:1rem; margin:1.2em 0 .35em; }
+p { margin:.65em 0; }
+.lesson-summary ul { margin:6px 0 6px 1.2em; padding:0; }
+.lesson-summary .example .answer { color:var(--color-text); font-weight:bold; }
+.lesson-summary footer { color:var(--color-text); font-size:.9rem; }
+.lesson-summary a { color:var(--color-text); text-underline-offset:3px; }
+.lesson-summary .summary-nav { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:8px 10px; align-items:center; margin:0 0 20px; }
+.lesson-summary #summary-back { grid-column:2; grid-row:1; justify-self:center; text-align:center; }
+.lesson-summary .summary-next { grid-column:3; grid-row:1; justify-self:end; text-align:right; }
+.lesson-summary .summary-question { grid-column:2; grid-row:2; justify-self:center; text-align:center; }
+a:focus-visible { outline:2px solid white; outline-offset:3px; }
+.math-line { padding:8px 4px; text-align:center; display:grid; justify-items:center; row-gap:16px; }
+math { font-size:1.08em; color:inherit; }
+.math-line > math[display="block"] { margin:0; }
+.lesson-summary .summary-previous { grid-column:1; grid-row:1; justify-self:start; }
+@media(max-width:420px) { .lesson-summary .summary-nav { font-size:.875rem; gap:8px; } .lesson-summary section { padding:12px 10px; } }
+.lesson-summary strong { color:var(--color-text); }
+
+.area-model { display:grid; grid-template-columns:2.6rem 4fr 5fr; grid-template-rows:auto 108px; align-items:center; max-width:430px; margin:18px auto; text-align:center; gap:5px 0; }
+.area-model .top-a {grid-area:1/2;} .area-model .top-b {grid-area:1/3;} .area-model .side {grid-area:2/1;}
+.area-model svg { grid-area:2/2/3/4; width:100%; height:100%; align-self:stretch; display:block; }
+.area-model .area-a {grid-area:2/2; z-index:1;} .area-model .area-b {grid-area:2/3; z-index:1;}
+.area-model math {font-size:1em;}
+.lesson-summary li + li { margin-top:.5em; }
+</style>
 </head>
 <body class="lesson-summary">
 <main>
@@ -15,41 +48,56 @@
   <a class="summary-question" href="./questions.html">この時間の問題</a>
 </nav>
 <h1>第2時限「単項式と多項式の乗法・除法」</h1>
-
 <section class="goal">
 <h2>この時間の目標</h2>
-<p>単項式と多項式の乗法や、多項式を単項式でわる除法の計算を、分配法則を使って正確に行えるようになることが目標です。</p>
+<p>単項式と多項式の乗法や、多項式を単項式でわる除法の計算を、分配法則を使って正確に行えるようになりましょう。</p>
 </section>
-
 <section class="points">
 <h2>大事なポイント</h2>
-<ul>
-<li>単項式と多項式の乗法では、分配法則 a(b＋c)＝ab＋ac を使い、多項式のすべての項に単項式をかけます。</li>
-<li>多項式を単項式でわる除法では、各項をその単項式でわるか、逆数をかける乗法に直してから分配法則を使います。</li>
-<li>文字どうしのかけ算では指数を足し（例：x×x＝x²）、わり算では約分して整理します。</li>
-<li>単項式どうしの乗法では、係数は係数どうしをかけ、文字は同じ文字どうしで指数を足して計算します。</li>
-<li>単項式どうしの除法では、係数は係数どうしをわり、文字は同じ文字どうしで指数の差をとって計算します。</li>
-</ul>
+<h3>① 単項式どうしの乗法・除法</h3>
+<p>単項式どうしをかけるときは、係数どうしをかけ、同じ文字どうしの指数を足します。たとえば <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>×</mo><mi>x</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math> です。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mo>(</mo><mrow><mo>−</mo><mn>4</mn><msup><mi>x</mi><mn>2</mn></msup><mi>y</mi></mrow><mo>)</mo></mrow><mo>×</mo><mrow><mo>(</mo><mrow><mn>3</mn><mi>x</mi><msup><mi>y</mi><mn>3</mn></msup></mrow><mo>)</mo></mrow></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>=</mo><mrow><mo>(</mo><mo>−</mo><mn>4</mn><mo>×</mo><mn>3</mn><mo>)</mo></mrow><mo>×</mo><mrow><mo>(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>×</mo><mi>x</mi><mo>)</mo></mrow><mo>×</mo><mrow><mo>(</mo><mi>y</mi><mo>×</mo><msup><mi>y</mi><mn>3</mn></msup><mo>)</mo></mrow></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>=</mo><mrow><mo>−</mo><mn>12</mn><msup><mi>x</mi><mn>3</mn></msup><msup><mi>y</mi><mn>4</mn></msup></mrow></mrow></math></div>
+<p>わるときは、係数どうしをわり、同じ文字どうしを約分します。指数は引き算になります。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mn>12</mn><msup><mi>x</mi><mn>3</mn></msup><msup><mi>y</mi><mn>2</mn></msup></mrow><mo>÷</mo><mrow><mn>4</mn><mi>x</mi><mi>y</mi></mrow></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>=</mo><mfrac><mrow><mn>12</mn><msup><mi>x</mi><mn>3</mn></msup><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn><mi>x</mi><mi>y</mi></mrow></mfrac></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>=</mo><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mi>y</mi></mrow></mrow></math></div>
+<p>わる数は0でないものとします。</p>
+<h3>② 単項式と多項式の乗法</h3>
+<p>分配法則を使い、括弧の中のすべての項に、括弧の外の単項式をかけます。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>a</mi><mrow><mo>(</mo><mi>b</mi><mo>+</mo><mi>c</mi><mo>)</mo></mrow><mo>=</mo><mi>a</mi><mi>b</mi><mo>+</mo><mi>a</mi><mi>c</mi></mrow></math></div>
+<p>長方形の面積で考えてみましょう。縦が <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mn>3</mn><mi>x</mi></mrow></mrow></math>、横が <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mn>4</mn><mi>x</mi></mrow><mo>+</mo><mrow><mn>5</mn><mi>y</mi></mrow></mrow></math> です（<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi></mrow></math> と <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi></mrow></math> は正の数とします）。</p>
+<div class="area-model" role="group" aria-label="縦3x、横4xと5yに分けた長方形。左の面積12xの2乗、右の面積15xy。">
+<div class="top-a"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mn>4</mn><mi>x</mi></mrow></mrow></math></div><div class="top-b"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mn>5</mn><mi>y</mi></mrow></mrow></math></div><div class="side"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mn>3</mn><mi>x</mi></mrow></mrow></math></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" preserveAspectRatio="none" aria-hidden="true"><rect x="1" y="1" width="159" height="118" fill="#244B70"/><rect x="160" y="1" width="199" height="118" fill="#684B26"/><rect x="1" y="1" width="358" height="118" fill="none" stroke="#fff" stroke-width="1.8" vector-effect="non-scaling-stroke"/><path d="M160 1 V119" stroke="#fff" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>
+<div class="area-a"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mn>12</mn><msup><mi>x</mi><mn>2</mn></msup></mrow></mrow></math></div><div class="area-b"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mn>15</mn><mi>x</mi><mi>y</mi></mrow></mrow></math></div>
+</div>
+<p>全体の面積は、青い部分と茶色い部分の面積を足したものです。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mn>3</mn><mi>x</mi></mrow><mrow><mo>(</mo><mrow><mn>4</mn><mi>x</mi></mrow><mo>+</mo><mrow><mn>5</mn><mi>y</mi></mrow><mo>)</mo></mrow></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>=</mo><mrow><mn>3</mn><mi>x</mi></mrow><mo>×</mo><mrow><mn>4</mn><mi>x</mi></mrow><mo>+</mo><mrow><mn>3</mn><mi>x</mi></mrow><mo>×</mo><mrow><mn>5</mn><mi>y</mi></mrow></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>=</mo><mrow><mn>12</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><mo>+</mo><mrow><mn>15</mn><mi>x</mi><mi>y</mi></mrow></mrow></math></div>
+<h3>③ 多項式を単項式でわる</h3>
+<p>多項式を単項式でわるときも、括弧の中の各項をそれぞれわります。逆数をかける計算に直してから分配しても同じです。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mi>c</mi></mfrac><mo>=</mo><mfrac><mi>a</mi><mi>c</mi></mfrac><mo>+</mo><mfrac><mi>b</mi><mi>c</mi></mfrac></mrow></math></div>
+<p>上の長方形で、面積と縦の長さから横の長さを求める場合は、2つの部分の面積をそれぞれ縦の長さでわります。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mo>(</mo><mrow><mn>12</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><mo>+</mo><mrow><mn>15</mn><mi>x</mi><mi>y</mi></mrow><mo>)</mo></mrow><mo>÷</mo><mrow><mn>3</mn><mi>x</mi></mrow></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>=</mo><mfrac><mrow><mn>12</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><mn>3</mn><mi>x</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>15</mn><mi>x</mi><mi>y</mi></mrow><mrow><mn>3</mn><mi>x</mi></mrow></mfrac></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>=</mo><mrow><mn>4</mn><mi>x</mi></mrow><mo>+</mo><mrow><mn>5</mn><mi>y</mi></mrow></mrow></math></div>
 </section>
-
 <section class="example">
 <h2>例題</h2>
-<p>(6x²y−9xy²) ÷ 3xy を計算しましょう。</p>
-<p>考え方：各項を 3xy でわります。6x²y/(3xy)＝2x、−9xy²/(3xy)＝−3y となるので、まとめて 2x−3y です。</p>
-<p class="answer">答え：2x−3y</p>
+<p>次の式を計算しましょう。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mo>(</mo><mrow><mn>6</mn><msup><mi>x</mi><mn>2</mn></msup><mi>y</mi></mrow><mo>−</mo><mrow><mn>9</mn><mi>x</mi><msup><mi>y</mi><mn>2</mn></msup></mrow><mo>)</mo></mrow><mo>÷</mo><mrow><mn>3</mn><mi>x</mi><mi>y</mi></mrow></mrow></math></div>
+<p>各項を <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mn>3</mn><mi>x</mi><mi>y</mi></mrow></mrow></math> でわります。後ろの項の負の符号も忘れずに計算しましょう。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mo>(</mo><mrow><mn>6</mn><msup><mi>x</mi><mn>2</mn></msup><mi>y</mi></mrow><mo>−</mo><mrow><mn>9</mn><mi>x</mi><msup><mi>y</mi><mn>2</mn></msup></mrow><mo>)</mo></mrow><mo>÷</mo><mrow><mn>3</mn><mi>x</mi><mi>y</mi></mrow></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>=</mo><mfrac><mrow><mn>6</mn><msup><mi>x</mi><mn>2</mn></msup><mi>y</mi></mrow><mrow><mn>3</mn><mi>x</mi><mi>y</mi></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>9</mn><mi>x</mi><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><mn>3</mn><mi>x</mi><mi>y</mi></mrow></mfrac></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>=</mo><mrow><mn>2</mn><mi>x</mi></mrow><mo>−</mo><mrow><mn>3</mn><mi>y</mi></mrow></mrow></math></div>
+<p class="answer">答え：<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mn>2</mn><mi>x</mi></mrow><mo>−</mo><mrow><mn>3</mn><mi>y</mi></mrow></mrow></math></p>
 </section>
-
 <section class="caution">
 <h2>つまずきやすいところ</h2>
-<ul>
-<li>分数を含む単項式（例：2/3 x）でわるときは、2x/3 の逆数 3/(2x) をかける形にするとミスを防げます。</li>
-<li>前の項だけ約分して後ろの項をわり忘れるミスに注意しましょう。</li>
-</ul>
+<h3>① 割る数の方に足し算があるとき</h3>
+<p>割られる数が和になっているときは分けて計算できますが、<strong>割る数が和になっているときは、同じように分けられません。</strong> たとえば、次の式の文字がすべて正の数のとき、上の式は成り立ちますが、下の式の左右は等しくなりません。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mi>c</mi></mfrac><mo>=</mo><mfrac><mi>a</mi><mi>c</mi></mfrac><mo>+</mo><mfrac><mi>b</mi><mi>c</mi></mfrac></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mi>a</mi><mrow><mi>b</mi><mo>+</mo><mi>c</mi></mrow></mfrac><mo>≠</mo><mfrac><mi>a</mi><mi>b</mi></mfrac><mo>+</mo><mfrac><mi>a</mi><mi>c</mi></mfrac></mrow></math></div>
+<p>実際に数を入れてみると、次のように結果が異なります。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>12</mn><mo>÷</mo><mrow><mo>(</mo><mn>2</mn><mo>+</mo><mn>4</mn><mo>)</mo></mrow><mo>=</mo><mn>2</mn></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>12</mn><mo>÷</mo><mn>2</mn><mo>+</mo><mn>12</mn><mo>÷</mo><mn>4</mn><mo>=</mo><mn>9</mn></mrow></math></div>
+<h3>② 分数を含む単項式でわるとき</h3>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mn>2</mn><mn>3</mn></mfrac><mi>x</mi></mrow></math> でわるときは、その逆数 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mn>3</mn><mrow><mn>2</mn><mi>x</mi></mrow></mfrac></mrow></math> をかけます。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>a</mi><mo>÷</mo><mrow><mo>(</mo><mfrac><mn>2</mn><mn>3</mn></mfrac><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mi>a</mi><mo>×</mo><mfrac><mn>3</mn><mrow><mn>2</mn><mi>x</mi></mrow></mfrac></mrow></math></div>
+<p>前の項だけ約分して、後ろの項をわり忘れないようにしましょう。分母が0になる値は除きます。</p>
 </section>
-
-<footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
-</footer>
+<footer><p>この要約の内容が分かれば、この時間の<a href="https://netdekauyo-afk.github.io/learning-platform/junior-high/grade-3/math/lessons/m3-l002/questions.html">確認問題</a>に取り組めます。</p></footer>
 </main>
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
