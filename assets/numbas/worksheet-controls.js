@@ -258,6 +258,63 @@ function numericControl(part, section, answer, index, continuous) {
   };
 }
 
+export function createCheckAnswersButton(type, count = 1) {
+  const button = document.createElement("button");
+  button.type = type;
+  button.className = "check-answers";
+  button.textContent = count > 1 ? "まとめて答え合わせ" : "答え合わせ";
+  return button;
+}
+
+export function installLessonChoiceCheck(part, card, retry, authored) {
+  const button = createCheckAnswersButton("button");
+  const note = document.createElement("output");
+  note.className = "answer-note";
+  note.setAttribute("aria-live", "polite");
+  card.append(note, button);
+
+  // Keep the native draft and dirty state. Standalone Explore preambles
+  // listen to storeAnswer and submit immediately, so notify them on confirmation.
+  const notifySelection = authored ? part.storeAnswer.bind(part) : null;
+  if (notifySelection) part.storeAnswer = (answer) => notifySelection(answer, true);
+  part.display.controls.auto_submit = () => {};
+  const mainRetry = retry && !part.previousPart;
+  const choiceIndex = () => part.stagedAnswer?.findIndex((row) => row[0]) ?? -1;
+  function refresh() {
+    const correct = part.answered && part.score >= part.marks;
+    button.disabled = part.locked || Boolean(retry && (retry.hasMistake(part, choiceIndex()) ||
+      (mainRetry && (retry.guarded || (correct && retry.recognized())))));
+  }
+  function confirm() {
+    if (button.disabled || part.submitting) return;
+    const index = choiceIndex();
+    if (index < 0) {
+      note.textContent = "答えを1つ選んでください。";
+      card.querySelector(".student.answer :is(input.choice, select):enabled")?.focus();
+      return;
+    }
+    if (retry && part.answered && part.score >= part.marks) {
+      if (index === retry.card(part).answer?.choice && !(mainRetry && retry.canCountAgain())) {
+        // Editing back to the marked answer restores its feedback without another attempt.
+        if (part.isDirty) part.setDirty(false);
+        return;
+      }
+      if (mainRetry) {
+        retry.start();
+        part.display.studentAnswer(String(index));
+      }
+    }
+    if (part.isDirty) notifySelection?.(part.stagedAnswer);
+    part.submit();
+  }
+  part.display.controls.submit = () => button.click();
+  button.addEventListener("click", confirm);
+  part.events.on("setDirty", () => { note.textContent = ""; refresh(); });
+  part.events.on("post-submit", refresh);
+  retry?.observe(refresh);
+  refresh();
+}
+
 function choiceControl(part, answer) {
   const group = answer.querySelector("fieldset");
   const buttons = Array.from(group.querySelectorAll('input[type="radio"]'));
@@ -368,8 +425,6 @@ export async function prepareAnswerControl(part, index, stepHintHTML = '', conti
     refresh();
     if (["wrong", "partial"].includes(display.scoreFeedback.state())) hint?.open();
   }
-  // The usual practice handler already grades a single choice as soon as it is selected.
-  if (continuous && choice) part.events.on("post-submit", showFeedback);
   return {
     form: input.form,
     lock: control.lock,

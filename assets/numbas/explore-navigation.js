@@ -284,6 +284,10 @@ export function exploreNavigation(examElement, question, parts, retry = null) {
     document.addEventListener("visibilitychange", () => { if (document.hidden) cancel(); });
   }
   retry?.observe(refresh);
+  if (main.type === "1_n_2") main.events.on("setDirty", (dirty) => {
+    if (dirty) cancel();
+    refresh();
+  });
   main.events.on("pre-submit", cancel);
   main.events.on("post-submit", () => {
     if (main.score < main.marks) lastOptionalId = "";

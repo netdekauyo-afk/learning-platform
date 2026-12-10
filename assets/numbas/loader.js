@@ -1,4 +1,4 @@
-import { prepareAnswerControl, hasCheckedAnswer, setExerciseLanguage } from "./worksheet-controls.js?v=continuous-1";
+import { prepareAnswerControl, hasCheckedAnswer, setExerciseLanguage, createCheckAnswersButton, installLessonChoiceCheck } from "./worksheet-controls.js?v=lesson-choice-submit-1";
 import { createDifficultyTabs } from "./difficulty-tabs.js?v=main-question-types-1";
 import { exerciseSettings, applyExerciseSettings } from "./exercise-settings.js?v=continuous-feedback-1";
 import { initializeRecognitionRule, isRecognizedCorrect, canRecordRepeatedCorrect, bindSelectedChoiceRetry, latestGradedKind, definitionId, allMainAnswersCorrect, readExerciseText, mainSetHistory } from "./question-progress.js?v=relocated-main-1";
@@ -10,7 +10,7 @@ const engine = new URL("./engine/", import.meta.url);
 const resource = (path) => new URL(path, engine).href;
 const stylesheetURLs = [
   resource("numbas-runtime/numbas.css"),
-  new URL("./theme.css?v=responsive-question-1", import.meta.url).href,
+  new URL("./theme.css?v=lesson-choice-submit-1", import.meta.url).href,
 ];
 
 // Load the shared home/list storage helper without delaying or changing Numbas.
@@ -255,7 +255,8 @@ async function installPracticeReview(examElement, examHost, historyKey, level, {
   const explore = question.partsMode === "explore";
   const authoredControls = set && hasAuthoredExploreControls(question);
   const primaryPart = question.parts[0];
-  const continuous = examElement.dataset?.exerciseMode === "continuous";
+  const exerciseMode = examElement.dataset?.exerciseMode;
+  const continuous = exerciseMode === "continuous";
   const showsAnswerOnCard = (part) => (set || part.answered) && part.type === "1_n_2" && part.settings.displayType === "radiogroup" &&
     (!continuous || part.score >= part.marks);
   // Keep auxiliary answers out of the existing main-question progress history.
@@ -413,8 +414,8 @@ async function installPracticeReview(examElement, examHost, historyKey, level, {
       } catch (error) { console.error("進み具合を更新できませんでした。", error); }
     });
 
-    // Mark a single-choice answer as soon as Numbas has stored the selection.
-    if (part.type === "1_n_2") {
+    // Only the original standalone worksheet layout still marks on selection.
+    if (part.type === "1_n_2" && !exerciseMode) {
       if (!authoredControls) part.events.on("storeAnswer", () => {
         const selected = Array.isArray(part.stagedAnswer) &&
           part.stagedAnswer.some((row) => Array.isArray(row) && row[0] === true);
@@ -622,6 +623,7 @@ async function installWorksheetControls(examElement, examData) {
   const definedParts = examData?.question_groups?.[0]?.questions?.[0]?.parts;
   if (!question?.parts?.length || question.parts.length !== definedParts?.length) return;
   const continuous = examElement.dataset.exerciseMode === "continuous";
+  const confirmChoice = continuous && question.parts.length === 1 && question.parts[0].type === "1_n_2";
 
   // Sites waits until Numbas has attached the part HTML before decorating it.
   await new Promise((resolve) => setTimeout(resolve, 0));
@@ -643,10 +645,7 @@ async function installWorksheetControls(examElement, examData) {
     const form = controls[0]?.form;
     if (!form) throw new Error("Numbasの入力フォームが見つかりません。");
     if (continuous) await installNumericAutoSubmit(examElement, question);
-    submit = document.createElement("button");
-    submit.type = "submit";
-    submit.className = "check-answers";
-    submit.textContent = controls.length > 1 ? "まとめて答え合わせ" : "答え合わせ";
+    submit = createCheckAnswersButton("submit", controls.length);
     const singleCard = controls.length === 1 && form.querySelector(".classroom-question-card");
     (singleCard || form).append(submit);
     form.addEventListener("submit", (event) => {
@@ -655,7 +654,8 @@ async function installWorksheetControls(examElement, examData) {
       form.classList.add("turn-on-check");
       submit.disabled = true;
       try {
-        if (!question.parts.every(hasCheckedAnswer)) question.submit();
+        // Reconfirming the same choice can earn recognition after the wait.
+        if (confirmChoice || !question.parts.every(hasCheckedAnswer)) question.submit();
         controls.forEach((control) => control.showResult());
         status.textContent = "";
       } catch (error) {
@@ -794,14 +794,6 @@ function arrangeRetryChoices(part, section, answer, feedback, retry) {
     if (input.disabled || (isMain && retry.guarded) || retry.hasMistake(part, index)) {
       event.preventDefault();
       event.stopImmediatePropagation();
-    } else if (isMain && part.answered && part.score >= part.marks) {
-      // A completed, as-yet uncertified answer can be retried; opening the
-      // card or clicking the already selected answer during a wait is passive.
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      if (retry.recognized() || (index === retry.card(part).answer?.choice && !retry.canCountAgain())) return;
-      retry.start();
-      queueMicrotask(() => part.display.studentAnswer(String(index)));
     }
   }, true);
   if (isMain) retry.observe(paint);
@@ -847,7 +839,7 @@ function arrangeQuestionCard(part, question, section, prompt, attachArrow, retry
   }
   if (part.type === "1_n_2") {
     const markExpected = () => {
-      const show = part.answered && (!retry || part.score >= part.marks) &&
+      const show = part.answered && !part.isDirty && (!retry || part.score >= part.marks) &&
         (!continuous || part.score >= part.marks);
       const expected = show ? String(part.display.correctAnswer()) : null;
       for (const input of answer.querySelectorAll(".radiogroup input[type=radio]")) {
@@ -856,6 +848,7 @@ function arrangeQuestionCard(part, question, section, prompt, attachArrow, retry
     };
     if (retry && !part.previousPart) retry.observe(markExpected);
     else part.events.on("post-submit", markExpected);
+    part.events.on("setDirty", markExpected);
     markExpected();
     if (retry) arrangeRetryChoices(part, section, answer, feedback, retry);
   }
@@ -863,8 +856,9 @@ function arrangeQuestionCard(part, question, section, prompt, attachArrow, retry
 }
 
 /* Reuse the native hint and its open state in both lesson layouts. */
-async function installLessonHints(examElement, question = examElement.exam?.questionList?.[0], authored = false, attachArrow = null, retry = null) {
+async function installLessonHints(examElement, question = examElement.exam?.questionList?.[0], attachArrow = null, retry = null) {
   if (!question) return;
+  const authored = hasAuthoredExploreControls(question);
   const classroomExplore = examElement.hasAttribute("data-main-question-set");
   const decorated = new WeakSet();
   async function decorate(part) {
@@ -878,6 +872,8 @@ async function installLessonHints(examElement, question = examElement.exam?.ques
       section.classList.add("written-question");
     }
     arrangeQuestionCard(part, question, section, prompt, attachArrow, retry);
+    const card = section.querySelector(":scope > .classroom-question-card");
+    if (part.type === "1_n_2" && card) installLessonChoiceCheck(part, card, retry, authored);
     if (classroomExplore && part === question.parts[0]) {
       void import("./related-questions.js").then(module => module.showRelatedQuestions(section, definitionId(part))).catch(() => {});
     }
@@ -1080,7 +1076,7 @@ export async function bootExam(examHost, examStatus, level, lessonLayout, author
   let examData = authored?.examData;
   let exploreNavigation, choiceRetryAttempt;
   if (authored) {
-    ({ exploreNavigation, choiceRetryAttempt } = await import("./explore-navigation.js?v=support-retry-1"));
+    ({ exploreNavigation, choiceRetryAttempt } = await import("./explore-navigation.js?v=lesson-choice-submit-1"));
     await prepareRuntime();
   } else {
     const response = await fetch(new URL(examHost.dataset.examSource, location.href));
@@ -1104,6 +1100,7 @@ export async function bootExam(examHost, examStatus, level, lessonLayout, author
   const inlineStyles = continuous ? await prepareContinuousStyles() : null;
   const exam = document.createElement("numbas-exam");
   if (continuous) exam.dataset.exerciseMode = "continuous";
+  else if (lessonLayout) exam.dataset.exerciseMode = "lesson";
   exam.toggleAttribute("data-main-question-set", Boolean(authored));
   const questionCount = examData.question_groups.reduce((sum, group) => sum + group.questions.length, 0);
   exam.toggleAttribute("data-classroom-navigation", Boolean(authored) || questionCount === 1);
@@ -1142,7 +1139,7 @@ export async function bootExam(examHost, examStatus, level, lessonLayout, author
         void installPracticeReview(exam, examHost, historyKey, level, { set: authored.set, main, question, retry })
           .catch((error) => { console.error(error); examStatus.textContent = "学習履歴を準備できませんでした。"; });
         void installNumericAutoSubmit(exam, question).catch((error) => console.error("数値入力の準備に失敗しました。", error));
-        void installLessonHints(exam, question, hasAuthoredExploreControls(question), main.parts[0].nextParts?.length ? exploreNavigation(exam, question, main.parts, retry) : null, retry)
+        void installLessonHints(exam, question, main.parts[0].nextParts?.length ? exploreNavigation(exam, question, main.parts, retry) : null, retry)
           .catch((error) => console.error("ヒントの準備に失敗しました。", error));
         retry?.connect();
       }
