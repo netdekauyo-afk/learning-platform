@@ -1013,21 +1013,45 @@ export async function prepareRuntime({ retryResources = false } = {}) {
 }
 
 async function loadRuntime(retryResources) {
-  await prepareXsltProcessor();
-  const html = await readExerciseText(resource("template.html"), "Numbasの画面テンプレートを取得できませんでした。",
-    { retry: retryResources });
-  const templateHost = document.createElement("div");
-  templateHost.innerHTML = html.replaceAll(
-    "numbas-runtime/", resource("numbas-runtime/")
-  );
-  const template = templateHost.querySelector("#numbas-exam-template");
-  if (!template) throw new Error("Numbasの画面テンプレートが見つかりません。");
-  document.body.appendChild(template);
+  const startup = window.classroomNumbasStartup ??= { failures: [], stages: [] };
+  if (startup.failures.length) throw new Error(startup.failures[0].message);
 
-  await customElements.whenDefined("numbas-exam");
-  await window.Numbas.init_promise;
-  window.Numbas.display.control_focus = false;
-  await setExerciseLanguage();
+  let onScriptFailure;
+  const scriptFailure = new Promise((_, reject) => {
+    onScriptFailure = event => reject(new Error(event.detail.message));
+  });
+
+  function record(stage, phase) {
+    const entry = { stage, phase, time: performance.now() };
+    startup.stages.push(entry);
+    console.debug("[Classroom/Numbas]", entry);
+  }
+
+  async function runStage(name, start) {
+    record(name, "start");
+    const result = await Promise.race([scriptFailure, Promise.resolve().then(start)]);
+    record(name, "complete");
+    return result;
+  }
+
+  window.addEventListener("classroom:numbas-script-error", onScriptFailure);
+  try {
+    await runStage("xslt", prepareXsltProcessor);
+    const html = await runStage("template", () => readExerciseText(resource("template.html"),
+      "Numbasの画面テンプレートを取得できませんでした。", { retry: retryResources }));
+    const templateHost = document.createElement("div");
+    templateHost.innerHTML = html.replaceAll("numbas-runtime/", resource("numbas-runtime/"));
+    const template = templateHost.querySelector("#numbas-exam-template");
+    if (!template) throw new Error("Numbasの画面テンプレートが見つかりません。");
+    document.body.appendChild(template);
+
+    await runStage("whenDefined", () => customElements.whenDefined("numbas-exam"));
+    await runStage("init_promise", () => window.Numbas.init_promise);
+    window.Numbas.display.control_focus = false;
+    await runStage("language", setExerciseLanguage);
+  } finally {
+    window.removeEventListener("classroom:numbas-script-error", onScriptFailure);
+  }
 }
 
 export async function bootExam(examHost, examStatus, level, lessonLayout, authored = null) {
