@@ -1013,7 +1013,7 @@ export async function prepareRuntime({ retryResources = false } = {}) {
 }
 
 async function loadRuntime(retryResources) {
-  const startup = window.classroomNumbasStartup ??= { failures: [], stages: [] };
+  const startup = window.classroomNumbasStartup ??= { ready: false, failures: [], stages: [] };
   if (startup.failures.length) throw new Error(startup.failures[0].message);
 
   let onScriptFailure;
@@ -1049,6 +1049,7 @@ async function loadRuntime(retryResources) {
     await runStage("init_promise", () => window.Numbas.init_promise);
     window.Numbas.display.control_focus = false;
     await runStage("language", setExerciseLanguage);
+    startup.ready = true;
   } finally {
     window.removeEventListener("classroom:numbas-script-error", onScriptFailure);
   }

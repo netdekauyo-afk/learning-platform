@@ -11,7 +11,7 @@
   };
 
   // This script runs before the deferred engine and the chapter module.
-  const startup = window.classroomNumbasStartup = { failures: [], stages: [] };
+  const startup = window.classroomNumbasStartup = { ready: false, failures: [], stages: [] };
   const scripts = ["numbas.js", "tex-svg.js", "chapter-practice.js"];
 
   function showChapterFailure() {
@@ -47,6 +47,6 @@
     if (event.target.tagName === "SCRIPT") reportFailure(event.target.src, "load");
   }, true);
   window.addEventListener("error", function(event) {
-    if (event instanceof ErrorEvent) reportFailure(event.filename, "execution", event.message);
+    if (!startup.ready && event instanceof ErrorEvent) reportFailure(event.filename, "execution", event.message);
   });
 })();
