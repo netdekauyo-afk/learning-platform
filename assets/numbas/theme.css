@@ -809,6 +809,13 @@
 
 :host([data-exercise-mode="continuous"]) {
   .dead-end { display: none; }
+  /* An edited choice shows only the selection until it is submitted again. */
+  .classroom-choice-part.dirty > [data-classroom-result] { display: none; }
+  .classroom-choice-part.dirty .student.answer .radiogroup li.checked label {
+    border-color: var(--card-line);
+    box-shadow: inset 0 0 0 2px currentColor;
+    &::after { content: none; }
+  }
   /* The explicit Classroom answer-review control remains available. */
   .correct.answer, .adviceDisplay, .feedbackMessages { display: none !important; }
   .continuous-inline-hint {

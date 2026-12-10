@@ -408,8 +408,8 @@ async function installPracticeReview(examElement, examHost, historyKey, level, {
       } catch (error) { console.error("進み具合を更新できませんでした。", error); }
     });
 
-    // Mark a single-choice answer as soon as Numbas has stored the selection.
-    if (part.type === "1_n_2") {
+    // Chapter choices are staged until the learner submits the worksheet.
+    if (part.type === "1_n_2" && !continuous) {
       if (!authoredControls) part.events.on("storeAnswer", () => {
         const selected = Array.isArray(part.stagedAnswer) &&
           part.stagedAnswer.some((row) => Array.isArray(row) && row[0] === true);
@@ -617,6 +617,7 @@ async function installWorksheetControls(examElement, examData) {
   const definedParts = examData?.question_groups?.[0]?.questions?.[0]?.parts;
   if (!question?.parts?.length || question.parts.length !== definedParts?.length) return;
   const continuous = examElement.dataset.exerciseMode === "continuous";
+  const confirmChoice = continuous && question.parts.length === 1 && question.parts[0].type === "1_n_2";
 
   // Sites waits until Numbas has attached the part HTML before decorating it.
   await new Promise((resolve) => setTimeout(resolve, 0));
@@ -650,7 +651,8 @@ async function installWorksheetControls(examElement, examData) {
       form.classList.add("turn-on-check");
       submit.disabled = true;
       try {
-        if (!question.parts.every(hasCheckedAnswer)) question.submit();
+        // Reconfirming the same choice can earn recognition after the wait.
+        if (confirmChoice || !question.parts.every(hasCheckedAnswer)) question.submit();
         controls.forEach((control) => control.showResult());
         status.textContent = "";
       } catch (error) {

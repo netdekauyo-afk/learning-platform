@@ -348,8 +348,6 @@ export async function prepareAnswerControl(part, index, stepHintHTML = '', conti
     refresh();
     if (["wrong", "partial"].includes(display.scoreFeedback.state())) hint?.open();
   }
-  // The usual practice handler already grades a single choice as soon as it is selected.
-  if (continuous && choice) part.events.on("post-submit", showFeedback);
   return {
     form: input.form,
     lock: control.lock,
