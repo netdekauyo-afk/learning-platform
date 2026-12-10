@@ -9,4 +9,44 @@
       versionWarnings: false,
     },
   };
+
+  // This script runs before the deferred engine and the chapter module.
+  const startup = window.classroomNumbasStartup = { ready: false, failures: [], stages: [] };
+  const scripts = ["numbas.js", "tex-svg.js", "chapter-practice.js"];
+
+  function showChapterFailure() {
+    const status = document.getElementById("numbas-status");
+    if (status) status.textContent = "もんだいを よみこめませんでした。";
+    return Boolean(status);
+  }
+
+  function reportFailure(url, kind, detail) {
+    if (!url) return;
+    let file;
+    try {
+      file = new URL(url, document.baseURI).pathname.split("/").pop();
+    } catch (error) {
+      return;
+    }
+    if (!scripts.includes(file) || startup.failures.some(f => f.file === file && f.kind === kind)) return;
+
+    // A module element also reports a failure to fetch one of its static imports.
+    const source = file === "chapter-practice.js" ? file + " またはその静的 import" : file;
+    const message = kind === "load" ? source + " の読み込みに失敗しました。" : file + " の実行に失敗しました。 " + detail;
+    const failure = { file, kind, message };
+    startup.failures.push(failure);
+    window.dispatchEvent(new CustomEvent("classroom:numbas-script-error", { detail: failure }));
+
+    // The chapter entry cannot show its own startup error when it fails to run.
+    if (file === "chapter-practice.js" && !showChapterFailure()) {
+      document.addEventListener("DOMContentLoaded", showChapterFailure, { once: true });
+    }
+  }
+
+  document.addEventListener("error", function(event) {
+    if (event.target.tagName === "SCRIPT") reportFailure(event.target.src, "load");
+  }, true);
+  window.addEventListener("error", function(event) {
+    if (!startup.ready && event instanceof ErrorEvent) reportFailure(event.filename, "execution", event.message);
+  });
 })();
