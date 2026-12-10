@@ -245,6 +245,8 @@ try {
     host.dataset.historyQuestionId = ids[index];
     host.dataset.historyQuestionNumber = String(index + 1);
     host.dataset.historyQuestionIds = JSON.stringify(ids);
+    // Only legacy-history classification needs the IDs from both chapter modes.
+    if (view.split) host.dataset.legacyKnownQuestionIds = JSON.stringify(fixedSet.ids);
     try {
       await bootExam(host, status, "basic", false);
       const exam = host.querySelector("numbas-exam");
