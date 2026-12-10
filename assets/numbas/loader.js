@@ -641,6 +641,7 @@ async function installWorksheetControls(examElement, examData) {
     submit = document.createElement("button");
     submit.type = "submit";
     submit.className = "check-answers";
+    submit.hidden = continuous && question.parts.length === 1 && question.parts[0].type === "1_n_2";
     submit.textContent = controls.length > 1 ? "まとめて答え合わせ" : "答え合わせ";
     const singleCard = controls.length === 1 && form.querySelector(".classroom-question-card");
     (singleCard || form).append(submit);
