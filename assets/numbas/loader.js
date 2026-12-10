@@ -269,6 +269,17 @@ async function installPracticeReview(examElement, examHost, historyKey, level, {
     activeQuestionIds = [];
   }
 
+  let legacyKnownQuestionIds = activeQuestionIds;
+  try {
+    const ids = JSON.parse(examHost.dataset.legacyKnownQuestionIds || "null");
+    if (Array.isArray(ids) && ids.length > 0 && ids.every((id) => typeof id === "string") &&
+        activeQuestionIds.every((id) => ids.includes(id))) {
+      legacyKnownQuestionIds = ids;
+    }
+  } catch {
+    // Unsplit and older entry points retain the existing active-ID fallback.
+  }
+
   // Record each submitted answer after Numbas has marked it. Wrong answers remain
   // recorded even if the learner later submits a correct answer.
   const lastSubmission = new WeakMap();
@@ -526,7 +537,7 @@ async function installPracticeReview(examElement, examHost, historyKey, level, {
     summary.textContent = prefix + "誤答" + wrong + "回" + revealCount;
     renderHistory(list, history);
     if (questionId) {
-      const older = (set ? mainSetHistory(allHistory, set) : allHistory).filter((item) => !item.questionId || !activeQuestionIds.includes(item.questionId));
+      const older = (set ? mainSetHistory(allHistory, set) : allHistory).filter((item) => !item.questionId || !legacyKnownQuestionIds.includes(item.questionId));
       if (set) {
         for (const level of ["standard", "advanced"]) older.push(...readPracticeHistory(practiceHistoryKey(level)));
         older.push(...readPracticeHistory(supportHistoryKey).filter((item) => !activeQuestionIds.includes(item.parentId)));
