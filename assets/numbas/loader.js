@@ -189,6 +189,10 @@ function historyChoiceTemplate(markup) {
 }
 
 function readPartAnswer(part) {
+  if (part.type === "gapfill" && part.gaps?.length) {
+    const gaps = part.gaps.map(readPartAnswer);
+    return gaps.every(answer => answer !== null) ? gaps.join("、") : null;
+  }
   if (part.type === "numberentry" && typeof part.displayAnswer === "string") {
     // Numbas may store a display answer as a quoted JME string literal.
     try {
@@ -318,6 +322,7 @@ async function installPracticeReview(examElement, examHost, historyKey, level, {
       if (!Number.isFinite(maximum) || maximum <= 0) return;
       const choiceIndex = part.type === "1_n_2" ? part.ticks.findIndex((row) => row[0]) : -1;
       let answer = String(part.display?.studentAnswer?.() ?? "");
+      if (continuous && part.type === "gapfill") answer = part.gaps.map(gap => gap.display.studentAnswer()).join("、");
       let answerMarkup;
       if (choiceIndex >= 0) {
         // The radio value is the authored index even after shuffling. The
@@ -807,7 +812,7 @@ function arrangeRetryChoices(part, section, answer, feedback, retry) {
 function arrangeQuestionCard(part, question, section, prompt, attachArrow, retry, continuous = false) {
   const answer = section.querySelector(":scope > .student.answer");
   const authoredResult = prompt?.querySelector("[data-classroom-result]");
-  if (!prompt || !answer || !["1_n_2", "numberentry"].includes(part.type)) {
+  if (!prompt || !answer || !(["1_n_2", "numberentry"].includes(part.type) || (continuous && part.type === "gapfill"))) {
     attachArrow?.(part, section, authoredResult);
     return;
   }
@@ -932,36 +937,52 @@ async function installNumericAutoSubmit(examElement, question = examElement.exam
   const continuous = examElement.dataset.exerciseMode === "continuous";
   const delay = continuous ? exerciseSettings.continuousNumericSubmitDelayMs : 2000;
   async function bind(part) {
-    if (part.type !== "numberentry") return;
-    const section = await part.display.html_promise;
-    const input = section.querySelector(".student.answer input.numberentry");
-    if (!input) return;
-
+    const gaps = continuous && part.type === "gapfill" ? part.gaps : null;
+    if (!gaps && part.type !== "numberentry") return;
+    const fields = await Promise.all((gaps || [part]).map(async numeric => {
+      const section = await numeric.display.html_promise;
+      return section.querySelector(".student.answer input.numberentry");
+    }));
+    if (fields.some(field => !field)) return;
     let timer;
     let composing = false;
     const cancel = () => {
       clearTimeout(timer);
       timer = undefined;
     };
-    const schedule = () => {
-      cancel();
-      if (composing || input.disabled || input.readOnly || !input.value.trim()) return;
-      timer = setTimeout(() => {
-        timer = undefined;
+    fields.forEach((input, index) => {
+      const numeric = gaps ? gaps[index] : part;
+      const hasNextField = gaps && index + 1 < fields.length;
+      function advance(submitCorrection = false) {
+        cancel();
         if (composing || !input.isConnected || input.disabled || input.readOnly || examElement.inert ||
             examElement.closest("[hidden]") || question.exam.currentQuestion !== question || part.locked ||
-            part.submitting || !part.isDirty || !part.display.cleanStudentAnswer()) return;
-        part.display.controls.submit();
-      }, delay);
-    };
-
-    input.addEventListener("input", (event) => {
-      if (event.isComposing) cancel();
-      else schedule();
+            part.submitting || !input.value.trim() || !numeric.display.cleanStudentAnswer()) return;
+        if (hasNextField && !submitCorrection) fields[index + 1].focus();
+        else if (part.isDirty && (!gaps || gaps.every(gap => gap.display.cleanStudentAnswer() !== ""))) {
+          part.display.controls.submit();
+        }
+      }
+      function schedule() {
+        cancel();
+        if (composing || !input.value.trim()) return;
+        // After an incorrect submission, a single edit can complete the whole answer.
+        const submitCorrection = gaps && part.answered && part.score < part.marks &&
+          fields.every(field => field.value.trim() !== "");
+        const wait = hasNextField && !submitCorrection ? 2000 : delay;
+        timer = setTimeout(() => advance(submitCorrection), wait);
+      }
+      input.addEventListener("input", event => event.isComposing ? cancel() : schedule());
+      input.addEventListener("compositionstart", () => { composing = true; cancel(); });
+      input.addEventListener("compositionend", () => { composing = false; schedule(); });
+      if (!continuous || gaps) input.addEventListener("blur", cancel);
+      if (gaps) input.addEventListener("keydown", event => {
+        if (event.key !== "Enter" || composing || event.isComposing || event.keyCode === 229) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        advance();
+      }, true);
     });
-    input.addEventListener("compositionstart", () => { composing = true; cancel(); });
-    input.addEventListener("compositionend", () => { composing = false; schedule(); });
-    if (!continuous) input.addEventListener("blur", cancel);
     part.events.on("post-submit", cancel);
   }
   if (question.partsMode === "explore") {

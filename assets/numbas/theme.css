@@ -888,3 +888,17 @@
 .classroom-awaiting-correct > .correct.answer { display: none !important; }
 
 .classroom-choice-retry .radiogroup label:has(input:disabled) { cursor: default; }
+
+:host([data-exercise-mode="continuous"]) {
+  .type-gapfill .prompt .part.gap {
+    display: inline; position: static; padding: 0; margin: 0; border: 0;
+    background: none; box-shadow: none; min-height: 0;
+  }
+  .type-gapfill .prompt .part.gap::before, .type-gapfill .prompt .part.gap::after,
+  .type-gapfill .classroom-question-card > :is(.answer-label, .answer-row) { display: none; }
+  .type-gapfill .part.gap input.numberentry {
+    text-align: center; color: var(--color-heading); background: var(--color-bg);
+    border: 1px solid var(--card-edge); border-radius: .35rem;
+  }
+  input.numberentry:focus { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+}

@@ -148,9 +148,10 @@ try {
     }
   }
   if (!questions.length) throw new Error("問題がありません。");
-  if (continuous && questions.some(({ question }) => question.parts?.length !== 1 ||
-      !["numberentry", "1_n_2"].includes(question.parts[0].type))) {
-    throw new Error("連続練習には数値入力か単一選択の問題を1問ずつ指定してください。");
+  const supportsContinuous = (part) => ["numberentry", "1_n_2"].includes(part.type) ||
+    (part.type === "gapfill" && part.gaps?.length && part.gaps.every(gap => gap.type === "numberentry"));
+  if (continuous && questions.some(({ question }) => question.parts?.length !== 1 || !supportsContinuous(question.parts[0]))) {
+    throw new Error("連続練習には数値入力、数値の穴埋め、単一選択の問題を指定してください。");
   }
   const ids = fixedSet ? (view.split ? questions.map(({ question }) => question.parts[0].customName) : fixedSet.ids) : await chapterHistoryIds(questions, data.classroomEmptyAdviceHistoryIds);
   if (new Set(ids).size !== ids.length) throw new Error("問題の識別が重複しています。");
@@ -194,8 +195,10 @@ try {
     const group = questions[index].group;
     const isCurrent = () => !busy && !exam.inert && exam.isConnected && host.dataset.historyQuestionId === questionId;
     const input = section.querySelector("input.numberentry");
-    input?.addEventListener("input", cancelAdvance);
-    input?.addEventListener("compositionstart", cancelAdvance);
+    for (const field of section.querySelectorAll("input.numberentry")) {
+      field.addEventListener("input", cancelAdvance);
+      field.addEventListener("compositionstart", cancelAdvance);
+    }
     part.events.on("pre-submit", cancelAdvance);
     part.events.on("post-submit", () => {
       if (!isCurrent()) return;
@@ -216,11 +219,14 @@ try {
       }, exerciseSettings.continuousAdvanceDelayMs);
     });
 
-    if (focusPrompt) requestAnimationFrame(() => {
+    if (focusPrompt || input) requestAnimationFrame(() => {
       if (!isCurrent()) return;
       const prompt = section.querySelector(".classroom-question-card > .prompt");
-      prompt.tabIndex = -1;
-      prompt.focus({ preventScroll: true });
+      if (input) input.focus({ preventScroll: true });
+      else {
+        prompt.tabIndex = -1;
+        prompt.focus({ preventScroll: true });
+      }
       const top = prompt.getBoundingClientRect().top;
       if (top < 0 || top >= window.innerHeight) prompt.scrollIntoView({ block: "start", behavior: "instant" });
     });
