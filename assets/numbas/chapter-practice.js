@@ -73,6 +73,22 @@ function mountProgress(questions, ids, show) {
   return { score, meter, tabs };
 }
 
+async function chapterHistoryIds(questions, previousIds) {
+  const ids = await questionIds(questions);
+  if (!previousIds) return ids;
+
+  const candidates = questions.flatMap(({ question }, index) => {
+    const expected = previousIds[index + 1];
+    if (typeof expected !== "string" || !/^sha256:[0-9a-f]{64}$/.test(expected)) return [];
+    return [{ index, expected, question: { ...question, advice: "" } }];
+  });
+  const originalIds = await questionIds(candidates);
+  candidates.forEach(({ index, expected }, offset) => {
+    if (originalIds[offset] === expected) ids[index] = expected;
+  });
+  return ids;
+}
+
 function selectChapterView(data, anchorList, requestedId, requestedMode) {
   if (anchorList === undefined) return { data, split: false, entrance: false };
   const anchors = new Set(anchorList.trim().split(/\s+/).filter(Boolean));
@@ -136,7 +152,7 @@ try {
       !["numberentry", "1_n_2"].includes(question.parts[0].type))) {
     throw new Error("連続練習には数値入力か単一選択の問題を1問ずつ指定してください。");
   }
-  const ids = fixedSet ? (view.split ? questions.map(({ question }) => question.parts[0].customName) : fixedSet.ids) : await questionIds(questions);
+  const ids = fixedSet ? (view.split ? questions.map(({ question }) => question.parts[0].customName) : fixedSet.ids) : await chapterHistoryIds(questions, data.classroomEmptyAdviceHistoryIds);
   if (new Set(ids).size !== ids.length) throw new Error("問題の識別が重複しています。");
   const requestedIndex = fixedSet ? ids.indexOf(requestedId) : -1;
   // Keep this optional request off the exercise loading and marking path.
