@@ -8,6 +8,15 @@ export function examQuestions(examData) {
   );
 }
 
+export function chapterQuestionExam(examData, { group, question }) {
+  // Classroom has already selected the question. Start its card directly in Numbas.
+  return {
+    ...examData,
+    navigation: { ...examData.navigation, navigatemode: "sequence", showfrontpage: false },
+    question_groups: [{ ...group, questionNames: [""], variable_overrides: [], questions: [question] }],
+  };
+}
+
 export async function readExerciseText(source, message, { retry = false } = {}) {
   async function read(cache) {
     const response = await fetch(source, { cache });

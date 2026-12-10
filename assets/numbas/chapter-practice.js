@@ -1,4 +1,4 @@
-import { examQuestions, questionIds, readExamSource, mainQuestionSet } from "./question-progress.js?v=continuous-3";
+import { chapterQuestionExam, examQuestions, questionIds, readExamSource, mainQuestionSet } from "./question-progress.js?v=chapter-direct-1";
 import { exerciseSettings } from "./exercise-settings.js?v=continuous-1";
 
 const host = document.getElementById("numbas-host");
@@ -141,8 +141,8 @@ try {
   const requestedIndex = fixedSet ? ids.indexOf(requestedId) : -1;
   // Keep this optional request off the exercise loading and marking path.
   const related = fixedSet && import("./related-questions.js").catch(() => null);
-  const urls = questions.map(({ group, question }) => URL.createObjectURL(new Blob([
-    JSON.stringify({ ...data, question_groups: [{ ...group, questionNames: [""], variable_overrides: [], questions: [question] }] })
+  const urls = questions.map((item) => URL.createObjectURL(new Blob([
+    JSON.stringify(chapterQuestionExam(data, item))
   ], { type: "application/json" })));
   const { prepareRuntime, bootExam } = await import("./loader.js?v=continuous-feedback-1");
   await prepareRuntime({ retryResources: continuous });
@@ -227,12 +227,7 @@ try {
       await bootExam(host, status, "basic", false);
       const exam = host.querySelector("numbas-exam");
       await waitForControls(exam);
-      const switchingToNamedQuestion = focusPrompt && progress?.tabs.has(ids[index]);
-      if (requestedIndex >= 0 || switchingToNamedQuestion || (continuous && questions[index].group.tabMode === "group")) {
-        // The destination is already selected. Open its card in exams that start at a menu.
-        await exam.exam.signals.on("begin");
-        if (!exam.exam.currentQuestion) exam.exam.tryChangeQuestion(0);
-      }
+      await exam.exam.signals.on("begin");
       if (continuous) await connectQuestion(exam, index, focusPrompt);
       if (requestedIndex >= 0 && focusPrompt) {
         const url = new URL(location.href);
