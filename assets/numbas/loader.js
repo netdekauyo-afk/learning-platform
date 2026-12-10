@@ -718,8 +718,8 @@ function addMarkedResult(part, question, answer, retry, hideWrongAnswer = false)
     if (!part.answered || part.isDirty) return;
     const correct = part.score >= part.marks;
     output.replaceChildren(resultHeading(correct));
-    if (hideWrongAnswer && !correct) return;
-    if (retry && !correct) {
+    if (!correct && (retry || hideWrongAnswer)) {
+      if (part.type !== "1_n_2") return;
       const choice = part.ticks.findIndex((row) => row[0]);
       const text = part.settings.distractors[choice]?.[0];
       if (text) { output.innerHTML = text; formatExploreResult(output, false); }
