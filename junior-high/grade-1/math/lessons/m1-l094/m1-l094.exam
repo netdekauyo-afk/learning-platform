@@ -3,7 +3,7 @@
   "name": "m1-l094 角の二等分線と直線上の点を通る垂線の作図",
   "metadata": {
     "licence": "None specified",
-    "description": "中学1年数学 第94時限「角の二等分線と直線上の点を通る垂線の作図」の宿題用確認問題"
+    "description": "中学1年数学・第94時限。主問題3問（確認・文章題・使い分け）。補助問題は未収録。"
   },
   "extensions": [],
   "custom_part_types": [],
@@ -22,7 +22,9 @@
     },
     "reverse": true,
     "browse": true,
-    "enterreviewmode": true
+    "enterreviewmode": true,
+    "navigatemode": "menu",
+    "autoSubmit": true
   },
   "timing": {
     "allowPause": false,
@@ -42,60 +44,90 @@
     "allowrevealanswer": true,
     "messages": [],
     "advice": "",
-    "intro": ""
+    "intro": "",
+    "showactualmarkwhen": "always",
+    "showtotalmarkwhen": "always",
+    "showanswerstatewhen": "always",
+    "showpartfeedbackmessageswhen": "always"
   },
   "duration": 0,
   "question_groups": [
     {
-      "name": "問題",
+      "name": "第94時限",
       "pickingStrategy": "all-ordered",
       "pickQuestions": 0,
       "questionNames": [
-        ""
+        "M1　確認",
+        "M2　文章題",
+        "M3　使い分け"
       ],
       "variable_overrides": [],
       "questions": [
         {
-          "name": "角の二等分線と直線上の点を通る垂線の作図",
+          "name": "M1　確認",
           "extensions": [],
           "custom_part_types": [],
           "variable_groups": [],
-          "variables": {},
-          "ungrouped_variables": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
           "tags": [
             "5章 平面図形の見方をひろげよう［平面図形］",
             "２ 基本の作図",
-            "level:basic"
+            "level:basic",
+            "m1-l094-M1",
+            "classroom:retry-by-choice",
+            "ability:基本",
+            "classroom:history-from:legacy-basic"
           ],
           "metadata": {
             "licence": "None specified",
             "description": ""
           },
-          "statement": "<p>角の二等分線は、角を2つの等しい角に分ける半直線です。</p>",
+          "statement": "<p>角の二等分線は、角を2つの等しい角に分ける半直線です。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
           "advice": "",
           "rulesets": {},
           "parts": [
             {
-              "type": "numberentry",
-              "useCustomName": false,
-              "customName": "",
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m1-l094-M1",
+              "prompt": "<p><math xmlns='http://www.w3.org/1998/Math/MathML'><mi>∠XOY</mi><mo>=</mo><mn>84</mn><mo>°</mo></math>の二等分線を引くと、角は2つの等しい角に分かれます。分かれた1つの角の大きさは何度ですか。1つ選びなさい。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
               "marks": 1,
+              "choices": [
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>42</mn><mo>°</mo></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>21</mn><mo>°</mo></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>84</mn><mo>°</mo></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>168</mn><mo>°</mo></math>"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "正解です。二等分線は角をちょうど半分に分けるので、分かれた1つの角は<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>84</mn><mo>°</mo><mo>÷</mo><mn>2</mn><mo>=</mo><mn>42</mn><mo>°</mo></math>です。",
+                "誤答です。割る回数が多すぎます。「二等分」は、もとの大きさを1回だけ半分にすることです。",
+                "誤答です。二等分線を引くと、もとの角は2つの等しい角に分かれます。分かれた1つの角は、もとの角より小さくなるはずです。",
+                "誤答です。それは、もとの角を2倍にした大きさです。二等分は「半分に分ける」ことなので、もとの角より小さくなります。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
               "showCorrectAnswer": true,
               "showFeedbackIcon": true,
-              "allowFractions": false,
-              "mustBeReduced": false,
-              "mustBeReducedPC": 0,
-              "displayAnswer": "42",
-              "notationStyles": [
-                "plain",
-                "en",
-                "si-en"
-              ],
-              "correctAnswerStyle": "plain",
-              "minValue": 42,
-              "maxValue": 42,
-              "correctAnswerFraction": false,
-              "showFractionHint": true,
+              "showCellAnswerState": true,
               "stepsPenalty": 0,
               "steps": [
                 {
@@ -115,33 +147,26 @@
                   "prompt": "<p>ヒント：「二等分」は、もとの大きさをちょうど半分に分けることです。</p>"
                 }
               ],
-              "scripts": {},
-              "variableReplacements": [],
-              "variableReplacementStrategy": "originalfirst",
-              "adaptiveMarkingPenalty": 0,
-              "customMarkingAlgorithm": "",
-              "extendBaseMarkingAlgorithm": true,
-              "unitTests": [],
-              "prompt": "<p>∠XOY＝84°の二等分線を引くと、角は2つの等しい角に分かれます。分かれた1つの角の大きさは何度ですか。数値で入力しなさい。</p>",
-              "precisionType": "none",
-              "precision": 0,
-              "precisionPartialCredit": 0,
-              "precisionMessage": "You have not given your answer to the correct precision.",
-              "requirePrecision": false,
-              "showPrecisionHint": true
+              "nextParts": [],
+              "exploreObjective": "確認"
             }
           ],
           "preamble": {
-            "js": "",
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm1-l094', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
             "css": ""
           },
           "variablesTest": {
             "condition": "",
             "maxRuns": 100
           },
-          "partsMode": "all",
-          "maxMarks": 0,
-          "objectives": [],
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "確認",
+              "limit": 1
+            }
+          ],
           "penalties": [],
           "showObjectivesNames": "when-active",
           "showPenaltiesNames": "when-active",
@@ -150,7 +175,208 @@
             "pi,π": true,
             "i": true
           },
-          "constants": []
+          "constants": [],
+          "customName": "M1　確認",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M2　文章題",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
+          "tags": [
+            "5章 平面図形の見方をひろげよう［平面図形］",
+            "２ 基本の作図",
+            "level:basic",
+            "m1-l094-M2",
+            "classroom:retry-by-choice",
+            "ability:文章題"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>角の二等分線は、角を2つの等しい角に分ける半直線です。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
+          "advice": "",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m1-l094-M2",
+              "prompt": "<p><math xmlns='http://www.w3.org/1998/Math/MathML'><mi>∠AOB</mi></math>の二等分線<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>OP</mi></math>を作図したところ、分かれた1つの角<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>∠AOP</mi></math>の大きさが<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>32</mn><mo>°</mo></math>になりました。このとき、もとの<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>∠AOB</mi></math>の大きさは何度ですか。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
+              "marks": 1,
+              "choices": [
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>16</mn><mo>°</mo></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>64</mn><mo>°</mo></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>32</mn><mo>°</mo></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>58</mn><mo>°</mo></math>"
+              ],
+              "matrix": [
+                0,
+                1,
+                0,
+                0
+              ],
+              "distractors": [
+                "誤答です。<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>32</mn><mo>°</mo></math>はすでに「二等分されたあとの1つの角」です。もとの角はそれより大きいか小さいか考えてみましょう。",
+                "正解です。角の二等分線は角を2つの等しい角に分けるため、もとの<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>∠AOB</mi></math>は分かれた角<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>∠AOP</mi></math>の2倍です。よって<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>32</mn><mo>°</mo><mo>×</mo><mn>2</mn><mo>=</mo><mn>64</mn><mo>°</mo></math>になります。",
+                "誤答です。二等分線によって<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>∠AOB</mi></math>は2つの等しい角（<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>∠AOP</mi></math>と<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>∠BOP</mi></math>）に分かれています。合わせた大きさを確かめましょう。",
+                "誤答です。問題文には<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>∠AOB</mi></math>が直角とは書かれていません。二等分された角から、もとの角をどのように求めるか考えましょう。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": true,
+              "stepsPenalty": 0,
+              "steps": [],
+              "nextParts": [],
+              "exploreObjective": "文章題"
+            }
+          ],
+          "preamble": {
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm1-l094', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "文章題",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M2　文章題",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M3　使い分け",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
+          "tags": [
+            "5章 平面図形の見方をひろげよう［平面図形］",
+            "２ 基本の作図",
+            "level:basic",
+            "m1-l094-M3",
+            "classroom:retry-by-choice",
+            "ability:使い分け"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>角の二等分線は、角を2つの等しい角に分ける半直線です。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
+          "advice": "",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m1-l094-M3",
+              "prompt": "<p>次のア・イの条件を満たす点が必ず上にある線の組み合わせとして、正しいものはどれですか。1つ選びなさい。ア：2点<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>A</mi></math>、<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>B</mi></math>から等しい距離にある点　イ：<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>∠XOY</mi></math>の内部にあり、その2辺<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>OX</mi></math>、<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>OY</mi></math>から等しい距離にある点</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
+              "marks": 1,
+              "choices": [
+                "ア：<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>∠XOY</mi></math>の二等分線、イ：線分<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>AB</mi></math>の垂直二等分線",
+                "ア：線分<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>AB</mi></math>の垂直二等分線、イ：辺<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>OX</mi></math>に平行な直線",
+                "ア：線分<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>AB</mi></math>の垂直二等分線、イ：<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>∠XOY</mi></math>の二等分線",
+                "ア：直線<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>AB</mi></math>に平行な直線、イ：<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>∠XOY</mi></math>の二等分線"
+              ],
+              "matrix": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "distractors": [
+                "誤答です。「2点から等距離」と「2辺から等距離」が、それぞれどちらの二等分線の性質か見直しましょう。",
+                "誤答です。辺<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>OX</mi></math>に平行な直線上の点は辺<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>OX</mi></math>からの距離は一定ですが、辺<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>OY</mi></math>からの距離も常に同じになるか考えてみましょう。",
+                "正解です。2点から等しい距離にある点は線分の垂直二等分線上に、角の内部にあって、その2辺から等しい距離にある点は、その角の二等分線上にあります。",
+                "誤答です。直線<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>AB</mi></math>に平行な直線の上では、点<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>A</mi></math>からの距離と点<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>B</mi></math>からの距離がいつも等しくなるか考えてみましょう。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": true,
+              "stepsPenalty": 0,
+              "steps": [],
+              "nextParts": [],
+              "exploreObjective": "使い分け"
+            }
+          ],
+          "preamble": {
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm1-l094', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "使い分け",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M3　使い分け",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
         }
       ]
     }

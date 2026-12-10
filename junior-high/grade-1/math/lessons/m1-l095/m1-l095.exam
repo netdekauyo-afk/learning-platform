@@ -3,7 +3,7 @@
   "name": "m1-l095 円の接線といろいろな条件をみたす図形の作図",
   "metadata": {
     "licence": "None specified",
-    "description": "中学1年数学 第95時限「円の接線といろいろな条件をみたす図形の作図」の宿題用確認問題"
+    "description": "中学1年数学・第95時限。主問題3問（確認・文章題・使い分け）。補助問題は未収録。"
   },
   "extensions": [],
   "custom_part_types": [],
@@ -22,7 +22,9 @@
     },
     "reverse": true,
     "browse": true,
-    "enterreviewmode": true
+    "enterreviewmode": true,
+    "navigatemode": "menu",
+    "autoSubmit": true
   },
   "timing": {
     "allowPause": false,
@@ -42,46 +44,90 @@
     "allowrevealanswer": true,
     "messages": [],
     "advice": "",
-    "intro": ""
+    "intro": "",
+    "showactualmarkwhen": "always",
+    "showtotalmarkwhen": "always",
+    "showanswerstatewhen": "always",
+    "showpartfeedbackmessageswhen": "always"
   },
   "duration": 0,
   "question_groups": [
     {
-      "name": "問題",
+      "name": "第95時限",
       "pickingStrategy": "all-ordered",
       "pickQuestions": 0,
       "questionNames": [
-        ""
+        "M1　確認",
+        "M2　文章題",
+        "M3　使い分け"
       ],
       "variable_overrides": [],
       "questions": [
         {
-          "name": "円の接線といろいろな条件をみたす図形の作図",
+          "name": "M1　確認",
           "extensions": [],
           "custom_part_types": [],
           "variable_groups": [],
-          "variables": {},
-          "ungrouped_variables": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
           "tags": [
             "5章 平面図形の見方をひろげよう［平面図形］",
             "２ 基本の作図",
-            "level:basic"
+            "level:basic",
+            "m1-l095-M1",
+            "classroom:retry-by-choice",
+            "ability:基本",
+            "classroom:history-from:legacy-basic"
           ],
           "metadata": {
             "licence": "None specified",
             "description": ""
           },
-          "statement": "<p>円に接する直線を、その円の接線といい、接線と円が交わる点を接点といいます。</p>",
+          "statement": "<p>円に接する直線を、その円の接線といい、接線と円が交わる点を接点といいます。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
           "advice": "",
           "rulesets": {},
           "parts": [
             {
               "type": "1_n_2",
-              "useCustomName": false,
-              "customName": "",
+              "useCustomName": true,
+              "customName": "m1-l095-M1",
+              "prompt": "<p>円の接線について、正しいものはどれですか。1つ選びなさい。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
               "marks": 1,
+              "choices": [
+                "接線は、円と2点で交わる",
+                "接線は、接点を通る半径に垂直である",
+                "接線は、円の中心を通る",
+                "接点は、円の内部の点である"
+              ],
+              "matrix": [
+                0,
+                1,
+                0,
+                0
+              ],
+              "distractors": [
+                "誤答です。接線は円に「接する」直線で、円と交わる点は1つだけです。2点で交わる直線は接線ではありません。",
+                "正解です。接線は、接点を通る半径に垂直です（半径と接線は接点で<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>⊥</mo></math>の関係にあります）。これが、円の接線の大切な性質です。",
+                "誤答です。中心を通る直線は、円と2点で交わってしまいます。接線が円と交わる点の数を考えましょう。",
+                "誤答です。接点は、接線と円が交わる点で、円周の上にあります。円の内部の点ではありません。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
               "showCorrectAnswer": true,
               "showFeedbackIcon": true,
+              "showCellAnswerState": true,
               "stepsPenalty": 0,
               "steps": [
                 {
@@ -101,51 +147,26 @@
                   "prompt": "<p>ヒント：接線は円に「接する」直線です。円と何点で交わるか、接点は円のどこにあるか考えよう。</p>"
                 }
               ],
-              "scripts": {},
-              "variableReplacements": [],
-              "variableReplacementStrategy": "originalfirst",
-              "adaptiveMarkingPenalty": 0,
-              "customMarkingAlgorithm": "",
-              "extendBaseMarkingAlgorithm": true,
-              "unitTests": [],
-              "prompt": "<p>円の接線について、正しいものはどれですか。1つ選びなさい。</p>",
-              "minMarks": 0,
-              "maxMarks": 1,
-              "shuffleChoices": true,
-              "displayType": "radiogroup",
-              "displayColumns": 1,
-              "showCellAnswerState": true,
-              "choices": [
-                "接線は、円と2点で交わる",
-                "接線は、接点を通る半径に垂直である",
-                "接線は、円の中心を通る",
-                "接点は、円の内部の点である"
-              ],
-              "matrix": [
-                0,
-                1,
-                0,
-                0
-              ],
-              "distractors": [
-                "",
-                "",
-                "",
-                ""
-              ]
+              "nextParts": [],
+              "exploreObjective": "確認"
             }
           ],
           "preamble": {
-            "js": "",
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm1-l095', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
             "css": ""
           },
           "variablesTest": {
             "condition": "",
             "maxRuns": 100
           },
-          "partsMode": "all",
-          "maxMarks": 0,
-          "objectives": [],
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "確認",
+              "limit": 1
+            }
+          ],
           "penalties": [],
           "showObjectivesNames": "when-active",
           "showPenaltiesNames": "when-active",
@@ -154,7 +175,208 @@
             "pi,π": true,
             "i": true
           },
-          "constants": []
+          "constants": [],
+          "customName": "M1　確認",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M2　文章題",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
+          "tags": [
+            "5章 平面図形の見方をひろげよう［平面図形］",
+            "２ 基本の作図",
+            "level:basic",
+            "m1-l095-M2",
+            "classroom:retry-by-choice",
+            "ability:文章題"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>円に接する直線を、その円の接線といい、接線と円が交わる点を接点といいます。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
+          "advice": "",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m1-l095-M2",
+              "prompt": "<p>中心が<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>O</mi></math>の円の周上の点<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>T</mi></math>を通る接線<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>ℓ</mi></math>を作図しました。接線<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>ℓ</mi></math>上に点<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>T</mi></math>とは別の点<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>P</mi></math>をとるとき、<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>∠OTP</mi></math>の大きさは何度ですか。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
+              "marks": 1,
+              "choices": [
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>45</mn><mo>°</mo></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>60</mn><mo>°</mo></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>90</mn><mo>°</mo></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>180</mn><mo>°</mo></math>"
+              ],
+              "matrix": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "distractors": [
+                "誤答です。作図のどこかで角を二等分したでしょうか。要約の図で手順をたどってみましょう。",
+                "誤答です。接点を通る半径と接線を図にかき入れ、要約にある接線の作図と見比べましょう。",
+                "正解です。円の接線は、接点を通る半径に垂直です。半径<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>OT</mi></math>と接線<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>ℓ</mi></math>が接点<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>T</mi></math>で垂直に交わるため、<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>∠OTP</mi><mo>=</mo><mn>90</mn><mo>°</mo></math>となります。",
+                "誤答です。<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>180</mn><mo>°</mo></math>は一直線の角度です。接点から見て、円の中心と接線上の点が本当に一直線に並ぶか、図で確かめましょう。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": true,
+              "stepsPenalty": 0,
+              "steps": [],
+              "nextParts": [],
+              "exploreObjective": "文章題"
+            }
+          ],
+          "preamble": {
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm1-l095', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "文章題",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M2　文章題",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M3　使い分け",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
+          "tags": [
+            "5章 平面図形の見方をひろげよう［平面図形］",
+            "２ 基本の作図",
+            "level:basic",
+            "m1-l095-M3",
+            "classroom:retry-by-choice",
+            "ability:使い分け"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>円に接する直線を、その円の接線といい、接線と円が交わる点を接点といいます。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
+          "advice": "",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m1-l095-M3",
+              "prompt": "<p>円<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>O</mi></math>の周上の点<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>T</mi></math>を接点とする接線を作図する手順として、正しいものはどれですか。1つ選びなさい。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
+              "marks": 1,
+              "choices": [
+                "中心<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>O</mi></math>と接点<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>T</mi></math>を結ぶ線分<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>OT</mi></math>の垂直二等分線を作図する。",
+                "中心<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>O</mi></math>を通り、線分<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>OT</mi></math>に垂直な直線を作図する。",
+                "中心<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>O</mi></math>と接点<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>T</mi></math>を結ぶ直線をひき、点<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>T</mi></math>を通ってその直線に垂直な直線（垂線）を作図する。",
+                "円周上に別の点<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>S</mi></math>をとり、点<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>T</mi></math>と点<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>S</mi></math>を結ぶ直線をひく。"
+              ],
+              "matrix": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "distractors": [
+                "誤答です。線分<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>OT</mi></math>の垂直二等分線は、接点<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>T</mi></math>ではなく円の内部を通ってしまいます。どの点を通る垂線が必要か確認しましょう。",
+                "誤答です。円の中心を通る直線は円と2点で交わってしまい、接線になりません。どの点を通るように垂線を引くか見直しましょう。",
+                "正解です。接線は「接点<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>T</mi></math>を通り、半径<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>OT</mi></math>に垂直な直線」であるため、直線<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>OT</mi></math>をひいて点<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>T</mi></math>を通る垂線を作図します。",
+                "誤答です。円周上の2点を結ぶ直線は、円と2点で交わります。接線は円と何点で交わるか確認しましょう。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": true,
+              "stepsPenalty": 0,
+              "steps": [],
+              "nextParts": [],
+              "exploreObjective": "使い分け"
+            }
+          ],
+          "preamble": {
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm1-l095', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "使い分け",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M3　使い分け",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
         }
       ]
     }
