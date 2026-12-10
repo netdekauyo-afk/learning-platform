@@ -952,19 +952,25 @@ async function installNumericAutoSubmit(examElement, question = examElement.exam
     };
     fields.forEach((input, index) => {
       const numeric = gaps ? gaps[index] : part;
-      function advance() {
+      const hasNextField = gaps && index + 1 < fields.length;
+      function advance(submitCorrection = false) {
         cancel();
         if (composing || !input.isConnected || input.disabled || input.readOnly || examElement.inert ||
             examElement.closest("[hidden]") || question.exam.currentQuestion !== question || part.locked ||
             part.submitting || !input.value.trim() || !numeric.display.cleanStudentAnswer()) return;
-        if (gaps && index + 1 < fields.length) fields[index + 1].focus();
+        if (hasNextField && !submitCorrection) fields[index + 1].focus();
         else if (part.isDirty && (!gaps || gaps.every(gap => gap.display.cleanStudentAnswer() !== ""))) {
           part.display.controls.submit();
         }
       }
       function schedule() {
         cancel();
-        if (!composing && input.value.trim()) timer = setTimeout(advance, delay);
+        if (composing || !input.value.trim()) return;
+        // After an incorrect submission, a single edit can complete the whole answer.
+        const submitCorrection = gaps && part.answered && part.score < part.marks &&
+          fields.every(field => field.value.trim() !== "");
+        const wait = hasNextField && !submitCorrection ? 2000 : delay;
+        timer = setTimeout(() => advance(submitCorrection), wait);
       }
       input.addEventListener("input", event => event.isComposing ? cancel() : schedule());
       input.addEventListener("compositionstart", () => { composing = true; cancel(); });
