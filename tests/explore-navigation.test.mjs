@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { choiceRetryAttempt, nextOptionalBranch, requiredBranches } from "../assets/numbas/explore-navigation.js";
+import { installLessonChoiceCheck } from "../assets/numbas/worksheet-controls.js";
 
 // The definition order, branch order and numeric ID order all differ.
 const parent = "sample-M7";
@@ -37,6 +38,14 @@ test("今回の誤答だけを固定ID順に生成し、誤答順や同じ分岐
   assert.deepEqual(requiredBranches([s1, { ...s1 }, s2], parts, [mistake(s1), mistake(s2)]), [s1, s2]);
 });
 
+function events() {
+  const target = new EventTarget();
+  return {
+    on: (name, fn) => target.addEventListener(name, (event) => fn(event.detail)),
+    trigger: (name, detail) => target.dispatchEvent(new CustomEvent(name, { detail })),
+  };
+}
+
 function retryQuestion(t) {
   const storage = new Map();
   for (const [name, value] of Object.entries({
@@ -47,13 +56,6 @@ function retryQuestion(t) {
     const original = Object.getOwnPropertyDescriptor(globalThis, name);
     Object.defineProperty(globalThis, name, { configurable: true, value });
     t.after(() => { if (original) Object.defineProperty(globalThis, name, original); else delete globalThis[name]; });
-  }
-  function events() {
-    const target = new EventTarget();
-    return {
-      on: (name, fn) => target.addEventListener(name, (event) => fn(event.detail)),
-      trigger: (name, detail) => target.dispatchEvent(new CustomEvent(name, { detail })),
-    };
   }
   const branches = [{ ...s2 }, { ...s1 }];
   const main = {
@@ -142,4 +144,48 @@ test("第9時限の補助9問は、正解を含まない誤答別の説明を持
       assert.ok(!message.includes("正解は") && !message.includes(answer), part.customName);
     }
   }
+});
+
+test("第9時限の教材内の即時採点は、サイトでは答え合わせで1回だけ動く", async (t) => {
+  const url = new URL("../junior-high/grade-1/math/lessons/m1-l009/m1-l009.exam", import.meta.url);
+  const raw = await readFile(url, "utf8");
+  const definition = JSON.parse(raw.slice(raw.indexOf("\n") + 1)).question_groups[0].questions[0];
+  const question = { events: events(), signals: events(), exam: {} };
+  new Function("question", definition.preamble.js)(question);
+  const part = {
+    json: definition.parts[0], events: events(), marks: 1,
+    settings: { distractors: definition.parts[0].distractors },
+    display: { controls: {}, html_promise: Promise.resolve({ querySelector: () => null }) },
+    storeAnswer(answer, silent) {
+      this.stagedAnswer = answer;
+      this.isDirty = true;
+      this.events.trigger("setDirty", true);
+      if (!silent) this.events.trigger("storeAnswer");
+    },
+    submit() {
+      this.ticks = this.stagedAnswer;
+      this.score = this.json.matrix[this.ticks.findIndex((row) => row[0])];
+      this.answered = true;
+      this.isDirty = false;
+      this.events.trigger("post-submit");
+    },
+  };
+  question.events.trigger("addExtraPart", part);
+  const original = Object.getOwnPropertyDescriptor(globalThis, "document");
+  t.after(() => { if (original) Object.defineProperty(globalThis, "document", original); else delete globalThis.document; });
+  globalThis.document = { createElement: () => Object.assign(new EventTarget(), { setAttribute() {} }) };
+  let button;
+  installLessonChoiceCheck(part, { append: (note, check) => { button = check; } }, null, true);
+  const select = (choice) => part.storeAnswer(part.json.matrix.map((_, i) => [i === choice]));
+  const right = part.json.matrix.indexOf(1);
+  select((right + 1) % part.json.matrix.length);
+  select(right);
+  part.display.controls.auto_submit();
+  await Promise.resolve();
+  assert.deepEqual(question.classroomAttempts, []);
+  assert.ok(part.isDirty);
+  button.dispatchEvent(new Event("click"));
+  await Promise.resolve();
+  assert.deepEqual(question.classroomAttempts.map((entry) => [entry.choiceIndex, entry.kind]), [[right, "correct"]]);
+  assert.equal(part.isDirty, false);
 });
