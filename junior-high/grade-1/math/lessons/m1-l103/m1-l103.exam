@@ -3,7 +3,7 @@
   "name": "m1-l103 正多面体の意味と性質",
   "metadata": {
     "licence": "None specified",
-    "description": "中学1年数学 第103時限「正多面体の意味と性質」の宿題用確認問題"
+    "description": "中学1年数学・第103時限。主問題3問（確認・文章題・使い分け）。補助問題は未収録。"
   },
   "extensions": [],
   "custom_part_types": [],
@@ -22,7 +22,9 @@
     },
     "reverse": true,
     "browse": true,
-    "enterreviewmode": true
+    "enterreviewmode": true,
+    "navigatemode": "menu",
+    "autoSubmit": true
   },
   "timing": {
     "allowPause": false,
@@ -42,60 +44,90 @@
     "allowrevealanswer": true,
     "messages": [],
     "advice": "",
-    "intro": ""
+    "intro": "",
+    "showactualmarkwhen": "always",
+    "showtotalmarkwhen": "always",
+    "showanswerstatewhen": "always",
+    "showpartfeedbackmessageswhen": "always"
   },
   "duration": 0,
   "question_groups": [
     {
-      "name": "問題",
+      "name": "第103時限",
       "pickingStrategy": "all-ordered",
       "pickQuestions": 0,
       "questionNames": [
-        ""
+        "M1　確認",
+        "M2　文章題",
+        "M3　使い分け"
       ],
       "variable_overrides": [],
       "questions": [
         {
-          "name": "正多面体の意味と性質",
+          "name": "M1　確認",
           "extensions": [],
           "custom_part_types": [],
           "variable_groups": [],
-          "variables": {},
-          "ungrouped_variables": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
           "tags": [
             "6章 立体の見方をひろげよう［空間図形］",
             "１ いろいろな立体",
-            "level:basic"
+            "level:basic",
+            "m1-l103-M1",
+            "classroom:retry-by-choice",
+            "ability:基本",
+            "classroom:history-from:legacy-basic"
           ],
           "metadata": {
             "licence": "None specified",
             "description": ""
           },
-          "statement": "<p>すべての面が合同な正多角形で、どの頂点にも同じ数の面が集まっている多面体を正多面体といいます。正多面体は全部で5種類しかありません。</p>",
+          "statement": "<p>すべての面が合同な正多角形で、どの頂点にも同じ数の面が集まっている多面体を正多面体といいます。正多面体は全部で5種類しかありません。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
           "advice": "",
           "rulesets": {},
           "parts": [
             {
-              "type": "numberentry",
-              "useCustomName": false,
-              "customName": "",
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m1-l103-M1",
+              "prompt": "<p>正八面体の辺は、全部で何本ありますか。1つ選びなさい。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
               "marks": 1,
+              "choices": [
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>6</mn></math> 本",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>8</mn></math> 本",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>12</mn></math> 本",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>24</mn></math> 本"
+              ],
+              "matrix": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "distractors": [
+                "誤答です。それは頂点の数です。辺の本数は、面をもとにして数えてみましょう。",
+                "誤答です。それは面の数です。辺の本数は、各面の辺の数をもとに考えましょう。",
+                "正解です。正八面体は正三角形の面が <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>8</mn></math> 枚あります。各面の辺を合計すると <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>8</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>24</mn></math> ですが、どの辺も <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>2</mn></math> 枚の面に共有されているので、<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>24</mn><mo>÷</mo><mn>2</mn><mo>=</mo><mn>12</mn></math> 本です。",
+                "誤答です。各面の辺を合計すると、同じ辺を重ねて数えている部分があります。1本の辺が何枚の面に共有されているか考えましょう。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
               "showCorrectAnswer": true,
               "showFeedbackIcon": true,
-              "allowFractions": false,
-              "mustBeReduced": false,
-              "mustBeReducedPC": 0,
-              "displayAnswer": "12",
-              "notationStyles": [
-                "plain",
-                "en",
-                "si-en"
-              ],
-              "correctAnswerStyle": "plain",
-              "minValue": 12,
-              "maxValue": 12,
-              "correctAnswerFraction": false,
-              "showFractionHint": true,
+              "showCellAnswerState": true,
               "stepsPenalty": 0,
               "steps": [
                 {
@@ -115,33 +147,26 @@
                   "prompt": "<p>ヒント：正八面体は、底面をはり合わせた2つの四角錐とみることができます。はり合わせた部分の辺を2回数えないように気をつけよう。</p>"
                 }
               ],
-              "scripts": {},
-              "variableReplacements": [],
-              "variableReplacementStrategy": "originalfirst",
-              "adaptiveMarkingPenalty": 0,
-              "customMarkingAlgorithm": "",
-              "extendBaseMarkingAlgorithm": true,
-              "unitTests": [],
-              "prompt": "<p>正八面体の辺は、全部で何本ありますか。答えを数値で入力しなさい。</p>",
-              "precisionType": "none",
-              "precision": 0,
-              "precisionPartialCredit": 0,
-              "precisionMessage": "You have not given your answer to the correct precision.",
-              "requirePrecision": false,
-              "showPrecisionHint": true
+              "nextParts": [],
+              "exploreObjective": "確認"
             }
           ],
           "preamble": {
-            "js": "",
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm1-l103', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
             "css": ""
           },
           "variablesTest": {
             "condition": "",
             "maxRuns": 100
           },
-          "partsMode": "all",
-          "maxMarks": 0,
-          "objectives": [],
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "確認",
+              "limit": 1
+            }
+          ],
           "penalties": [],
           "showObjectivesNames": "when-active",
           "showPenaltiesNames": "when-active",
@@ -150,7 +175,208 @@
             "pi,π": true,
             "i": true
           },
-          "constants": []
+          "constants": [],
+          "customName": "M1　確認",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M2　文章題",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
+          "tags": [
+            "6章 立体の見方をひろげよう［空間図形］",
+            "１ いろいろな立体",
+            "level:basic",
+            "m1-l103-M2",
+            "classroom:retry-by-choice",
+            "ability:文章題"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>すべての面が合同な正多角形で、どの頂点にも同じ数の面が集まっている多面体を正多面体といいます。正多面体は全部で5種類しかありません。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
+          "advice": "",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m1-l103-M2",
+              "prompt": "<p>正十二面体は、1つの面が正五角形で、面が全部で <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>12</mn></math> 枚あります。また、どの頂点にも面が <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn></math> 枚ずつ集まっています。この正十二面体の辺は、全部で何本ありますか。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
+              "marks": 1,
+              "choices": [
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>20</mn></math> 本",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>30</mn></math> 本",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>60</mn></math> 本",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>120</mn></math> 本"
+              ],
+              "matrix": [
+                0,
+                1,
+                0,
+                0
+              ],
+              "distractors": [
+                "誤答です。1つの辺を共有する面の数は何枚かを考え、頂点の数の求め方と区別して計算しましょう。",
+                "正解です。正五角形の面が <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>12</mn></math> 枚あるので、各面の辺を合計すると <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>12</mn><mo>×</mo><mn>5</mn><mo>=</mo><mn>60</mn></math> です。どの辺も <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>2</mn></math> 枚の面に共有されているため、<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>2</mn></math> で割ると <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>60</mn><mo>÷</mo><mn>2</mn><mo>=</mo><mn>30</mn></math> 本になります。",
+                "誤答です。一つの面を囲む辺に印をつけたら、その印が隣の面からどう見えるか考えましょう。",
+                "誤答です。面ごとに数えたものが立体のどの辺に当たるか、辺に印をつけて確かめましょう。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": true,
+              "stepsPenalty": 0,
+              "steps": [],
+              "nextParts": [],
+              "exploreObjective": "文章題"
+            }
+          ],
+          "preamble": {
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm1-l103', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "文章題",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M2　文章題",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M3　使い分け",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
+          "tags": [
+            "6章 立体の見方をひろげよう［空間図形］",
+            "１ いろいろな立体",
+            "level:basic",
+            "m1-l103-M3",
+            "classroom:retry-by-choice",
+            "ability:使い分け"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>すべての面が合同な正多角形で、どの頂点にも同じ数の面が集まっている多面体を正多面体といいます。正多面体は全部で5種類しかありません。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
+          "advice": "",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m1-l103-M3",
+              "prompt": "<p>正多面体の意味と性質についての説明として、正しいものはどれですか。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
+              "marks": 1,
+              "choices": [
+                "すべての面が合同な正三角形であれば、頂点に集まる面の数がちがっていても正多面体である",
+                "すべての面が正多角形であれば、大きさのちがう面が混ざっていても正多面体である",
+                "正多面体は、面の数を増やせば何種類でも作ることができる",
+                "すべての面が合同な正多角形で、どの頂点にも同じ数の面が集まっている多面体が正多面体であり、全部で5種類しかない"
+              ],
+              "matrix": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "distractors": [
+                "誤答です。正多面体になるには、面の形だけでなく、頂点に集まる面の数についても条件があります。定義を確認しましょう。",
+                "誤答です。正多面体を構成する面どうしがどのような関係にある必要があるか、定義を見直しましょう。",
+                "誤答です。正多面体の条件を満たす立体が全部で何種類あるのか、授業の要約を確かめましょう。",
+                "正解です。正多面体とは、すべての面が合同な正多角形で、どの頂点にも同じ数の面が集まっている多面体です。正四面体・正六面体・正八面体・正十二面体・正二十面体の5種類しかありません。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": true,
+              "stepsPenalty": 0,
+              "steps": [],
+              "nextParts": [],
+              "exploreObjective": "使い分け"
+            }
+          ],
+          "preamble": {
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm1-l103', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "使い分け",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M3　使い分け",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
         }
       ]
     }
