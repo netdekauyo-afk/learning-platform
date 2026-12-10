@@ -69,7 +69,10 @@
         "差の平方",
         "和と差の積",
         "乗法公式の使い分け",
-        "因数分解を利用した計算の工夫"
+        "因数分解を利用した計算の工夫",
+        "補助線を引いて三角形の面積を求める",
+        "巨大な数の計算",
+        "素数にならない数の謎"
       ],
       "variable_overrides": [],
       "questions": [
@@ -592,6 +595,270 @@
           },
           "constants": [],
           "customName": "M6 因数分解を利用した計算の工夫",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M7 補助線を引いて三角形の面積を求める",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "1章 多項式",
+            "m3-c001-M7",
+            "ability:補助線",
+            "ability:組み合わせ"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": "水平線と垂線で台形を作り、面積の差を乗法公式で整理する。"
+          },
+          "statement": "",
+          "advice": "<p>Bを通る水平線を引き、AとCからその直線に垂線を下ろします。</p><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 221\" width=\"100%\" style=\"display:block;max-width:420px;height:auto;margin:0.8em auto;\" role=\"img\" aria-label=\"三角形ABCの頂点AとCからBを通る水平線へ垂線を下ろし、台形を作る。左側の縦横の長さがa、右側の縦横の長さがb。\"><path d=\"M50 25 L180 155 L258 77 Z\" fill=\"#579cce\" fill-opacity=\"0.23\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M50 25 V155 H258 V77\" stroke=\"#dc8e32\" stroke-width=\"2\" stroke-dasharray=\"6 4\" fill=\"none\"/><path d=\"M50 144 H61 V155 M247 155 V144 H258\" stroke=\"#dc8e32\" fill=\"none\" stroke-width=\"1.3\"/><path d=\"M50 173 V181 M50 177 H180 M180 173 V181 M180 177 H258 M258 173 V181\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.1\"/><g fill=\"currentColor\" font-size=\"16\"><circle cx=\"50\" cy=\"25\" r=\"3\"/><circle cx=\"180\" cy=\"155\" r=\"3\"/><circle cx=\"258\" cy=\"77\" r=\"3\"/><text x=\"34\" y=\"22\">A</text><text x=\"174\" y=\"170\">B</text><text x=\"269\" y=\"78\">C</text><text x=\"115\" y=\"204\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"219\" y=\"204\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"31\" y=\"94\" font-style=\"italic\">a</text><text x=\"273\" y=\"122\" font-style=\"italic\">b</text></g></svg><p>左右の垂線を平行な辺とする台形から、左右の直角三角形を引きます。台形の平行な辺の長さの和も、その間の距離も <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></math> です。</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>S</mi><mo>=</mo><mfrac><msup><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo></mrow><mn>2</mn></msup><mn>2</mn></mfrac><mo>−</mo><mfrac><msup><mi>a</mi><mn>2</mn></msup><mn>2</mn></mfrac><mo>−</mo><mfrac><msup><mi>b</mi><mn>2</mn></msup><mn>2</mn></mfrac></mrow></math></p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><mfrac><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>a</mi><mi>b</mi><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><mn>2</mn></mfrac></mrow></math></p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><mi>a</mi><mi>b</mi></mrow></math></p><p>答え：<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>a</mi><mi>b</mi></mrow></math> 平方センチメートル。</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m3-c001-M7",
+              "prompt": "<p>点Aから右に <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>a</mi></mrow></math> cm、下に <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>a</mi></mrow></math> cm進んだ点をBとします。</p><p>点Bから右に <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>b</mi></mrow></math> cm、上に <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>b</mi></mrow></math> cm進んだ点をCとします。ただし、<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>a</mi><mo>&gt;</mo><mi>b</mi><mo>&gt;</mo><mn>0</mn></mrow></math> とします。</p><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 190\" width=\"100%\" style=\"display:block;max-width:420px;height:auto;margin:0.8em auto;\" role=\"img\" aria-label=\"点A、B、Cを結んだ三角形。BはAから右下、CはBから右上にあります。\"><path d=\"M50 25 L180 155 L258 77 Z\" fill=\"#579cce\" fill-opacity=\"0.23\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><g fill=\"currentColor\"><circle cx=\"50\" cy=\"25\" r=\"3\"/><circle cx=\"180\" cy=\"155\" r=\"3\"/><circle cx=\"258\" cy=\"77\" r=\"3\"/><text x=\"34\" y=\"22\" font-size=\"16\">A</text><text x=\"175\" y=\"179\" font-size=\"16\">B</text><text x=\"269\" y=\"82\" font-size=\"16\">C</text></g></svg><p>三角形ABCの面積（平方センチメートル）を表す式はどれですか。</p>",
+              "marks": 1,
+              "choices": [
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>a</mi><mi>b</mi></mrow></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mi>a</mi><mi>b</mi></mrow><mn>2</mn></mfrac></mrow></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><mn>2</mn></mfrac></mrow></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><msup><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo></mrow><mn>2</mn></msup><mn>2</mn></mfrac></mrow></math>"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "<p>正解です。</p><p>Bを通る水平線を引き、AとCからその直線に垂線を下ろします。</p><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 221\" width=\"100%\" style=\"display:block;max-width:420px;height:auto;margin:0.8em auto;\" role=\"img\" aria-label=\"三角形ABCの頂点AとCからBを通る水平線へ垂線を下ろし、台形を作る。左側の縦横の長さがa、右側の縦横の長さがb。\"><path d=\"M50 25 L180 155 L258 77 Z\" fill=\"#579cce\" fill-opacity=\"0.23\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M50 25 V155 H258 V77\" stroke=\"#dc8e32\" stroke-width=\"2\" stroke-dasharray=\"6 4\" fill=\"none\"/><path d=\"M50 144 H61 V155 M247 155 V144 H258\" stroke=\"#dc8e32\" fill=\"none\" stroke-width=\"1.3\"/><path d=\"M50 173 V181 M50 177 H180 M180 173 V181 M180 177 H258 M258 173 V181\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.1\"/><g fill=\"currentColor\" font-size=\"16\"><circle cx=\"50\" cy=\"25\" r=\"3\"/><circle cx=\"180\" cy=\"155\" r=\"3\"/><circle cx=\"258\" cy=\"77\" r=\"3\"/><text x=\"34\" y=\"22\">A</text><text x=\"174\" y=\"170\">B</text><text x=\"269\" y=\"78\">C</text><text x=\"115\" y=\"204\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"219\" y=\"204\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"31\" y=\"94\" font-style=\"italic\">a</text><text x=\"273\" y=\"122\" font-style=\"italic\">b</text></g></svg><p>左右の垂線を平行な辺とする台形から、左右の直角三角形を引きます。台形の平行な辺の長さの和も、その間の距離も <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></math> です。</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>S</mi><mo>=</mo><mfrac><msup><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo></mrow><mn>2</mn></msup><mn>2</mn></mfrac><mo>−</mo><mfrac><msup><mi>a</mi><mn>2</mn></msup><mn>2</mn></mfrac><mo>−</mo><mfrac><msup><mi>b</mi><mn>2</mn></msup><mn>2</mn></mfrac></mrow></math></p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><mfrac><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>a</mi><mi>b</mi><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><mn>2</mn></mfrac></mrow></math></p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><mi>a</mi><mi>b</mi></mrow></math></p><p>答え：<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>a</mi><mi>b</mi></mrow></math> 平方センチメートル。</p>",
+                "<p>台形から引く部分の面積にも半分を表す係数が含まれています。式を整理したあと、同じ係数をもう一度掛けていないか確かめましょう。</p>",
+                "<p>三角形ABCの外側にある左右の直角三角形の面積だけを計算していないか、求める部分と照らし合わせましょう。</p>",
+                "<p>三角形を囲む図形全体と、三角形ABCの部分を区別して考えましょう。</p>"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": false,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": false,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": false,
+              "stepsPenalty": 0,
+              "steps": [],
+              "nextParts": [],
+              "exploreObjective": "章別問題"
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "章別問題",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M7 補助線を引いて三角形の面積を求める",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M8 巨大な数の計算",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "1章 多項式",
+            "m3-c001-M8",
+            "ability:使い分け",
+            "ability:組み合わせ"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": "共通の中心を発見して和・差の平方と和と差の積を組み合わせる。"
+          },
+          "statement": "",
+          "advice": "<p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>1002</mn></mrow></math> を中心に、4つの数が左右対称に並んでいます。</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi><mo>=</mo><mn>1002</mn></mrow></math> とおくと、もとの式は</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>−</mo><mn>2</mn><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow></mrow></math></p><p>前半は和の平方・差の平方の公式を使うと、</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn></mrow></math></p><p>後半は和と差の積の公式を使うと、</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>2</mn><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow><mo>=</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>18</mn></mrow></math></p><p>したがって、</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mo>(</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mo>−</mo><mrow><mo>(</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>18</mn><mo>)</mo></mrow><mo>=</mo><mn>20</mn></mrow></math></p><p>答え：<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>20</mn></mrow></math></p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m3-c001-M8",
+              "prompt": "<p>次の式の値を、工夫して求めなさい。</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mn>1001</mn><mn>2</mn></msup><mo>+</mo><msup><mn>1003</mn><mn>2</mn></msup><mo>−</mo><mrow><mo>(</mo><mn>2</mn><mo>×</mo><mrow><mo>(</mo><mn>999</mn><mo>×</mo><mn>1005</mn><mo>)</mo></mrow><mo>)</mo></mrow></mrow></math></p>",
+              "marks": 1,
+              "choices": [
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>10</mn></mrow></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>16</mn></mrow></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>18</mn></mrow></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>20</mn></mrow></math>"
+              ],
+              "matrix": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "distractors": [
+                "<p>式全体を半分にしていないか確かめましょう。引く積に付いている係数と、前半の平方の和の係数に注意します。</p>",
+                "<p>前半を展開したときの定数項の符号を確認しましょう。負の数の平方は負になりません。</p>",
+                "<p>後半の式だけでなく、前半の2つの平方を展開したときに残る定数項も考えましょう。</p>",
+                "<p>正解です。</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>1002</mn></mrow></math> を中心に、4つの数が左右対称に並んでいます。</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi><mo>=</mo><mn>1002</mn></mrow></math> とおくと、もとの式は</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>−</mo><mn>2</mn><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow></mrow></math></p><p>前半は和の平方・差の平方の公式を使うと、</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn></mrow></math></p><p>後半は和と差の積の公式を使うと、</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>2</mn><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow><mo>=</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>18</mn></mrow></math></p><p>したがって、</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mo>(</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mo>−</mo><mrow><mo>(</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>18</mn><mo>)</mo></mrow><mo>=</mo><mn>20</mn></mrow></math></p><p>答え：<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>20</mn></mrow></math></p>"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": false,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": false,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": false,
+              "stepsPenalty": 0,
+              "steps": [],
+              "nextParts": [],
+              "exploreObjective": "章別問題"
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "章別問題",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M8 巨大な数の計算",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M9 素数にならない数の謎",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "1章 多項式",
+            "m3-c001-M9",
+            "ability:使い分け",
+            "ability:組み合わせ"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": "項を加減して平方の差を作り、因数分解で合成数であることを証明する。"
+          },
+          "statement": "",
+          "advice": "<p>そのままでは乗法公式の形になりません。そこで、同じ項を加えて引き、式の値を変えずに平方の差を作ります。</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>n</mi><mn>4</mn></msup><mo>+</mo><mn>4</mn><mo>=</mo><msup><mi>n</mi><mn>4</mn></msup><mo>+</mo><mn>4</mn><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mo>−</mo><mn>4</mn><msup><mi>n</mi><mn>2</mn></msup></mrow></math></p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><msup><mrow><mo>(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>−</mo><msup><mrow><mo>(</mo><mn>2</mn><mi>n</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow></math></p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><mrow><mo>(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mrow><mo>(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow></mrow></math></p><p>さらに、左の因数は</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>n</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>2</mn><mo>=</mo><msup><mrow><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow></math></p><p>と表せます。<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>n</mi></mrow></math> は <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>2</mn></mrow></math> 以上の自然数なので、左右の因数はどちらも <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>2</mn></mrow></math> 以上の整数です。したがって、もとの数は素数ではありません。</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m3-c001-M9",
+              "prompt": "<p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>2</mn></mrow></math> 以上の自然数 <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>n</mi></mrow></math> について、<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>n</mi><mn>4</mn></msup><mo>+</mo><mn>4</mn></mrow></math> という数を考えます。</p><p>例えば、</p><table style=\"margin:0.5em auto;border-collapse:collapse;\"><thead><tr><th style=\"padding:0.25em 1em;border:1px solid currentColor;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>n</mi></mrow></math></th><th style=\"padding:0.25em 1em;border:1px solid currentColor;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>n</mi><mn>4</mn></msup><mo>+</mo><mn>4</mn></mrow></math></th></tr></thead><tbody><tr><td style=\"padding:0.25em 1em;text-align:center;border:1px solid currentColor;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>2</mn></mrow></math></td><td style=\"padding:0.25em 1em;text-align:center;border:1px solid currentColor;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>20</mn></mrow></math></td></tr><tr><td style=\"padding:0.25em 1em;text-align:center;border:1px solid currentColor;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>3</mn></mrow></math></td><td style=\"padding:0.25em 1em;text-align:center;border:1px solid currentColor;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>85</mn></mrow></math></td></tr><tr><td style=\"padding:0.25em 1em;text-align:center;border:1px solid currentColor;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>4</mn></mrow></math></td><td style=\"padding:0.25em 1em;text-align:center;border:1px solid currentColor;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>260</mn></mrow></math></td></tr><tr><td style=\"padding:0.25em 1em;text-align:center;border:1px solid currentColor;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>5</mn></mrow></math></td><td style=\"padding:0.25em 1em;text-align:center;border:1px solid currentColor;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>629</mn></mrow></math></td></tr></tbody></table><p>実は、この数はどんな <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>2</mn></mrow></math> 以上の自然数を代入しても素数になりません。</p><p>そのことを証明するために因数分解すると、どの式になりますか。</p>",
+              "marks": 1,
+              "choices": [
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mo>(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mrow><mo>(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mo>)</mo></mrow></mrow></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mo>(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mrow><mo>(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow></mrow></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mo>(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>n</mi><mo>)</mo></mrow><mrow><mo>(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>n</mi><mo>)</mo></mrow></mrow></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mrow><mo>(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mn>2</mn></msup></mrow></math>"
+              ],
+              "matrix": [
+                0,
+                1,
+                0,
+                0
+              ],
+              "distractors": [
+                "<p>和と差の積の公式を使って展開し、定数項の符号がもとの式と一致するか確かめましょう。</p>",
+                "<p>正解です。</p><p>そのままでは乗法公式の形になりません。そこで、同じ項を加えて引き、式の値を変えずに平方の差を作ります。</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>n</mi><mn>4</mn></msup><mo>+</mo><mn>4</mn><mo>=</mo><msup><mi>n</mi><mn>4</mn></msup><mo>+</mo><mn>4</mn><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mo>−</mo><mn>4</mn><msup><mi>n</mi><mn>2</mn></msup></mrow></math></p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><msup><mrow><mo>(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>−</mo><msup><mrow><mo>(</mo><mn>2</mn><mi>n</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow></math></p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><mrow><mo>(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mrow><mo>(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow></mrow></math></p><p>さらに、左の因数は</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>n</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>2</mn><mo>=</mo><msup><mrow><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow></math></p><p>と表せます。<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>n</mi></mrow></math> は <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>2</mn></mrow></math> 以上の自然数なので、左右の因数はどちらも <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>2</mn></mrow></math> 以上の整数です。したがって、もとの数は素数ではありません。</p>",
+                "<p>和と差の積を展開したとき、文字を含む項がどのように残るか確かめましょう。</p>",
+                "<p>和の平方を展開すると、平方の項以外にも項が現れます。もとの式と一致するか考えましょう。</p>"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": false,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": false,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": false,
+              "stepsPenalty": 0,
+              "steps": [],
+              "nextParts": [],
+              "exploreObjective": "章別問題"
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "章別問題",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M9 素数にならない数の謎",
           "objectiveVisibility": "when-active",
           "penaltyVisibility": "when-active"
         }
