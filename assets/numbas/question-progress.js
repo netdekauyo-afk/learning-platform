@@ -69,7 +69,9 @@ export function mainQuestionSet(exam, defaults = subjectQuestionTypes()) {
   const mains = examQuestions(exam).map(({ group, groupIndex, question }, index) => {
     const parts = question.parts || [];
     const id = parts[0]?.customName;
-    if (!lessonId || question.partsMode !== "explore" || !(Number(parts[0]?.marks) > 0) ||
+    const marks = parts[0]?.type === "gapfill" && !Number(parts[0].marks)
+      ? parts[0].gaps?.reduce((sum, gap) => sum + Number(gap.marks), 0) : parts[0]?.marks;
+    if (!lessonId || question.partsMode !== "explore" || !(Number(marks) > 0) ||
         typeof id !== "string" || !id.startsWith(lessonId + "-") || !/^M[1-9]\d*$/.test(id.slice(lessonId.length + 1))) {
       throw new Error("教材の主問題IDを確認できませんでした。");
     }

@@ -94,6 +94,7 @@ export function restorePartAnswers(part, saved) {
 }
 
 export function hasCheckedAnswer(part) {
+  if (part.type === "gapfill") return part.answered && !part.isDirty && part.gaps.every(hasCheckedAnswer);
   const { draft, submitted } = partAnswers(part);
   return submitted !== null && draft.trim() !== "" && !part.isDirty && draft.trim() === submitted.trim();
 }
@@ -121,34 +122,47 @@ function prepareHint(prompt, inputId, inline) {
 }
 
 function numericControl(part, section, answer, index, continuous) {
-  const input = answer.querySelector("input.numberentry");
-  input.inputMode = "decimal";
-  input.maxLength = 128;
-  input.placeholder = "入力";
-  function normalizeInput() {
-    const value = input.value.replace(/[０-９＋－．／−]/g, (character) =>
-      character === "−" ? "-" : character.normalize("NFKC"),
-    );
-    if (value !== input.value) {
-      const { selectionStart, selectionEnd } = input;
-      input.value = value;
-      input.setSelectionRange(selectionStart, selectionEnd);
+  const numbers = part.type === "gapfill" ? part.gaps : [part];
+  const fields = numbers.map(numeric => numeric.display.html.querySelector(".student.answer input.numberentry"));
+  let active = 0;
+  const composingFields = new Set();
+  for (const [i, input] of fields.entries()) {
+    const numeric = numbers[i];
+    input.addEventListener("focus", () => { active = i; });
+    const touchPad = continuous && matchMedia("(pointer: coarse)").matches;
+    input.inputMode = touchPad ? "none" : "decimal";
+    if (touchPad) {
+      // Programmatic focus uses the keypad. A deliberate tap still permits native typing.
+      input.addEventListener("pointerdown", () => { input.inputMode = "decimal"; });
+      input.addEventListener("blur", () => { input.inputMode = "none"; });
     }
+    input.maxLength = 128;
+    input.placeholder = "入力";
+    function normalizeInput() {
+      const value = input.value.replace(/[０-９＋－．／−]/g, (character) =>
+        character === "−" ? "-" : character.normalize("NFKC"),
+      );
+      if (value !== input.value) {
+        const { selectionStart, selectionEnd } = input;
+        input.value = value;
+        input.setSelectionRange(selectionStart, selectionEnd);
+      }
+    }
+    input.addEventListener("compositionstart", () => composingFields.add(input));
+    input.addEventListener("input", (event) => {
+      if (!composingFields.has(input) && !event.isComposing) normalizeInput();
+    }, true);
+    input.addEventListener("compositionend", () => {
+      composingFields.delete(input);
+      normalizeInput();
+      numeric.display.studentAnswer(input.value);
+    });
+    // Numbas submits on keypress. Return must be available to confirm an IME candidate.
+    input.addEventListener("keypress", (event) => {
+      if (composingFields.has(input) || event.isComposing || event.keyCode === 229) event.stopImmediatePropagation();
+    }, true);
   }
-  let composing = false;
-  input.addEventListener("compositionstart", () => { composing = true; });
-  input.addEventListener("input", (event) => {
-    if (!composing && !event.isComposing) normalizeInput();
-  }, true);
-  input.addEventListener("compositionend", () => {
-    composing = false;
-    normalizeInput();
-    part.display.studentAnswer(input.value);
-  });
-  // Numbas submits on keypress. Return must be available to confirm an IME candidate.
-  input.addEventListener("keypress", (event) => {
-    if (composing || event.isComposing || event.keyCode === 229) event.stopImmediatePropagation();
-  }, true);
+  const input = fields[0];
   const unit = section.querySelector(".prompt .answer-unit");
   if (unit) {
     unit.hidden = false;
@@ -188,9 +202,12 @@ function numericControl(part, section, answer, index, continuous) {
       button.setAttribute("aria-label", "符号を変える");
     } else if (key === "0") button.className = "pad-zero";
     else if (key === ".") button.setAttribute("aria-label", "小数点");
+    if (continuous) button.addEventListener("mousedown", event => event.preventDefault());
     button.addEventListener("click", () => {
       if (pad.disabled) return;
-      const draft = partAnswers(part).draft;
+      const numeric = numbers[active];
+      const input = fields[active];
+      const draft = partAnswers(numeric).draft;
       let value = draft;
       if (key === "消す") value = value.slice(0, -1);
       else if (key === "±") value = value.startsWith("-") ? value.slice(1) : "-" + value;
@@ -201,7 +218,8 @@ function numericControl(part, section, answer, index, continuous) {
         value = value.replace(/^(-?)0$/, "$1") + key;
       }
       if (value.length <= input.maxLength) {
-        part.display.studentAnswer(value);
+        numeric.display.studentAnswer(value);
+        if (continuous) input.focus({ preventScroll: true });
         if (continuous && value !== draft) input.dispatchEvent(new Event("input", { bubbles: true }));
       }
     });
@@ -209,30 +227,32 @@ function numericControl(part, section, answer, index, continuous) {
   }
   return {
     input,
-    isComposing: () => composing,
+    isComposing: () => composingFields.size > 0,
     guidance() {
-      normalizeInput();
-      part.display.studentAnswer(input.value);
-      const draft = partAnswers(part).draft.trim();
-      if (!draft) return "答えを入力してください。";
-      if (part.display.cleanStudentAnswer() === "") return "答えを数字で入力してください。";
+      for (const [i, numeric] of numbers.entries()) {
+        numeric.display.studentAnswer(fields[i].value);
+        if (!fields[i].value.trim() || numeric.display.cleanStudentAnswer() === "") {
+          active = i;
+          return fields[i].value.trim() ? "答えを数字で入力してください。" : "答えを入力してください。";
+        }
+      }
       return "";
     },
     focus() {
-      if (matchMedia("(pointer: coarse)").matches && input.getRootNode().activeElement !== input) {
+      if (!continuous && matchMedia("(pointer: coarse)").matches && input.getRootNode().activeElement !== input) {
         if (panel) panel.open = true;
         pad.querySelector("button").focus();
       } else {
-        input.focus();
+        fields[active].focus();
       }
     },
     lock(locked) {
-      input.readOnly = locked;
+      for (const field of fields) field.readOnly = locked;
       pad.disabled = locked;
       if (panel) panel.hidden = locked;
     },
     solution() {
-      const value = String(part.display.correctAnswer()).replace(/^-/, "−");
+      const value = numbers.map(numeric => numeric.display.correctAnswer()).join("、").replace(/^-/, "−");
       return unit ? value + " " + unit.textContent : value;
     },
   };
@@ -283,7 +303,7 @@ export async function prepareAnswerControl(part, index, stepHintHTML = '', conti
   label.className = "answer-label";
   label.textContent = choice ? "答えを1つ選ぶ" : "答え";
   label.id = base + "-label";
-  if (!choice) {
+  if (!choice && part.type !== "gapfill") {
     label.htmlFor = input.id;
     input.setAttribute("aria-labelledby", heading.id + " " + label.id);
   }
@@ -312,7 +332,7 @@ export async function prepareAnswerControl(part, index, stepHintHTML = '', conti
     }
   }
 
-  const partButton = section.querySelector("button.submitPart");
+  const partButton = section.querySelector(":scope > .submit-and-feedback button.submitPart");
   partButton.type = "button";
   partButton.hidden = true;
   let guidance = "";
@@ -338,7 +358,7 @@ export async function prepareAnswerControl(part, index, stepHintHTML = '', conti
     note.replaceChildren(mark, " " + outcome[1]);
   }
   display.controls.submit = () => input.form.requestSubmit();
-  display.studentAnswer.subscribe(() => {
+  for (const numeric of part.type === "gapfill" ? part.gaps : [part]) numeric.display.studentAnswer.subscribe(() => {
     guidance = "";
     refresh();
   });
