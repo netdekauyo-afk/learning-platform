@@ -49,4 +49,14 @@
   window.addEventListener("error", function(event) {
     if (!startup.ready && event instanceof ErrorEvent) reportFailure(event.filename, "execution", event.message);
   });
+
+  setTimeout(() => {
+    const status = document.getElementById("numbas-status");
+    const text = status?.textContent;
+    if (text === "問題を読み込んでいます。") {
+      status.textContent = "読み込みに時間がかかっています。少しお待ちください。";
+    } else if (text === "問題を よみこんでいます。" || text === "もんだいを よみこんでいます。") {
+      status.textContent = "よみこみに じかんが かかっています。すこし まってね。";
+    }
+  }, 5000);
 })();
