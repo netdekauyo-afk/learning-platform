@@ -5,6 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第103時限 正多面体の意味と性質｜中学1年数学 要約</title>
 <link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<style>
+:root { color-scheme:dark; --color-bg:#0D1622; --color-text:#FFFFFF; --color-surface:#1A2A3D; --color-border:#466A8C; --color-surface-hover:#22374F; --color-accent:#5E97C8; background:var(--color-bg); color:var(--color-text); }
+* { box-sizing:border-box; }
+body.lesson-summary { margin:0; padding:16px; background:var(--color-bg); color:var(--color-text); line-height:1.8; }
+.lesson-summary main { max-width:720px; margin:0 auto; }
+.lesson-summary h1 { margin:.67em 0; padding-bottom:8px; border-bottom:2px solid var(--color-border); color:var(--color-text); font-size:1.3rem; }
+.lesson-summary section { margin:14px 0; padding:12px 16px; border:1px solid var(--color-border); border-radius:10px; background:var(--color-surface); }
+.lesson-summary h2 { margin:0 0 6px; padding-left:10px; border-left:3px solid var(--color-text); color:var(--color-text); font-size:1.125rem; font-weight:700; }
+h3 { font-size:1rem; margin:1.2em 0 .35em; }
+p { margin:.65em 0; }
+.lesson-summary ul { margin:6px 0 6px 1.2em; padding:0; }
+.lesson-summary .example .answer { color:var(--color-text); font-weight:bold; }
+.lesson-summary footer { color:var(--color-text); font-size:.9rem; }
+.lesson-summary a { color:var(--color-text); text-underline-offset:3px; }
+.lesson-summary .summary-nav { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:8px 10px; align-items:center; margin:0 0 20px; }
+.lesson-summary .summary-previous { grid-column:1; grid-row:1; justify-self:start; }
+.lesson-summary #summary-back { grid-column:2; grid-row:1; justify-self:center; text-align:center; }
+.lesson-summary .summary-next { grid-column:3; grid-row:1; justify-self:end; text-align:right; }
+.lesson-summary .summary-question { grid-column:2; grid-row:2; justify-self:center; text-align:center; }
+a:focus-visible { outline:2px solid white; outline-offset:3px; }
+.math-line { padding:8px 4px; text-align:center; display:grid; justify-items:center; row-gap:16px; }
+math { font-size:1.08em; color:inherit; }
+.math-line > math[display="block"] { margin:0; }
+.fig { display:block; width:100%; height:auto; margin:16px auto; }
+.fig-tetra { max-width:300px; }
+.poly-table { width:100%; max-width:600px; margin:16px auto; border-collapse:collapse; }
+.poly-table th,.poly-table td { border:1px solid var(--color-border); text-align:center; padding:8px 4px; line-height:1.5; }
+.poly-table th { background:var(--color-bg); font-weight:700; }
+@media(max-width:420px) { .lesson-summary .summary-nav { font-size:.875rem; gap:8px; } .lesson-summary section { padding:12px 10px; } }
+</style>
 </head>
 <body class="lesson-summary">
 <main>
@@ -15,29 +45,48 @@
   <a class="summary-question" href="./questions.html">この時間の問題</a>
 </nav>
 <h1>第103時限「正多面体の意味と性質」</h1>
-
 <section class="goal">
 <h2>この時間の目標</h2>
 <p>正多面体の意味と、面・辺・頂点の数などの特徴を理解することが目標です。</p>
 </section>
-
 <section class="points">
 <h2>大事なポイント</h2>
-<ul>
-<li>正多面体とは、すべての面が合同な正多角形で、どの頂点にも同じ数の面が集まっている多面体です。</li>
-<li>正多面体は、正四面体、正六面体（立方体）、正八面体、正十二面体、正二十面体の5種類しかありません。</li>
-<li>辺の数は、「面の数×1つの面の辺の数」を、どの辺も2つの面に共有されるので2で割って求められます。</li>
-<li>頂点の数も、面の頂点の合計を、1つの頂点に集まる面の数で割って求めることができます。</li>
-</ul>
+<h3>① 正多面体とは</h3>
+<p>正多面体とは、すべての面が合同な正多角形で、どの頂点にも同じ数の面が集まっている多面体です。</p>
+<svg xmlns="http://www.w3.org/2000/svg" class="fig fig-tetra" viewBox="0 0 300 240" role="img" aria-label="正四面体。正三角形の面が4枚あり、どの頂点にも3枚の面が集まっている。">
+<g fill="#22374F" stroke="#9CB9D2" stroke-width="2.5" stroke-linejoin="round"><path d="M150 25 L35 215 L150 130 Z"/><path d="M150 25 L150 130 L265 215 Z"/><path d="M35 215 L150 130 L265 215 Z" fill="#244B70"/></g>
+</svg>
+<p>上の図は正四面体です。4枚の面はすべて合同な正三角形で、どの頂点にも3枚ずつ面が集まっています。</p>
+<h3>② 正多面体は5種類だけ</h3>
+<p>正多面体は、正四面体、正六面体（立方体）、正八面体、正十二面体、正二十面体の5種類しかありません。それぞれの面・辺・頂点の数は次の表のとおりです。</p>
+<table class="poly-table" aria-label="5つの正多面体の面・辺・頂点の数">
+<thead><tr><th scope="col">正多面体</th><th scope="col">面の形</th><th scope="col">面の数</th><th scope="col">辺の数</th><th scope="col">頂点の数</th><th scope="col">1つの頂点に集まる面の数</th></tr></thead>
+<tbody>
+<tr><td>正四面体</td><td>正三角形</td><td>4</td><td>6</td><td>4</td><td>3</td></tr>
+<tr><td>正六面体</td><td>正方形</td><td>6</td><td>12</td><td>8</td><td>3</td></tr>
+<tr><td>正八面体</td><td>正三角形</td><td>8</td><td>12</td><td>6</td><td>4</td></tr>
+<tr><td>正十二面体</td><td>正五角形</td><td>12</td><td>30</td><td>20</td><td>3</td></tr>
+<tr><td>正二十面体</td><td>正三角形</td><td>20</td><td>30</td><td>12</td><td>5</td></tr>
+</tbody>
+</table>
+<h3>③ 辺の数の求め方</h3>
+<p>辺の数は、「<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext>面の数</mtext><mo>×</mo><mtext>1つの面の辺の数</mtext></mrow></math>」を、どの辺も2つの面に共有されるので2で割って求められます。</p>
+<p>例えば正八面体では、正三角形の面が8枚あるので、辺の合計は次のように求められます。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>8</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>24</mn></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>24</mn><mo>÷</mo><mn>2</mn><mo>=</mo><mn>12</mn></mrow></math></div>
+<p>正八面体の辺は12本で、表の数と一致します。</p>
+<h3>④ 頂点の数の求め方</h3>
+<p>頂点の数も、面の頂点の合計を、1つの頂点に集まる面の数で割って求めることができます。</p>
+<p>正八面体では、面の頂点の合計は<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>8</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>24</mn></mrow></math>で、1つの頂点に4枚の面が集まるので、次のようになります。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>24</mn><mo>÷</mo><mn>4</mn><mo>=</mo><mn>6</mn></mrow></math></div>
+<p>正八面体の頂点は6個で、こちらも表の数と一致します。</p>
 </section>
-
 <section class="example">
 <h2>例題</h2>
 <p>正四面体の辺は、全部で何本ありますか。</p>
-<p>考え方：正四面体は、正三角形の面が4枚あります。辺の合計は4×3＝12ですが、どの辺も2枚の面に共有されているので、12÷2＝6本です。</p>
+<p>考え方：正四面体は、正三角形の面が4枚あります。辺の合計は次の式で求められますが、どの辺も2枚の面に共有されているので、2で割ります。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>4</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>12</mn></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>12</mn><mo>÷</mo><mn>2</mn><mo>=</mo><mn>6</mn></mrow></math></div>
 <p class="answer">答え：6本</p>
 </section>
-
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <ul>
@@ -45,12 +94,8 @@
 <li>面が正多角形でも、頂点に集まる面の数がそろっていない立体は、正多面体ではありません。</li>
 </ul>
 </section>
-
-<footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
-</footer>
+<footer><p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p></footer>
 </main>
-
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
 </html>

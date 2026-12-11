@@ -5,6 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第62時限 満水になるまでの時間と関数の考え｜中学1年数学 要約</title>
 <link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<style>
+:root { color-scheme:dark; --color-bg:#0D1622; --color-text:#FFFFFF; --color-surface:#1A2A3D; --color-border:#466A8C; --color-surface-hover:#22374F; --color-accent:#5E97C8; background:var(--color-bg); color:var(--color-text); }
+* { box-sizing:border-box; }
+body.lesson-summary { margin:0; padding:16px; background:var(--color-bg); color:var(--color-text); line-height:1.8; }
+.lesson-summary main { max-width:720px; margin:0 auto; }
+.lesson-summary h1 { margin:.67em 0; padding-bottom:8px; border-bottom:2px solid var(--color-border); color:var(--color-text); font-size:1.3rem; }
+.lesson-summary section { margin:14px 0; padding:12px 16px; border:1px solid var(--color-border); border-radius:10px; background:var(--color-surface); }
+.lesson-summary h2 { margin:0 0 6px; padding-left:10px; border-left:3px solid var(--color-text); color:var(--color-text); font-size:1.125rem; font-weight:700; }
+h3 { font-size:1rem; margin:1.2em 0 .35em; }
+p { margin:.65em 0; }
+.lesson-summary ul { margin:6px 0 6px 1.2em; padding:0; }
+.lesson-summary .example .answer { color:var(--color-text); font-weight:bold; }
+.lesson-summary footer { color:var(--color-text); font-size:.9rem; }
+.lesson-summary a { color:var(--color-text); text-underline-offset:3px; }
+.lesson-summary .summary-nav { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:8px 10px; align-items:center; margin:0 0 20px; }
+.lesson-summary .summary-previous { grid-column:1; grid-row:1; justify-self:start; }
+.lesson-summary #summary-back { grid-column:2; grid-row:1; justify-self:center; text-align:center; }
+.lesson-summary .summary-next { grid-column:3; grid-row:1; justify-self:end; text-align:right; }
+.lesson-summary .summary-question { grid-column:2; grid-row:2; justify-self:center; text-align:center; }
+a:focus-visible { outline:2px solid white; outline-offset:3px; }
+.math-line { padding:8px 4px; text-align:center; display:grid; justify-items:center; row-gap:16px; }
+math { font-size:1.08em; color:inherit; }
+.math-line > math[display="block"] { margin:0; }
+/* ↓この時限専用のCSSはここに追加する */
+.fig { display:block; width:100%; max-width:300px; height:auto; margin:16px auto; }
+.data-table { width:100%; max-width:440px; margin:16px auto; table-layout:fixed; border-collapse:collapse; }
+.data-table th,.data-table td { border:1px solid var(--color-border); text-align:center; padding:9px 2px; line-height:1.5; }
+.data-table th { background:var(--color-bg); font-weight:700; }
+@media(max-width:420px) { .lesson-summary .summary-nav { font-size:.875rem; gap:8px; } .lesson-summary section { padding:12px 10px; } }
+</style>
 </head>
 <body class="lesson-summary">
 <main>
@@ -15,42 +45,50 @@
   <a class="summary-question" href="./questions.html">この時間の問題</a>
 </nav>
 <h1>第62時限「満水になるまでの時間と関数の考え」</h1>
-
 <section class="goal">
 <h2>この時間の目標</h2>
 <p>身のまわりの問題を、関数の考えを利用して解決できるようになることが目標です。</p>
 </section>
-
 <section class="points">
 <h2>大事なポイント</h2>
 <ul>
 <li>2つの数量の関係で、一方の値が決まると、もう一方の値がただ1つに決まるとき、その関係を関数の考えでとらえます。</li>
 <li>水そうに一定の割合で水を入れるとき、入れた時間の値が決まれば、そのとき水そうに入っている水の量が決まります。</li>
 <li>水そうが満水になるまでの時間を知るには、「水そうの容量」と「1分間に入る水の量」が分かれば予想できます。</li>
-<li>満水になるまでの時間は、（水そうの容量）÷（1分間に入る水の量）で求められます。</li>
+<li>満水になるまでの時間は、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>（</mo><mtext>水そうの容量</mtext><mo>）</mo><mo>÷</mo><mo>（</mo><mtext>1分間に入る水の量</mtext><mo>）</mo></mrow></math>で求められます。</li>
 </ul>
+<svg xmlns="http://www.w3.org/2000/svg" class="fig" viewBox="0 0 300 220" role="img" aria-label="蛇口から1分間に3Lずつ水が入り、36Lで満水になる水そうの図">
+<g font-size="15" fill="#FFFFFF">
+<path d="M150 8 L150 44" stroke="#9CB9D2" stroke-width="4"/>
+<path d="M132 44 L150 62 L168 44" fill="none" stroke="#5E97C8" stroke-width="3"/>
+<text x="162" y="26">1分間に3L</text>
+<path d="M70 66 L70 200 L230 200 L230 66" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+<rect x="73" y="120" width="154" height="77" fill="#244B70"/>
+<path d="M73 120 L227 120" stroke="#5E97C8" stroke-width="2.5"/>
+<text x="150" y="162" text-anchor="middle">水</text>
+<text x="150" y="216" text-anchor="middle">満水で36L</text>
+</g>
+</svg>
+<p>1分間に3Lずつ水を入れると、水の量は時間とともに次のように増えていきます。時間が決まれば、水の量はただ1つに決まります。</p>
+<table class="data-table" aria-label="水を入れた時間と水そうに入っている水の量の対応表"><thead><tr><th scope="col">時間（分）</th><th scope="col">0</th><th scope="col">4</th><th scope="col">8</th><th scope="col">12</th></tr></thead><tbody><tr><th scope="row">水の量（L）</th><td>0</td><td>12</td><td>24</td><td>36</td></tr></tbody></table>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>満水までの時間</mtext><mo>=</mo><mtext>容量</mtext><mo>÷</mo><mtext>1分間に入る水の量</mtext></mrow></math></div>
 </section>
-
 <section class="example">
 <h2>例題</h2>
 <p>1分間に3Lずつ水が入る水そうがあります。36L入る水そうが、空の状態から満水になるまで何分かかりますか。</p>
-<p>考え方：満水になるまでの時間は、容量を1分間に入る水の量で割って求めます。36÷3＝12です。</p>
+<p>考え方：満水になるまでの時間は、容量を1分間に入る水の量で割って求めます。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>36</mn><mo>÷</mo><mn>3</mn><mo>=</mo><mn>12</mn></mrow></math></div>
 <p class="answer">答え：12分</p>
 </section>
-
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <ul>
-<li>割り算の向きを逆にしないこと。（1分間に入る量）÷（容量）ではなく、（容量）÷（1分間に入る量）です。</li>
+<li>割り算の向きを逆にしないこと。<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>（</mo><mtext>1分間に入る量</mtext><mo>）</mo><mo>÷</mo><mo>（</mo><mtext>容量</mtext><mo>）</mo></mrow></math>ではなく、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>（</mo><mtext>容量</mtext><mo>）</mo><mo>÷</mo><mo>（</mo><mtext>1分間に入る量</mtext><mo>）</mo></mrow></math>です。</li>
 <li>容量と1分間に入る量の単位（Lなど）がそろっているか確認しましょう。</li>
 </ul>
 </section>
-
-<footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
-</footer>
+<footer><p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p></footer>
 </main>
-
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
 </html>

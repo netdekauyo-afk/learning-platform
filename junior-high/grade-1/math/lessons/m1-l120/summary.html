@@ -5,6 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第120時限 度数分布表・ヒストグラム・度数折れ線と分布の読みとり｜中学1年数学 要約</title>
 <link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<style>
+:root { color-scheme:dark; --color-bg:#0D1622; --color-text:#FFFFFF; --color-surface:#1A2A3D; --color-border:#466A8C; --color-surface-hover:#22374F; --color-accent:#5E97C8; background:var(--color-bg); color:var(--color-text); }
+* { box-sizing:border-box; }
+body.lesson-summary { margin:0; padding:16px; background:var(--color-bg); color:var(--color-text); line-height:1.8; }
+.lesson-summary main { max-width:720px; margin:0 auto; }
+.lesson-summary h1 { margin:.67em 0; padding-bottom:8px; border-bottom:2px solid var(--color-border); color:var(--color-text); font-size:1.3rem; }
+.lesson-summary section { margin:14px 0; padding:12px 16px; border:1px solid var(--color-border); border-radius:10px; background:var(--color-surface); }
+.lesson-summary h2 { margin:0 0 6px; padding-left:10px; border-left:3px solid var(--color-text); color:var(--color-text); font-size:1.125rem; font-weight:700; }
+h3 { font-size:1rem; margin:1.2em 0 .35em; }
+p { margin:.65em 0; }
+.lesson-summary ul { margin:6px 0 6px 1.2em; padding:0; }
+.lesson-summary .example .answer { color:var(--color-text); font-weight:bold; }
+.lesson-summary footer { color:var(--color-text); font-size:.9rem; }
+.lesson-summary a { color:var(--color-text); text-underline-offset:3px; }
+.lesson-summary .summary-nav { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:8px 10px; align-items:center; margin:0 0 20px; }
+.lesson-summary .summary-previous { grid-column:1; grid-row:1; justify-self:start; }
+.lesson-summary #summary-back { grid-column:2; grid-row:1; justify-self:center; text-align:center; }
+.lesson-summary .summary-next { grid-column:3; grid-row:1; justify-self:end; text-align:right; }
+.lesson-summary .summary-question { grid-column:2; grid-row:2; justify-self:center; text-align:center; }
+a:focus-visible { outline:2px solid white; outline-offset:3px; }
+.math-line { padding:8px 4px; text-align:center; display:grid; justify-items:center; row-gap:16px; }
+math { font-size:1.08em; color:inherit; }
+.math-line > math[display="block"] { margin:0; }
+/* ↓この時限専用のCSSはここに追加する */
+.hist-fig { display:block; width:100%; max-width:400px; height:auto; margin:16px auto; }
+.freq-table { width:100%; max-width:440px; margin:16px auto; border-collapse:collapse; }
+.freq-table th,.freq-table td { border:1px solid var(--color-border); text-align:center; padding:8px 2px; line-height:1.5; }
+.freq-table th { background:var(--color-bg); font-weight:700; }
+@media(max-width:420px) { .lesson-summary .summary-nav { font-size:.875rem; gap:8px; } .lesson-summary section { padding:12px 10px; } }
+</style>
 </head>
 <body class="lesson-summary">
 <main>
@@ -15,30 +45,51 @@
   <a class="summary-question" href="./questions.html">この時間の問題</a>
 </nav>
 <h1>第120時限「度数分布表・ヒストグラム・度数折れ線と分布の読みとり」</h1>
-
 <section class="goal">
 <h2>この時間の目標</h2>
 <p>データを度数分布表やヒストグラムに表し、分布の特徴を読みとって、説明できるようになることが目標です。</p>
 </section>
-
 <section class="points">
 <h2>大事なポイント</h2>
 <ul>
 <li>データをいくつかの区間（階級）に分けて、それぞれの区間に入るデータの個数（度数）を数えた表を、度数分布表といいます。</li>
 <li>累積度数は、はじめの階級からその階級までの度数を全部たしたものです。求めるときは、はじめの階級から順に度数をたしていきます。最後の階級の累積度数は、度数の合計と等しくなります。</li>
 <li>階級の幅がすべて同じときは、横軸に階級、縦軸に度数をとり、長方形を並べてヒストグラムをかけます。分布の山の位置や広がりが見えます。</li>
-<li>度数折れ線は、ヒストグラムの各長方形の上の辺の真ん中の点を、線で結んだグラフです。</li>
+<li>度数折れ線は、ヒストグラムの各長方形の上の辺の真ん中の点を、線で結んだグラフです。両端には度数が0の階級がもう1つずつあると考え、その階級の真ん中にあたる横軸上の点まで線を引きます。</li>
 <li>分布を読むときは、「どこに集まっているか」「広がりは大きいか小さいか」「山は1つか2つか」などに注目します。</li>
 </ul>
-</section>
+<p>例題の度数分布表を完成させると、次のようになります。累積度数は、上の行の累積度数にその階級の度数をたして求めます。</p>
+<table class="freq-table" aria-label="生徒30人のテストの点数の度数分布表">
+<thead><tr><th scope="col">階級（点）</th><th scope="col">度数（人）</th><th scope="col">累積度数（人）</th></tr></thead>
+<tbody>
+<tr><td>0以上20未満</td><td>3</td><td>3</td></tr>
+<tr><td>20以上40未満</td><td>5</td><td>8</td></tr>
+<tr><td>40以上60未満</td><td>8</td><td>16</td></tr>
+<tr><td>60以上80未満</td><td>9</td><td>25</td></tr>
+<tr><td>80以上100以下</td><td>5</td><td>30</td></tr>
+<tr><td>合計</td><td>30</td><td>―</td></tr>
+</tbody>
+</table>
+<svg xmlns="http://www.w3.org/2000/svg" class="hist-fig" viewBox="-18 0 375 196" role="img" aria-label="度数が3、5、8、9、5のヒストグラムと、上辺の中点を順に通り、両端が度数0の横軸上にある度数折れ線">
+<g stroke="#466A8C" stroke-width="1"><line x1="36" y1="95" x2="316" y2="95"/><line x1="36" y1="40" x2="316" y2="40"/></g>
+<g fill="#244B70" stroke="#FFFFFF" stroke-width="1.5"><rect x="36" y="117" width="56" height="33"/><rect x="92" y="95" width="56" height="55"/><rect x="148" y="62" width="56" height="88"/><rect x="204" y="51" width="56" height="99"/><rect x="260" y="95" width="56" height="55"/></g>
+<line x1="8" y1="150" x2="344" y2="150" stroke="#FFFFFF" stroke-width="1.5"/>
+<polyline points="8,150 64,117 120,95 176,62 232,51 288,95 344,150" fill="none" stroke="#5E97C8" stroke-width="2.5"/>
+<g fill="#5E97C8"><circle cx="8" cy="150" r="3.5"/><circle cx="344" cy="150" r="3.5"/><circle cx="64" cy="117" r="3.5"/><circle cx="120" cy="95" r="3.5"/><circle cx="176" cy="62" r="3.5"/><circle cx="232" cy="51" r="3.5"/><circle cx="288" cy="95" r="3.5"/></g>
 
+<g fill="#FFFFFF" font-size="12" text-anchor="middle"><text x="64" y="110">3</text><text x="120" y="88">5</text><text x="176" y="55">8</text><text x="232" y="44">9</text><text x="288" y="88">5</text></g>
+<g fill="#FFFFFF" font-size="11"><text x="0" y="154" text-anchor="end">0</text><text x="0" y="99" text-anchor="end">5</text><text x="0" y="44" text-anchor="end">10</text><text x="36" y="18">度数（人）</text></g>
+<g fill="#FFFFFF" font-size="11.5" text-anchor="middle"><text x="64" y="168">0～20</text><text x="120" y="168">20～40</text><text x="176" y="168">40～60</text><text x="232" y="168">60～80</text><text x="288" y="168">80～100</text><text x="176" y="186">点数（点）</text></g>
+</svg>
+<p>この分布は60点以上80点未満の階級に山があり、点数は高いほうに集まっています。青い度数折れ線は、長方形の上の辺の真ん中を通り、左右の端で横軸に戻ります。</p>
+</section>
 <section class="example">
 <h2>例題</h2>
 <p>生徒30人のテストの点数を度数分布表に整理すると、0点以上20点未満が3人、20点以上40点未満が5人、40点以上60点未満が8人、60点以上80点未満が9人、80点以上100点以下が5人でした。「40点以上60点未満」の階級までの累積度数を求めなさい。</p>
-<p>考え方：累積度数は、はじめの階級から順に度数をたします。3＋5＋8＝16です。</p>
+<p>考え方：累積度数は、はじめの階級から順に度数をたします。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>3</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>8</mn><mo>=</mo><mn>16</mn></mrow></math></div>
 <p class="answer">答え：<math xmlns="http://www.w3.org/1998/Math/MathML"><mn>16</mn><mtext>人</mtext></math></p>
 </section>
-
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <ul>
@@ -46,12 +97,8 @@
 <li>累積度数を求めるとき、その階級だけの度数と取り違えないようにしましょう。その階級までの合計です。</li>
 </ul>
 </section>
-
-<footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
-</footer>
+<footer><p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p></footer>
 </main>
-
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
 </html>
