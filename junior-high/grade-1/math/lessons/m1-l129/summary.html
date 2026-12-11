@@ -5,6 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第129時限 7章「データの分析と活用」の章末問題演習｜中学1年数学 要約</title>
 <link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<style>
+:root { color-scheme:dark; --color-bg:#0D1622; --color-text:#FFFFFF; --color-surface:#1A2A3D; --color-border:#466A8C; --color-surface-hover:#22374F; --color-accent:#5E97C8; background:var(--color-bg); color:var(--color-text); }
+* { box-sizing:border-box; }
+body.lesson-summary { margin:0; padding:16px; background:var(--color-bg); color:var(--color-text); line-height:1.8; }
+.lesson-summary main { max-width:720px; margin:0 auto; }
+.lesson-summary h1 { margin:.67em 0; padding-bottom:8px; border-bottom:2px solid var(--color-border); color:var(--color-text); font-size:1.3rem; }
+.lesson-summary section { margin:14px 0; padding:12px 16px; border:1px solid var(--color-border); border-radius:10px; background:var(--color-surface); }
+.lesson-summary h2 { margin:0 0 6px; padding-left:10px; border-left:3px solid var(--color-text); color:var(--color-text); font-size:1.125rem; font-weight:700; }
+h3 { font-size:1rem; margin:1.2em 0 .35em; }
+p { margin:.65em 0; }
+.lesson-summary ul { margin:6px 0 6px 1.2em; padding:0; }
+.lesson-summary .example .answer { color:var(--color-text); font-weight:bold; }
+.lesson-summary footer { color:var(--color-text); font-size:.9rem; }
+.lesson-summary a { color:var(--color-text); text-underline-offset:3px; }
+.lesson-summary .summary-nav { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:8px 10px; align-items:center; margin:0 0 20px; }
+.lesson-summary .summary-previous { grid-column:1; grid-row:1; justify-self:start; }
+.lesson-summary #summary-back { grid-column:2; grid-row:1; justify-self:center; text-align:center; }
+.lesson-summary .summary-next { grid-column:3; grid-row:1; justify-self:end; text-align:right; }
+.lesson-summary .summary-question { grid-column:2; grid-row:2; justify-self:center; text-align:center; }
+a:focus-visible { outline:2px solid white; outline-offset:3px; }
+.math-line { padding:8px 4px; text-align:center; display:grid; justify-items:center; row-gap:16px; }
+math { font-size:1.08em; color:inherit; }
+.math-line > math[display="block"] { margin:0; }
+.data-table { width:100%; max-width:440px; margin:16px auto; border-collapse:collapse; }
+.data-table th,.data-table td { border:1px solid var(--color-border); text-align:center; padding:8px 2px; line-height:1.5; }
+.data-table th { background:var(--color-bg); font-weight:700; }
+.chart { display:block; width:100%; max-width:520px; height:auto; margin:16px auto; }
+@media(max-width:420px) { .lesson-summary .summary-nav { font-size:.875rem; gap:8px; } .lesson-summary section { padding:12px 10px; } }
+</style>
 </head>
 <body class="lesson-summary">
 <main>
@@ -14,29 +43,44 @@
   <a class="summary-question" href="./questions.html">この時間の問題</a>
 </nav>
 <h1>第129時限「7章「データの分析と活用」の章末問題演習」</h1>
-
 <section class="goal">
 <h2>この時間の目標</h2>
 <p>この時間は、7章「データの分析と活用」で学んだ内容の復習（章末演習）です。代表値の求め方や、確率の考え方を確認します。</p>
 </section>
-
 <section class="points">
 <h2>大事なポイント</h2>
 <ul>
 <li>度数分布表では度数と累積度数を、相対度数では全体に対する割合を使って、分布の傾向を読みます。</li>
-<li>平均値は合計÷個数、範囲は最大値−最小値です。中央値は小さい順に並べた中央の値で、個数が偶数なら中央の二つの値の平均です。</li>
+<li>平均値、中央値、範囲は次のように求めます。</li>
+</ul>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>平均値</mtext><mo>=</mo><mtext>合計</mtext><mo>÷</mo><mtext>個数</mtext></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>範囲</mtext><mo>=</mo><mtext>最大値</mtext><mo>−</mo><mtext>最小値</mtext></mrow></math></div>
+<ul>
+<li>中央値は小さい順に並べた中央の値で、個数が偶数なら中央の二つの値の平均です。</li>
 <li>最頻値（モード）は、データの中で最も多く現れる値です。同じ最多回数で並んだ値はすべて最頻値です。</li>
 <li>同じ条件で独立に試行を繰り返すと、多数回の相対度数は確率の近くに集まる傾向があります。同じ条件での今後の結果を見積もるのに使えます。</li>
 </ul>
 </section>
-
 <section class="example">
 <h2>例題</h2>
 <p>8人の生徒の靴のサイズは、24cm、25cm、24cm、26cm、24cm、25cm、27cm、24cmでした。このデータの最頻値を求めなさい。</p>
-<p>考え方：それぞれの値の回数を数えると、24cmが4回、25cmが2回、26cmが1回、27cmが1回です。最も多いのは24cmです。</p>
+<p>考え方：それぞれの値が何回現れるかを数えて、表や図に整理します。</p>
+<table class="data-table" aria-label="靴のサイズごとの人数の表">
+<thead><tr><th scope="col">靴のサイズ（cm）</th><th scope="col">24</th><th scope="col">25</th><th scope="col">26</th><th scope="col">27</th></tr></thead>
+<tbody>
+<tr><th scope="row">人数（人）</th><td>4</td><td>2</td><td>1</td><td>1</td></tr>
+</tbody>
+</table>
+<svg xmlns="http://www.w3.org/2000/svg" class="chart" viewBox="0 0 520 260" role="img" aria-label="靴のサイズごとの人数の棒グラフ。24センチが4人、25センチが2人、26センチが1人、27センチが1人。">
+<g stroke="#466A8C" stroke-width="1"><path d="M60 160 H470 M60 120 H470 M60 80 H470 M60 40 H470"/></g>
+<g fill="#244B70" stroke="#9CB9D2" stroke-width="1.5"><rect x="82" y="40" width="64" height="160"/><rect x="182" y="120" width="64" height="80"/><rect x="282" y="160" width="64" height="40"/><rect x="382" y="160" width="64" height="40"/></g>
+<g stroke="#FFFFFF" stroke-width="2"><path d="M60 200 H470 M60 200 V20"/></g>
+<g fill="#FFFFFF" font-size="14" text-anchor="end"><text x="52" y="205">0</text><text x="52" y="165">1</text><text x="52" y="125">2</text><text x="52" y="85">3</text><text x="52" y="45">4</text></g>
+<g fill="#FFFFFF" font-size="14" text-anchor="middle"><text x="114" y="32">4</text><text x="214" y="112">2</text><text x="314" y="152">1</text><text x="414" y="152">1</text><text x="114" y="224">24</text><text x="214" y="224">25</text><text x="314" y="224">26</text><text x="414" y="224">27</text><text x="265" y="250">靴のサイズ（cm）</text></g>
+<g fill="#FFFFFF" font-size="14"><text x="66" y="38">人数（人）</text></g>
+</svg>
+<p>最も多いのは24cmの4人です。</p>
 <p class="answer">答え：<math xmlns="http://www.w3.org/1998/Math/MathML"><mn>24</mn><mtext>cm</mtext></math></p>
 </section>
-
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <ul>
@@ -44,12 +88,8 @@
 <li>中央値を求めるときの並べ替え忘れにも注意しましょう。</li>
 </ul>
 </section>
-
-<footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
-</footer>
+<footer><p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p></footer>
 </main>
-
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
 </html>

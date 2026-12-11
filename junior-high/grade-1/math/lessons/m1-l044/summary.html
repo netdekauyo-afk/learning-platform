@@ -5,6 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第44時限 立方体をつなげた棒の本数と文字式の活用｜中学1年数学 要約</title>
 <link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<style>
+:root { color-scheme:dark; --color-bg:#0D1622; --color-text:#FFFFFF; --color-surface:#1A2A3D; --color-border:#466A8C; --color-surface-hover:#22374F; --color-accent:#5E97C8; background:var(--color-bg); color:var(--color-text); }
+* { box-sizing:border-box; }
+body.lesson-summary { margin:0; padding:16px; background:var(--color-bg); color:var(--color-text); line-height:1.8; }
+.lesson-summary main { max-width:720px; margin:0 auto; }
+.lesson-summary h1 { margin:.67em 0; padding-bottom:8px; border-bottom:2px solid var(--color-border); color:var(--color-text); font-size:1.3rem; }
+.lesson-summary section { margin:14px 0; padding:12px 16px; border:1px solid var(--color-border); border-radius:10px; background:var(--color-surface); }
+.lesson-summary h2 { margin:0 0 6px; padding-left:10px; border-left:3px solid var(--color-text); color:var(--color-text); font-size:1.125rem; font-weight:700; }
+h3 { font-size:1rem; margin:1.2em 0 .35em; }
+p { margin:.65em 0; }
+.lesson-summary ul { margin:6px 0 6px 1.2em; padding:0; }
+.lesson-summary .example .answer { color:var(--color-text); font-weight:bold; }
+.lesson-summary footer { color:var(--color-text); font-size:.9rem; }
+.lesson-summary a { color:var(--color-text); text-underline-offset:3px; }
+.lesson-summary .summary-nav { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:8px 10px; align-items:center; margin:0 0 20px; }
+.lesson-summary .summary-previous { grid-column:1; grid-row:1; justify-self:start; }
+.lesson-summary #summary-back { grid-column:2; grid-row:1; justify-self:center; text-align:center; }
+.lesson-summary .summary-next { grid-column:3; grid-row:1; justify-self:end; text-align:right; }
+.lesson-summary .summary-question { grid-column:2; grid-row:2; justify-self:center; text-align:center; }
+a:focus-visible { outline:2px solid white; outline-offset:3px; }
+.math-line { padding:8px 4px; text-align:center; display:grid; justify-items:center; row-gap:16px; }
+math { font-size:1.08em; color:inherit; }
+.math-line > math[display="block"] { margin:0; }
+/* ↓この時限専用のCSSはここに追加する */
+.cube-fig { display:block; width:100%; max-width:360px; height:auto; margin:16px auto; }
+.data-table { width:100%; max-width:520px; margin:16px auto; table-layout:fixed; border-collapse:collapse; }
+.data-table th,.data-table td { border:1px solid var(--color-border); text-align:center; padding:9px 2px; line-height:1.5; }
+.data-table th { background:var(--color-bg); font-weight:700; }
+.data-table td math { font-size:1em; }
+
+@media(max-width:420px) { .lesson-summary .summary-nav { font-size:.875rem; gap:8px; } .lesson-summary section { padding:12px 10px; } }
+</style>
 </head>
 <body class="lesson-summary">
 <main>
@@ -15,42 +47,42 @@
   <a class="summary-question" href="./questions.html">この時間の問題</a>
 </nav>
 <h1>第44時限「立方体をつなげた棒の本数と文字式の活用」</h1>
-
 <section class="goal">
 <h2>この時間の目標</h2>
 <p>文字を用いた式を活用して、立方体をつなげた棒の本数を求める式を考え、その求め方を説明できるようになることが目標です。</p>
 </section>
-
 <section class="points">
 <h2>大事なポイント</h2>
 <ul>
 <li>立方体1個を作るには、辺が12本あるので、棒は12本必要です。</li>
-<li>立方体を横につなげると、つなげた面どうしで辺が重なります。新しい立方体の12本のうち、接する面の4本は新しく必要なくなるので、1個増えるごとに増える棒は 12−4＝8 本だけです。</li>
+<li>立方体を横につなげると、つなげた面どうしで辺が重なります。新しい立方体の12本のうち、接する面の4本は新しく必要なくなるので、1個増えるごとに増える棒は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>12</mn><mo>−</mo><mn>4</mn><mo>＝</mo><mn>8</mn></mrow></math> 本だけです。</li>
 <li>だから、1個で12本、2個で20本、3個で28本と、1個増えるごとに8本ずつ増えていきます。</li>
-<li>立方体が n 個のときの棒の本数は、12＋8×(n−1) 本、簡単にすると 8n＋4 本と表せます。</li>
 </ul>
+<svg xmlns="http://www.w3.org/2000/svg" class="cube-fig" viewBox="0 0 240 130" role="img" aria-label="立方体を横に3個つなげた形。">
+<g stroke="#9CB9D2" stroke-width="2"><polygon points="36,50 50,36 194,36 180,50" fill="#244B70"/><polygon points="180,50 194,36 194,84 180,98" fill="#1A2A3D"/><rect x="36" y="50" width="144" height="48" fill="#22374F"/><path d="M84 50 L84 98 M132 50 L132 98 M36 50 L50 36 M36 98 L50 84 M84 50 L98 36 M132 50 L146 36 M180 98 L194 84" fill="none"/></g>
+</svg>
+<table class="data-table" aria-label="立方体の個数と棒の本数"><thead><tr><th scope="col">立方体の個数</th><th scope="col">1個</th><th scope="col">2個</th><th scope="col">3個</th><th scope="col">4個</th></tr></thead><tbody><tr><td>棒の本数</td><td>12本</td><td>20本</td><td>28本</td><td>36本</td></tr></tbody></table>
+<ul>
+<li>立方体が <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi></mrow></math> 個のときの棒の本数は、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>12</mn><mo>＋</mo><mn>8</mn><mo>×</mo><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow></math> 本と表せます。これを簡単にすると次のようになります。</li>
+</ul>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>12</mn><mo>＋</mo><mn>8</mn><mo>×</mo><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>＝</mo><mn>12</mn><mo>＋</mo><mn>8</mn><mi>n</mi><mo>−</mo><mn>8</mn></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>＝</mo><mn>8</mn><mi>n</mi><mo>＋</mo><mn>4</mn></mrow></math></div>
 </section>
-
 <section class="example">
 <h2>例題</h2>
 <p>立方体を6個つなげると、棒は全部で何本必要ですか。</p>
-<p>考え方：立方体が1個増えるごとに棒は8本増えるので、n 個のときの本数は 8n＋4 本と表せます。n＝6 を代入すると、8×6＋4＝52 です。</p>
+<p>考え方：立方体が1個増えるごとに棒は8本増えるので、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi></mrow></math> 個のときの本数は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>8</mn><mi>n</mi><mo>＋</mo><mn>4</mn></mrow></math> 本と表せます。<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi><mo>＝</mo><mn>6</mn></mrow></math> を代入します。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>8</mn><mo>×</mo><mn>6</mn><mo>＋</mo><mn>4</mn><mo>＝</mo><mn>52</mn></mrow></math></div>
 <p class="answer">答え：52本</p>
 </section>
-
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <ul>
-<li>12×n 本としてしまうのは誤りです。つなげた面で重なる棒の分を引くのを忘れないようにしましょう。</li>
+<li><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>12</mn><mo>×</mo><mi>n</mi></mrow></math> 本としてしまうのは誤りです。つなげた面で重なる棒の分を引くのを忘れないようにしましょう。</li>
 <li>増え方が一定かどうかは、2個、3個の場合を実際に数えて確かめると安心です。</li>
 </ul>
 </section>
-
-<footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
-</footer>
+<footer><p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p></footer>
 </main>
-
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
 </html>

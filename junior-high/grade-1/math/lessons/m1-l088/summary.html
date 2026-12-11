@@ -5,6 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第88時限 3つの移動による合同な図形の関係の説明｜中学1年数学 要約</title>
 <link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<style>
+:root { color-scheme:dark; --color-bg:#0D1622; --color-text:#FFFFFF; --color-surface:#1A2A3D; --color-border:#466A8C; --color-surface-hover:#22374F; --color-accent:#5E97C8; background:var(--color-bg); color:var(--color-text); }
+* { box-sizing:border-box; }
+body.lesson-summary { margin:0; padding:16px; background:var(--color-bg); color:var(--color-text); line-height:1.8; }
+.lesson-summary main { max-width:720px; margin:0 auto; }
+.lesson-summary h1 { margin:.67em 0; padding-bottom:8px; border-bottom:2px solid var(--color-border); color:var(--color-text); font-size:1.3rem; }
+.lesson-summary section { margin:14px 0; padding:12px 16px; border:1px solid var(--color-border); border-radius:10px; background:var(--color-surface); }
+.lesson-summary h2 { margin:0 0 6px; padding-left:10px; border-left:3px solid var(--color-text); color:var(--color-text); font-size:1.125rem; font-weight:700; }
+h3 { font-size:1rem; margin:1.2em 0 .35em; }
+p { margin:.65em 0; }
+.lesson-summary ul { margin:6px 0 6px 1.2em; padding:0; }
+.lesson-summary .example .answer { color:var(--color-text); font-weight:bold; }
+.lesson-summary footer { color:var(--color-text); font-size:.9rem; }
+.lesson-summary a { color:var(--color-text); text-underline-offset:3px; }
+.lesson-summary .summary-nav { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:8px 10px; align-items:center; margin:0 0 20px; }
+.lesson-summary .summary-previous { grid-column:1; grid-row:1; justify-self:start; }
+.lesson-summary #summary-back { grid-column:2; grid-row:1; justify-self:center; text-align:center; }
+.lesson-summary .summary-next { grid-column:3; grid-row:1; justify-self:end; text-align:right; }
+.lesson-summary .summary-question { grid-column:2; grid-row:2; justify-self:center; text-align:center; }
+a:focus-visible { outline:2px solid white; outline-offset:3px; }
+.math-line { padding:8px 4px; text-align:center; display:grid; justify-items:center; row-gap:16px; }
+math { font-size:1.08em; color:inherit; }
+.math-line > math[display="block"] { margin:0; }
+/* ↓この時限専用のCSSはここに追加する */
+.move-compare { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; max-width:660px; margin:16px auto; }
+.move-panel { min-width:0; text-align:center; }
+.move-panel svg { display:block; width:100%; height:auto; margin:8px auto 0; }
+@media(max-width:520px) { .move-compare { grid-template-columns:1fr; max-width:230px; } }
+@media(max-width:420px) { .lesson-summary .summary-nav { font-size:.875rem; gap:8px; } .lesson-summary section { padding:12px 10px; } }
+</style>
 </head>
 <body class="lesson-summary">
 <main>
@@ -15,30 +45,33 @@
   <a class="summary-question" href="./questions.html">この時間の問題</a>
 </nav>
 <h1>第88時限「3つの移動による合同な図形の関係の説明」</h1>
-
 <section class="goal">
 <h2>この時間の目標</h2>
 <p>2つの合同な図形の関係を移動の見方で捉え、説明できるようになることが目標です。</p>
 </section>
-
 <section class="points">
 <h2>大事なポイント</h2>
+<h3>① 合同と3つの移動</h3>
+<p>合同とは、2つの図形がぴったり重なる（形も大きさも同じ）ことです。</p>
+<p>2つの合同な図形の関係は、平行移動、回転移動、対称移動のどれか、またはその組み合わせで説明できます。</p>
+<div class="move-compare">
+<div class="move-panel"><strong>平行移動</strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 130" role="img" aria-label="三角形を右へずらして移す平行移動。裏表は変わらない。"><g stroke="#5E97C8" stroke-width="1.5" stroke-dasharray="4 3"><path d="M20 100 L120 100 M70 100 L170 100 M20 40 L120 40"/></g><polygon points="20,100 70,100 20,40" fill="#22374F" stroke="#FFFFFF" stroke-width="2"/><polygon points="120,100 170,100 120,40" fill="#244B70" stroke="#FFFFFF" stroke-width="2"/><path d="M82 118 H108" stroke="#FFFFFF" stroke-width="2"/><polygon points="108,118 100,113 100,123" fill="#FFFFFF"/></svg></div>
+<div class="move-panel"><strong>回転移動</strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 190" role="img" aria-label="三角形を中心Oのまわりに180度回して移す回転移動。裏表は変わらない。"><g stroke="#5E97C8" stroke-width="1.5" stroke-dasharray="4 3"><path d="M40 30 L160 160 M85 30 L115 160 M40 65 L160 125"/></g><polygon points="40,30 85,30 40,65" fill="#22374F" stroke="#FFFFFF" stroke-width="2"/><polygon points="160,160 115,160 160,125" fill="#244B70" stroke="#FFFFFF" stroke-width="2"/><circle cx="100" cy="95" r="4" fill="#FFFFFF"/><text x="112" y="99" fill="#FFFFFF" font-size="15" font-weight="700">O</text></svg></div>
+<div class="move-panel"><strong>対称移動</strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 130" role="img" aria-label="三角形を直線を軸として折り返して移す対称移動。裏表が反対になる。"><g stroke="#5E97C8" stroke-width="1.5" stroke-dasharray="4 3"><path d="M30 30 L170 30 M70 30 L130 30 M30 80 L170 80"/></g><path d="M100 12 V122" stroke="#5E97C8" stroke-width="2.5"/><polygon points="30,30 70,30 30,80" fill="#22374F" stroke="#FFFFFF" stroke-width="2"/><polygon points="170,30 130,30 170,80" fill="#244B70" stroke="#FFFFFF" stroke-width="2"/></svg></div>
+</div>
+<h3>② 裏返す必要があるかどうか</h3>
 <ul>
-<li>合同とは、2つの図形がぴったり重なる（形も大きさも同じ）ことです。</li>
-<li>2つの合同な図形の関係は、平行移動、回転移動、対称移動のどれか、またはその組み合わせで説明できます。</li>
 <li>平行移動と回転移動では、図形の裏表は変わりません。すべらせたり回したりして重なる関係は、この2つの移動で表せます。</li>
 <li>すべらせても回しても重ならず、裏返して初めて重なる関係は、対称移動です。鏡に映した図形との関係がこれにあたります。</li>
 <li>どの移動でも、図形の形と大きさは変わりません。</li>
 </ul>
 </section>
-
 <section class="example">
 <h2>例題</h2>
 <p>風車には、同じ形の羽根が中心のまわりに並んでいます。となり合う2枚の羽根について、一方を中心のまわりに回すと、もう一方にぴったり重なります。この2枚の羽根の関係を表す移動は何ですか。</p>
 <p>考え方：裏返す必要はなく、1つの点（中心）のまわりに回して重なるので、回転移動の関係です。</p>
 <p class="answer">答え：回転移動</p>
 </section>
-
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <ul>
@@ -46,12 +79,8 @@
 <li>拡大・縮小は、大きさが変わるので、合同な図形の関係を表す移動には入りません。</li>
 </ul>
 </section>
-
-<footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
-</footer>
+<footer><p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p></footer>
 </main>
-
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
 </html>

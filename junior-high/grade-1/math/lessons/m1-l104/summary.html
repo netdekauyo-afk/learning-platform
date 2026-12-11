@@ -5,6 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第104時限 空間内の平面が1つに決まる条件｜中学1年数学 要約</title>
 <link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<style>
+:root { color-scheme:dark; --color-bg:#0D1622; --color-text:#FFFFFF; --color-surface:#1A2A3D; --color-border:#466A8C; --color-surface-hover:#22374F; --color-accent:#5E97C8; background:var(--color-bg); color:var(--color-text); }
+* { box-sizing:border-box; }
+body.lesson-summary { margin:0; padding:16px; background:var(--color-bg); color:var(--color-text); line-height:1.8; }
+.lesson-summary main { max-width:720px; margin:0 auto; }
+.lesson-summary h1 { margin:.67em 0; padding-bottom:8px; border-bottom:2px solid var(--color-border); color:var(--color-text); font-size:1.3rem; }
+.lesson-summary section { margin:14px 0; padding:12px 16px; border:1px solid var(--color-border); border-radius:10px; background:var(--color-surface); }
+.lesson-summary h2 { margin:0 0 6px; padding-left:10px; border-left:3px solid var(--color-text); color:var(--color-text); font-size:1.125rem; font-weight:700; }
+h3 { font-size:1rem; margin:1.2em 0 .35em; }
+p { margin:.65em 0; }
+.lesson-summary ul { margin:6px 0 6px 1.2em; padding:0; }
+.lesson-summary .example .answer { color:var(--color-text); font-weight:bold; }
+.lesson-summary footer { color:var(--color-text); font-size:.9rem; }
+.lesson-summary a { color:var(--color-text); text-underline-offset:3px; }
+.lesson-summary .summary-nav { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:8px 10px; align-items:center; margin:0 0 20px; }
+.lesson-summary .summary-previous { grid-column:1; grid-row:1; justify-self:start; }
+.lesson-summary #summary-back { grid-column:2; grid-row:1; justify-self:center; text-align:center; }
+.lesson-summary .summary-next { grid-column:3; grid-row:1; justify-self:end; text-align:right; }
+.lesson-summary .summary-question { grid-column:2; grid-row:2; justify-self:center; text-align:center; }
+a:focus-visible { outline:2px solid white; outline-offset:3px; }
+.math-line { padding:8px 4px; text-align:center; display:grid; justify-items:center; row-gap:16px; }
+math { font-size:1.08em; color:inherit; }
+.math-line > math[display="block"] { margin:0; }
+.fig { display:block; width:100%; height:auto; margin:16px auto; }
+.fig-planes { max-width:600px; }
+@media(max-width:420px) { .lesson-summary .summary-nav { font-size:.875rem; gap:8px; } .lesson-summary section { padding:12px 10px; } }
+</style>
 </head>
 <body class="lesson-summary">
 <main>
@@ -15,29 +42,37 @@
   <a class="summary-question" href="./questions.html">この時間の問題</a>
 </nav>
 <h1>第104時限「空間内の平面が1つに決まる条件」</h1>
-
 <section class="goal">
 <h2>この時間の目標</h2>
 <p>空間の中で、平面が1つに決まる条件を理解することが目標です。</p>
 </section>
-
 <section class="points">
 <h2>大事なポイント</h2>
-<ul>
-<li>1つの点を通る平面は無数にあります。2つの点を通る平面も無数にあります。</li>
-<li>3つの点を通る場合でも、その3点が同一直線上にあるときは、平面は無数にあります。</li>
-<li>3点が同一直線上にないとき、その3点を通る平面は、ただ1つに決まります。</li>
-<li>三脚の脚の先を、一直線上にない3点とみましょう。この3点をすべて通る平面はただ1つです。</li>
-</ul>
+<h3>① 1つの点・2つの点では決まらない</h3>
+<p>1つの点を通る平面は無数にあります。2つの点を通る平面も無数にあります。2点を通る直線を軸のようにして、平面はそのまわりを回転しながら無数に通るからです。</p>
+<h3>② 3点が同一直線上にある場合</h3>
+<p>3つの点を通る場合でも、その3点が同一直線上にあるときは、平面は無数にあります。その直線を軸として、平面が無数に通るからです。</p>
+<h3>③ 3点が同一直線上にない場合</h3>
+<p>3点が同一直線上にないとき、その3点を通る平面は、ただ1つに決まります。</p>
+<svg xmlns="http://www.w3.org/2000/svg" class="fig fig-planes" viewBox="0 0 580 215" role="img" aria-label="左は同一直線上にある3点で、直線を軸に平面が無数に通る。右は同一直線上にない3点で、平面が1つに決まる。">
+<g font-size="15" fill="#FFFFFF" text-anchor="middle"><text x="145" y="20">同一直線上にある3点</text><text x="445" y="20">同一直線上にない3点</text></g>
+<g fill="#22374F" fill-opacity="0.6" stroke="#9CB9D2" stroke-width="2"><path d="M45 140 L255 140 L280 82 L70 82 Z"/><path d="M45 140 L255 140 L228 192 L18 192 Z"/></g>
+<path d="M35 140 L265 140" stroke="#FFFFFF" stroke-width="2.5"/>
+<g fill="#FFFFFF"><circle cx="85" cy="140" r="5"/><circle cx="150" cy="140" r="5"/><circle cx="215" cy="140" r="5"/></g>
+<g fill="#244B70" stroke="#9CB9D2" stroke-width="2"><path d="M340 150 L545 150 L572 92 L367 92 Z"/></g>
+<path d="M385 138 L510 140 L450 103 Z" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<g fill="#FFFFFF"><circle cx="385" cy="138" r="5"/><circle cx="510" cy="140" r="5"/><circle cx="450" cy="103" r="5"/></g>
+</svg>
+<p>左の図のように3点が一直線に並ぶと平面は1つに決まりませんが、右の図のように3点が三角形の頂点の位置にあると、平面はただ1つに決まります。</p>
+<h3>④ 身のまわりの例</h3>
+<p>三脚の脚の先を、一直線上にない3点とみましょう。この3点をすべて通る平面はただ1つです。</p>
 </section>
-
 <section class="example">
 <h2>例題</h2>
 <p>三脚の3つの脚の先が一直線上にないとき、その3点をすべて通る平面は何枚ありますか。</p>
 <p>考え方：3つの脚の先を結ぶと三角形になります。3点をすべて通る平面は、その三角形を含む平面に決まります。</p>
 <p class="answer">答え：1枚</p>
 </section>
-
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <ul>
@@ -45,12 +80,8 @@
 <li>2点だけでは平面は決まりません。その直線を軸のようにして、平面は無数に通ります。</li>
 </ul>
 </section>
-
-<footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
-</footer>
+<footer><p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p></footer>
 </main>
-
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
 </html>

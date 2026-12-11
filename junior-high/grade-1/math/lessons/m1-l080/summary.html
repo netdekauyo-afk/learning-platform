@@ -5,6 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第80時限 行列の待ち時間と比例とみなした問題解決｜中学1年数学 要約</title>
 <link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<style>
+:root { color-scheme:dark; --color-bg:#0D1622; --color-text:#FFFFFF; --color-surface:#1A2A3D; --color-border:#466A8C; --color-surface-hover:#22374F; --color-accent:#5E97C8; background:var(--color-bg); color:var(--color-text); }
+* { box-sizing:border-box; }
+body.lesson-summary { margin:0; padding:16px; background:var(--color-bg); color:var(--color-text); line-height:1.8; }
+.lesson-summary main { max-width:720px; margin:0 auto; }
+.lesson-summary h1 { margin:.67em 0; padding-bottom:8px; border-bottom:2px solid var(--color-border); color:var(--color-text); font-size:1.3rem; }
+.lesson-summary section { margin:14px 0; padding:12px 16px; border:1px solid var(--color-border); border-radius:10px; background:var(--color-surface); }
+.lesson-summary h2 { margin:0 0 6px; padding-left:10px; border-left:3px solid var(--color-text); color:var(--color-text); font-size:1.125rem; font-weight:700; }
+h3 { font-size:1rem; margin:1.2em 0 .35em; }
+p { margin:.65em 0; }
+.lesson-summary ul { margin:6px 0 6px 1.2em; padding:0; }
+.lesson-summary .example .answer { color:var(--color-text); font-weight:bold; }
+.lesson-summary footer { color:var(--color-text); font-size:.9rem; }
+.lesson-summary a { color:var(--color-text); text-underline-offset:3px; }
+.lesson-summary .summary-nav { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:8px 10px; align-items:center; margin:0 0 20px; }
+.lesson-summary .summary-previous { grid-column:1; grid-row:1; justify-self:start; }
+.lesson-summary #summary-back { grid-column:2; grid-row:1; justify-self:center; text-align:center; }
+.lesson-summary .summary-next { grid-column:3; grid-row:1; justify-self:end; text-align:right; }
+.lesson-summary .summary-question { grid-column:2; grid-row:2; justify-self:center; text-align:center; }
+a:focus-visible { outline:2px solid white; outline-offset:3px; }
+.math-line { padding:8px 4px; text-align:center; display:grid; justify-items:center; row-gap:16px; }
+math { font-size:1.08em; color:inherit; }
+.math-line > math[display="block"] { margin:0; }
+/* ↓この時限専用のCSSはここに追加する */
+.fig { display:block; width:100%; max-width:440px; height:auto; margin:16px auto; }
+.val-table { width:100%; max-width:520px; margin:16px auto; border-collapse:collapse; table-layout:fixed; }
+.val-table th,.val-table td { border:1px solid var(--color-border); text-align:center; padding:8px 2px; line-height:1.5; font-size:.95em; }
+.val-table th { background:var(--color-bg); font-weight:700; }
+@media(max-width:420px) { .lesson-summary .summary-nav { font-size:.875rem; gap:8px; } .lesson-summary section { padding:12px 10px; } }
+</style>
 </head>
 <body class="lesson-summary">
 <main>
@@ -15,29 +45,32 @@
   <a class="summary-question" href="./questions.html">この時間の問題</a>
 </nav>
 <h1>第80時限「行列の待ち時間と比例とみなした問題解決」</h1>
-
 <section class="goal">
 <h2>この時間の目標</h2>
 <p>身のまわりの問題で、関数の関係にある数量を見いだし、その関係を比例とみなして解決できるようになることが目標です。</p>
 </section>
-
 <section class="points">
 <h2>大事なポイント</h2>
-<ul>
-<li>行列の待ち時間は、1人が買うのにかかる時間が分かれば予想できます。1人にかかる時間がほぼ一定なら、待ち時間は並んでいる人数に比例するとみなせます。</li>
-<li>「比例とみなす」とは、実際には多少のばらつきがあっても、1人あたりの時間を一定と仮定して計算する考え方です。</li>
-<li>待ち時間の求め方：（待ち時間）＝（1人にかかる時間）×（自分の前に並んでいる人数）です。</li>
-<li>答えの単位に合わせて換算します。秒で計算したら、60秒＝1分を使って分に直します。予想なので、答えは「約」で表します。</li>
-</ul>
+<h3>① 待ち時間は人数から予想できる</h3>
+<p>行列の待ち時間は、1人が買うのにかかる時間が分かれば予想できます。1人にかかる時間がほぼ一定なら、待ち時間は並んでいる人数に比例するとみなせます。</p>
+<svg xmlns="http://www.w3.org/2000/svg" class="fig" viewBox="0 0 360 100" role="img" aria-label="窓口の前に10人が並び、その後ろに自分が並んでいるようす"><rect x="6" y="28" width="46" height="48" fill="#244B70" stroke="#9CB9D2" stroke-width="2"/><g fill="#244B70" stroke="#9CB9D2" stroke-width="1.5"><circle cx="74" cy="36" r="6"/><rect x="67" y="44" width="14" height="28" rx="6"/><circle cx="99" cy="36" r="6"/><rect x="92" y="44" width="14" height="28" rx="6"/><circle cx="124" cy="36" r="6"/><rect x="117" y="44" width="14" height="28" rx="6"/><circle cx="149" cy="36" r="6"/><rect x="142" y="44" width="14" height="28" rx="6"/><circle cx="174" cy="36" r="6"/><rect x="167" y="44" width="14" height="28" rx="6"/><circle cx="199" cy="36" r="6"/><rect x="192" y="44" width="14" height="28" rx="6"/><circle cx="224" cy="36" r="6"/><rect x="217" y="44" width="14" height="28" rx="6"/><circle cx="249" cy="36" r="6"/><rect x="242" y="44" width="14" height="28" rx="6"/><circle cx="274" cy="36" r="6"/><rect x="267" y="44" width="14" height="28" rx="6"/><circle cx="299" cy="36" r="6"/><rect x="292" y="44" width="14" height="28" rx="6"/></g><g fill="#5E97C8" stroke="#FFFFFF" stroke-width="1.5"><circle cx="324" cy="36" r="6"/><rect x="317" y="44" width="14" height="28" rx="6"/></g></svg>
+<h3>② 「比例とみなす」という考え方</h3>
+<p>「比例とみなす」とは、実際には多少のばらつきがあっても、1人あたりの時間を一定と仮定して計算する考え方です。</p>
+<p>例えば、1人あたり30秒かかるとみなすと、待ち時間は次のように予想できます。</p>
+<table class="val-table" aria-label="1人あたり30秒のときの人数と待ち時間"><tbody><tr><th scope="row">前に並ぶ人数</th><td>1人</td><td>2人</td><td>5人</td><td>10人</td></tr><tr><th scope="row">待ち時間</th><td>30秒</td><td>60秒（1分）</td><td>150秒（2分30秒）</td><td>300秒（5分）</td></tr></tbody></table>
+<h3>③ 待ち時間の求め方</h3>
+<p>待ち時間の求め方は、次の式で表せます。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>待ち時間</mtext><mo>=</mo><mtext>1人にかかる時間</mtext><mo>×</mo><mtext>自分の前に並んでいる人数</mtext></mrow></math></div>
+<h3>④ 単位の換算と「約」</h3>
+<p>答えの単位に合わせて換算します。秒で計算したら、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>60</mn><mtext>秒</mtext><mo>=</mo><mn>1</mn><mtext>分</mtext></mrow></math>を使って分に直します。予想なので、答えは「約」で表します。</p>
 </section>
-
 <section class="example">
 <h2>例題</h2>
 <p>ある窓口では、1人あたり30秒かかります。自分の前に10人が並んでいるとき、待ち時間は約何分ですか。</p>
-<p>考え方：待ち時間は、1人にかかる時間×人数で求めます。30×10＝300秒です。300秒は300÷60＝5分です。</p>
+<p>考え方：待ち時間は、1人にかかる時間に人数をかけて求めます。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>30</mn><mo>×</mo><mn>10</mn><mo>=</mo><mn>300</mn><mtext>（秒）</mtext></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>300</mn><mo>÷</mo><mn>60</mn><mo>=</mo><mn>5</mn><mtext>（分）</mtext></mrow></math></div>
 <p class="answer">答え：約5分</p>
 </section>
-
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <ul>
@@ -45,12 +78,8 @@
 <li>かける人数は、自分の前に並んでいる人数です。自分を入れるかどうか、問題文をよく読んで確認しましょう。</li>
 </ul>
 </section>
-
-<footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
-</footer>
+<footer><p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p></footer>
 </main>
-
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
 </html>

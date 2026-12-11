@@ -5,6 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第106時限 直線と平面の垂直・平面どうしの角と距離｜中学1年数学 要約</title>
 <link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<style>
+:root { color-scheme:dark; --color-bg:#0D1622; --color-text:#FFFFFF; --color-surface:#1A2A3D; --color-border:#466A8C; --color-surface-hover:#22374F; --color-accent:#5E97C8; background:var(--color-bg); color:var(--color-text); }
+* { box-sizing:border-box; }
+body.lesson-summary { margin:0; padding:16px; background:var(--color-bg); color:var(--color-text); line-height:1.8; }
+.lesson-summary main { max-width:720px; margin:0 auto; }
+.lesson-summary h1 { margin:.67em 0; padding-bottom:8px; border-bottom:2px solid var(--color-border); color:var(--color-text); font-size:1.3rem; }
+.lesson-summary section { margin:14px 0; padding:12px 16px; border:1px solid var(--color-border); border-radius:10px; background:var(--color-surface); }
+.lesson-summary h2 { margin:0 0 6px; padding-left:10px; border-left:3px solid var(--color-text); color:var(--color-text); font-size:1.125rem; font-weight:700; }
+h3 { font-size:1rem; margin:1.2em 0 .35em; }
+p { margin:.65em 0; }
+.lesson-summary ul { margin:6px 0 6px 1.2em; padding:0; }
+.lesson-summary .example .answer { color:var(--color-text); font-weight:bold; }
+.lesson-summary footer { color:var(--color-text); font-size:.9rem; }
+.lesson-summary a { color:var(--color-text); text-underline-offset:3px; }
+.lesson-summary .summary-nav { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:8px 10px; align-items:center; margin:0 0 20px; }
+.lesson-summary .summary-previous { grid-column:1; grid-row:1; justify-self:start; }
+.lesson-summary #summary-back { grid-column:2; grid-row:1; justify-self:center; text-align:center; }
+.lesson-summary .summary-next { grid-column:3; grid-row:1; justify-self:end; text-align:right; }
+.lesson-summary .summary-question { grid-column:2; grid-row:2; justify-self:center; text-align:center; }
+a:focus-visible { outline:2px solid white; outline-offset:3px; }
+.math-line { padding:8px 4px; text-align:center; display:grid; justify-items:center; row-gap:16px; }
+math { font-size:1.08em; color:inherit; }
+.math-line > math[display="block"] { margin:0; }
+.fig { display:block; width:100%; height:auto; margin:16px auto; }
+.fig-perp { max-width:320px; }
+.fig-dihedral { max-width:320px; }
+.fig-dist { max-width:320px; }
+@media(max-width:420px) { .lesson-summary .summary-nav { font-size:.875rem; gap:8px; } .lesson-summary section { padding:12px 10px; } }
+</style>
 </head>
 <body class="lesson-summary">
 <main>
@@ -15,29 +44,55 @@
   <a class="summary-question" href="./questions.html">この時間の問題</a>
 </nav>
 <h1>第106時限「直線と平面の垂直・平面どうしの角と距離」</h1>
-
 <section class="goal">
 <h2>この時間の目標</h2>
 <p>直線と平面の垂直、平面どうしのつくる角、距離の意味を理解することが目標です。</p>
 </section>
-
 <section class="points">
 <h2>大事なポイント</h2>
-<ul>
-<li>直線ℓが平面Pと交わっていて、交点を通るP上のすべての直線と垂直であるとき、ℓはPに垂直であるといいます。</li>
-<li>2つの平面が交わるとき、そのつくる角は、交線上の点から各平面の上に引いた、交線に垂直な2直線のなす角で測ります。</li>
-<li>点と平面との距離は、その点から平面に下ろした垂線の長さです。</li>
-<li>平行な2つの平面の距離は、どこで測っても一定で、一方の平面上の点から他方に下ろした垂線の長さです。</li>
-</ul>
+<h3>① 直線と平面の垂直</h3>
+<p>直線<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ℓ</mi></mrow></math>が平面<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi></mrow></math>と交わっていて、交点を通る<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi></mrow></math>上のすべての直線と垂直であるとき、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ℓ</mi></mrow></math>は<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi></mrow></math>に垂直であるといいます。</p>
+<svg xmlns="http://www.w3.org/2000/svg" class="fig fig-perp" viewBox="0 0 300 215" role="img" aria-label="直線ℓが平面Pに垂直な図。交点を通るP上の直線とℓはすべて直角に交わる。">
+<path d="M40 152 L260 152 L286 106 L66 106 Z" fill="#22374F" stroke="#9CB9D2" stroke-width="2"/>
+<g stroke="#9CB9D2" stroke-width="2"><path d="M82 141 L238 118" fill="none"/><path d="M112 108 L214 150" fill="none"/></g>
+<path d="M160 18 L160 129" stroke="#FFFFFF" stroke-width="3.5"/>
+<path d="M160 111 L147 113 L147 128" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<circle cx="160" cy="129" r="4" fill="#FFFFFF"/>
+<g fill="#FFFFFF" font-size="17" font-weight="700"><text x="170" y="34">ℓ</text><text x="252" y="176">P</text></g>
+</svg>
+<p>図のように、交点を通る平面上の直線のどれとも直角に交わることが、垂直の条件です。1本の直線と垂直なだけでは十分ではありません。</p>
+<h3>② 平面どうしのつくる角</h3>
+<p>2つの平面が交わるとき、そのつくる角は、交線上の点から各平面の上に引いた、交線に垂直な2直線のなす角で測ります。</p>
+<svg xmlns="http://www.w3.org/2000/svg" class="fig fig-dihedral" viewBox="0 0 300 215" role="img" aria-label="交わる2つの平面。交線上の点から各平面に引いた、交線に垂直な2直線のなす角が、平面どうしのつくる角。">
+<path d="M150 22 L150 192 L28 152 L28 62 Z" fill="#22374F" stroke="#9CB9D2" stroke-width="2"/>
+<path d="M150 22 L150 192 L272 152 L272 62 Z" fill="#244B70" stroke="#9CB9D2" stroke-width="2"/>
+<path d="M150 22 L150 192" stroke="#FFFFFF" stroke-width="2.5"/>
+<g stroke="#FFFFFF" stroke-width="2.5"><path d="M150 105 L58 96" fill="none"/><path d="M150 105 L242 96" fill="none"/></g>
+<path d="M103 99 A48 48 0 0 1 197 99" fill="none" stroke="#5E97C8" stroke-width="2.5"/>
+<path d="M150 90 L139 90 L139 104" fill="none" stroke="#9CB9D2" stroke-width="1.8"/>
+<path d="M150 90 L161 90 L161 104" fill="none" stroke="#9CB9D2" stroke-width="1.8"/>
+</svg>
+<p>2直線が交線と垂直になるように引くことが大切です。この2直線のなす角が、平面どうしのつくる角です。</p>
+<h3>③ 点と平面との距離</h3>
+<p>点と平面との距離は、その点から平面に下ろした垂線の長さです。</p>
+<svg xmlns="http://www.w3.org/2000/svg" class="fig fig-dist" viewBox="0 0 300 205" role="img" aria-label="点Aから平面Pに下ろした垂線AH。AHが点Aと平面Pとの距離で、斜めの線分より短い。">
+<path d="M35 158 L265 158 L291 116 L61 116 Z" fill="#22374F" stroke="#9CB9D2" stroke-width="2"/>
+<path d="M150 38 L228 146" stroke="#9CB9D2" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M150 38 L150 137" stroke="#FFFFFF" stroke-width="3.5"/>
+<path d="M150 122 L165 122 L165 135" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<circle cx="150" cy="137" r="4" fill="#FFFFFF"/>
+<g fill="#FFFFFF" font-size="17" font-weight="700"><text x="158" y="34">A</text><text x="158" y="132">H</text><text x="252" y="182">P</text></g>
+</svg>
+<p>斜めに引いた線分（破線）よりも、垂線AHの方が短くなります。距離とは、この一番短い長さのことです。</p>
+<h3>④ 平行な平面どうしの距離</h3>
+<p>平行な2つの平面の距離は、どこで測っても一定で、一方の平面上の点から他方に下ろした垂線の長さです。</p>
 </section>
-
 <section class="example">
 <h2>例題</h2>
-<p>平面Pの上にない点Aから、Pに垂線を下ろし、交点をHとします。AHの長さが6cmのとき、点Aと平面Pとの距離は何cmですか。</p>
+<p>平面<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi></mrow></math>の上にない点Aから、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi></mrow></math>に垂線を下ろし、交点をHとします。AHの長さが6cmのとき、点Aと平面<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi></mrow></math>との距離は何cmですか。</p>
 <p>考え方：点と平面との距離は、点から平面に下ろした垂線の長さです。斜めに引いた線分の長さではありません。</p>
 <p class="answer">答え：6cm</p>
 </section>
-
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <ul>
@@ -45,12 +100,8 @@
 <li>点と平面との距離は一番短い長さで、垂線の長さです。斜めの線分の長さと混同しないようにしましょう。</li>
 </ul>
 </section>
-
-<footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
-</footer>
+<footer><p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p></footer>
 </main>
-
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
 </html>

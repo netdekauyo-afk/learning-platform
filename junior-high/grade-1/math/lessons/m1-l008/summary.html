@@ -5,6 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第8時限 絶対値と数の大小｜中学1年数学 要約</title>
 <link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<style>
+:root { color-scheme:dark; --color-bg:#0D1622; --color-text:#FFFFFF; --color-surface:#1A2A3D; --color-border:#466A8C; --color-surface-hover:#22374F; --color-accent:#5E97C8; background:var(--color-bg); color:var(--color-text); }
+* { box-sizing:border-box; }
+body.lesson-summary { margin:0; padding:16px; background:var(--color-bg); color:var(--color-text); line-height:1.8; }
+.lesson-summary main { max-width:720px; margin:0 auto; }
+.lesson-summary h1 { margin:.67em 0; padding-bottom:8px; border-bottom:2px solid var(--color-border); color:var(--color-text); font-size:1.3rem; }
+.lesson-summary section { margin:14px 0; padding:12px 16px; border:1px solid var(--color-border); border-radius:10px; background:var(--color-surface); }
+.lesson-summary h2 { margin:0 0 6px; padding-left:10px; border-left:3px solid var(--color-text); color:var(--color-text); font-size:1.125rem; font-weight:700; }
+h3 { font-size:1rem; margin:1.2em 0 .35em; }
+p { margin:.65em 0; }
+.lesson-summary ul { margin:6px 0 6px 1.2em; padding:0; }
+.lesson-summary .example .answer { color:var(--color-text); font-weight:bold; }
+.lesson-summary footer { color:var(--color-text); font-size:.9rem; }
+.lesson-summary a { color:var(--color-text); text-underline-offset:3px; }
+.lesson-summary .summary-nav { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:8px 10px; align-items:center; margin:0 0 20px; }
+.lesson-summary .summary-previous { grid-column:1; grid-row:1; justify-self:start; }
+.lesson-summary #summary-back { grid-column:2; grid-row:1; justify-self:center; text-align:center; }
+.lesson-summary .summary-next { grid-column:3; grid-row:1; justify-self:end; text-align:right; }
+.lesson-summary .summary-question { grid-column:2; grid-row:2; justify-self:center; text-align:center; }
+a:focus-visible { outline:2px solid white; outline-offset:3px; }
+.math-line { padding:8px 4px; text-align:center; display:grid; justify-items:center; row-gap:16px; }
+math { font-size:1.08em; color:inherit; }
+.math-line > math[display="block"] { margin:0; }
+/* ↓この時限専用のCSSはここに追加する */
+.numline { display:block; width:100%; max-width:600px; height:auto; margin:16px auto; }
+@media(max-width:420px) { .lesson-summary .summary-nav { font-size:.875rem; gap:8px; } .lesson-summary section { padding:12px 10px; } }
+</style>
 </head>
 <body class="lesson-summary">
 <main>
@@ -15,42 +42,44 @@
   <a class="summary-question" href="./questions.html">この時間の問題</a>
 </nav>
 <h1>第8時限「絶対値と数の大小」</h1>
-
 <section class="goal">
 <h2>この時間の目標</h2>
 <p>絶対値の意味を理解し、絶対値をもとにして正負の数の大小を考え、不等号で表せるようになることが目標です。</p>
 </section>
-
 <section class="points">
 <h2>大事なポイント</h2>
+<h3>① 絶対値とは</h3>
+<p>「絶対値」とは、数直線の上で、その数と原点との距離のことです。<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>+</mo><mn>5</mn></mrow></math> の絶対値も、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mn>5</mn></mrow></math> の絶対値も、どちらも5です。</p>
+<svg xmlns="http://www.w3.org/2000/svg" class="numline" viewBox="0 0 600 124" role="img" aria-label="マイナス6からプラス6までの数直線。マイナス5とプラス5はどちらも原点から距離5の位置にある">
+<g fill="#FFFFFF" font-size="15" text-anchor="middle"><text x="187" y="22">距離5</text><text x="412" y="22">距離5</text><text x="30" y="112">−6</text><text x="75" y="112">−5</text><text x="120" y="112">−4</text><text x="165" y="112">−3</text><text x="210" y="112">−2</text><text x="255" y="112">−1</text><text x="300" y="112">0</text><text x="345" y="112">＋1</text><text x="390" y="112">＋2</text><text x="435" y="112">＋3</text><text x="480" y="112">＋4</text><text x="525" y="112">＋5</text><text x="570" y="112">＋6</text></g>
+<g stroke="#5E97C8" stroke-width="2.5"><path d="M75 34 L75 44 M75 39 L300 39 M300 34 L300 44 M300 34 L300 44 M300 39 L525 39 M525 34 L525 44"/></g>
+<path d="M14 84 L586 84" stroke="#FFFFFF" stroke-width="2"/>
+<g stroke="#FFFFFF" stroke-width="1.5"><path d="M30 76 L30 92 M75 76 L75 92 M120 76 L120 92 M165 76 L165 92 M210 76 L210 92 M255 76 L255 92 M300 76 L300 92 M345 76 L345 92 M390 76 L390 92 M435 76 L435 92 M480 76 L480 92 M525 76 L525 92 M570 76 L570 92"/></g>
+<circle cx="75" cy="84" r="6" fill="#5E97C8" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="300" cy="84" r="5" fill="#FFFFFF"/><circle cx="525" cy="84" r="6" fill="#5E97C8" stroke="#FFFFFF" stroke-width="1.5"/>
+</svg>
+<h3>② 絶対値のきまり</h3>
 <ul>
-<li>「絶対値」とは、数直線の上で、その数と原点との距離のことです。＋5の絶対値も、−5の絶対値も、どちらも5です。</li>
 <li>絶対値は距離なので、0以上になります。0の絶対値は0です。</li>
 <li>正の数の絶対値はその数そのもの、負の数の絶対値は符号を取り除いた数です。</li>
 <li>絶対値が等しい数は、0をのぞいて、正の数と負の数に1つずつあります。</li>
-<li>負の数どうしの大小は、絶対値が大きいほうが小さい数です（例：−6＜−2。絶対値は6と2で、−6のほうが小さい）。</li>
 </ul>
+<h3>③ 絶対値と負の数の大小</h3>
+<p>負の数どうしの大小は、絶対値が大きいほうが小さい数です（例：<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mn>6</mn><mo>&lt;</mo><mo>−</mo><mn>2</mn></mrow></math>。絶対値は6と2で、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mn>6</mn></mrow></math> のほうが小さい）。原点から遠い負の数ほど、数直線の左にあって小さいからです。</p>
 </section>
-
 <section class="example">
 <h2>例題</h2>
 <p>絶対値が9である負の数を求めましょう。</p>
 <p>考え方：原点から距離が9だけ離れた点は、数直線の右側と左側に1つずつあります。そのうち負の数のほうを答えます。</p>
-<p class="answer">答え：−9</p>
+<p class="answer">答え：<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mn>9</mn></mrow></math></p>
 </section>
-
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <ul>
 <li>絶対値は距離なので、負の数になることはありません。また、絶対値が等しくても、もとの数が同じとは限りません。</li>
 </ul>
 </section>
-
-<footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
-</footer>
+<footer><p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p></footer>
 </main>
-
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
 </html>

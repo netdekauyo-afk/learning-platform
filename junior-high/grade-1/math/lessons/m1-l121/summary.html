@@ -5,6 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第121時限 相対度数・累積相対度数による分布の比較｜中学1年数学 要約</title>
 <link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<style>
+:root { color-scheme:dark; --color-bg:#0D1622; --color-text:#FFFFFF; --color-surface:#1A2A3D; --color-border:#466A8C; --color-surface-hover:#22374F; --color-accent:#5E97C8; background:var(--color-bg); color:var(--color-text); }
+* { box-sizing:border-box; }
+body.lesson-summary { margin:0; padding:16px; background:var(--color-bg); color:var(--color-text); line-height:1.8; }
+.lesson-summary main { max-width:720px; margin:0 auto; }
+.lesson-summary h1 { margin:.67em 0; padding-bottom:8px; border-bottom:2px solid var(--color-border); color:var(--color-text); font-size:1.3rem; }
+.lesson-summary section { margin:14px 0; padding:12px 16px; border:1px solid var(--color-border); border-radius:10px; background:var(--color-surface); }
+.lesson-summary h2 { margin:0 0 6px; padding-left:10px; border-left:3px solid var(--color-text); color:var(--color-text); font-size:1.125rem; font-weight:700; }
+h3 { font-size:1rem; margin:1.2em 0 .35em; }
+p { margin:.65em 0; }
+.lesson-summary ul { margin:6px 0 6px 1.2em; padding:0; }
+.lesson-summary .example .answer { color:var(--color-text); font-weight:bold; }
+.lesson-summary footer { color:var(--color-text); font-size:.9rem; }
+.lesson-summary a { color:var(--color-text); text-underline-offset:3px; }
+.lesson-summary .summary-nav { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:8px 10px; align-items:center; margin:0 0 20px; }
+.lesson-summary .summary-previous { grid-column:1; grid-row:1; justify-self:start; }
+.lesson-summary #summary-back { grid-column:2; grid-row:1; justify-self:center; text-align:center; }
+.lesson-summary .summary-next { grid-column:3; grid-row:1; justify-self:end; text-align:right; }
+.lesson-summary .summary-question { grid-column:2; grid-row:2; justify-self:center; text-align:center; }
+a:focus-visible { outline:2px solid white; outline-offset:3px; }
+.math-line { padding:8px 4px; text-align:center; display:grid; justify-items:center; row-gap:16px; }
+math { font-size:1.08em; color:inherit; }
+.math-line > math[display="block"] { margin:0; }
+.data-table { width:100%; max-width:520px; margin:16px auto; border-collapse:collapse; }
+.data-table th,.data-table td { border:1px solid var(--color-border); text-align:center; padding:8px 2px; line-height:1.5; }
+.data-table th { background:var(--color-bg); font-weight:700; }
+.chart { display:block; width:100%; max-width:560px; height:auto; margin:16px auto; }
+@media(max-width:420px) { .lesson-summary .summary-nav { font-size:.875rem; gap:8px; } .lesson-summary section { padding:12px 10px; } }
+</style>
 </head>
 <body class="lesson-summary">
 <main>
@@ -15,30 +44,68 @@
   <a class="summary-question" href="./questions.html">この時間の問題</a>
 </nav>
 <h1>第121時限「相対度数・累積相対度数による分布の比較」</h1>
-
 <section class="goal">
 <h2>この時間の目標</h2>
 <p>相対度数の必要性と意味を理解し、2つのデータを相対度数の折れ線に表して、分布を比較し、説明できるようになることが目標です。</p>
 </section>
-
 <section class="points">
 <h2>大事なポイント</h2>
 <ul>
-<li>相対度数は、その階級の度数を、度数の合計で割って求めます。相対度数＝度数÷度数の合計です。</li>
+<li>相対度数は、その階級の度数を、度数の合計で割って求めます。</li>
+</ul>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>相対度数</mtext><mo>=</mo><mtext>度数</mtext><mo>÷</mo><mtext>度数の合計</mtext></mrow></math></div>
+<ul>
 <li>相対度数は、データ全体に対する、その階級の割合を表します。丸める前の相対度数をすべての階級についてたすと、合計は1です。丸めた値の合計にはずれが生じることがあります。</li>
 <li>人数の合計がちがう集団の分布を比べるときは、同じ階級にそろえ、それぞれの階級の相対度数を比べます。</li>
 <li>累積相対度数は、はじめの階級からその階級までの相対度数を全部たしたものです。累積度数を度数の合計で割って求めることもできます。</li>
 <li>相対度数を折れ線に表すと、2つの分布のちがい（どこに集まっているか）を比べやすくなります。</li>
 </ul>
 </section>
-
+<section class="points">
+<h2>2つのクラスの分布を比べる</h2>
+<p>A組30人とB組40人の通学時間を調べました。人数の合計がちがうので、度数ではなく相対度数で比べます。</p>
+<table class="data-table" aria-label="A組30人の通学時間の度数分布表（相対度数・累積相対度数つき）">
+<thead><tr><th scope="col">階級（分）</th><th scope="col">A組の度数（人）</th><th scope="col">相対度数</th><th scope="col">累積相対度数</th></tr></thead>
+<tbody>
+<tr><td>0〜10</td><td>6</td><td>0.20</td><td>0.20</td></tr>
+<tr><td>10〜20</td><td>12</td><td>0.40</td><td>0.60</td></tr>
+<tr><td>20〜30</td><td>9</td><td>0.30</td><td>0.90</td></tr>
+<tr><td>30〜40</td><td>3</td><td>0.10</td><td>1.00</td></tr>
+<tr><td>合計</td><td>30</td><td>1.00</td><td>―</td></tr>
+</tbody>
+</table>
+<table class="data-table" aria-label="B組40人の通学時間の度数分布表（相対度数・累積相対度数つき）">
+<thead><tr><th scope="col">階級（分）</th><th scope="col">B組の度数（人）</th><th scope="col">相対度数</th><th scope="col">累積相対度数</th></tr></thead>
+<tbody>
+<tr><td>0〜10</td><td>4</td><td>0.10</td><td>0.10</td></tr>
+<tr><td>10〜20</td><td>10</td><td>0.25</td><td>0.35</td></tr>
+<tr><td>20〜30</td><td>16</td><td>0.40</td><td>0.75</td></tr>
+<tr><td>30〜40</td><td>10</td><td>0.25</td><td>1.00</td></tr>
+<tr><td>合計</td><td>40</td><td>1.00</td><td>―</td></tr>
+</tbody>
+</table>
+<p>例えばA組の10〜20分の階級では、相対度数と、その階級までの累積相対度数は次のように求めます。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>12</mn><mo>÷</mo><mn>30</mn><mo>=</mo><mn>0.40</mn></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>0.20</mn><mo>+</mo><mn>0.40</mn><mo>=</mo><mn>0.60</mn></mrow></math></div>
+<p>相対度数を折れ線に表すと、分布の集まり方のちがいが見えます。A組は10〜20分の階級に集まっていますが、B組は20〜30分の階級が最も多く、A組より通学時間の長い生徒の割合が大きいことが分かります。</p>
+<svg xmlns="http://www.w3.org/2000/svg" class="chart" viewBox="0 0 560 320" role="img" aria-label="A組とB組の相対度数の折れ線グラフ。A組は10〜20分で0.40と最も高く、B組は20〜30分で0.40と最も高い。">
+<g stroke="#466A8C" stroke-width="1"><path d="M60 201 H520 M60 152 H520 M60 103 H520 M60 54 H520"/></g>
+<g stroke="#FFFFFF" stroke-width="2"><path d="M60 250 H520 M60 250 V30"/></g>
+<g fill="#FFFFFF" font-size="14" text-anchor="end"><text x="52" y="255">0</text><text x="52" y="206">0.1</text><text x="52" y="157">0.2</text><text x="52" y="108">0.3</text><text x="52" y="59">0.4</text></g>
+<g fill="#FFFFFF" font-size="14" text-anchor="middle"><text x="60" y="272">0</text><text x="175" y="272">10</text><text x="290" y="272">20</text><text x="405" y="272">30</text><text x="520" y="272">40</text><text x="290" y="296">通学時間（分）</text></g>
+<path d="M118 152 L233 54 L348 103 L463 201" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+<g fill="#0D1622" stroke="#FFFFFF" stroke-width="2"><circle cx="118" cy="152" r="5"/><circle cx="233" cy="54" r="5"/><circle cx="348" cy="103" r="5"/><circle cx="463" cy="201" r="5"/></g>
+<path d="M118 201 L233 128 L348 54 L463 128" fill="none" stroke="#5E97C8" stroke-width="2.5"/>
+<g fill="#0D1622" stroke="#5E97C8" stroke-width="2"><circle cx="118" cy="201" r="5"/><circle cx="233" cy="128" r="5"/><circle cx="348" cy="54" r="5"/><circle cx="463" cy="128" r="5"/></g>
+<g font-size="15" fill="#FFFFFF"><path d="M392 36 H428" stroke="#FFFFFF" stroke-width="2.5"/><text x="436" y="41">A組</text><path d="M392 66 H428" stroke="#5E97C8" stroke-width="2.5"/><text x="436" y="71">B組</text></g>
+</svg>
+</section>
 <section class="example">
 <h2>例題</h2>
 <p>ある学校の生徒25人について、電車で通学する生徒は5人でした。電車で通学する生徒の相対度数を求めなさい。</p>
-<p>考え方：相対度数は、度数を度数の合計で割ります。5÷25＝0.2です。</p>
+<p>考え方：相対度数は、度数を度数の合計で割ります。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>5</mn><mo>÷</mo><mn>25</mn><mo>=</mo><mn>0.2</mn></mrow></math></div>
 <p class="answer">答え：0.2</p>
 </section>
-
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <ul>
@@ -46,12 +113,8 @@
 <li>ある階級に何人いるかを知るには度数を、各集団の何割を占めるかを知るには相対度数を使います。</li>
 </ul>
 </section>
-
-<footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
-</footer>
+<footer><p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p></footer>
 </main>
-
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
 </html>

@@ -5,6 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第30時限 正方形をつなげた棒の本数の求め方｜中学1年数学 要約</title>
 <link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<style>
+:root { color-scheme:dark; --color-bg:#0D1622; --color-text:#FFFFFF; --color-surface:#1A2A3D; --color-border:#466A8C; --color-surface-hover:#22374F; --color-accent:#5E97C8; background:var(--color-bg); color:var(--color-text); }
+* { box-sizing:border-box; }
+body.lesson-summary { margin:0; padding:16px; background:var(--color-bg); color:var(--color-text); line-height:1.8; }
+.lesson-summary main { max-width:720px; margin:0 auto; }
+.lesson-summary h1 { margin:.67em 0; padding-bottom:8px; border-bottom:2px solid var(--color-border); color:var(--color-text); font-size:1.3rem; }
+.lesson-summary section { margin:14px 0; padding:12px 16px; border:1px solid var(--color-border); border-radius:10px; background:var(--color-surface); }
+.lesson-summary h2 { margin:0 0 6px; padding-left:10px; border-left:3px solid var(--color-text); color:var(--color-text); font-size:1.125rem; font-weight:700; }
+h3 { font-size:1rem; margin:1.2em 0 .35em; }
+p { margin:.65em 0; }
+.lesson-summary ul { margin:6px 0 6px 1.2em; padding:0; }
+.lesson-summary .example .answer { color:var(--color-text); font-weight:bold; }
+.lesson-summary footer { color:var(--color-text); font-size:.9rem; }
+.lesson-summary a { color:var(--color-text); text-underline-offset:3px; }
+.lesson-summary .summary-nav { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:8px 10px; align-items:center; margin:0 0 20px; }
+.lesson-summary .summary-previous { grid-column:1; grid-row:1; justify-self:start; }
+.lesson-summary #summary-back { grid-column:2; grid-row:1; justify-self:center; text-align:center; }
+.lesson-summary .summary-next { grid-column:3; grid-row:1; justify-self:end; text-align:right; }
+.lesson-summary .summary-question { grid-column:2; grid-row:2; justify-self:center; text-align:center; }
+a:focus-visible { outline:2px solid white; outline-offset:3px; }
+.math-line { padding:8px 4px; text-align:center; display:grid; justify-items:center; row-gap:16px; }
+math { font-size:1.08em; color:inherit; }
+.math-line > math[display="block"] { margin:0; }
+.fig { display:block; width:100%; height:auto; margin:16px auto; }
+.stick-table { width:100%; max-width:480px; margin:16px auto; border-collapse:collapse; }
+.stick-table th,.stick-table td { border:1px solid var(--color-border); text-align:center; padding:8px 4px; line-height:1.6; }
+.stick-table th { background:var(--color-bg); font-weight:700; }
+@media(max-width:420px) { .lesson-summary .summary-nav { font-size:.875rem; gap:8px; } .lesson-summary section { padding:12px 10px; } }
+</style>
 </head>
 <body class="lesson-summary">
 <main>
@@ -15,42 +44,50 @@
   <a class="summary-question" href="./questions.html">この時間の問題</a>
 </nav>
 <h1>第30時限「正方形をつなげた棒の本数の求め方」</h1>
-
 <section class="goal">
 <h2>この時間の目標</h2>
 <p>正方形をつなげたときの棒の本数を、自分なりの方法で考え、式や図を使って説明できるようになることが目標です。</p>
 </section>
-
 <section class="points">
 <h2>大事なポイント</h2>
 <ul>
 <li>正方形を1個作るには、棒が4本必要です。</li>
 <li>正方形を横につなげると、つなぎ目の辺が重なるので、新しい正方形1個につき増える棒は3本だけです。1個で4本、2個で7本、3個で10本となります。</li>
-<li>正方形が n 個のときの棒の本数は、4＋3×(n−1) 本、簡単にすると 3n＋1 本と表せます。</li>
-<li>数え方はいろいろあります。たとえば、上下の棒が n 本ずつで 2n 本、縦の棒が (n＋1) 本、と分けて数える方法もあります。どの方法でも答えは同じになります。</li>
+<li>正方形が<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi></mrow></math>個のときの棒の本数は、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>4</mn><mo>+</mo><mn>3</mn><mo>×</mo><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow></math>本、簡単にすると<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math>本と表せます。</li>
+<li>数え方はいろいろあります。たとえば、上下の棒が<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi></mrow></math>本ずつで<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi>n</mi></mrow></math>本、縦の棒が<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>本、と分けて数える方法もあります。どの方法でも答えは同じになります。</li>
 </ul>
+<p>下の図は、正方形を3個つなげたところです。青い棒がつなぎ目で、2個目以降は、この青い棒を共有するので、新しく増える棒は1個につき3本だけです。</p>
+<svg xmlns="http://www.w3.org/2000/svg" class="fig" style="max-width:440px" viewBox="0 0 440 150" role="img" aria-label="棒で作った正方形を横に3個つなげた図。つなぎ目の縦の棒は青で示す。棒は全部で10本。">
+<g stroke="#FFFFFF" stroke-width="4"><path d="M70 30 L370 30 M70 100 L370 100 M70 30 L70 100 M370 30 L370 100"/></g>
+<g stroke="#5E97C8" stroke-width="5"><path d="M170 30 L170 100 M270 30 L270 100"/></g>
+<g fill="#FFFFFF" font-size="16" text-anchor="middle"><text x="120" y="132">1個目</text><text x="220" y="132">2個目</text><text x="320" y="132">3個目</text></g>
+</svg>
+<table class="stick-table" aria-label="正方形の個数と棒の本数">
+<thead><tr><th scope="col">正方形の個数</th><th scope="col">1個</th><th scope="col">2個</th><th scope="col">3個</th><th scope="col">4個</th><th scope="col">5個</th></tr></thead>
+<tbody>
+<tr><th scope="row">棒の本数</th><td>4</td><td>7</td><td>10</td><td>13</td><td>16</td></tr>
+</tbody>
+</table>
+<p>最初は4本で、正方形が1個増えるごとに3本ずつ増えていきます。これを式にすると、次のようになります。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>4</mn><mo>+</mo><mn>3</mn><mo>×</mo><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>4</mn><mo>+</mo><mn>3</mn><mi>n</mi><mo>−</mo><mn>3</mn></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>=</mo><mn>3</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math></div>
+<p>上下・縦に分けて数える方法でも、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi>n</mi><mo>+</mo><mo>(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>3</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math>となり、同じ式になります。</p>
 </section>
-
 <section class="example">
 <h2>例題</h2>
 <p>正方形を8個つなげると、棒は全部で何本必要ですか。</p>
-<p>考え方：正方形が1個増えるごとに棒は3本増えるので、n 個のときの本数は 3n＋1 本と表せます。n＝8 を代入すると、3×8＋1＝25 です。</p>
+<p>考え方：正方形が1個増えるごとに棒は3本増えるので、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi></mrow></math>個のときの本数は<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math>本と表せます。<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi><mo>=</mo><mn>8</mn></mrow></math>を代入して計算します。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>3</mn><mo>×</mo><mn>8</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>25</mn></mrow></math></div>
 <p class="answer">答え：25本</p>
 </section>
-
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <ul>
-<li>4×n 本としてしまうのは誤りです。つなぎ目で棒が重なる分を考えましょう。</li>
+<li><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>4</mn><mo>×</mo><mi>n</mi></mrow></math>本としてしまうのは誤りです。つなぎ目で棒が重なる分を考えましょう。</li>
 <li>個数を1つずつ増やしながら数えると、増え方のきまりに気づきやすくなります。</li>
 </ul>
 </section>
-
-<footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
-</footer>
+<footer><p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p></footer>
 </main>
-
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
 </html>

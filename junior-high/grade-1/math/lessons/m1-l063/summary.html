@@ -5,6 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第63時限 関数と変域の意味・表し方｜中学1年数学 要約</title>
 <link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<style>
+:root { color-scheme:dark; --color-bg:#0D1622; --color-text:#FFFFFF; --color-surface:#1A2A3D; --color-border:#466A8C; --color-surface-hover:#22374F; --color-accent:#5E97C8; background:var(--color-bg); color:var(--color-text); }
+* { box-sizing:border-box; }
+body.lesson-summary { margin:0; padding:16px; background:var(--color-bg); color:var(--color-text); line-height:1.8; }
+.lesson-summary main { max-width:720px; margin:0 auto; }
+.lesson-summary h1 { margin:.67em 0; padding-bottom:8px; border-bottom:2px solid var(--color-border); color:var(--color-text); font-size:1.3rem; }
+.lesson-summary section { margin:14px 0; padding:12px 16px; border:1px solid var(--color-border); border-radius:10px; background:var(--color-surface); }
+.lesson-summary h2 { margin:0 0 6px; padding-left:10px; border-left:3px solid var(--color-text); color:var(--color-text); font-size:1.125rem; font-weight:700; }
+h3 { font-size:1rem; margin:1.2em 0 .35em; }
+p { margin:.65em 0; }
+.lesson-summary ul { margin:6px 0 6px 1.2em; padding:0; }
+.lesson-summary .example .answer { color:var(--color-text); font-weight:bold; }
+.lesson-summary footer { color:var(--color-text); font-size:.9rem; }
+.lesson-summary a { color:var(--color-text); text-underline-offset:3px; }
+.lesson-summary .summary-nav { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:8px 10px; align-items:center; margin:0 0 20px; }
+.lesson-summary .summary-previous { grid-column:1; grid-row:1; justify-self:start; }
+.lesson-summary #summary-back { grid-column:2; grid-row:1; justify-self:center; text-align:center; }
+.lesson-summary .summary-next { grid-column:3; grid-row:1; justify-self:end; text-align:right; }
+.lesson-summary .summary-question { grid-column:2; grid-row:2; justify-self:center; text-align:center; }
+a:focus-visible { outline:2px solid white; outline-offset:3px; }
+.math-line { padding:8px 4px; text-align:center; display:grid; justify-items:center; row-gap:16px; }
+math { font-size:1.08em; color:inherit; }
+.math-line > math[display="block"] { margin:0; }
+/* ↓この時限専用のCSSはここに追加する */
+.fig { display:block; width:100%; max-width:520px; height:auto; margin:16px auto; }
+@media(max-width:420px) { .lesson-summary .summary-nav { font-size:.875rem; gap:8px; } .lesson-summary section { padding:12px 10px; } }
+</style>
 </head>
 <body class="lesson-summary">
 <main>
@@ -15,30 +42,44 @@
   <a class="summary-question" href="./questions.html">この時間の問題</a>
 </nav>
 <h1>第63時限「関数と変域の意味・表し方」</h1>
-
 <section class="goal">
 <h2>この時間の目標</h2>
 <p>関数の意味と変域の意味・表し方を理解し、変域を不等号を使って表せるようになること、また、2つの数量の間に関数の関係があるかどうかを判断できるようになることが目標です。</p>
 </section>
-
 <section class="points">
 <h2>大事なポイント</h2>
 <ul>
-<li>関数：xの値が決まると、それに対応するyの値がただ1つに決まるとき、yはxの関数であるといいます。</li>
-<li>変数：xやyのように、いろいろな値をとる文字のことです。</li>
+<li>関数：<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi></mrow></math> の値が決まると、それに対応する <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi></mrow></math> の値がただ1つに決まるとき、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi></mrow></math> は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi></mrow></math> の関数であるといいます。</li>
+<li>変数：<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi></mrow></math> や <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi></mrow></math> のように、いろいろな値をとる文字のことです。</li>
 <li>変域：変数がとることのできる値の範囲のことです。</li>
-<li>変域を不等号で表すとき、「以上」「以下」は、その数自身も範囲にふくまれるので、≦を使います（例：3以上、8以下 → 3≦x≦8）。</li>
+<li>変域を不等号で表すとき、「以上」「以下」は、その数自身も範囲にふくまれるので、≦を使います（例：3以上、8以下 → <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3</mn><mo>≦</mo><mi>x</mi><mo>≦</mo><mn>8</mn></mrow></math>）。</li>
 <li>「より大きい」「未満（より小さい）」は、その数をふくまないので、＜を使います。</li>
 </ul>
+<p>変域を数直線で表すと、その数をふくむかどうかが目で見て分かります。ふくむ場合は塗りつぶした点、ふくまない場合は白抜きの点で端を表します。</p>
+<svg xmlns="http://www.w3.org/2000/svg" class="fig" viewBox="0 0 520 170" role="img" aria-label="0以上10以下の変域は両端が塗りつぶした点、2より大きく6より小さい変域は両端が白抜きの点になることを示す数直線">
+<g font-size="14" fill="#FFFFFF" text-anchor="middle">
+<text x="10" y="18" text-anchor="start">0 ≦ x ≦ 10（両端をふくむ）</text>
+<path d="M20 52 L500 52" stroke="#FFFFFF" stroke-width="2"/><path d="M492 46 L502 52 L492 58" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<path d="M60 46 L60 58 M140 46 L140 58 M220 46 L220 58 M300 46 L300 58 M380 46 L380 58 M460 46 L460 58" stroke="#FFFFFF" stroke-width="1.5"/>
+<path d="M60 52 L460 52" stroke="#5E97C8" stroke-width="6"/>
+<circle cx="60" cy="52" r="7" fill="#FFFFFF"/><circle cx="460" cy="52" r="7" fill="#FFFFFF"/>
+<text x="60" y="78">0</text><text x="140" y="78">2</text><text x="220" y="78">4</text><text x="300" y="78">6</text><text x="380" y="78">8</text><text x="460" y="78">10</text>
+<text x="10" y="112" text-anchor="start">2 ＜ x ＜ 6（両端をふくまない）</text>
+<path d="M20 140 L500 140" stroke="#FFFFFF" stroke-width="2"/><path d="M492 134 L502 140 L492 146" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<path d="M60 134 L60 146 M140 134 L140 146 M220 134 L220 146 M300 134 L300 146 M380 134 L380 146 M460 134 L460 146" stroke="#FFFFFF" stroke-width="1.5"/>
+<path d="M140 140 L300 140" stroke="#5E97C8" stroke-width="6"/>
+<circle cx="140" cy="140" r="7" fill="#0D1622" stroke="#FFFFFF" stroke-width="2.5"/><circle cx="300" cy="140" r="7" fill="#0D1622" stroke="#FFFFFF" stroke-width="2.5"/>
+<text x="60" y="166">0</text><text x="140" y="166">2</text><text x="220" y="166">4</text><text x="300" y="166">6</text><text x="380" y="166">8</text><text x="460" y="166">10</text>
+</g>
+</svg>
 </section>
-
 <section class="example">
 <h2>例題</h2>
-<p>xの変域が「0以上、10以下」であることを、不等号を使って表しなさい。</p>
-<p>考え方：「以上」「以下」は、その数自身も範囲にふくまれます。ふくむときは≦を使うので、0≦x≦10と表します。</p>
-<p class="answer">答え：0≦x≦10</p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi></mrow></math> の変域が「0以上、10以下」であることを、不等号を使って表しなさい。</p>
+<p>考え方：「以上」「以下」は、その数自身も範囲にふくまれます。ふくむときは≦を使うので、次のように表します。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>0</mn><mo>≦</mo><mi>x</mi><mo>≦</mo><mn>10</mn></mrow></math></div>
+<p class="answer">答え：<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0</mn><mo>≦</mo><mi>x</mi><mo>≦</mo><mn>10</mn></mrow></math></p>
 </section>
-
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <ul>
@@ -46,12 +87,8 @@
 <li>変域は、小さい数を左、大きい数を右に書きます（左側が下の限界、右側が上の限界）。</li>
 </ul>
 </section>
-
-<footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
-</footer>
+<footer><p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p></footer>
 </main>
-
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
 </html>
