@@ -3,7 +3,7 @@
   "name": "m3-l022 平方根の意味と求め方",
   "metadata": {
     "licence": "None specified",
-    "description": "中学3年数学 第22時限「平方根の意味と求め方」の宿題用確認問題"
+    "description": "中学3年数学 第22時限「平方根の意味と求め方」の3問構成教材"
   },
   "extensions": [],
   "custom_part_types": [],
@@ -47,41 +47,81 @@
   "duration": 0,
   "question_groups": [
     {
-      "name": "問題",
+      "name": "第22時限",
       "pickingStrategy": "all-ordered",
       "pickQuestions": 0,
       "questionNames": [
-        ""
+        "M1　確認",
+        "M2　文章題",
+        "M3　使い分け"
       ],
       "variable_overrides": [],
       "questions": [
         {
-          "name": "平方根の意味と求め方",
+          "name": "M1　確認",
           "extensions": [],
           "custom_part_types": [],
           "variable_groups": [],
-          "variables": {},
-          "ungrouped_variables": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
           "tags": [
             "2章 平方根",
             "１ 平方根",
-            "level:basic"
+            "level:basic",
+            "m3-l022-M1",
+            "classroom:retry-by-choice",
+            "ability:基本",
+            "classroom:history-from:legacy-basic"
           ],
           "metadata": {
             "licence": "None specified",
-            "description": ""
+            "description": "既存の平方根の四択問題・正答・ヒントを保持しMathML化。正答を事前に明かす旧statementは省略。"
           },
-          "statement": "<p>ある数 a について、2乗すると a になる数を、a の平方根といいます。正の数には平方根が2つあり、符号が＋と−のものがあります。</p>",
-          "advice": "",
+          "statement": "<p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
+          "advice": "<p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mn>6</mn><mn>2</mn></msup><mo>=</mo><mn>36</mn></mrow></math></p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mrow><mo>(</mo><mo>−</mo><mn>6</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>36</mn></mrow></math></p><p>したがって、<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>36</mn></mrow></math>の平方根は<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>±</mo><mn>6</mn></mrow></math>です。</p>",
           "rulesets": {},
           "parts": [
             {
               "type": "1_n_2",
-              "useCustomName": false,
-              "customName": "",
+              "useCustomName": true,
+              "customName": "m3-l022-M1",
+              "prompt": "<p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>36</mn></mrow></math>の平方根は、このうちのどれですか。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
               "marks": 1,
+              "choices": [
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>6</mn></mrow></math>と<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>−</mo><mn>6</mn></mrow></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>6</mn></mrow></math>だけ",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>−</mo><mn>6</mn></mrow></math>だけ",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>18</mn></mrow></math>と<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>−</mo><mn>18</mn></mrow></math>"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "<p>正解です。</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mn>6</mn><mn>2</mn></msup><mo>=</mo><mn>36</mn></mrow></math></p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mrow><mo>(</mo><mo>−</mo><mn>6</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>36</mn></mrow></math></p><p>したがって、<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>36</mn></mrow></math>の平方根は<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>±</mo><mn>6</mn></mrow></math>です。</p>",
+                "<p>正の数だけでなく、2乗すると同じ数になる負の数がないか考えましょう。</p>",
+                "<p>負の数だけでなく、2乗すると同じ数になる正の数がないか考えましょう。</p>",
+                "<p>2で割るのではなく、2乗した結果がもとの数になるか確かめましょう。</p>"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
               "showCorrectAnswer": true,
               "showFeedbackIcon": true,
+              "showCellAnswerState": true,
               "stepsPenalty": 0,
               "steps": [
                 {
@@ -101,51 +141,26 @@
                   "prompt": "<p>ヒント：2乗して36になる数を、正の数と負の数の両方から探そう。</p>"
                 }
               ],
-              "scripts": {},
-              "variableReplacements": [],
-              "variableReplacementStrategy": "originalfirst",
-              "adaptiveMarkingPenalty": 0,
-              "customMarkingAlgorithm": "",
-              "extendBaseMarkingAlgorithm": true,
-              "unitTests": [],
-              "prompt": "<p>36の平方根はどれですか。1つ選びなさい。</p>",
-              "minMarks": 0,
-              "maxMarks": 1,
-              "shuffleChoices": true,
-              "displayType": "radiogroup",
-              "displayColumns": 1,
-              "showCellAnswerState": true,
-              "choices": [
-                "6と−6",
-                "6だけ",
-                "−6だけ",
-                "18と−18"
-              ],
-              "matrix": [
-                1,
-                0,
-                0,
-                0
-              ],
-              "distractors": [
-                "",
-                "",
-                "",
-                ""
-              ]
+              "nextParts": [],
+              "exploreObjective": "確認"
             }
           ],
           "preamble": {
-            "js": "",
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm3-l022', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
             "css": ""
           },
           "variablesTest": {
             "condition": "",
             "maxRuns": 100
           },
-          "partsMode": "all",
-          "maxMarks": 0,
-          "objectives": [],
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "確認",
+              "limit": 1
+            }
+          ],
           "penalties": [],
           "showObjectivesNames": "when-active",
           "showPenaltiesNames": "when-active",
@@ -154,7 +169,244 @@
             "pi,π": true,
             "i": true
           },
-          "constants": []
+          "constants": [],
+          "customName": "M1　確認",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M2　文章題",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
+          "tags": [
+            "2章 平方根",
+            "１ 平方根",
+            "level:basic",
+            "m3-l022-M2",
+            "classroom:retry-by-choice",
+            "ability:文章題",
+            "ability:組み合わせ"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": "数直線上で1を中心とする2通りの位置を、平方根と座標から求める。問題図は座標を与えない模式図、解説図は正確な目盛り。"
+          },
+          "statement": "<p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
+          "advice": "<p>正方形の1辺の長さは、</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msqrt><mfrac><mn>9</mn><mn>4</mn></mfrac></msqrt><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac></mrow></math></p><p>なので<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mn>3</mn><mn>2</mn></mfrac><mspace width=\"0.15em\"/><mi mathvariant=\"normal\">cm</mi></mrow></math>です。点Bは点Aから右にも左にもとることができます。</p><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 208\" width=\"100%\" style=\"display:block;max-width:420px;height:auto;margin:0.8em auto;\" role=\"img\" aria-label=\"1を表す点Aから左に1.5進んだ点Bはマイナス2分の1、右に1.5進んだ点Bは2分の5。左右に一辺1.5センチメートルの正方形。\"><rect x=\"90\" y=\"16\" width=\"90\" height=\"90\" fill=\"#579cce\" fill-opacity=\"0.2\" stroke=\"#579cce\" stroke-width=\"1.7\"/><rect x=\"180\" y=\"16\" width=\"90\" height=\"90\" fill=\"#d59b40\" fill-opacity=\"0.2\" stroke=\"#d59b40\" stroke-width=\"1.7\"/><path d=\"M15 106 H326 L319 101 M326 106 L319 111\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><g fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\"><path d=\"M60 100 V112\" stroke=\"currentColor\" stroke-width=\"1.1\"/><text x=\"60\" y=\"128\">−1</text><path d=\"M120 100 V112\" stroke=\"currentColor\" stroke-width=\"1.1\"/><text x=\"120\" y=\"128\">0</text><path d=\"M180 100 V112\" stroke=\"currentColor\" stroke-width=\"1.1\"/><text x=\"180\" y=\"128\">1</text><path d=\"M240 100 V112\" stroke=\"currentColor\" stroke-width=\"1.1\"/><text x=\"240\" y=\"128\">2</text><path d=\"M300 100 V112\" stroke=\"currentColor\" stroke-width=\"1.1\"/><text x=\"300\" y=\"128\">3</text></g><g fill=\"currentColor\" font-size=\"16\" text-anchor=\"middle\"><circle cx=\"90\" cy=\"106\" r=\"3.5\"/><circle cx=\"180\" cy=\"106\" r=\"3.5\"/><circle cx=\"270\" cy=\"106\" r=\"3.5\"/><text x=\"90\" y=\"95\">B</text><text x=\"180\" y=\"95\">A</text><text x=\"270\" y=\"95\">B</text></g><path d=\"M90 146 V155 M90 150 H180 M180 146 V155 M180 150 H270 M270 146 V155\" stroke=\"currentColor\" stroke-width=\"1.1\" fill=\"none\"/><g fill=\"currentColor\" font-size=\"15\" text-anchor=\"middle\"><text x=\"135\" y=\"171\">1.5 cm</text><text x=\"225\" y=\"171\">1.5 cm</text><text x=\"90\" y=\"194\">−0.5</text><text x=\"270\" y=\"194\">2.5</text></g></svg><p>左側の場合は、</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>1</mn><mo>−</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math></p><p>右側の場合は、</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>1</mn><mo>+</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>=</mo><mfrac><mn>5</mn><mn>2</mn></mfrac></mrow></math></p><p>したがって、点Bの座標は<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math>と<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mn>5</mn><mn>2</mn></mfrac></mrow></math>です。</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m3-l022-M2",
+              "prompt": "<p>1目盛りが<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>1</mn><mspace width=\"0.15em\"/><mi mathvariant=\"normal\">cm</mi></mrow></math>の数直線があります。点Aの座標は<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>1</mn></mrow></math>です。数直線上に点Bをとり、線分ABを1辺とする正方形を作ります。</p><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 165\" width=\"100%\" style=\"display:block;max-width:420px;height:auto;margin:0.8em auto;\" role=\"img\" aria-label=\"点Aを1とし、点BをAの左右にとって、線分ABを一辺とする正方形を作った模式図。点Bの座標は示していない。\"><rect x=\"75\" y=\"18\" width=\"95\" height=\"95\" fill=\"#579cce\" fill-opacity=\"0.19\" stroke=\"currentColor\" stroke-width=\"1.6\"/><rect x=\"170\" y=\"18\" width=\"95\" height=\"95\" fill=\"#579cce\" fill-opacity=\"0.19\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M17 113 H323 L315 108 M323 113 L315 118\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><g fill=\"currentColor\" font-size=\"16\" text-anchor=\"middle\"><circle cx=\"75\" cy=\"113\" r=\"3.5\"/><circle cx=\"170\" cy=\"113\" r=\"3.5\"/><circle cx=\"265\" cy=\"113\" r=\"3.5\"/><text x=\"75\" y=\"103\">B</text><text x=\"170\" y=\"103\">A</text><text x=\"265\" y=\"103\">B</text><text x=\"170\" y=\"136\">1</text><text x=\"170\" y=\"156\" font-size=\"13\">（模式図）</text></g></svg><p>その正方形の面積が<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mn>9</mn><mn>4</mn></mfrac><mspace width=\"0.15em\"/><msup><mi mathvariant=\"normal\">cm</mi><mn>2</mn></msup></mrow></math>となるとき、点Bの座標として考えられるものを、すべて示しているのはどれですか。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
+              "marks": 1,
+              "choices": [
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>−</mo><mfrac><mn>3</mn><mn>2</mn></mfrac></mrow></math>と<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mn>3</mn><mn>2</mn></mfrac></mrow></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math>と<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mn>5</mn><mn>2</mn></mfrac></mrow></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mn>5</mn><mn>2</mn></mfrac></mrow></math>だけ",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>−</mo><mfrac><mn>5</mn><mn>4</mn></mfrac></mrow></math>と<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mn>13</mn><mn>4</mn></mfrac></mrow></math>"
+              ],
+              "matrix": [
+                0,
+                1,
+                0,
+                0
+              ],
+              "distractors": [
+                "<p>線分ABの長さと点Bの座標は同じとは限りません。点Aの位置を基準に考えましょう。</p>",
+                "<p>正解です。</p><p>正方形の1辺の長さは、</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msqrt><mfrac><mn>9</mn><mn>4</mn></mfrac></msqrt><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac></mrow></math></p><p>なので<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mn>3</mn><mn>2</mn></mfrac><mspace width=\"0.15em\"/><mi mathvariant=\"normal\">cm</mi></mrow></math>です。点Bは点Aから右にも左にもとることができます。</p><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 208\" width=\"100%\" style=\"display:block;max-width:420px;height:auto;margin:0.8em auto;\" role=\"img\" aria-label=\"1を表す点Aから左に1.5進んだ点Bはマイナス2分の1、右に1.5進んだ点Bは2分の5。左右に一辺1.5センチメートルの正方形。\"><rect x=\"90\" y=\"16\" width=\"90\" height=\"90\" fill=\"#579cce\" fill-opacity=\"0.2\" stroke=\"#579cce\" stroke-width=\"1.7\"/><rect x=\"180\" y=\"16\" width=\"90\" height=\"90\" fill=\"#d59b40\" fill-opacity=\"0.2\" stroke=\"#d59b40\" stroke-width=\"1.7\"/><path d=\"M15 106 H326 L319 101 M326 106 L319 111\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><g fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\"><path d=\"M60 100 V112\" stroke=\"currentColor\" stroke-width=\"1.1\"/><text x=\"60\" y=\"128\">−1</text><path d=\"M120 100 V112\" stroke=\"currentColor\" stroke-width=\"1.1\"/><text x=\"120\" y=\"128\">0</text><path d=\"M180 100 V112\" stroke=\"currentColor\" stroke-width=\"1.1\"/><text x=\"180\" y=\"128\">1</text><path d=\"M240 100 V112\" stroke=\"currentColor\" stroke-width=\"1.1\"/><text x=\"240\" y=\"128\">2</text><path d=\"M300 100 V112\" stroke=\"currentColor\" stroke-width=\"1.1\"/><text x=\"300\" y=\"128\">3</text></g><g fill=\"currentColor\" font-size=\"16\" text-anchor=\"middle\"><circle cx=\"90\" cy=\"106\" r=\"3.5\"/><circle cx=\"180\" cy=\"106\" r=\"3.5\"/><circle cx=\"270\" cy=\"106\" r=\"3.5\"/><text x=\"90\" y=\"95\">B</text><text x=\"180\" y=\"95\">A</text><text x=\"270\" y=\"95\">B</text></g><path d=\"M90 146 V155 M90 150 H180 M180 146 V155 M180 150 H270 M270 146 V155\" stroke=\"currentColor\" stroke-width=\"1.1\" fill=\"none\"/><g fill=\"currentColor\" font-size=\"15\" text-anchor=\"middle\"><text x=\"135\" y=\"171\">1.5 cm</text><text x=\"225\" y=\"171\">1.5 cm</text><text x=\"90\" y=\"194\">−0.5</text><text x=\"270\" y=\"194\">2.5</text></g></svg><p>左側の場合は、</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>1</mn><mo>−</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math></p><p>右側の場合は、</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>1</mn><mo>+</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>=</mo><mfrac><mn>5</mn><mn>2</mn></mfrac></mrow></math></p><p>したがって、点Bの座標は<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math>と<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mn>5</mn><mn>2</mn></mfrac></mrow></math>です。</p>",
+                "<p>点Bを点Aの右側にとる場合だけでなく、ほかの位置にも正方形が作れるか考えましょう。</p>",
+                "<p>正方形の面積をそのまま1辺の長さにしていないか確認しましょう。</p>"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": true,
+              "stepsPenalty": 0,
+              "steps": [
+                {
+                  "type": "information",
+                  "useCustomName": false,
+                  "customName": "",
+                  "marks": 0,
+                  "showCorrectAnswer": true,
+                  "showFeedbackIcon": true,
+                  "scripts": {},
+                  "variableReplacements": [],
+                  "variableReplacementStrategy": "originalfirst",
+                  "adaptiveMarkingPenalty": 0,
+                  "customMarkingAlgorithm": "",
+                  "extendBaseMarkingAlgorithm": true,
+                  "unitTests": [],
+                  "prompt": "<p>ヒント：正方形の1辺の長さを求めてから、点Aを基準に考えましょう。</p>"
+                }
+              ],
+              "nextParts": [],
+              "exploreObjective": "文章題"
+            }
+          ],
+          "preamble": {
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm3-l022', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "文章題",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M2　文章題",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M3　使い分け",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
+          "tags": [
+            "2章 平方根",
+            "１ 平方根",
+            "level:basic",
+            "m3-l022-M3",
+            "classroom:retry-by-choice",
+            "ability:使い分け",
+            "ability:組み合わせ"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": "文字の符号の条件を読み、根号と2乗の関係を使い分ける。"
+          },
+          "statement": "<p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
+          "advice": "<p>根号で表される数は負の数にはなりません。<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>−</mo><mn>3</mn><mo>&lt;</mo><mi>a</mi><mo>&lt;</mo><mn>0</mn></mrow></math>なので、<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mi>a</mi><mo>+</mo><mn>3</mn></mrow><mo>&gt;</mo><mn>0</mn></mrow></math>、<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>a</mi><mo>&lt;</mo><mn>0</mn></mrow></math>です。</p><p>したがって、</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msqrt><msup><mrow><mo>(</mo><mrow><mi>a</mi><mo>+</mo><mn>3</mn></mrow><mo>)</mo></mrow><mn>2</mn></msup></msqrt><mo>=</mo><mrow><mi>a</mi><mo>+</mo><mn>3</mn></mrow></mrow></math></p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msqrt><msup><mi>a</mi><mn>2</mn></msup></msqrt><mo>=</mo><mo>−</mo><mi>a</mi></mrow></math></p><p>よって、</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msqrt><msup><mrow><mo>(</mo><mrow><mi>a</mi><mo>+</mo><mn>3</mn></mrow><mo>)</mo></mrow><mn>2</mn></msup></msqrt><mo>+</mo><msqrt><msup><mi>a</mi><mn>2</mn></msup></msqrt><mo>=</mo><mrow><mo>(</mo><mrow><mi>a</mi><mo>+</mo><mn>3</mn></mrow><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mo>−</mo><mi>a</mi><mo>)</mo></mrow></mrow></math></p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><mn>3</mn></mrow></math></p><p>数直線上では、<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>−</mo><mn>3</mn></mrow></math>から<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>a</mi></mrow></math>までの距離と、<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>a</mi></mrow></math>から<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>0</mn></mrow></math>までの距離の和を表しています。</p><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 146\" width=\"100%\" style=\"display:block;max-width:420px;height:auto;margin:0.8em auto;\" role=\"img\" aria-label=\"数直線上で−3、a、0の順に点がある。−3からaまでの距離はa＋3、aから0までは−a、合計は3。\"><path d=\"M15 65 H325 L318 60 M325 65 L318 70\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M45 65 H145\" stroke=\"#579cce\" stroke-width=\"4\"/><path d=\"M145 65 H285\" stroke=\"#d59b40\" stroke-width=\"4\"/><g fill=\"currentColor\" font-size=\"16\" text-anchor=\"middle\"><circle cx=\"45\" cy=\"65\" r=\"4\"/><circle cx=\"145\" cy=\"65\" r=\"4\"/><circle cx=\"285\" cy=\"65\" r=\"4\"/><text x=\"45\" y=\"87\">−3</text><text x=\"145\" y=\"87\" font-style=\"italic\">a</text><text x=\"285\" y=\"87\">0</text><text x=\"95\" y=\"26\" fill=\"#579cce\">a＋3</text><text x=\"215\" y=\"26\" fill=\"#d59b40\">−a</text><text x=\"165\" y=\"135\">3</text></g><path d=\"M45 31 V41 M45 36 H145 M145 31 V41 M145 36 H285 M285 31 V41 M45 105 V115 M45 110 H285 M285 105 V115\" stroke=\"currentColor\" stroke-width=\"1.1\" fill=\"none\"/></svg>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m3-l022-M3",
+              "prompt": "<p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>−</mo><mn>3</mn><mo>&lt;</mo><mi>a</mi><mo>&lt;</mo><mn>0</mn></mrow></math>のとき、次の式の値を求めなさい。</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msqrt><msup><mrow><mo>(</mo><mrow><mi>a</mi><mo>+</mo><mn>3</mn></mrow><mo>)</mo></mrow><mn>2</mn></msup></msqrt><mo>+</mo><msqrt><msup><mi>a</mi><mn>2</mn></msup></msqrt></mrow></math></p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
+              "marks": 1,
+              "choices": [
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>2</mn><mi>a</mi><mo>+</mo><mn>3</mn></mrow></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>−</mo><mn>3</mn></mrow></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>3</mn></mrow></math>",
+                "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>−</mo><mn>2</mn><mi>a</mi><mo>−</mo><mn>3</mn></mrow></math>"
+              ],
+              "matrix": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "distractors": [
+                "<p>根号と2乗を打ち消すとき、文字の符号に注意しましょう。どちらの根号も負の値にはなりません。</p>",
+                "<p>根号で表される数の和が負になるか、根号の意味を思い出して考えましょう。</p>",
+                "<p>正解です。</p><p>根号で表される数は負の数にはなりません。<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>−</mo><mn>3</mn><mo>&lt;</mo><mi>a</mi><mo>&lt;</mo><mn>0</mn></mrow></math>なので、<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mi>a</mi><mo>+</mo><mn>3</mn></mrow><mo>&gt;</mo><mn>0</mn></mrow></math>、<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>a</mi><mo>&lt;</mo><mn>0</mn></mrow></math>です。</p><p>したがって、</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msqrt><msup><mrow><mo>(</mo><mrow><mi>a</mi><mo>+</mo><mn>3</mn></mrow><mo>)</mo></mrow><mn>2</mn></msup></msqrt><mo>=</mo><mrow><mi>a</mi><mo>+</mo><mn>3</mn></mrow></mrow></math></p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msqrt><msup><mi>a</mi><mn>2</mn></msup></msqrt><mo>=</mo><mo>−</mo><mi>a</mi></mrow></math></p><p>よって、</p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msqrt><msup><mrow><mo>(</mo><mrow><mi>a</mi><mo>+</mo><mn>3</mn></mrow><mo>)</mo></mrow><mn>2</mn></msup></msqrt><mo>+</mo><msqrt><msup><mi>a</mi><mn>2</mn></msup></msqrt><mo>=</mo><mrow><mo>(</mo><mrow><mi>a</mi><mo>+</mo><mn>3</mn></mrow><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mo>−</mo><mi>a</mi><mo>)</mo></mrow></mrow></math></p><p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><mn>3</mn></mrow></math></p><p>数直線上では、<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>−</mo><mn>3</mn></mrow></math>から<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>a</mi></mrow></math>までの距離と、<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>a</mi></mrow></math>から<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>0</mn></mrow></math>までの距離の和を表しています。</p><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 146\" width=\"100%\" style=\"display:block;max-width:420px;height:auto;margin:0.8em auto;\" role=\"img\" aria-label=\"数直線上で−3、a、0の順に点がある。−3からaまでの距離はa＋3、aから0までは−a、合計は3。\"><path d=\"M15 65 H325 L318 60 M325 65 L318 70\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M45 65 H145\" stroke=\"#579cce\" stroke-width=\"4\"/><path d=\"M145 65 H285\" stroke=\"#d59b40\" stroke-width=\"4\"/><g fill=\"currentColor\" font-size=\"16\" text-anchor=\"middle\"><circle cx=\"45\" cy=\"65\" r=\"4\"/><circle cx=\"145\" cy=\"65\" r=\"4\"/><circle cx=\"285\" cy=\"65\" r=\"4\"/><text x=\"45\" y=\"87\">−3</text><text x=\"145\" y=\"87\" font-style=\"italic\">a</text><text x=\"285\" y=\"87\">0</text><text x=\"95\" y=\"26\" fill=\"#579cce\">a＋3</text><text x=\"215\" y=\"26\" fill=\"#d59b40\">−a</text><text x=\"165\" y=\"135\">3</text></g><path d=\"M45 31 V41 M45 36 H145 M145 31 V41 M145 36 H285 M285 31 V41 M45 105 V115 M45 110 H285 M285 105 V115\" stroke=\"currentColor\" stroke-width=\"1.1\" fill=\"none\"/></svg>",
+                "<p>かっこの中の式が正なのか負なのか、それぞれ条件を使って確かめましょう。</p>"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": true,
+              "stepsPenalty": 0,
+              "steps": [
+                {
+                  "type": "information",
+                  "useCustomName": false,
+                  "customName": "",
+                  "marks": 0,
+                  "showCorrectAnswer": true,
+                  "showFeedbackIcon": true,
+                  "scripts": {},
+                  "variableReplacements": [],
+                  "variableReplacementStrategy": "originalfirst",
+                  "adaptiveMarkingPenalty": 0,
+                  "customMarkingAlgorithm": "",
+                  "extendBaseMarkingAlgorithm": true,
+                  "unitTests": [],
+                  "prompt": "<p>ヒント：<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>a</mi></mrow></math>と<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mi>a</mi><mo>+</mo><mn>3</mn></mrow></mrow></math>がそれぞれ正か負か考えてから、根号を外しましょう。</p>"
+                }
+              ],
+              "nextParts": [],
+              "exploreObjective": "使い分け"
+            }
+          ],
+          "preamble": {
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm3-l022', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "使い分け",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M3　使い分け",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
         }
       ]
     }
