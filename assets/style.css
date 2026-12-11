@@ -89,6 +89,30 @@ body.lesson-summary {
 }
 .lesson-summary ul { margin: 6px 0 6px 1.2em; padding: 0; }
 .lesson-summary .example .answer { color: var(--color-text); font-weight: bold; }
+.lesson-summary .math-line {
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+
+.lesson-summary .math-line > math[display="block"] {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  justify-self: safe center;
+}
+
+@media (max-width: 30rem) {
+  .lesson-summary :is(p, li, td, th) > math:not([display="block"]) {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* Long expressions in the three-column calculation tables should scroll inside their cells. */
+  .lesson-summary :is(.data-table, .formula-table) td:has(> math) {
+    max-width: calc(100vw / 3);
+  }
+}
+
 .lesson-summary footer { color: var(--color-text); font-size: .9rem; }
 .lesson-summary a { color: var(--color-text); }
 .lesson-summary .summary-nav {
