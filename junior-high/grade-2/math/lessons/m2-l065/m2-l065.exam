@@ -3,7 +3,7 @@
   "name": "m2-l065 二等辺三角形になるための条件の証明と利用",
   "metadata": {
     "licence": "None specified",
-    "description": "中学2年数学 第65時限「二等辺三角形になるための条件の証明と利用」の宿題用確認問題"
+    "description": "中学2年数学・第65時限。主問題3問（確認・文章題・使い分け）。補助問題は未収録。"
   },
   "extensions": [],
   "custom_part_types": [],
@@ -22,7 +22,9 @@
     },
     "reverse": true,
     "browse": true,
-    "enterreviewmode": true
+    "enterreviewmode": true,
+    "navigatemode": "menu",
+    "autoSubmit": true
   },
   "timing": {
     "allowPause": false,
@@ -42,60 +44,90 @@
     "allowrevealanswer": true,
     "messages": [],
     "advice": "",
-    "intro": ""
+    "intro": "",
+    "showactualmarkwhen": "always",
+    "showtotalmarkwhen": "always",
+    "showanswerstatewhen": "always",
+    "showpartfeedbackmessageswhen": "always"
   },
   "duration": 0,
   "question_groups": [
     {
-      "name": "問題",
+      "name": "第65時限",
       "pickingStrategy": "all-ordered",
       "pickQuestions": 0,
       "questionNames": [
-        ""
+        "M1　確認",
+        "M2　文章題",
+        "M3　使い分け"
       ],
       "variable_overrides": [],
       "questions": [
         {
-          "name": "二等辺三角形になるための条件の証明と利用",
+          "name": "M1　確認",
           "extensions": [],
           "custom_part_types": [],
           "variable_groups": [],
-          "variables": {},
-          "ungrouped_variables": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
           "tags": [
             "5章 三角形と四角形",
             "１ 三角形",
-            "level:basic"
+            "level:basic",
+            "m2-l065-M1",
+            "classroom:retry-by-choice",
+            "ability:基本",
+            "classroom:history-from:legacy-basic"
           ],
           "metadata": {
             "licence": "None specified",
             "description": ""
           },
-          "statement": "<p>三角形の2つの角が等しければ、その三角形は二等辺三角形になります。</p>",
+          "statement": "<p>三角形の2つの角が等しければ、その三角形は二等辺三角形になります。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
           "advice": "",
           "rulesets": {},
           "parts": [
             {
-              "type": "numberentry",
-              "useCustomName": false,
-              "customName": "",
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m2-l065-M1",
+              "prompt": "<p>三角形<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>A</mi><mi>B</mi><mi>C</mi></math>で、<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>∠</mo><mi>B</mi><mo>=</mo><mn>65</mn><mo>°</mo></math>、<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>∠</mo><mi>C</mi><mo>=</mo><mn>65</mn><mo>°</mo></math>のとき、<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>∠</mo><mi>A</mi></math>は何度ですか。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
               "marks": 1,
+              "choices": [
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>50</mn><mo>°</mo></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>115</mn><mo>°</mo></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>65</mn><mo>°</mo></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>130</mn><mo>°</mo></math>"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "正解です。三角形の内角の和は<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>180</mn><mo>°</mo></math>なので、<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>∠</mo><mi>A</mi><mo>=</mo><mn>180</mn><mo>°</mo><mo>−</mo><mo>(</mo><mn>65</mn><mo>°</mo><mo>+</mo><mn>65</mn><mo>°</mo><mo>)</mo><mo>=</mo><mn>180</mn><mo>°</mo><mo>−</mo><mn>130</mn><mo>°</mo><mo>=</mo><mn>50</mn><mo>°</mo></math>です。",
+                "誤答です。<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>180</mn><mo>°</mo></math>から<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>65</mn><mo>°</mo></math>を1つ分しか引いていません。わかっている2つの角の合計を引きましょう。",
+                "誤答です。3つの角がすべて等しいと取り違えています。内角の和を使って残りの角を計算しましょう。",
+                "誤答です。選んだ値が、求めたい角とわかっている2つの角のどちらを表すか確かめましょう。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
               "showCorrectAnswer": true,
               "showFeedbackIcon": true,
-              "allowFractions": false,
-              "mustBeReduced": false,
-              "mustBeReducedPC": 0,
-              "displayAnswer": "50",
-              "notationStyles": [
-                "plain",
-                "en",
-                "si-en"
-              ],
-              "correctAnswerStyle": "plain",
-              "minValue": 50,
-              "maxValue": 50,
-              "correctAnswerFraction": false,
-              "showFractionHint": true,
+              "showCellAnswerState": true,
               "stepsPenalty": 0,
               "steps": [
                 {
@@ -115,33 +147,26 @@
                   "prompt": "<p>ヒント：三角形の内角の和は180°であることを使おう。</p>"
                 }
               ],
-              "scripts": {},
-              "variableReplacements": [],
-              "variableReplacementStrategy": "originalfirst",
-              "adaptiveMarkingPenalty": 0,
-              "customMarkingAlgorithm": "",
-              "extendBaseMarkingAlgorithm": true,
-              "unitTests": [],
-              "prompt": "<p>三角形ABCで、∠B＝65°、∠C＝65°のとき、∠Aは何度ですか。答えを数値で入力しなさい。</p>",
-              "precisionType": "none",
-              "precision": 0,
-              "precisionPartialCredit": 0,
-              "precisionMessage": "You have not given your answer to the correct precision.",
-              "requirePrecision": false,
-              "showPrecisionHint": true
+              "nextParts": [],
+              "exploreObjective": "確認"
             }
           ],
           "preamble": {
-            "js": "",
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm2-l065', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
             "css": ""
           },
           "variablesTest": {
             "condition": "",
             "maxRuns": 100
           },
-          "partsMode": "all",
-          "maxMarks": 0,
-          "objectives": [],
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "確認",
+              "limit": 1
+            }
+          ],
           "penalties": [],
           "showObjectivesNames": "when-active",
           "showPenaltiesNames": "when-active",
@@ -150,7 +175,208 @@
             "pi,π": true,
             "i": true
           },
-          "constants": []
+          "constants": [],
+          "customName": "M1　確認",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M2　文章題",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
+          "tags": [
+            "5章 三角形と四角形",
+            "１ 三角形",
+            "level:basic",
+            "m2-l065-M2",
+            "classroom:retry-by-choice",
+            "ability:文章題"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>紙を折り返してできる図形に、二等辺三角形になるための条件を活用してみましょう。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
+          "advice": "",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m2-l065-M2",
+              "prompt": "<p>向かい合う2辺が平行な長方形の紙テープを斜めに1回折り返したところ、紙が重なった部分に <math xmlns='http://www.w3.org/1998/Math/MathML'><mo>△</mo><mi>A</mi><mi>B</mi><mi>C</mi></math> ができました。辺 <math xmlns='http://www.w3.org/1998/Math/MathML'><mi>A</mi><mi>B</mi></math> の長さが <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>10</mn></math> cm、<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>∠</mo><mi>B</mi><mi>A</mi><mi>C</mi><mo>=</mo><mn>110</mn><mo>°</mo></math>で、<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>A</mi><mi>B</mi><mo>=</mo><mi>A</mi><mi>C</mi></math> であることが分かっています。このとき、辺 <math xmlns='http://www.w3.org/1998/Math/MathML'><mi>A</mi><mi>C</mi></math> の長さと <math xmlns='http://www.w3.org/1998/Math/MathML'><mo>∠</mo><mi>A</mi><mi>B</mi><mi>C</mi></math> の大きさの正しい組み合わせはどれですか。</p>",
+              "marks": 1,
+              "choices": [
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>A</mi><mi>C</mi><mo>=</mo><mn>10</mn></math> cm、<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>∠</mo><mi>A</mi><mi>B</mi><mi>C</mi><mo>=</mo><mn>35</mn><mo>°</mo></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>A</mi><mi>C</mi><mo>=</mo><mn>10</mn></math> cm、<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>∠</mo><mi>A</mi><mi>B</mi><mi>C</mi><mo>=</mo><mn>70</mn><mo>°</mo></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>A</mi><mi>C</mi><mo>=</mo><mn>10</mn></math> cm、<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>∠</mo><mi>A</mi><mi>B</mi><mi>C</mi><mo>=</mo><mn>55</mn><mo>°</mo></math>",
+                "辺 <math xmlns='http://www.w3.org/1998/Math/MathML'><mi>A</mi><mi>C</mi></math> の長さはこの条件だけでは決まらず、<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>∠</mo><mi>A</mi><mi>B</mi><mi>C</mi><mo>=</mo><mn>35</mn><mo>°</mo></math>"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "正解です。<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>A</mi><mi>B</mi><mo>=</mo><mi>A</mi><mi>C</mi></math> なので <math xmlns='http://www.w3.org/1998/Math/MathML'><mi>A</mi><mi>C</mi><mo>=</mo><mn>10</mn></math> cmです。また2辺が等しい三角形の底角は等しいので、<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>∠</mo><mi>A</mi><mi>B</mi><mi>C</mi></math>=(180°−110°)÷2=<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>35</mn><mo>°</mo></math>です。",
+                "誤答です。選んだ角の大きさが三角形のどの部分にあたるか、図で確かめましょう。",
+                "誤答です。<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>110</mn><mo>°</mo></math>を半分にしてしまっています。頂角と底角の関係を見直しましょう。",
+                "誤答です。<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>A</mi><mi>B</mi><mo>=</mo><mi>A</mi><mi>C</mi></math> と与えられているため、辺 <math xmlns='http://www.w3.org/1998/Math/MathML'><mi>A</mi><mi>C</mi></math> の長さも決まります。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": true,
+              "stepsPenalty": 0,
+              "steps": [],
+              "nextParts": [],
+              "exploreObjective": "文章題"
+            }
+          ],
+          "preamble": {
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm2-l065', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "文章題",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M2　文章題",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M3　使い分け",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
+          "tags": [
+            "5章 三角形と四角形",
+            "１ 三角形",
+            "level:basic",
+            "m2-l065-M3",
+            "classroom:retry-by-choice",
+            "ability:使い分け"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>「二等辺三角形の性質」と「二等辺三角形になるための条件」は、仮定と結論の向きが逆になります。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
+          "advice": "",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m2-l065-M3",
+              "prompt": "<p>ある<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>△</mo><mi>A</mi><mi>B</mi><mi>C</mi></math>について、「<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>∠</mo><mi>B</mi><mo>=</mo><mo>∠</mo><mi>C</mi></math>であることがわかったから、<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>A</mi><mi>B</mi><mo>=</mo><mi>A</mi><mi>C</mi></math>である」と証明の根拠を書くときに使うべきものはどれですか。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
+              "marks": 1,
+              "choices": [
+                "2つの角が等しい三角形は二等辺三角形である",
+                "二等辺三角形の2つの底角は等しい（二等辺三角形の性質）",
+                "二等辺三角形の頂角の二等分線は底辺を垂直に2等分する",
+                "三角形の3つの内角の和は<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>180</mn><mo>°</mo></math>である"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "正解です。「2つの角が等しい（<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>∠</mo><mi>B</mi><mo>=</mo><mo>∠</mo><mi>C</mi></math>）」ことから「2つの辺が等しい（<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>A</mi><mi>B</mi><mo>=</mo><mi>A</mi><mi>C</mi></math>）」ことを導くので、「2つの角が等しい三角形は二等辺三角形である」を使います。",
+                "誤答です。それは「2辺が等しい」ことから「2底角が等しい」ことを導く性質であり、今回の向きとは逆です。",
+                "誤答です。それはすでに二等辺三角形であるとわかっているときに頂角の二等分線について使える性質です。",
+                "誤答です。内角の和の性質だけでは、2つの辺の長さが等しいことは導けません。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": true,
+              "stepsPenalty": 0,
+              "steps": [],
+              "nextParts": [],
+              "exploreObjective": "使い分け"
+            }
+          ],
+          "preamble": {
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm2-l065', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "使い分け",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M3　使い分け",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
         }
       ]
     }
