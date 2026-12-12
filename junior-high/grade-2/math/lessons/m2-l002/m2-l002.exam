@@ -3,7 +3,7 @@
   "name": "m2-l002 単項式・多項式と次数",
   "metadata": {
     "licence": "None specified",
-    "description": "中学2年数学 第2時限「単項式・多項式と次数」の宿題用確認問題"
+    "description": "中学2年数学・第2時限。主問題3問（確認・文章題・使い分け）。補助問題は未収録。"
   },
   "extensions": [],
   "custom_part_types": [],
@@ -22,7 +22,9 @@
     },
     "reverse": true,
     "browse": true,
-    "enterreviewmode": true
+    "enterreviewmode": true,
+    "navigatemode": "menu",
+    "autoSubmit": true
   },
   "timing": {
     "allowPause": false,
@@ -42,46 +44,90 @@
     "allowrevealanswer": true,
     "messages": [],
     "advice": "",
-    "intro": ""
+    "intro": "",
+    "showactualmarkwhen": "always",
+    "showtotalmarkwhen": "always",
+    "showanswerstatewhen": "always",
+    "showpartfeedbackmessageswhen": "always"
   },
   "duration": 0,
   "question_groups": [
     {
-      "name": "問題",
+      "name": "第2時限",
       "pickingStrategy": "all-ordered",
       "pickQuestions": 0,
       "questionNames": [
-        ""
+        "M1　確認",
+        "M2　文章題",
+        "M3　使い分け"
       ],
       "variable_overrides": [],
       "questions": [
         {
-          "name": "単項式・多項式と次数",
+          "name": "M1　確認",
           "extensions": [],
           "custom_part_types": [],
           "variable_groups": [],
-          "variables": {},
-          "ungrouped_variables": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
           "tags": [
             "1章 式の計算",
             "１ 式の計算",
-            "level:basic"
+            "level:basic",
+            "m2-l002-M1",
+            "classroom:retry-by-choice",
+            "ability:基本",
+            "classroom:history-from:legacy-basic"
           ],
           "metadata": {
             "licence": "None specified",
             "description": ""
           },
-          "statement": "<p>単項式の次数は、かけ合わされている文字の個数で決まります。</p>",
+          "statement": "<p>単項式の次数は、かけ合わされている文字の個数で決まります。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
           "advice": "",
           "rulesets": {},
           "parts": [
             {
               "type": "1_n_2",
-              "useCustomName": false,
-              "customName": "",
+              "useCustomName": true,
+              "customName": "m2-l002-M1",
+              "prompt": "<p>単項式 <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>6</mn><msup><mi>x</mi><mn>2</mn></msup><mi>y</mi></math> の次数はどれですか。1つ選びなさい。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
               "marks": 1,
+              "choices": [
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>2</mn></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>6</mn></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>1</mn></math>"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "正解です。<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>6</mn><msup><mi>x</mi><mn>2</mn></msup><mi>y</mi><mo>=</mo><mn>6</mn><mo>×</mo><mi>x</mi><mo>×</mo><mi>x</mi><mo>×</mo><mi>y</mi></math> であり、かけ合わされている文字は <math xmlns='http://www.w3.org/1998/Math/MathML'><mi>x</mi></math> が <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>2</mn></math> 個、<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>y</mi></math> が <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>1</mn></math> 個で合計 <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn></math> 個なので、次数は <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn></math> です。",
+                "誤答です。指数が書かれていない文字 <math xmlns='http://www.w3.org/1998/Math/MathML'><mi>y</mi></math> もかけ合わされています。すべての文字の個数を数え直しましょう。",
+                "誤答です。単項式の次数は前の数（係数）ではなく、かけ合わされている文字の個数で決まります。",
+                "誤答です。<math xmlns='http://www.w3.org/1998/Math/MathML'><msup><mi>x</mi><mn>2</mn></msup></math> は同じ文字がいくつかけ合わされているかを確認し、文字の合計個数を数えましょう。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
               "showCorrectAnswer": true,
               "showFeedbackIcon": true,
+              "showCellAnswerState": true,
               "stepsPenalty": 0,
               "steps": [
                 {
@@ -98,54 +144,29 @@
                   "customMarkingAlgorithm": "",
                   "extendBaseMarkingAlgorithm": true,
                   "unitTests": [],
-                  "prompt": "<p>ヒント：x² は x が2個、y は1個かけ合わされていると考えよう。</p>"
+                  "prompt": "<p>ヒント：<math xmlns='http://www.w3.org/1998/Math/MathML'><msup><mi>x</mi><mn>2</mn></msup></math> は <math xmlns='http://www.w3.org/1998/Math/MathML'><mi>x</mi></math> が <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>2</mn></math> 個、<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>y</mi></math> は <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>1</mn></math> 個かけ合わされていると考えよう。</p>"
                 }
               ],
-              "scripts": {},
-              "variableReplacements": [],
-              "variableReplacementStrategy": "originalfirst",
-              "adaptiveMarkingPenalty": 0,
-              "customMarkingAlgorithm": "",
-              "extendBaseMarkingAlgorithm": true,
-              "unitTests": [],
-              "prompt": "<p>単項式 6x<sup>2</sup>y の次数はどれですか。1つ選びなさい。</p>",
-              "minMarks": 0,
-              "maxMarks": 1,
-              "shuffleChoices": true,
-              "displayType": "radiogroup",
-              "displayColumns": 1,
-              "showCellAnswerState": true,
-              "choices": [
-                "2",
-                "3",
-                "6",
-                "1"
-              ],
-              "matrix": [
-                0,
-                1,
-                0,
-                0
-              ],
-              "distractors": [
-                "",
-                "",
-                "",
-                ""
-              ]
+              "nextParts": [],
+              "exploreObjective": "確認"
             }
           ],
           "preamble": {
-            "js": "",
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm2-l002', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
             "css": ""
           },
           "variablesTest": {
             "condition": "",
             "maxRuns": 100
           },
-          "partsMode": "all",
-          "maxMarks": 0,
-          "objectives": [],
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "確認",
+              "limit": 1
+            }
+          ],
           "penalties": [],
           "showObjectivesNames": "when-active",
           "showPenaltiesNames": "when-active",
@@ -154,7 +175,208 @@
             "pi,π": true,
             "i": true
           },
-          "constants": []
+          "constants": [],
+          "customName": "M1　確認",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M2　文章題",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
+          "tags": [
+            "1章 式の計算",
+            "１ 式の計算",
+            "level:basic",
+            "m2-l002-M2",
+            "classroom:retry-by-choice",
+            "ability:文章題"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>多項式では、単項式の和の形と見たときの1つ1つを項といい、各項の次数のうちもっとも大きいものを多項式の次数といいます。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
+          "advice": "",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m2-l002-M2",
+              "prompt": "<p>一辺が <math xmlns='http://www.w3.org/1998/Math/MathML'><mi>x</mi><mtext>m</mtext></math> の正方形の庭の中に、縦 <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn><mtext>m</mtext></math>、横 <math xmlns='http://www.w3.org/1998/Math/MathML'><mi>y</mi><mtext>m</mtext></math> の長方形の物置があります。物置を除いた庭の面積を平方メートルで表す多項式について、項と次数の組み合わせとして正しいものを1つ選びなさい。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
+              "marks": 1,
+              "choices": [
+                "項は <math xmlns='http://www.w3.org/1998/Math/MathML'><msup><mi>x</mi><mn>2</mn></msup></math>、<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>3</mn><mi>y</mi></math> で、次数は <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>2</mn></math>",
+                "項は <math xmlns='http://www.w3.org/1998/Math/MathML'><msup><mi>x</mi><mn>2</mn></msup></math>、<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn><mi>y</mi></math> で、次数は <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>2</mn></math>",
+                "項は <math xmlns='http://www.w3.org/1998/Math/MathML'><msup><mi>x</mi><mn>2</mn></msup></math>、<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>3</mn><mi>y</mi></math> で、次数は <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn></math>",
+                "項は <math xmlns='http://www.w3.org/1998/Math/MathML'><msup><mi>x</mi><mn>2</mn></msup></math>、<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>3</mn><mi>y</mi></math> で、次数は <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>1</mn></math>"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "正解です。庭全体の面積は <math xmlns='http://www.w3.org/1998/Math/MathML'><msup><mi>x</mi><mn>2</mn></msup></math>、物置の面積は <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn><mi>y</mi></math> なので、物置を除いた面積を表す式は <math xmlns='http://www.w3.org/1998/Math/MathML'><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn><mi>y</mi></math> です。項は <math xmlns='http://www.w3.org/1998/Math/MathML'><msup><mi>x</mi><mn>2</mn></msup></math>、<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>3</mn><mi>y</mi></math> で、各項の次数は <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>2</mn></math>、<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>1</mn></math> です。大きい方の <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>2</mn></math> が多項式の次数になります。",
+                "誤答です。庭全体の面積から物置の面積を除くとき、物置の面積を表す項の符号がどうなるか確かめましょう。",
+                "誤答です。多項式の次数は、各項の次数の合計で決めるのか、それとも別のきまりで決めるのかを確認しましょう。",
+                "誤答です。物置の面積を表す項だけでなく、庭全体の面積を表す項の次数も確かめましょう。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": true,
+              "stepsPenalty": 0,
+              "steps": [],
+              "nextParts": [],
+              "exploreObjective": "文章題"
+            }
+          ],
+          "preamble": {
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm2-l002', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "文章題",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M2　文章題",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M3　使い分け",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
+          "tags": [
+            "1章 式の計算",
+            "１ 式の計算",
+            "level:basic",
+            "m2-l002-M3",
+            "classroom:retry-by-choice",
+            "ability:使い分け"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>式を単項式と多項式に分類し、それぞれの次数を判断するときは、定義にもとづいて見分ける必要があります。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
+          "advice": "",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m2-l002-M3",
+              "prompt": "<p>単項式・多項式と次数についての説明として、正しいものを1つ選びなさい。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
+              "marks": 1,
+              "choices": [
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>5</mn><mi>x</mi><mo>+</mo><mn>1</mn></math> は多項式であり、各項の次数のうちもっとも大きい <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>2</mn></math> がこの式の次数である",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>5</mn><mi>x</mi><mo>+</mo><mn>1</mn></math> の次数は、<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup></math> の次数 <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>2</mn></math> と <math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>5</mn><mi>x</mi></math> の次数 <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>1</mn></math> をたした <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn></math> である",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>5</mn><mi>a</mi><mi>b</mi></math> はマイナスがついているので多項式であり、項は <math xmlns='http://www.w3.org/1998/Math/MathML'><mo>−</mo><mn>5</mn></math> と <math xmlns='http://www.w3.org/1998/Math/MathML'><mi>a</mi><mi>b</mi></math> の <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>2</mn></math> つである",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>7</mn></math> のように文字をふくまない数は単項式ではない"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "正解です。<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>5</mn><mi>x</mi><mo>+</mo><mn>1</mn></math> は単項式の和の形なので多項式であり、各項の次数（<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>2</mn></math>、<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>1</mn></math>、<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>0</mn></math>）のうち最大の <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>2</mn></math> が次数になります。",
+                "誤答です。多項式の次数は、各項の次数をすべてたし合わせるのではなく、どの値を選ぶきまりだったか確認しましょう。",
+                "誤答です。数や文字の乗法（かけ算）だけでできている式は、負の数がついていても1つの単項式です。項の区切り方を見直しましょう。",
+                "誤答です。数だけの式も単項式にふくまれます。単項式の定義をもう一度確かめましょう。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": true,
+              "stepsPenalty": 0,
+              "steps": [],
+              "nextParts": [],
+              "exploreObjective": "使い分け"
+            }
+          ],
+          "preamble": {
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm2-l002', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "使い分け",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M3　使い分け",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
         }
       ]
     }
