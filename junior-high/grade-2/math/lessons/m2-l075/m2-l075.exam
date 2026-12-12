@@ -3,7 +3,7 @@
   "name": "m2-l075 平行四辺形になるための条件（1組の対辺）の証明",
   "metadata": {
     "licence": "None specified",
-    "description": "中学2年数学 第75時限「平行四辺形になるための条件（1組の対辺）の証明」の宿題用確認問題"
+    "description": "中学2年数学・第75時限。主問題3問（確認・文章題・使い分け）。補助問題は未収録。"
   },
   "extensions": [],
   "custom_part_types": [],
@@ -22,7 +22,9 @@
     },
     "reverse": true,
     "browse": true,
-    "enterreviewmode": true
+    "enterreviewmode": true,
+    "navigatemode": "menu",
+    "autoSubmit": true
   },
   "timing": {
     "allowPause": false,
@@ -42,46 +44,90 @@
     "allowrevealanswer": true,
     "messages": [],
     "advice": "",
-    "intro": ""
+    "intro": "",
+    "showactualmarkwhen": "always",
+    "showtotalmarkwhen": "always",
+    "showanswerstatewhen": "always",
+    "showpartfeedbackmessageswhen": "always"
   },
   "duration": 0,
   "question_groups": [
     {
-      "name": "問題",
+      "name": "第75時限",
       "pickingStrategy": "all-ordered",
       "pickQuestions": 0,
       "questionNames": [
-        ""
+        "M1　確認",
+        "M2　文章題",
+        "M3　使い分け"
       ],
       "variable_overrides": [],
       "questions": [
         {
-          "name": "平行四辺形になるための条件（1組の対辺）の証明",
+          "name": "M1　確認",
           "extensions": [],
           "custom_part_types": [],
           "variable_groups": [],
-          "variables": {},
-          "ungrouped_variables": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
           "tags": [
             "5章 三角形と四角形",
             "２ 平行四辺形",
-            "level:basic"
+            "level:basic",
+            "m2-l075-M1",
+            "classroom:retry-by-choice",
+            "ability:基本",
+            "classroom:history-from:legacy-basic"
           ],
           "metadata": {
             "licence": "None specified",
             "description": ""
           },
-          "statement": "<p>平行四辺形になるための条件には、辺の平行と長さの両方を使うものもあります。</p>",
+          "statement": "<p>平行四辺形になるための条件には、辺の平行と長さの両方を使うものもあります。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
           "advice": "",
           "rulesets": {},
           "parts": [
             {
               "type": "1_n_2",
-              "useCustomName": false,
-              "customName": "",
+              "useCustomName": true,
+              "customName": "m2-l075-M1",
+              "prompt": "<p>四角形が平行四辺形になるための条件として正しいものはどれですか。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
               "marks": 1,
+              "choices": [
+                "1組の向かい合う辺が平行で、その長さが等しい",
+                "1組の向かい合う辺が平行である",
+                "1組の向かい合う辺の長さが等しい",
+                "対角線が垂直に交わる"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "正解です。「1組の対辺が平行で、その長さが等しい」は平行四辺形になるための5つの条件の1つです。",
+                "誤答です。1組の対辺が平行な四角形について、平行四辺形にならない例も考えましょう。",
+                "誤答です。1組の対辺の長さが等しいだけでは平行とは限らないため、平行四辺形にならない場合があります。",
+                "誤答です。対角線が垂直に交わる四角形でも、たこ形のように平行四辺形にならない図形があります。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
               "showCorrectAnswer": true,
               "showFeedbackIcon": true,
+              "showCellAnswerState": true,
               "stepsPenalty": 0,
               "steps": [
                 {
@@ -101,51 +147,26 @@
                   "prompt": "<p>ヒント：平行であることと、長さが等しいことの、両方がそろっている条件を探そう。</p>"
                 }
               ],
-              "scripts": {},
-              "variableReplacements": [],
-              "variableReplacementStrategy": "originalfirst",
-              "adaptiveMarkingPenalty": 0,
-              "customMarkingAlgorithm": "",
-              "extendBaseMarkingAlgorithm": true,
-              "unitTests": [],
-              "prompt": "<p>四角形が平行四辺形になるための条件として正しいものはどれですか。1つ選びなさい。</p>",
-              "minMarks": 0,
-              "maxMarks": 1,
-              "shuffleChoices": true,
-              "displayType": "radiogroup",
-              "displayColumns": 1,
-              "showCellAnswerState": true,
-              "choices": [
-                "1組の向かい合う辺が平行である",
-                "1組の向かい合う辺の長さが等しい",
-                "1組の向かい合う辺が平行で、その長さが等しい",
-                "対角線が垂直に交わる"
-              ],
-              "matrix": [
-                0,
-                0,
-                1,
-                0
-              ],
-              "distractors": [
-                "",
-                "",
-                "",
-                ""
-              ]
+              "nextParts": [],
+              "exploreObjective": "確認"
             }
           ],
           "preamble": {
-            "js": "",
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm2-l075', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
             "css": ""
           },
           "variablesTest": {
             "condition": "",
             "maxRuns": 100
           },
-          "partsMode": "all",
-          "maxMarks": 0,
-          "objectives": [],
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "確認",
+              "limit": 1
+            }
+          ],
           "penalties": [],
           "showObjectivesNames": "when-active",
           "showPenaltiesNames": "when-active",
@@ -154,7 +175,208 @@
             "pi,π": true,
             "i": true
           },
-          "constants": []
+          "constants": [],
+          "customName": "M1　確認",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M2　文章題",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
+          "tags": [
+            "5章 三角形と四角形",
+            "２ 平行四辺形",
+            "level:basic",
+            "m2-l075-M2",
+            "classroom:retry-by-choice",
+            "ability:文章題"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>1組の対辺が平行で長さが等しい四角形が平行四辺形になることを、三角形の合同で確かめてみましょう。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
+          "advice": "",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m2-l075-M2",
+              "prompt": "<p>美術の時間に、同じ長さ<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>18</mn><mtext> cm</mtext></math>の2本のまっすぐな木の枠<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>A</mi><mi>D</mi></math>と<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>B</mi><mi>C</mi></math>を平行に並べて置き（<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>A</mi><mi>D</mi><mo>∥</mo><mi>B</mi><mi>C</mi></math>、<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>A</mi><mi>D</mi><mo>=</mo><mi>B</mi><mi>C</mi><mo>=</mo><mn>18</mn><mtext> cm</mtext></math>）、端どうしを板でつないで四角形<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math>の額縁を作りました。この額縁が平行四辺形であることを証明するため、対角線<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>A</mi><mi>C</mi></math>をひいて<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>△</mo><mi>A</mi><mi>B</mi><mi>C</mi></math>と<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>△</mo><mi>C</mi><mi>D</mi><mi>A</mi></math>の合同を示すとき、使う合同条件はどれですか。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
+              "marks": 1,
+              "choices": [
+                "2組の辺とその間の角がそれぞれ等しい",
+                "3組の辺がそれぞれ等しい",
+                "1組の辺とその両端の角がそれぞれ等しい",
+                "直角三角形の斜辺と他の1辺がそれぞれ等しい"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "正解です。仮定より<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>B</mi><mi>C</mi><mo>=</mo><mi>D</mi><mi>A</mi></math>、共通な辺より<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>A</mi><mi>C</mi><mo>=</mo><mi>C</mi><mi>A</mi></math>、さらに<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>A</mi><mi>D</mi><mo>∥</mo><mi>B</mi><mi>C</mi></math>の錯角よりその間の角<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>∠</mo><mi>B</mi><mi>C</mi><mi>A</mi><mo>=</mo><mo>∠</mo><mi>D</mi><mi>A</mi><mi>C</mi></math>が等しいので、「2組の辺とその間の角がそれぞれ等しい」を使います。",
+                "誤答です。選んだ合同条件に必要な辺の組が、仮定から直接わかるか確かめましょう。",
+                "誤答です。<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>A</mi><mi>B</mi><mo>∥</mo><mi>D</mi><mi>C</mi></math>はまだわかっていないため、錯角が等しいといえるのは<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>∠</mo><mi>B</mi><mi>C</mi><mi>A</mi><mo>=</mo><mo>∠</mo><mi>D</mi><mi>A</mi><mi>C</mi></math>の1組だけです。",
+                "誤答です。額縁の角が直角であるという条件は与えられていないため、直角三角形の合同条件は使えません。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": true,
+              "stepsPenalty": 0,
+              "steps": [],
+              "nextParts": [],
+              "exploreObjective": "文章題"
+            }
+          ],
+          "preamble": {
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm2-l075', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "文章題",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M2　文章題",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M3　使い分け",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
+          "tags": [
+            "5章 三角形と四角形",
+            "２ 平行四辺形",
+            "level:basic",
+            "m2-l075-M3",
+            "classroom:retry-by-choice",
+            "ability:使い分け"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>平行四辺形になるための条件を、反例と合わせて使い分けましょう。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
+          "advice": "",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m2-l075-M3",
+              "prompt": "<p>四角形 <math xmlns='http://www.w3.org/1998/Math/MathML'><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math> で <math xmlns='http://www.w3.org/1998/Math/MathML'><mi>A</mi><mi>B</mi><mo>∥</mo><mi>D</mi><mi>C</mi></math>、<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>A</mi><mi>D</mi><mo>=</mo><mi>B</mi><mi>C</mi></math> とわかっています。これだけでは必ず平行四辺形とはいえません。次の条件を1つだけ追加する場合、必ず平行四辺形になるものはどれですか。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
+              "marks": 1,
+              "choices": [
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>∠</mo><mi>A</mi><mo>=</mo><mo>∠</mo><mi>C</mi></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mo>∠</mo><mi>A</mi><mo>=</mo><mn>60</mn><mo>°</mo></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>A</mi><mi>B</mi><mo>=</mo><mn>10</mn></math> cm",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>A</mi><mi>B</mi><mo>&gt;</mo><mi>D</mi><mi>C</mi></math>"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "正解です。<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>A</mi><mi>B</mi><mo>∥</mo><mi>D</mi><mi>C</mi></math> より <math xmlns='http://www.w3.org/1998/Math/MathML'><mo>∠</mo><mi>A</mi><mo>+</mo><mo>∠</mo><mi>D</mi><mo>=</mo><mn>180</mn><mo>°</mo></math> です。追加条件 <math xmlns='http://www.w3.org/1998/Math/MathML'><mo>∠</mo><mi>A</mi><mo>=</mo><mo>∠</mo><mi>C</mi></math> から <math xmlns='http://www.w3.org/1998/Math/MathML'><mo>∠</mo><mi>C</mi><mo>+</mo><mo>∠</mo><mi>D</mi><mo>=</mo><mn>180</mn><mo>°</mo></math> となり、<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>A</mi><mi>D</mi><mo>∥</mo><mi>B</mi><mi>C</mi></math> もいえます。2組の対辺が平行なので平行四辺形です。",
+                "誤答です。その角の大きさでも、平行四辺形にならない場合があるか考えましょう。",
+                "誤答です。辺1本の長さが決まることと、四角形の形が決まることを区別しましょう。",
+                "誤答です。対辺の長さに関する、平行四辺形の性質を確かめましょう。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": true,
+              "stepsPenalty": 0,
+              "steps": [],
+              "nextParts": [],
+              "exploreObjective": "使い分け"
+            }
+          ],
+          "preamble": {
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm2-l075', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "使い分け",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M3　使い分け",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
         }
       ]
     }
