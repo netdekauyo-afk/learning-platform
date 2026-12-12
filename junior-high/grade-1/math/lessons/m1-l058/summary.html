@@ -5,6 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第58時限 過不足に関する1次方程式の利用｜中学1年数学 要約</title>
 <link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<style>
+:root { color-scheme:dark; --color-bg:#0D1622; --color-text:#FFFFFF; --color-surface:#1A2A3D; --color-border:#466A8C; --color-surface-hover:#22374F; --color-accent:#5E97C8; background:var(--color-bg); color:var(--color-text); }
+* { box-sizing:border-box; }
+body.lesson-summary { margin:0; padding:16px; background:var(--color-bg); color:var(--color-text); line-height:1.8; }
+.lesson-summary main { max-width:720px; margin:0 auto; }
+.lesson-summary h1 { margin:.67em 0; padding-bottom:8px; border-bottom:2px solid var(--color-border); color:var(--color-text); font-size:1.3rem; }
+.lesson-summary section { margin:14px 0; padding:12px 16px; border:1px solid var(--color-border); border-radius:10px; background:var(--color-surface); }
+.lesson-summary h2 { margin:0 0 6px; padding-left:10px; border-left:3px solid var(--color-text); color:var(--color-text); font-size:1.125rem; font-weight:700; }
+h3 { font-size:1rem; margin:1.2em 0 .35em; }
+p { margin:.65em 0; }
+.lesson-summary ul { margin:6px 0 6px 1.2em; padding:0; }
+.lesson-summary .example .answer { color:var(--color-text); font-weight:bold; }
+.lesson-summary footer { color:var(--color-text); font-size:.9rem; }
+.lesson-summary a { color:var(--color-text); text-underline-offset:3px; }
+.lesson-summary .summary-nav { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:8px 10px; align-items:center; margin:0 0 20px; }
+.lesson-summary .summary-previous { grid-column:1; grid-row:1; justify-self:start; }
+.lesson-summary #summary-back { grid-column:2; grid-row:1; justify-self:center; text-align:center; }
+.lesson-summary .summary-next { grid-column:3; grid-row:1; justify-self:end; text-align:right; }
+.lesson-summary .summary-question { grid-column:2; grid-row:2; justify-self:center; text-align:center; }
+a:focus-visible { outline:2px solid white; outline-offset:3px; }
+.math-line { padding:8px 4px; text-align:center; display:grid; justify-items:center; row-gap:16px; }
+math { font-size:1.08em; color:inherit; }
+.math-line > math[display="block"] { margin:0; }
+/* ↓この時限専用のCSSはここに追加する */
+.fig { display:block; width:100%; max-width:520px; height:auto; margin:16px auto; }
+@media(max-width:420px) { .lesson-summary .summary-nav { font-size:.875rem; gap:8px; } .lesson-summary section { padding:12px 10px; } }
+</style>
 </head>
 <body class="lesson-summary">
 <main>
@@ -15,29 +42,40 @@
   <a class="summary-question" href="./questions.html">この時間の問題</a>
 </nav>
 <h1>第58時限「過不足に関する1次方程式の利用」</h1>
-
 <section class="goal">
 <h2>この時間の目標</h2>
 <p>過不足に関する問題を、方程式を利用して解決することができるようになることが目標です。</p>
 </section>
-
 <section class="points">
 <h2>大事なポイント</h2>
 <ul>
 <li>過不足の問題では、配るものの全体の個数を2通りに表し、それが等しいことから方程式をつくります。</li>
-<li>「1人に a 個ずつ配ると b 個余る」なら、全体の個数は（人数×a＋b）と表せます。</li>
-<li>「1人に c 個ずつ配ると d 個足りない」なら、全体の個数は（人数×c−d）と表せます。</li>
-<li>人数を x と置くことが多く、解いた後は、全体の個数を両方の表し方で計算して、一致するか確かめます。</li>
+<li>「1人に <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi></mrow></math> 個ずつ配ると <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>b</mi></mrow></math> 個余る」なら、全体の個数は（人数<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>×</mo><mi>a</mi><mo>+</mo><mi>b</mi></mrow></math>）と表せます。</li>
+<li>「1人に <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>c</mi></mrow></math> 個ずつ配ると <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi></mrow></math> 個足りない」なら、全体の個数は（人数<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>×</mo><mi>c</mi><mo>−</mo><mi>d</mi></mrow></math>）と表せます。</li>
+<li>人数を <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi></mrow></math> と置くことが多く、解いた後は、全体の個数を両方の表し方で計算して、一致するか確かめます。</li>
 </ul>
+<p>人数を <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi></mrow></math> 人として、3個ずつ配る場合と4個ずつ配る場合で、全体の個数を図に表すと次のようになります。2つの表し方は、同じ全体の個数を表しています。</p>
+<svg xmlns="http://www.w3.org/2000/svg" class="fig" viewBox="0 0 520 162" role="img" aria-label="上の帯は、3個ずつ配った分と余り9個を合わせた、実際にあるあめ。下の帯では、同じ個数に破線の5個を足すと、4個ずつ配るのに必要な数に届く。">
+<g stroke="#9CB9D2" stroke-width="2">
+<rect x="19" y="14" width="357" height="32" fill="#244B70"/><rect x="376" y="14" width="76.5" height="32" fill="#5E97C8"/>
+<rect x="19" y="77" width="433.5" height="32" fill="#244B70"/><rect x="452.5" y="77" width="42.5" height="32" fill="none" stroke-dasharray="5 3"/>
+<path d="M452.5 48 V74" stroke-dasharray="4 3"/><path d="M19 115 V122 H495 V115" fill="none"/>
+</g>
+<g fill="#FFFFFF" font-size="16" text-anchor="middle" dominant-baseline="central">
+<text x="197.5" y="30">3個ずつ × x人分</text><text x="414" y="30">余り9個</text>
+<text x="236" y="93">実際にあるあめ</text><text x="474" y="93">5個</text>
+<text x="257" y="146">4個ずつ × x人分（破線の5個が不足）</text>
+</g></svg>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>全体の個数</mtext><mo>=</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>9</mn></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>全体の個数</mtext><mo>=</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>5</mn></mrow></math></div>
 </section>
-
 <section class="example">
 <h2>例題</h2>
 <p>あめを生徒に3個ずつ配ると9個余り、4個ずつ配ると5個足りません。生徒の人数を求めなさい。</p>
-<p>考え方：生徒の人数を x 人とすると、あめの個数は 3x＋9 とも 4x−5 とも表せます。この2つが等しいので、3x＋9＝4x−5。移項すると 9＋5＝4x−3x、x＝14。確かめると、あめは 3×14＋9＝51個、4×14−5＝51個で一致するので、問題に適しています。</p>
+<p>考え方：生徒の人数を <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi></mrow></math> 人とすると、あめの個数は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3</mn><mi>x</mi><mo>+</mo><mn>9</mn></mrow></math> とも <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>4</mn><mi>x</mi><mo>−</mo><mn>5</mn></mrow></math> とも表せます。この2つが等しいので、方程式がつくれます。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>3</mn><mi>x</mi><mo>+</mo><mn>9</mn><mo>=</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>5</mn></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>9</mn><mo>+</mo><mn>5</mn><mo>=</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>3</mn><mi>x</mi></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>x</mi><mo>=</mo><mn>14</mn></mrow></math></div>
+<p>確かめると、あめは <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3</mn><mo>×</mo><mn>14</mn><mo>+</mo><mn>9</mn><mo>=</mo><mn>51</mn></mrow></math> 個、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>4</mn><mo>×</mo><mn>14</mn><mo>−</mo><mn>5</mn><mo>=</mo><mn>51</mn></mrow></math> 個で一致するので、問題に適しています。</p>
 <p class="answer">答え：14人</p>
 </section>
-
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <ul>
@@ -45,12 +83,8 @@
 <li>「余る」「足りない」の個数をどちらの表し方に入れるか、整理してから式をつくりましょう。</li>
 </ul>
 </section>
-
-<footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
-</footer>
+<footer><p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p></footer>
 </main>
-
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
 </html>

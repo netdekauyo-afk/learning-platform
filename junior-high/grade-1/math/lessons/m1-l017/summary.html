@@ -5,6 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第17時限 東西への移動と正負の数の乗法｜中学1年数学 要約</title>
 <link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<style>
+:root { color-scheme:dark; --color-bg:#0D1622; --color-text:#FFFFFF; --color-surface:#1A2A3D; --color-border:#466A8C; --color-surface-hover:#22374F; --color-accent:#5E97C8; background:var(--color-bg); color:var(--color-text); }
+* { box-sizing:border-box; }
+body.lesson-summary { margin:0; padding:16px; background:var(--color-bg); color:var(--color-text); line-height:1.8; }
+.lesson-summary main { max-width:720px; margin:0 auto; }
+.lesson-summary h1 { margin:.67em 0; padding-bottom:8px; border-bottom:2px solid var(--color-border); color:var(--color-text); font-size:1.3rem; }
+.lesson-summary section { margin:14px 0; padding:12px 16px; border:1px solid var(--color-border); border-radius:10px; background:var(--color-surface); }
+.lesson-summary h2 { margin:0 0 6px; padding-left:10px; border-left:3px solid var(--color-text); color:var(--color-text); font-size:1.125rem; font-weight:700; }
+h3 { font-size:1rem; margin:1.2em 0 .35em; }
+p { margin:.65em 0; }
+.lesson-summary ul { margin:6px 0 6px 1.2em; padding:0; }
+.lesson-summary .example .answer { color:var(--color-text); font-weight:bold; }
+.lesson-summary footer { color:var(--color-text); font-size:.9rem; }
+.lesson-summary a { color:var(--color-text); text-underline-offset:3px; }
+.lesson-summary .summary-nav { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:8px 10px; align-items:center; margin:0 0 20px; }
+.lesson-summary .summary-previous { grid-column:1; grid-row:1; justify-self:start; }
+.lesson-summary #summary-back { grid-column:2; grid-row:1; justify-self:center; text-align:center; }
+.lesson-summary .summary-next { grid-column:3; grid-row:1; justify-self:end; text-align:right; }
+.lesson-summary .summary-question { grid-column:2; grid-row:2; justify-self:center; text-align:center; }
+a:focus-visible { outline:2px solid white; outline-offset:3px; }
+.math-line { padding:8px 4px; text-align:center; display:grid; justify-items:center; row-gap:16px; }
+math { font-size:1.08em; color:inherit; }
+.math-line > math[display="block"] { margin:0; }
+.numline { display:block; width:100%; max-width:560px; height:auto; margin:16px auto; }
+.data-table { width:100%; max-width:520px; margin:16px auto; border-collapse:collapse; }
+.data-table th,.data-table td { border:1px solid var(--color-border); text-align:center; padding:9px 4px; line-height:1.5; }
+.data-table th { background:var(--color-bg); font-weight:700; }
+@media(max-width:420px) { .lesson-summary .summary-nav { font-size:.875rem; gap:8px; } .lesson-summary section { padding:12px 10px; } }
+</style>
 </head>
 <body class="lesson-summary">
 <main>
@@ -15,41 +44,59 @@
   <a class="summary-question" href="./questions.html">この時間の問題</a>
 </nav>
 <h1>第17時限「東西への移動と正負の数の乗法」</h1>
-
 <section class="goal">
 <h2>この時間の目標</h2>
 <p>東西への移動をもとにして、正負の数の乗法（かけ算）の意味を考え、理解することが目標です。</p>
 </section>
-
 <section class="points">
 <h2>大事なポイント</h2>
-<ul>
-<li>東へ進む速さと時間から、移動した位置は「速さ×時間」で考えられます。</li>
-<li>時間がたつ向きも正負の数で表します。何分後は正の数、何分前は負の数で表します。</li>
-<li>たとえば、東へ毎分3mで進む人の4分前の位置は、（＋3）×（−4）と表せて、基準より西へ12mの位置、つまり−12です。</li>
-<li>進む向きと時間の向きの組み合わせで、結果の位置の符号が決まります。</li>
-</ul>
+<h3>① 位置は「<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext>速さ</mtext><mo>×</mo><mtext>時間</mtext></mrow></math>」で考える</h3>
+<p>東へ進む速さと時間から、移動した位置は「<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext>速さ</mtext><mo>×</mo><mtext>時間</mtext></mrow></math>」で考えられます。</p>
+<h3>② 時間の向きも正負の数で表す</h3>
+<p>時間がたつ向きも正負の数で表します。何分後は正の数、何分前は負の数で表します。</p>
+<p>たとえば、東へ毎分3mで進む人の4分前の位置は、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>(</mo><mo>+</mo><mn>3</mn><mo>)</mo><mo>×</mo><mo>(</mo><mo>−</mo><mn>4</mn><mo>)</mo></mrow></math>と表せて、基準より西へ12mの位置、つまり<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mn>12</mn></mrow></math>です。</p>
+<table class="data-table" aria-label="東へ毎分3mで進む人の、時間と位置の対応表">
+<thead><tr><th scope="col">時間（分）</th><td>−4</td><td>−2</td><td>0</td><td>+2</td><td>+4</td></tr></thead>
+<tbody><tr><th scope="row">位置（m）</th><td>−12</td><td>−6</td><td>0</td><td>+6</td><td>+12</td></tr></tbody>
+</table>
+<svg xmlns="http://www.w3.org/2000/svg" class="numline" viewBox="0 0 530 88" role="img" aria-label="数直線上で、基準の西12mが4分前の位置、東12mが4分後の位置">
+<text x="34" y="18" fill="#FFFFFF" font-size="14" text-anchor="middle">西</text>
+<text x="496" y="18" fill="#FFFFFF" font-size="14" text-anchor="middle">東</text>
+<path d="M16 46 L516 46" stroke="#FFFFFF" stroke-width="2"/>
+<path d="M516 46 l-10 -4 v8 Z" fill="#FFFFFF"/>
+<g stroke="#FFFFFF" stroke-width="1.5"><path d="M37 40 v12 M94 40 v12 M151 40 v12 M208 40 v12 M265 40 v12 M322 40 v12 M379 40 v12 M436 40 v12 M493 40 v12"/></g>
+<circle cx="37" cy="46" r="6" fill="#5E97C8" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="265" cy="46" r="6" fill="#0D1622" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="493" cy="46" r="6" fill="#244B70" stroke="#FFFFFF" stroke-width="1.5"/>
+<g fill="#FFFFFF" font-size="14" text-anchor="middle"><text x="37" y="76">−12</text><text x="151" y="76">−6</text><text x="265" y="76">0</text><text x="379" y="76">6</text><text x="493" y="76">12</text></g>
+</svg>
+<h3>③ 符号の組み合わせで位置が決まる</h3>
+<p>進む向きと時間の向きの組み合わせで、結果の位置の符号が決まります。</p>
+<table class="data-table" aria-label="進む向きと時間の向きの組み合わせと、位置の向きの表">
+<thead><tr><th scope="col">進む向き</th><th scope="col">時間</th><th scope="col">位置</th></tr></thead>
+<tbody>
+<tr><td>東（+）</td><td>後（+）</td><td>東（+）</td></tr>
+<tr><td>東（+）</td><td>前（−）</td><td>西（−）</td></tr>
+<tr><td>西（−）</td><td>後（+）</td><td>西（−）</td></tr>
+<tr><td>西（−）</td><td>前（−）</td><td>東（+）</td></tr>
+</tbody>
+</table>
 </section>
-
 <section class="example">
 <h2>例題</h2>
 <p>東へ毎分2mの速さで進んでいる人がいます。今いる場所を基準とし、東へ進む向きと、時間がたつ向きをそれぞれ正とします。この人の3分前の位置は、基準から何mのところですか。</p>
-<p>考え方：3分前は、時間では−3分と表せます。速さ×時間は（＋2）×（−3）で、今より西へ2×3＝6mの位置にいたので、−6となります。</p>
-<p class="answer">答え：−6</p>
+<p>考え方：3分前は、時間では<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mn>3</mn></mrow></math>分と表せます。<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext>速さ</mtext><mo>×</mo><mtext>時間</mtext></mrow></math>は<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>(</mo><mo>+</mo><mn>2</mn><mo>)</mo><mo>×</mo><mo>(</mo><mo>−</mo><mn>3</mn><mo>)</mo></mrow></math>で、今より西へ<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>6</mn></mrow></math>mの位置にいたので、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mn>6</mn></mrow></math>となります。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>(</mo><mo>+</mo><mn>2</mn><mo>)</mo><mo>×</mo><mo>(</mo><mo>−</mo><mn>3</mn><mo>)</mo><mo>=</mo><mo>−</mo><mn>6</mn></mrow></math></div>
+<p class="answer">答え：<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mn>6</mn></mrow></math></p>
 </section>
-
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <ul>
 <li>「何分前」は、時間の符号が負になります。進む向きの符号と混同しないようにしましょう。</li>
 </ul>
 </section>
-
-<footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
-</footer>
+<footer><p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p></footer>
 </main>
-
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
 </html>

@@ -5,6 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第35時限 円周率πと円の周・面積の文字式｜中学1年数学 要約</title>
 <link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<style>
+:root { color-scheme:dark; --color-bg:#0D1622; --color-text:#FFFFFF; --color-surface:#1A2A3D; --color-border:#466A8C; --color-surface-hover:#22374F; --color-accent:#5E97C8; background:var(--color-bg); color:var(--color-text); }
+* { box-sizing:border-box; }
+body.lesson-summary { margin:0; padding:16px; background:var(--color-bg); color:var(--color-text); line-height:1.8; }
+.lesson-summary main { max-width:720px; margin:0 auto; }
+.lesson-summary h1 { margin:.67em 0; padding-bottom:8px; border-bottom:2px solid var(--color-border); color:var(--color-text); font-size:1.3rem; }
+.lesson-summary section { margin:14px 0; padding:12px 16px; border:1px solid var(--color-border); border-radius:10px; background:var(--color-surface); }
+.lesson-summary h2 { margin:0 0 6px; padding-left:10px; border-left:3px solid var(--color-text); color:var(--color-text); font-size:1.125rem; font-weight:700; }
+h3 { font-size:1rem; margin:1.2em 0 .35em; }
+p { margin:.65em 0; }
+.lesson-summary ul { margin:6px 0 6px 1.2em; padding:0; }
+.lesson-summary .example .answer { color:var(--color-text); font-weight:bold; }
+.lesson-summary footer { color:var(--color-text); font-size:.9rem; }
+.lesson-summary a { color:var(--color-text); text-underline-offset:3px; }
+.lesson-summary .summary-nav { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:8px 10px; align-items:center; margin:0 0 20px; }
+.lesson-summary .summary-previous { grid-column:1; grid-row:1; justify-self:start; }
+.lesson-summary #summary-back { grid-column:2; grid-row:1; justify-self:center; text-align:center; }
+.lesson-summary .summary-next { grid-column:3; grid-row:1; justify-self:end; text-align:right; }
+.lesson-summary .summary-question { grid-column:2; grid-row:2; justify-self:center; text-align:center; }
+a:focus-visible { outline:2px solid white; outline-offset:3px; }
+.math-line { padding:8px 4px; text-align:center; display:grid; justify-items:center; row-gap:16px; }
+math { font-size:1.08em; color:inherit; }
+.math-line > math[display="block"] { margin:0; }
+.fig { display:block; width:100%; height:auto; margin:16px auto; }
+.value-table { width:100%; max-width:440px; margin:16px auto; border-collapse:collapse; }
+.value-table th,.value-table td { border:1px solid var(--color-border); text-align:center; padding:9px 6px; line-height:1.6; }
+.value-table th { background:var(--color-bg); font-weight:700; }
+@media(max-width:420px) { .lesson-summary .summary-nav { font-size:.875rem; gap:8px; } .lesson-summary section { padding:12px 10px; } }
+</style>
 </head>
 <body class="lesson-summary">
 <main>
@@ -15,42 +44,47 @@
   <a class="summary-question" href="./questions.html">この時間の問題</a>
 </nav>
 <h1>第35時限「円周率πと円の周・面積の文字式」</h1>
-
 <section class="goal">
 <h2>この時間の目標</h2>
 <p>πの意味を理解し、円周の長さや円の面積を、文字を使った式で表したり、文字を使った式が表す数量を読みとったりできるようになることが目標です。</p>
 </section>
-
 <section class="points">
 <h2>大事なポイント</h2>
-<ul>
-<li>πは円周率を表す記号で、円周の長さが直径の何倍になっているかを表す数です。π＝3.1415…と限りなく続く数なので、πのまま使います。</li>
-<li>円周の長さは「直径×π」です。直径が d なら πd、半径が r なら直径が 2r なので 2πr と表します。</li>
-<li>円の面積は「π×半径×半径」で、πr<sup>2</sup> と表します。</li>
-<li>πは数なので、積の表し方では 2πr のように、数の後、文字の前に書きます。</li>
-</ul>
+<h3>① 円周率πとは</h3>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>π</mi></mrow></math> は円周率を表す記号で、円周の長さが直径の何倍になっているかを表す数です。<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>π</mi><mo>=</mo><mn>3.1415</mn><mo>…</mo></mrow></math> と限りなく続く数なので、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>π</mi></mrow></math> のまま使います。</p>
+<svg xmlns="http://www.w3.org/2000/svg" class="fig" style="max-width:300px" viewBox="0 0 300 235" role="img" aria-label="半径r、直径2rの円。中心から円周までの長さが半径r、直径は半径の2倍で2r">
+<circle cx="150" cy="105" r="80" fill="#22374F" stroke="#FFFFFF" stroke-width="2"/>
+<path d="M70 105 L230 105" stroke="#5E97C8" stroke-width="2.5"/>
+<path d="M150 105 L150 25" stroke="#FFFFFF" stroke-width="2.5"/>
+<circle cx="150" cy="105" r="4" fill="#FFFFFF"/>
+<g fill="#FFFFFF" font-size="17" text-anchor="middle"><text x="163" y="70">r</text><text x="150" y="130">2r</text><text x="150" y="215">直径</text></g>
+</svg>
+<h3>② 円周の長さ</h3>
+<p>円周の長さは「<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext>直径</mtext><mo>×</mo><mi>π</mi></mrow></math>」です。直径が <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi></mrow></math> なら <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>π</mi><mi>d</mi></mrow></math>、半径が <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>r</mi></mrow></math> なら直径が <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi>r</mi></mrow></math> なので <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi>π</mi><mi>r</mi></mrow></math> と表します。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>円周の長さ</mtext><mo>=</mo><mtext>直径</mtext><mo>×</mo><mi>π</mi></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>=</mo><mn>2</mn><mo>×</mo><mi>r</mi><mo>×</mo><mi>π</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>r</mi></mrow></math></div>
+<h3>③ 円の面積</h3>
+<p>円の面積は「<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>π</mi><mo>×</mo><mtext>半径</mtext><mo>×</mo><mtext>半径</mtext></mrow></math>」で、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup></mrow></math> と表します。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>円の面積</mtext><mo>=</mo><mi>π</mi><mo>×</mo><mi>r</mi><mo>×</mo><mi>r</mi><mo>=</mo><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup></mrow></math></div>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>π</mi></mrow></math> は数なので、積の表し方では <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi>π</mi><mi>r</mi></mrow></math> のように、数の後、文字の前に書きます。</p>
+<table class="value-table" aria-label="半径rの円の周の長さと面積"><thead><tr><th scope="col">半径 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>r</mi></mrow></math> の円</th><th scope="col">式</th></tr></thead><tbody><tr><td>周の長さ</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi>π</mi><mi>r</mi></mrow></math></td></tr><tr><td>面積</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup></mrow></math></td></tr></tbody></table>
 </section>
-
 <section class="example">
 <h2>例題</h2>
-<p>半径が r cm の円の周の長さを表す式を書きましょう。</p>
-<p>考え方：直径は半径の2倍で 2r cm です。円周の長さは「直径×π」なので、2×r×π を積の表し方にしたがって並べ替えます。</p>
-<p class="answer">答え：2πr（cm）</p>
+<p>半径が <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>r</mi></mrow></math> cm の円の周の長さを表す式を書きましょう。</p>
+<p>考え方：直径は半径の2倍で <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi>r</mi></mrow></math> cm です。円周の長さは「<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext>直径</mtext><mo>×</mo><mi>π</mi></mrow></math>」なので、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mo>×</mo><mi>r</mi><mo>×</mo><mi>π</mi></mrow></math> を積の表し方にしたがって並べ替えます。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>2</mn><mo>×</mo><mi>r</mi><mo>×</mo><mi>π</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>r</mi></mrow></math></div>
+<p class="answer">答え：<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi>π</mi><mi>r</mi></mrow></math>（cm）</p>
 </section>
-
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <ul>
-<li>円周の長さの 2πr と、面積の πr<sup>2</sup> を混同しないようにしましょう。</li>
-<li>r<sup>2</sup> は r×r の意味です。2r（r＋r のこと）とは違います。</li>
+<li>円周の長さの <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi>π</mi><mi>r</mi></mrow></math> と、面積の <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup></mrow></math> を混同しないようにしましょう。</li>
+<li><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow></math> は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>r</mi><mo>×</mo><mi>r</mi></mrow></math> の意味です。<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi>r</mi></mrow></math>（<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>r</mi><mo>+</mo><mi>r</mi></mrow></math> のこと）とは違います。</li>
 </ul>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>r</mi><mn>2</mn></msup><mo>=</mo><mi>r</mi><mo>×</mo><mi>r</mi></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>2</mn><mi>r</mi><mo>=</mo><mi>r</mi><mo>+</mo><mi>r</mi></mrow></math></div>
 </section>
-
-<footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
-</footer>
+<footer><p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p></footer>
 </main>
-
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
 </html>

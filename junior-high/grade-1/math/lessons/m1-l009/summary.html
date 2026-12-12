@@ -5,6 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第9時限 東西への移動と正負の数の加法｜中学1年数学 要約</title>
 <link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<style>
+:root { color-scheme:dark; --color-bg:#0D1622; --color-text:#FFFFFF; --color-surface:#1A2A3D; --color-border:#466A8C; --color-surface-hover:#22374F; --color-accent:#5E97C8; background:var(--color-bg); color:var(--color-text); }
+* { box-sizing:border-box; }
+body.lesson-summary { margin:0; padding:16px; background:var(--color-bg); color:var(--color-text); line-height:1.8; }
+.lesson-summary main { max-width:720px; margin:0 auto; }
+.lesson-summary h1 { margin:.67em 0; padding-bottom:8px; border-bottom:2px solid var(--color-border); color:var(--color-text); font-size:1.3rem; }
+.lesson-summary section { margin:14px 0; padding:12px 16px; border:1px solid var(--color-border); border-radius:10px; background:var(--color-surface); }
+.lesson-summary h2 { margin:0 0 6px; padding-left:10px; border-left:3px solid var(--color-text); color:var(--color-text); font-size:1.125rem; font-weight:700; }
+h3 { font-size:1rem; margin:1.2em 0 .35em; }
+p { margin:.65em 0; }
+.lesson-summary ul { margin:6px 0 6px 1.2em; padding:0; }
+.lesson-summary .example .answer { color:var(--color-text); font-weight:bold; }
+.lesson-summary footer { color:var(--color-text); font-size:.9rem; }
+.lesson-summary a { color:var(--color-text); text-underline-offset:3px; }
+.lesson-summary .summary-nav { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:8px 10px; align-items:center; margin:0 0 20px; }
+.lesson-summary .summary-previous { grid-column:1; grid-row:1; justify-self:start; }
+.lesson-summary #summary-back { grid-column:2; grid-row:1; justify-self:center; text-align:center; }
+.lesson-summary .summary-next { grid-column:3; grid-row:1; justify-self:end; text-align:right; }
+.lesson-summary .summary-question { grid-column:2; grid-row:2; justify-self:center; text-align:center; }
+a:focus-visible { outline:2px solid white; outline-offset:3px; }
+.math-line { padding:8px 4px; text-align:center; display:grid; justify-items:center; row-gap:16px; }
+math { font-size:1.08em; color:inherit; }
+.math-line > math[display="block"] { margin:0; }
+/* ↓この時限専用のCSSはここに追加する */
+.numline { display:block; width:100%; max-width:550px; height:auto; margin:16px auto; }
+@media(max-width:420px) { .lesson-summary .summary-nav { font-size:.875rem; gap:8px; } .lesson-summary section { padding:12px 10px; } }
+</style>
 </head>
 <body class="lesson-summary">
 <main>
@@ -15,40 +42,45 @@
   <a class="summary-question" href="./questions.html">この時間の問題</a>
 </nav>
 <h1>第9時限「東西への移動と正負の数の加法」</h1>
-
 <section class="goal">
 <h2>この時間の目標</h2>
 <p>東西への移動をもとにして、正負の数の加法（たし算）の意味を考えられるようになることが目標です。</p>
 </section>
-
 <section class="points">
 <h2>大事なポイント</h2>
-<ul>
-<li>東へ進むことを正の数、西へ進むことを負の数で表すと、移動の向きと長さを1つの数で表せます。</li>
-<li>続けて移動することは、2つの数をたす「加法」で表せます。たとえば、東へ3m進んで西へ5m進むことは、（＋3）＋（−5）と表せます。</li>
-<li>数直線の上では、移動を表す矢印を次々とつないで考えることができ、最後に着いた位置が和を表します。</li>
-</ul>
+<h3>① 移動を1つの数で表す</h3>
+<p>東へ進むことを正の数、西へ進むことを負の数で表すと、移動の向きと長さを1つの数で表せます。</p>
+<h3>② 続けて移動することは加法</h3>
+<p>続けて移動することは、2つの数をたす「加法」で表せます。たとえば、東へ3m進んで西へ5m進むことは、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>(</mo><mo>+</mo><mn>3</mn><mo>)</mo><mo>+</mo><mo>(</mo><mo>−</mo><mn>5</mn><mo>)</mo></mrow></math> と表せます。</p>
+<h3>③ 数直線で矢印をつなぐ</h3>
+<p>数直線の上では、移動を表す矢印を次々とつないで考えることができ、最後に着いた位置が和を表します。</p>
+<p>たとえば、東へ3m進んでから西へ3m戻ると、歩いた距離は東西の道のりを足して6mです（<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3</mn><mo>＋</mo><mn>3</mn><mo>＝</mo><mn>6</mn></mrow></math>）。最後は出発点に戻るので、出発点から見た位置は0mです。</p>
+<svg xmlns="http://www.w3.org/2000/svg" class="numline" viewBox="0 0 550 138" role="img" aria-label="東へ5メートル進み、続けて西へ3メートル進むと、出発点から東へ2メートルの位置に着くことを示す数直線">
+<defs><marker id="l009-ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#5E97C8"/></marker><marker id="l009-al" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#FFFFFF"/></marker><marker id="l009-ax" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#FFFFFF"/></marker></defs>
+<g fill="#FFFFFF" font-size="15" text-anchor="middle"><text x="250" y="66">＋5（東へ5m）</text><text x="300" y="24">−3（西へ3m）</text><text x="25" y="126">−2</text><text x="75" y="126">−1</text><text x="125" y="126">0</text><text x="175" y="126">＋1</text><text x="225" y="126">＋2</text><text x="275" y="126">＋3</text><text x="325" y="126">＋4</text><text x="375" y="126">＋5</text><text x="425" y="126">＋6</text><text x="475" y="126">＋7</text></g>
+<path d="M125 72 L375 72" stroke="#5E97C8" stroke-width="3" marker-end="url(#l009-ar)"/>
+<path d="M375 40 L225 40" stroke="#FFFFFF" stroke-width="3" marker-end="url(#l009-al)"/>
+<path d="M10 98 L532 98" stroke="#FFFFFF" stroke-width="2" marker-end="url(#l009-ax)"/>
+<g stroke="#FFFFFF" stroke-width="1.5"><path d="M25 90 L25 106 M75 90 L75 106 M125 90 L125 106 M175 90 L175 106 M225 90 L225 106 M275 90 L275 106 M325 90 L325 106 M375 90 L375 106 M425 90 L425 106 M475 90 L475 106"/></g>
+<circle cx="125" cy="98" r="5" fill="#FFFFFF"/><circle cx="225" cy="98" r="6" fill="#5E97C8" stroke="#FFFFFF" stroke-width="1.5"/>
+</svg>
+<p>東へ5mの矢印の先から、西へ3mの矢印を逆向きにつなぐと、出発点から東へ2mの位置に着きます。これが <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>(</mo><mo>+</mo><mn>5</mn><mo>)</mo><mo>+</mo><mo>(</mo><mo>−</mo><mn>3</mn><mo>)</mo><mo>=</mo><mo>+</mo><mn>2</mn></mrow></math> の意味です。</p>
 </section>
-
 <section class="example">
 <h2>例題</h2>
 <p>東へ進むことを正の数で表します。東へ5m進み、続けて西へ3m進みました。最後の位置は、出発した地点から何mのところですか。東へ進んだ向きを正として答えましょう。</p>
-<p>考え方：東へ5mは＋5、西へ3mは−3と表せます。和は（＋5）＋（−3）で、数直線で考えると出発点から東へ2mの位置です。</p>
-<p class="answer">答え：＋2（東へ2m）</p>
+<p>考え方：東へ5mは <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>+</mo><mn>5</mn></mrow></math>、西へ3mは <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mn>3</mn></mrow></math> と表せます。和は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>(</mo><mo>+</mo><mn>5</mn><mo>)</mo><mo>+</mo><mo>(</mo><mo>−</mo><mn>3</mn><mo>)</mo></mrow></math> で、数直線で考えると出発点から東へ2mの位置です。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>(</mo><mo>+</mo><mn>5</mn><mo>)</mo><mo>+</mo><mo>(</mo><mo>−</mo><mn>3</mn><mo>)</mo><mo>=</mo><mo>+</mo><mn>2</mn></mrow></math></div>
+<p class="answer">答え：<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>+</mo><mn>2</mn></mrow></math>（東へ2m）</p>
 </section>
-
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <ul>
 <li>向きを符号に直すときに、東と西の符号を取り違えないようにしましょう。また、移動の順序どおりに式に表すことも大切です。</li>
 </ul>
 </section>
-
-<footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
-</footer>
+<footer><p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p></footer>
 </main>
-
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
 </html>

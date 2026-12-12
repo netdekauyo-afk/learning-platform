@@ -5,6 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第45時限 いろいろな整数の文字式での表し方｜中学1年数学 要約</title>
 <link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<style>
+:root { color-scheme:dark; --color-bg:#0D1622; --color-text:#FFFFFF; --color-surface:#1A2A3D; --color-border:#466A8C; --color-surface-hover:#22374F; --color-accent:#5E97C8; background:var(--color-bg); color:var(--color-text); }
+* { box-sizing:border-box; }
+body.lesson-summary { margin:0; padding:16px; background:var(--color-bg); color:var(--color-text); line-height:1.8; }
+.lesson-summary main { max-width:720px; margin:0 auto; }
+.lesson-summary h1 { margin:.67em 0; padding-bottom:8px; border-bottom:2px solid var(--color-border); color:var(--color-text); font-size:1.3rem; }
+.lesson-summary section { margin:14px 0; padding:12px 16px; border:1px solid var(--color-border); border-radius:10px; background:var(--color-surface); }
+.lesson-summary h2 { margin:0 0 6px; padding-left:10px; border-left:3px solid var(--color-text); color:var(--color-text); font-size:1.125rem; font-weight:700; }
+h3 { font-size:1rem; margin:1.2em 0 .35em; }
+p { margin:.65em 0; }
+.lesson-summary ul { margin:6px 0 6px 1.2em; padding:0; }
+.lesson-summary .example .answer { color:var(--color-text); font-weight:bold; }
+.lesson-summary footer { color:var(--color-text); font-size:.9rem; }
+.lesson-summary a { color:var(--color-text); text-underline-offset:3px; }
+.lesson-summary .summary-nav { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:8px 10px; align-items:center; margin:0 0 20px; }
+.lesson-summary .summary-previous { grid-column:1; grid-row:1; justify-self:start; }
+.lesson-summary #summary-back { grid-column:2; grid-row:1; justify-self:center; text-align:center; }
+.lesson-summary .summary-next { grid-column:3; grid-row:1; justify-self:end; text-align:right; }
+.lesson-summary .summary-question { grid-column:2; grid-row:2; justify-self:center; text-align:center; }
+a:focus-visible { outline:2px solid white; outline-offset:3px; }
+.math-line { padding:8px 4px; text-align:center; display:grid; justify-items:center; row-gap:16px; }
+math { font-size:1.08em; color:inherit; }
+.math-line > math[display="block"] { margin:0; }
+/* ↓この時限専用のCSSはここに追加する */
+.numline-fig { display:block; width:100%; max-width:360px; height:auto; margin:16px auto; }
+.data-table { width:100%; max-width:520px; margin:16px auto; table-layout:fixed; border-collapse:collapse; }
+.data-table th,.data-table td { border:1px solid var(--color-border); text-align:center; padding:9px 2px; line-height:1.5; }
+.data-table th { background:var(--color-bg); font-weight:700; }
+.data-table td math { font-size:1em; }
+
+@media(max-width:420px) { .lesson-summary .summary-nav { font-size:.875rem; gap:8px; } .lesson-summary section { padding:12px 10px; } }
+</style>
 </head>
 <body class="lesson-summary">
 <main>
@@ -15,43 +47,44 @@
   <a class="summary-question" href="./questions.html">この時間の問題</a>
 </nav>
 <h1>第45時限「いろいろな整数の文字式での表し方」</h1>
-
 <section class="goal">
 <h2>この時間の目標</h2>
 <p>いろいろな整数を文字を用いた式で表したり、式が表す数を読みとったりできるようになることが目標です。</p>
 </section>
-
 <section class="points">
 <h2>大事なポイント</h2>
 <ul>
-<li>n を整数とすると、偶数は 2n、奇数は 2n＋1（または 2n−1）と表せます。</li>
-<li>倍数は、3の倍数なら 3n のように、「割る数（倍数のもとになる数）×n」で表せます。</li>
-<li>「a で割ると b あまる数」は、商を n として an＋b と表せます。「割る数×商＋あまり」の形です。</li>
-<li>連続する2つの整数は n、n＋1、連続する3つの整数は n、n＋1、n＋2 と表せます。</li>
-<li>式が表す数を読みとるときは、n に具体的な数を代入して確かめます。</li>
+<li><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi></mrow></math> を整数とすると、偶数は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi>n</mi></mrow></math>、奇数は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi>n</mi><mo>＋</mo><mn>1</mn></mrow></math>（または <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>）と表せます。</li>
 </ul>
+<svg xmlns="http://www.w3.org/2000/svg" class="numline-fig" viewBox="0 0 320 92" role="img" aria-label="数直線上で偶数2n、2nプラス2と奇数2nプラス1、2nプラス3が交互に並ぶ。">
+<g stroke="#FFFFFF" stroke-width="2"><path d="M14 40 L292 40" fill="none"/><polygon points="306,40 292,33 292,47" fill="#FFFFFF" stroke="none"/></g>
+<g fill="#FFFFFF"><circle cx="34" cy="40" r="2.5"/><circle cx="46" cy="40" r="2.5"/><circle cx="268" cy="40" r="2.5"/><circle cx="280" cy="40" r="2.5"/></g>
+<g stroke="#9CB9D2" stroke-width="2"><circle cx="76" cy="40" r="9" fill="#244B70"/><circle cx="128" cy="40" r="9" fill="#0D1622"/><circle cx="180" cy="40" r="9" fill="#244B70"/><circle cx="232" cy="40" r="9" fill="#0D1622"/></g>
+<g fill="#FFFFFF" font-size="15" text-anchor="middle"><text x="76" y="72">2n</text><text x="128" y="72">2n＋1</text><text x="180" y="72">2n＋2</text><text x="232" y="72">2n＋3</text></g>
+</svg>
+<ul>
+<li>倍数は、3の倍数なら <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3</mn><mi>n</mi></mrow></math> のように、「<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext>割る数（倍数のもとになる数）</mtext><mo>×</mo><mi>n</mi></mrow></math>」で表せます。</li>
+<li>「<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi></mrow></math> で割ると <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>b</mi></mrow></math> あまる数」は、商を <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi></mrow></math> として <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mi>n</mi><mo>＋</mo><mi>b</mi></mrow></math> と表せます。「<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext>割る数</mtext><mo>×</mo><mtext>商</mtext><mo>＋</mo><mtext>あまり</mtext></mrow></math>」の形です。</li>
+<li>連続する2つの整数は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi><mo>＋</mo><mn>1</mn></mrow></math>、連続する3つの整数は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi><mo>＋</mo><mn>1</mn></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi><mo>＋</mo><mn>2</mn></mrow></math> と表せます。</li>
+<li>式が表す数を読みとるときは、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi></mrow></math> に具体的な数を代入して確かめます。</li>
+</ul>
+<table class="data-table" aria-label="いろいろな整数の表し方と、nイコール2のときの例"><thead><tr><th scope="col">数の種類</th><th scope="col">表し方</th><th scope="col">例（<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi><mo>＝</mo><mn>2</mn></mrow></math> のとき）</th></tr></thead><tbody><tr><td>偶数</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi>n</mi></mrow></math></td><td>4</td></tr><tr><td>奇数</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi>n</mi><mo>＋</mo><mn>1</mn></mrow></math></td><td>5</td></tr><tr><td>3の倍数</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3</mn><mi>n</mi></mrow></math></td><td>6</td></tr><tr><td>5で割ると2あまる数</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>5</mn><mi>n</mi><mo>＋</mo><mn>2</mn></mrow></math></td><td>12</td></tr><tr><td>連続する3つの整数</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi><mo>＋</mo><mn>1</mn></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi><mo>＋</mo><mn>2</mn></mrow></math></td><td>2、3、4</td></tr></tbody></table>
 </section>
-
 <section class="example">
 <h2>例題</h2>
-<p>n を整数とするとき、奇数を表す式を考えましょう。</p>
-<p>考え方：偶数は 2n と表せます。奇数は偶数の次の数なので、2n＋1 と表せます。たとえば n＝2 のとき 5 となり、たしかに奇数です。</p>
-<p class="answer">答え：2n＋1</p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi></mrow></math> を整数とするとき、奇数を表す式を考えましょう。</p>
+<p>考え方：偶数は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi>n</mi></mrow></math> と表せます。奇数は偶数の次の数なので、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi>n</mi><mo>＋</mo><mn>1</mn></mrow></math> と表せます。たとえば <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi><mo>＝</mo><mn>2</mn></mrow></math> のとき <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mo>×</mo><mn>2</mn><mo>＋</mo><mn>1</mn><mo>＝</mo><mn>5</mn></mrow></math> となり、たしかに奇数です。</p>
+<p class="answer">答え：<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi>n</mi><mo>＋</mo><mn>1</mn></mrow></math></p>
 </section>
-
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <ul>
-<li>「5で割ると2あまる数」を 2n＋5 とするのは誤りです。割る数の5を n にかけ、あまりの2をたす形にしましょう。</li>
-<li>n は 0 や負の整数でもよいことに注意します。また、表し方は1通りとは限りません（奇数は 2n−1 でも表せます）。</li>
+<li>「5で割ると2あまる数」を <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi>n</mi><mo>＋</mo><mn>5</mn></mrow></math> とするのは誤りです。割る数の5を <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi></mrow></math> にかけ、あまりの2をたす形 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>5</mn><mi>n</mi><mo>＋</mo><mn>2</mn></mrow></math> にしましょう。</li>
+<li><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi></mrow></math> は 0 や負の整数でもよいことに注意します。また、表し方は1通りとは限りません（奇数は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math> でも表せます）。</li>
 </ul>
 </section>
-
-<footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
-</footer>
+<footer><p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p></footer>
 </main>
-
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
 </html>

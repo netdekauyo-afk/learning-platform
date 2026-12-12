@@ -5,6 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第113時限 角柱と円柱の体積の求め方｜中学1年数学 要約</title>
 <link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<style>
+:root { color-scheme:dark; --color-bg:#0D1622; --color-text:#FFFFFF; --color-surface:#1A2A3D; --color-border:#466A8C; --color-surface-hover:#22374F; --color-accent:#5E97C8; background:var(--color-bg); color:var(--color-text); }
+* { box-sizing:border-box; }
+body.lesson-summary { margin:0; padding:16px; background:var(--color-bg); color:var(--color-text); line-height:1.8; }
+.lesson-summary main { max-width:720px; margin:0 auto; }
+.lesson-summary h1 { margin:.67em 0; padding-bottom:8px; border-bottom:2px solid var(--color-border); color:var(--color-text); font-size:1.3rem; }
+.lesson-summary section { margin:14px 0; padding:12px 16px; border:1px solid var(--color-border); border-radius:10px; background:var(--color-surface); }
+.lesson-summary h2 { margin:0 0 6px; padding-left:10px; border-left:3px solid var(--color-text); color:var(--color-text); font-size:1.125rem; font-weight:700; }
+h3 { font-size:1rem; margin:1.2em 0 .35em; }
+p { margin:.65em 0; }
+.lesson-summary ul { margin:6px 0 6px 1.2em; padding:0; }
+.lesson-summary .example .answer { color:var(--color-text); font-weight:bold; }
+.lesson-summary footer { color:var(--color-text); font-size:.9rem; }
+.lesson-summary a { color:var(--color-text); text-underline-offset:3px; }
+.lesson-summary .summary-nav { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:8px 10px; align-items:center; margin:0 0 20px; }
+.lesson-summary .summary-previous { grid-column:1; grid-row:1; justify-self:start; }
+.lesson-summary #summary-back { grid-column:2; grid-row:1; justify-self:center; text-align:center; }
+.lesson-summary .summary-next { grid-column:3; grid-row:1; justify-self:end; text-align:right; }
+.lesson-summary .summary-question { grid-column:2; grid-row:2; justify-self:center; text-align:center; }
+a:focus-visible { outline:2px solid white; outline-offset:3px; }
+.math-line { padding:8px 4px; text-align:center; display:grid; justify-items:center; row-gap:16px; }
+math { font-size:1.08em; color:inherit; }
+.math-line > math[display="block"] { margin:0; }
+/* ↓この時限専用のCSSはここに追加する */
+.cylinder-fig { display:block; width:100%; max-width:300px; height:auto; margin:16px auto; }
+@media(max-width:420px) { .lesson-summary .summary-nav { font-size:.875rem; gap:8px; } .lesson-summary section { padding:12px 10px; } }
+</style>
 </head>
 <body class="lesson-summary">
 <main>
@@ -15,42 +42,54 @@
   <a class="summary-question" href="./questions.html">この時間の問題</a>
 </nav>
 <h1>第113時限「角柱と円柱の体積の求め方」</h1>
-
 <section class="goal">
 <h2>この時間の目標</h2>
 <p>角柱や円柱の体積の求め方を理解し、計算できるようになることが目標です。</p>
 </section>
-
 <section class="points">
 <h2>大事なポイント</h2>
 <ul>
-<li>角柱と円柱の体積は、どちらも「（底面積）×（高さ）」で求められます。</li>
-<li>底面積は、底面の図形の面積です。三角形なら「底辺×高さ÷2」、円なら「3.14×半径×半径」で求めます。</li>
-<li>これは、底面をその面と垂直な方向に、高さの分だけ動かしてできた立体と見る考え方とつながっています。</li>
-<li>体積の単位はcm³（立方センチメートル）です。</li>
+<li>角柱と円柱の体積は、どちらも「<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>（</mo><mtext>底面積</mtext><mo>）</mo><mo>×</mo><mo>（</mo><mtext>高さ</mtext><mo>）</mo></mrow></math>」で求められます。</li>
 </ul>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>体積</mtext><mo>=</mo><mtext>底面積</mtext><mo>×</mo><mtext>高さ</mtext></mrow></math></div>
+<ul>
+<li>底面積は、底面の図形の面積です。三角形なら「<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext>底辺</mtext><mo>×</mo><mtext>高さ</mtext><mo>÷</mo><mn>2</mn></mrow></math>」、円なら「<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>π</mi><mo>×</mo><mtext>半径</mtext><mo>×</mo><mtext>半径</mtext></mrow></math>」で求めます。</li>
+<li>これは、底面をその面と垂直な方向に、高さの分だけ動かしてできた立体と見る考え方とつながっています。</li>
+<li>体積の単位は<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mtext>cm</mtext><mn>3</mn></msup></mrow></math>（立方センチメートル）です。</li>
+</ul>
+<svg xmlns="http://www.w3.org/2000/svg" class="cylinder-fig" viewBox="0 0 298 220" role="img" aria-label="底面の半径が2cm、高さが5cmの円柱">
+<path d="M68 55 L68 185 A62 15 0 0 0 192 185 L192 55 Z" fill="#22374F"/>
+<ellipse cx="130" cy="55" rx="62" ry="15" fill="#244B70" stroke="#FFFFFF" stroke-width="2"/>
+<path d="M68 185 A62 15 0 0 0 192 185" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<path d="M68 55 L68 185 M192 55 L192 185" stroke="#FFFFFF" stroke-width="2"/>
+<line x1="130" y1="55" x2="192" y2="55" stroke="#5E97C8" stroke-width="2.5"/>
+<circle cx="130" cy="55" r="3.5" fill="#FFFFFF"/>
+<line x1="218" y1="55" x2="232" y2="55" stroke="#FFFFFF" stroke-width="1.5"/>
+<line x1="218" y1="185" x2="232" y2="185" stroke="#FFFFFF" stroke-width="1.5"/>
+<line x1="225" y1="55" x2="225" y2="185" stroke="#FFFFFF" stroke-width="1.5"/>
+<g fill="#FFFFFF" font-size="14"><text x="158" y="31" text-anchor="middle">半径2cm</text><text x="235" y="124">高さ5cm</text></g>
+</svg>
+<p>底面積が分かれば、あとは高さをかけるだけです。底面の形が三角形でも円でも、考え方は同じです。</p>
+<h3>三角柱の体積（別の例）</h3>
+<p>底面が底辺4cm、高さ3cmの三角形で、立体の高さが10cmの三角柱では、底面積に「<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>÷</mo><mn>2</mn></mrow></math>」が入ります。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>底面積</mtext><mo>=</mo><mn>4</mn><mo>×</mo><mn>3</mn><mo>÷</mo><mn>2</mn><mo>=</mo><mn>6</mn><mo>（</mo><msup><mtext>cm</mtext><mn>2</mn></msup><mo>）</mo></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>体積</mtext><mo>=</mo><mn>6</mn><mo>×</mo><mn>10</mn><mo>=</mo><mn>60</mn><mo>（</mo><msup><mtext>cm</mtext><mn>3</mn></msup><mo>）</mo></mrow></math></div>
 </section>
-
 <section class="example">
 <h2>例題</h2>
-<p>底面の半径が2cm、高さが5cmの円柱の体積は何cm³ですか。円周率は3.14として計算しなさい。</p>
-<p>考え方：底面積は3.14×2×2＝12.56cm²です。体積は底面積×高さなので、12.56×5＝62.8cm³です。</p>
-<p class="answer">答え：62.8cm³</p>
+<p>底面の半径が2cm、高さが5cmの円柱の体積は何<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mtext>cm</mtext><mn>3</mn></msup></mrow></math>ですか。円周率は3.14として計算しなさい。</p>
+<p>考え方：まず底面積を求め、それに高さをかけます。</p>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>底面積</mtext><mo>=</mo><mn>3.14</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>12.56</mn><mo>（</mo><msup><mtext>cm</mtext><mn>2</mn></msup><mo>）</mo></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>体積</mtext><mo>=</mo><mn>12.56</mn><mo>×</mo><mn>5</mn><mo>=</mo><mn>62.8</mn><mo>（</mo><msup><mtext>cm</mtext><mn>3</mn></msup><mo>）</mo></mrow></math></div>
+<p class="answer">答え：<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>62.8</mn><msup><mtext>cm</mtext><mn>3</mn></msup></mrow></math></p>
 </section>
-
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <ul>
-<li>円の面積（3.14×半径×半径）と、円の周の長さ（2×3.14×半径）を混同しないようにしましょう。</li>
-<li>三角柱では、底面の三角形の面積を求めるときに「÷2」を忘れやすいので気をつけましょう。</li>
+<li>円の面積（<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>π</mi><mo>×</mo><mtext>半径</mtext><mo>×</mo><mtext>半径</mtext></mrow></math>）と、円の周の長さ（<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mo>×</mo><mi>π</mi><mo>×</mo><mtext>半径</mtext></mrow></math>）を混同しないようにしましょう。</li>
+<li>三角柱では、底面の三角形の面積を求めるときに「<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>÷</mo><mn>2</mn></mrow></math>」を忘れやすいので気をつけましょう。</li>
 </ul>
 </section>
-
-<footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
-</footer>
+<footer><p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p></footer>
 </main>
-
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
 </html>
