@@ -900,6 +900,25 @@
 .classroom-choice-retry .radiogroup label:has(input:disabled) { cursor: default; }
 
 :host([data-exercise-mode="continuous"]) {
+  .type-gapfill .classroom-question-card { grid-template-columns: minmax(0, 1fr); }
+  .classroom-question-card > .prompt,
+  .student.answer .radiogroup label > * { min-width: 0; }
+  :is(.classroom-question-card, [data-classroom-result]) math {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  @media (max-width: 30rem) {
+    .classroom-question-card .prompt p > math:only-child:has(msup),
+    .student.answer .radiogroup label math:has(mi),
+    [data-classroom-result] p:has(> wbr) > math {
+      font-size: calc(1rem * var(--text-size, 1));
+    }
+    .type-gapfill .prompt span:has(> math):has(> .part.gap) {
+      max-width: 100%;
+      white-space: normal !important;
+      input.numberentry { max-width: 2.5em; padding-inline: .15em; }
+    }
+  }
   .type-gapfill .prompt .part.gap {
     display: inline; position: static; padding: 0; margin: 0; border: 0;
     background: none; box-shadow: none; min-height: 0;

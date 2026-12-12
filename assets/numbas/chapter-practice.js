@@ -122,6 +122,21 @@ async function waitForControls(exam) {
   });
 }
 
+// Only split the displayed copy of a standalone equation. Keep "=" with its right side.
+function allowEquationWrap(section) {
+  for (const math of section.querySelectorAll(":scope > [data-classroom-result] p > math:only-child:not([display=block])")) {
+    if (math.parentElement.textContent.trim() !== math.textContent.trim()) continue;
+    const row = math.firstElementChild;
+    if (math.childElementCount !== 1 || row.localName !== "mrow" || row.childElementCount !== 3) continue;
+    const [, sign, right] = row.children;
+    if (sign.localName !== "mo" || sign.textContent !== "=") continue;
+    const continuation = math.cloneNode(false);
+    continuation.removeAttribute("id");
+    continuation.append(sign, right);
+    math.after(document.createElement("wbr"), continuation);
+  }
+}
+
 try {
   const original = host.dataset.examSource;
   const originalData = await readExamSource(original, { retry: continuous });
@@ -206,6 +221,7 @@ try {
       if (!isCurrent()) return;
       cancelAdvance();
       if (!part.answered || part.isDirty || !(part.marks > 0 && part.score >= part.marks)) return;
+      allowEquationWrap(section);
       if (!correctIds.has(questionId)) {
         correctIds.add(questionId);
         progress.meter.value = correctIds.size;
@@ -214,8 +230,10 @@ try {
       if (group.autoAdvance === false) return;
       const following = questions[index + 1];
       if (!following || correctIds.size === questions.length) return;
-      if (following.group !== group && questions.some((item, offset) =>
-        item.group === group && !correctIds.has(ids[offset]))) return;
+      if (following.group !== group) {
+        if (group.autoAdvanceToNextGroup === false) return;
+        if (questions.some((item, offset) => item.group === group && !correctIds.has(ids[offset]))) return;
+      }
       advanceTimer = setTimeout(() => {
         if (isCurrent() && !part.isDirty) void show(index + 1);
       }, exerciseSettings.continuousAdvanceDelayMs);
