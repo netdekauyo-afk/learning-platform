@@ -4,6 +4,8 @@ import { exerciseSettings } from "./exercise-settings.js?v=continuous-1";
 const host = document.getElementById("numbas-host");
 const status = document.getElementById("numbas-status");
 const counter = document.getElementById("question-progress");
+const isLowerElementary = window.classroomNumbasStartup?.isLowerElementary;
+const progressLabel = isLowerElementary ? "もんだい" : "問題";
 const continuous = host.dataset.exerciseMode === "continuous";
 const previous = continuous ? makeArrow("back", "前の問題へ") : document.getElementById("question-previous");
 const next = continuous ? makeArrow("forward", "次の問題へ") : document.getElementById("question-next");
@@ -174,7 +176,7 @@ try {
   }
 
   function updateControls() {
-    counter.textContent = `もんだい ${current + 1} / ${questions.length}`;
+    counter.textContent = `${progressLabel} ${current + 1} / ${questions.length}`;
     previous.disabled = !canMove(-1);
     next.disabled = !canMove(1);
     if (!progress) return;
@@ -240,7 +242,7 @@ try {
     current = index;
     updateControls();
     if (continuous && host.firstElementChild) host.firstElementChild.inert = true;
-    status.textContent = "もんだいを よみこんでいます。";
+    status.textContent = isLowerElementary ? "もんだいを よみこんでいます。" : "問題を読み込んでいます。";
     host.dataset.examSource = urls[index];
     host.dataset.historyQuestionId = ids[index];
     host.dataset.historyQuestionNumber = String(index + 1);
@@ -261,7 +263,7 @@ try {
       status.textContent = "";
     } catch (error) {
       console.error(error);
-      status.textContent = "もんだいを ひょうじできませんでした。";
+      status.textContent = isLowerElementary ? "もんだいを ひょうじできませんでした。" : "問題を表示できませんでした。";
     } finally {
       busy = false;
       updateControls();
@@ -276,5 +278,5 @@ try {
   else await show(Math.max(0, requestedIndex));
 } catch (error) {
   console.error(error);
-  status.textContent = "もんだいを よみこめませんでした。";
+  status.textContent = isLowerElementary ? "もんだいを よみこめませんでした。" : "問題を読み込めませんでした。";
 }

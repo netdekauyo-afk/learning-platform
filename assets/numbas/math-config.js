@@ -11,12 +11,17 @@
   };
 
   // This script runs before the deferred engine and the chapter module.
-  const startup = window.classroomNumbasStartup = { ready: false, failures: [], stages: [] };
+  const startup = window.classroomNumbasStartup = {
+    ready: false, failures: [], stages: [],
+    // Match the question links in curriculum-actions.js, including under a Pages subpath.
+    isLowerElementary: /(?:^|\/)elementary\/grade-[12](?:\/|$)/.test(window.location?.pathname),
+  };
   const scripts = ["numbas.js", "tex-svg.js", "chapter-practice.js"];
 
   function showChapterFailure() {
     const status = document.getElementById("numbas-status");
-    if (status) status.textContent = "もんだいを よみこめませんでした。";
+    if (status) status.textContent = startup.isLowerElementary
+      ? "もんだいを よみこめませんでした。" : "問題を読み込めませんでした。";
     return Boolean(status);
   }
 
