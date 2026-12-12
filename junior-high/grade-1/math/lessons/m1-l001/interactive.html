@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>九九表のきまりを見つけよう・折り紙を配ろう | Classroom</title>
+  <link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+  <style>
+    :root {
+      font-size: clamp(1rem, 2.1vw, 1.5rem);
+      --student: #91c9f9;
+      --paper: #ffbb70;
+      --paper-light: #ffdc9a;
+      --paper-dark: #f68c71;
+    }
+    body { min-height: 0; line-height: 1.6; font-variant-numeric: tabular-nums; }
+    main {
+      max-width: 47.5rem;
+      margin: auto;
+      padding: 1rem;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 1rem;
+    }
+    h1 { font-size: 1.18rem; line-height: 1.45; margin: 0 0 .35rem; }
+    h1 span, main > p span, #result span { display: inline-block; max-width: 100%; }
+    main > p, #result { text-wrap: balance; }
+    p { margin: 0; }
+    .diagram {
+      position: relative;
+      margin: .8rem 0;
+      padding: .7rem .4rem .45rem;
+      background: var(--color-bg);
+      border-radius: .65rem;
+    }
+    .summary {
+      position: absolute;
+      top: .85rem;
+      left: 1rem;
+      font-weight: 650;
+      line-height: 1.4;
+    }
+    #total { font-size: 1.75rem; }
+    #balance {
+      width: fit-content;
+      margin-top: .25rem;
+      padding: .12rem .6rem;
+      border-radius: .35rem;
+      background: var(--color-surface-hover);
+    }
+    #balance.short { box-shadow: inset 3px 0 var(--color-progress-marker); }
+    #groups {
+      display: grid;
+      grid-template-columns: repeat(9, minmax(0, 1fr));
+      align-items: end;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      text-align: center;
+    }
+    .students {
+      display: grid;
+      justify-items: center;
+      gap: .3em;
+      padding: .32em 0;
+      margin: 0 .15em .28em;
+      border-radius: .4em .4em 0 0;
+      background: var(--color-surface);
+      border-bottom: 2px solid var(--color-accent);
+      font-size: clamp(16px, 3.9vw, 22px);
+    }
+    .student { display: flex; align-items: center; gap: .24em; }
+    .student svg { width: .8em; height: 1em; fill: var(--student); }
+    .papers {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      width: 1em;
+    }
+    .papers i { aspect-ratio: 1; background: var(--paper); }
+    .papers i:nth-child(3n+2) { background: var(--paper-light); }
+    .papers i:nth-child(3n) { background: var(--paper-dark); }
+    .group-total { display: block; font-weight: 700; }
+    .controls { display: flex; align-items: center; gap: 1.2rem; }
+    label { display: flex; align-items: center; gap: .55rem; font-weight: 650; }
+    #amount { font-size: 1.45rem; }
+    .slider { flex: 1; min-width: 0; --thumb: max(28px, 1.3rem); }
+    input {
+      display: block;
+      width: 100%;
+      height: max(44px, 2rem);
+      margin: 0;
+      cursor: pointer;
+      touch-action: pan-y;
+      appearance: none;
+      background: linear-gradient(to right, var(--student) var(--fill), var(--color-border) var(--fill))
+                  center / calc(100% - var(--thumb)) 7px no-repeat;
+    }
+    input::-webkit-slider-thumb {
+      appearance: none;
+      width: var(--thumb);
+      height: var(--thumb);
+      border-radius: 50%;
+      border: 4px solid var(--student);
+      background: var(--color-heading);
+    }
+    input::-moz-range-thumb {
+      box-sizing: border-box;
+      width: var(--thumb);
+      height: var(--thumb);
+      border-radius: 50%;
+      border: 4px solid var(--student);
+      background: var(--color-heading);
+    }
+    .ticks {
+      display: flex;
+      justify-content: space-between;
+      margin: -.25rem 0 0;
+      padding: 0 calc(var(--thumb) / 2 - .5ch);
+      font-size: .9rem;
+    }
+    button {
+      min-height: 46px;
+      padding: .55rem 1.35rem;
+      border: 0;
+      border-radius: .5rem;
+      background: var(--color-accent);
+      color: var(--color-bg);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { background: var(--student); }
+    button:focus-visible, .slider:has(:focus-visible) {
+      outline: 3px solid var(--color-heading);
+      outline-offset: 2px;
+      border-radius: .4rem;
+    }
+    .slider:has(:focus-visible) input { outline: none; }
+    #result:not(:empty) {
+      margin-top: 1rem;
+      padding: .7rem 1rem;
+      border-left: .24rem solid var(--paper);
+      border-radius: .35rem;
+      background: var(--color-bg);
+    }
+    #result.correct { background: var(--color-section-surface); border-color: var(--color-success); }
+    .equations { display: flex; flex-wrap: wrap; gap: .2rem 1.5rem; margin: .4rem 0; font-weight: bold; }
+    @media (max-width: 650px) {
+      main { padding: .8rem; }
+      .diagram { margin-inline: -.5rem; padding-inline: .2rem; }
+      .summary { top: .6rem; left: .65rem; }
+      #total { font-size: 1.4rem; }
+      #groups { font-size: clamp(.81rem, 3.7vw, 1rem); }
+      .students { margin-inline: 1px; font-size: clamp(13px, 4.3vw, 20px); gap: .32em; }
+      .student { gap: .1em; }
+      .controls { display: grid; grid-template-columns: 1fr auto; gap: .35rem; }
+      .slider { grid-column: 1 / -1; grid-row: 1; }
+      label { gap: .35rem; }
+      button { padding-inline: .85rem; }
+    }
+    @media (max-width: 340px) {
+      main { padding: .55rem; }
+      .diagram { margin-inline: -.4rem; }
+      label { font-size: .9rem; }
+      #amount { font-size: 1.2rem; }
+      button { padding-inline: .55rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>9つの班に、<span>315枚の折り紙を</span><span>余りなく配ろう。</span></h1>
+    <p><span>1班には1人、2班には2人、……、</span><span>9班には9人の生徒がいます。</span><span>どの生徒にも</span><span>同じ枚数の折り紙を配ります。</span></p>
+
+    <div class="diagram">
+      <div class="summary" aria-live="polite" aria-atomic="true">
+        <p>合計 <strong id="total"></strong> 枚</p>
+        <p id="balance"></p>
+      </div>
+      <ol id="groups" aria-label="各班に配る枚数"></ol>
+    </div>
+
+    <div class="controls">
+      <label for="per-person">1人に配る枚数 <span id="amount" aria-hidden="true"></span></label>
+      <div class="slider">
+        <input id="per-person" type="range" min="1" max="9" step="1" value="3">
+        <div class="ticks" aria-hidden="true">
+          <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+          <span>6</span><span>7</span><span>8</span><span>9</span>
+        </div>
+      </div>
+      <button type="button" id="give">これで配る</button>
+    </div>
+    <div id="result" role="status"></div>
+  </main>
+
+  <template id="student">
+    <span class="student">
+      <svg viewBox="0 0 16 20">
+        <circle cx="8" cy="5" r="4.5"/>
+        <path d="M0 18a8 7 0 0 1 16 0v1H0Z"/>
+      </svg>
+      <span class="papers"></span>
+    </span>
+  </template>
+  <template id="solution">
+    <strong>正解！ 1人7枚で、<span>315枚すべて</span><span>配ることができました。</span></strong>
+    <p class="equations"><span>1＋2＋……＋9＝45（人）</span><span>7×45＝315（枚）</span></p>
+    <p><span>生徒は全部で45人です。</span><span>1人に配る枚数を</span><span>1枚増やすと、</span><span>全体では45枚増えます。</span></p>
+  </template>
+  <script>
+    const supply = 315;
+    const slider = document.getElementById("per-person");
+    const groups = document.getElementById("groups");
+    const student = document.getElementById("student");
+    const result = document.getElementById("result");
+    const balance = document.getElementById("balance");
+
+    for (let size = 1; size <= 9; size++) {
+      const group = document.createElement("li");
+      const students = document.createElement("div");
+      students.className = "students";
+      students.setAttribute("aria-hidden", "true");
+      for (let i = 0; i < size; i++) students.append(student.content.cloneNode(true));
+      const subtotal = document.createElement("span");
+      subtotal.className = "group-total";
+      group.append(students, size + "班", subtotal);
+      groups.append(group);
+    }
+
+    const count = groups.querySelectorAll(".student").length;
+    const stacks = groups.querySelectorAll(".papers");
+    const subtotals = groups.querySelectorAll(".group-total");
+    function update() {
+      const n = slider.valueAsNumber;
+      const total = n * count;
+      const remaining = supply - total;
+      document.getElementById("amount").textContent = n + "枚";
+      slider.setAttribute("aria-valuetext", n + "枚");
+      slider.style.setProperty("--fill", (n - slider.min) / (slider.max - slider.min) * 100 + "%");
+      for (const stack of stacks) {
+        while (stack.childElementCount < n) stack.append(document.createElement("i"));
+        while (stack.childElementCount > n) stack.lastElementChild.remove();
+      }
+      subtotals.forEach((label, index) => { label.textContent = n * (index + 1) + "枚"; });
+      document.getElementById("total").textContent = total;
+      balance.textContent = remaining < 0 ? "不足 " + -remaining + "枚" : "残り " + remaining + "枚";
+      balance.classList.toggle("short", remaining < 0);
+      result.replaceChildren();
+      result.classList.remove("correct");
+    }
+
+    slider.addEventListener("input", update);
+    document.getElementById("give").addEventListener("click", () => {
+      const remaining = supply - slider.valueAsNumber * count;
+      if (remaining === 0) {
+        result.classList.add("correct");
+        result.replaceChildren(document.getElementById("solution").content.cloneNode(true));
+      } else {
+        result.textContent = remaining > 0
+          ? remaining + "枚残ります。1人に配る枚数を増やしてみよう。"
+          : -remaining + "枚足りません。1人に配る枚数を減らしてみよう。";
+      }
+      // Wait for the parent to resize the frame before revealing the whole explanation.
+      requestAnimationFrame(() => requestAnimationFrame(() => result.scrollIntoView({ block: "nearest" })));
+    });
+    update();
+  </script>
+</body>
+</html>

@@ -49,6 +49,19 @@
   :is(.question-type-tabs, .classroom-tabs) button { font-size: .9rem; }
 }
 
+.question-type-tabs button[aria-controls="interactive-panel"] {
+  flex-grow: 1.7;
+  text-wrap: balance;
+}
+@media (max-width: 639px) {
+  .question-type-tabs:has([aria-controls="interactive-panel"]) { flex-wrap: wrap; }
+  .question-type-tabs button[aria-controls="interactive-panel"] {
+    flex-basis: 100%;
+    min-height: 2.85rem;
+  }
+}
+#interactive-panel iframe { display: block; width: 100%; border: 0; }
+
 #question-type-panel {
   #question-progress { display: none; }
   &:has(> [data-main-question-set]) #question-switcher { display: none; }
