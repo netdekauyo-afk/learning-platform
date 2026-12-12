@@ -1,7 +1,7 @@
 import { prepareAnswerControl, hasCheckedAnswer, setExerciseLanguage, createCheckAnswersButton, installLessonChoiceCheck } from "./worksheet-controls.js?v=lesson-choice-submit-1";
 import { createDifficultyTabs } from "./difficulty-tabs.js?v=main-question-types-1";
 import { exerciseSettings, applyExerciseSettings } from "./exercise-settings.js?v=continuous-feedback-1";
-import { initializeRecognitionRule, isRecognizedCorrect, canRecordRepeatedCorrect, bindSelectedChoiceRetry, latestGradedKind, definitionId, allMainAnswersCorrect, readExerciseText, mainSetHistory } from "./question-progress.js?v=relocated-main-1";
+import { initializeRecognitionRule, isRecognizedCorrect, canRecordRepeatedCorrect, bindSelectedChoiceRetry, latestGradedKind, definitionId, allMainAnswersCorrect, readExerciseText, mainSetHistory, readCalculationHistory } from "./question-progress.js?v=training-1";
 import { createLessonPassTracker, lessonHistoryKey } from "./lesson-pass.js";
 /* One source of Numbas bootstrapping for all Classroom exercise pages. */
 const host = document.querySelector("#numbas-host");
@@ -134,7 +134,8 @@ function readPracticeHistory(key) {
 
 function appendPracticeHistory(key, entry) {
   try {
-    const history = readPracticeHistory(key);
+    const history = host?.hasAttribute("data-calculation-training") ? readCalculationHistory(key) : readPracticeHistory(key);
+    if (!history) return null;
     history.push({ ...entry, at: new Date().toISOString() });
     localStorage.setItem(key, JSON.stringify(history));
     return history;
@@ -297,6 +298,9 @@ async function installPracticeReview(examElement, examHost, historyKey, level, {
     const before = tracker?.capture();
     const records = appendPracticeHistory(key, entry);
     if (!records) {
+      if (examHost.hasAttribute("data-calculation-training")) {
+        examHost.dispatchEvent(new Event("classroom:history-save-failed"));
+      }
       messageElement.textContent = "このブラウザでは学習履歴を保存できません。";
       messageElement.hidden = false;
       return false;

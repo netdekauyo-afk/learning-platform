@@ -1,8 +1,130 @@
-import { examQuestions, questionIds, questionProgress, isRecognizedCorrect, initializeRecognitionRule, readExamSource, mainQuestionSet, subjectQuestionTypes, mainSetHistory } from "./question-progress.js?v=relocated-main-1";
+import { examQuestions, questionIds, questionProgress, isRecognizedCorrect, initializeRecognitionRule, readExamSource,
+  mainQuestionSet, subjectQuestionTypes, mainSetHistory, calculationId, calculationProgress,
+  calculationResume, calculationResumeKey, readCalculationHistory, readCalculationIds } from "./question-progress.js?v=training-1";
 
 const prefix = "classroom:practice-history:v1:";
 const marks = Object.freeze({ single: "○", oneOfTwo: "◯", both: "◎" });
 const recognitionStartedAt = initializeRecognitionRule();
+
+// Keep normal links usable while the visible cards are populated one at a time.
+function prepareTrainingList() {
+  const cards = new Map();
+  const pending = [];
+  let loading = false;
+  let worker;
+  let useWorker = typeof Worker === "function";
+  async function readIds(path) {
+    if (useWorker) {
+      try {
+        worker ??= new Worker(new URL("./question-progress.js?v=training-1", import.meta.url),
+          { type: "module", name: "calculation-list" });
+        // The queue has only one outstanding request. A bad exam returns null;
+        // only a worker startup failure needs the idle main-thread fallback.
+        return await new Promise((resolve, reject) => {
+          worker.onmessage = event => resolve(event.data);
+          worker.onerror = event => { event.preventDefault(); reject(event); };
+          worker.postMessage(path);
+        });
+      } catch {
+        useWorker = false;
+        worker?.terminate();
+        worker = null;
+      }
+    }
+    return readCalculationIds(path);
+  }
+  async function loadVisible() {
+    if (loading) return;
+    loading = true;
+    while (pending.length) {
+      const card = pending.shift();
+      await new Promise(resolve => {
+        if (window.requestIdleCallback) window.requestIdleCallback(resolve, { timeout: 400 });
+        else setTimeout(resolve, 0);
+      });
+      try {
+        card.ids = await readIds(card.path);
+        if (card.ids) card.update();
+        else card.unavailable();
+      } catch { card.unavailable(); }
+    }
+    worker?.terminate();
+    worker = null;
+    loading = false;
+  }
+  const observer = window.IntersectionObserver && new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      pending.push(cards.get(entry.target));
+    }
+    void loadVisible();
+  });
+  for (const normal of document.querySelectorAll(".chapter-summary a.chapter-question-link")) {
+    const url = new URL(normal.href);
+    const id = calculationId(url.pathname);
+    if (!id || url.origin !== location.origin) continue;
+    const row = normal.closest(".chapter-summary");
+    const name = row.querySelector(".chapter-name").textContent.trim();
+    const key = prefix + url.pathname;
+    const summary = document.createElement("div");
+    const count = document.createElement("span");
+    const bar = document.createElement("progress");
+    const review = document.createElement("a");
+    const reviewUrl = new URL(url);
+    reviewUrl.searchParams.set("practice", "review");
+    normal.textContent = "通常練習";
+    count.textContent = "累計正解を確認中…";
+    summary.className = "training-summary";
+    bar.setAttribute("aria-label", name + "の累計正解数");
+    bar.hidden = true;
+    summary.append(count, bar);
+    normal.before(summary);
+    review.className = "chapter-question-link training-review";
+    normal.after(review);
+    function setReview(n) {
+      review.textContent = n == null ? "復習 —" : "復習 " + n + "問";
+      review.setAttribute("aria-disabled", String(!n));
+      if (n) review.href = reviewUrl.href;
+      else review.removeAttribute("href");
+    }
+    setReview(null);
+    const card = {
+      key, path: url.pathname, resumeKey: calculationResumeKey(url.pathname),
+      unavailable() {
+        count.textContent = "進捗を表示できません";
+        bar.hidden = true;
+        normal.textContent = "通常練習";
+        setReview(null);
+      },
+      update() {
+        if (!this.ids) return;
+        const records = readCalculationHistory(key);
+        if (!records) return this.unavailable();
+        const { correct, review, last } = calculationProgress(this.ids, records, recognitionStartedAt);
+        const saved = calculationResume(url.pathname).normal;
+        const finished = saved?.finished ?? (correct.size === this.ids.length);
+        normal.textContent = finished ? "通常練習・もう一度" :
+          saved?.nextId || last ? "通常練習・続きから" : "通常練習";
+        count.textContent = "累計正解 " + correct.size + " / " + this.ids.length + " 問";
+        bar.max = this.ids.length;
+        bar.value = correct.size;
+        bar.hidden = false;
+        setReview(review.size);
+      },
+    };
+    cards.set(row, card);
+    if (observer) observer.observe(row);
+    else pending.push(card);
+  }
+  if (!observer) void loadVisible();
+  window.addEventListener("pageshow", () => cards.forEach(card => card.update()));
+  window.addEventListener("storage", event => cards.forEach(card => {
+    if (!event.key || event.key === card.key || event.key === card.resumeKey) card.update();
+  }));
+}
+
+if (document.body?.hasAttribute("data-calculation-training")) prepareTrainingList();
 
 function prepareProgress(row) {
   const link = row.querySelector('[data-kind="questions"][data-published="true"]');

@@ -152,3 +152,61 @@
     main > h1 { margin-bottom: .75rem; }
   }
 }
+
+/* Training only. The question card and grading controls stay in Numbas. */
+.site-shell:has(#numbas-host[data-calculation-training]) {
+  .training-modes, .training-actions {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap;
+    margin-bottom: .8rem;
+  }
+  .training-modes button, .training-actions button {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: .55rem;
+    color: var(--color-heading);
+    font: inherit;
+    font-weight: 650;
+    padding: .38rem .75rem;
+    min-height: 2.75rem;
+    cursor: pointer;
+  }
+  .training-modes button { flex: 1 1 0; }
+  .training-modes button[aria-pressed="true"] {
+    background: color-mix(in srgb, var(--color-surface-hover) 80%, var(--color-accent));
+    border-color: var(--color-accent);
+    cursor: default;
+  }
+  .training-actions button { font-size: .9rem; }
+  .training-actions button:hover, .training-modes button:enabled:hover { border-color: var(--color-heading); }
+  :is(.training-actions,.training-modes) button:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  .training-modes button:disabled[aria-pressed="false"], .question-type-tabs button:disabled[aria-selected="false"] {
+    border-style: dashed;
+    background: var(--color-bg);
+    cursor: default;
+  }
+  .training-message { font-weight: 600; margin: 0 0 .8rem; }
+  .training-message:empty, .training-actions[hidden], .continuous-progress[hidden],
+  .training-actions:not(:has(button:not([hidden]))) { display: none; }
+  .question-type-tabs button { gap: .22rem; }
+  .training-counts { font-size: .85rem; font-variant-numeric: tabular-nums; font-weight: 500; }
+  .continuous-progress { margin-bottom: .75rem; }
+  @media (min-width: 700px) {
+    main { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .75rem; }
+    main > * { grid-column: 1 / -1; min-width: 0; }
+    main > h1 { grid-column: 1; align-self: center; }
+    .training-modes { grid-column: 2; align-self: center; min-width: 15rem; }
+  }
+  @media (max-width: 420px) {
+    .training-actions button { flex: 1 1 auto; font-size: .86rem; padding-inline: .35rem; }
+    .continuous-progress-line { font-size: .91rem; gap: .35rem; }
+  }
+  @media (max-width: 360px) {
+    .question-type-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .training-counts { font-size: .77rem; }
+  }
+}

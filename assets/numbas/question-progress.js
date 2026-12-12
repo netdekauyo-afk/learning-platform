@@ -228,6 +228,74 @@ export function canRecordRepeatedCorrect(records, questionId, startedAt, now = D
   return !state.recognized && state.waitUntil > 0 && now >= state.waitUntil;
 }
 
+// Training and ordinary chapters use the same runtime. Never opt in by
+// continuous mode alone, or by a title, query parameter or question number.
+export function calculationId(pathname) {
+  const match = pathname.match(/\/(elementary|junior-high)\/grade-(\d+)\/calculation-training\/chapters\/(e?m\d+-ct\d+)\/questions\.html$/);
+  if (!match) return null;
+  const prefix = match[1] === "elementary" ? "em" : "m";
+  return match[3].startsWith(prefix + match[2] + "-ct") ? match[3] : null;
+}
+
+export async function readCalculationIds(path) {
+  const id = calculationId(path);
+  if (!id) throw new Error("計算トレーニングのパスが不正です。");
+  const source = new URL(id + ".exam", new URL(path, location.origin));
+  const set = mainQuestionSet(await readExamSource(source, { retry: true }));
+  if (set.lessonId !== id) throw new Error("教材IDが一致しません。");
+  return set.ids;
+}
+
+// On list pages parse large exam files in a single module worker. Only the
+// fixed IDs cross the boundary; the exam, answers and history stay separate.
+if (typeof DedicatedWorkerGlobalScope !== "undefined" && self.name === "calculation-list") {
+  self.onmessage = async ({ data }) => {
+    try { self.postMessage(await readCalculationIds(data)); }
+    catch { self.postMessage(null); }
+  };
+}
+
+// One pass over the original history. Older records can lack a role.
+export function calculationProgress(ids, records, startedAt) {
+  const byId = new Map(ids.map(id => [id, []]));
+  const correct = new Set();
+  const review = new Map();
+  let last = null;
+  for (const entry of records) {
+    const attempts = byId.get(entry?.questionId);
+    if (!attempts || (entry.role != null && entry.role !== "main")) continue;
+    if (!["correct", "wrong", "reveal"].includes(entry.kind)) continue;
+    attempts.push(entry);
+    if (entry.kind === "correct") correct.add(entry.questionId);
+    if (entry.kind !== "reveal") last = entry;
+  }
+  for (const [id, attempts] of byId) {
+    if (!attempts.some(entry => entry.kind === "wrong")) continue;
+    const state = recognitionState(attempts, id, startedAt);
+    if (!state.recognized) review.set(id, state.waitUntil);
+  }
+  return { correct, review, last };
+}
+
+export const calculationResumeKey = pathname => "classroom:calculation-resume:v1:" + pathname;
+
+export function calculationResume(pathname) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(calculationResumeKey(pathname)));
+    if (saved && typeof saved === "object" && !Array.isArray(saved)) return saved;
+  } catch { /* Missing or invalid bookmarks never invalidate the answer history. */ }
+  return {};
+}
+
+export function readCalculationHistory(key) {
+  try {
+    const raw = localStorage.getItem(key);
+    const records = raw === null ? [] : JSON.parse(raw);
+    if (Array.isArray(records)) return records;
+  } catch { /* Distinguish a damaged history from a first visit. */ }
+  return null;
+}
+
 // A selected radio does not emit another change event when selected again.
 // Allow an explicit repeat only when the waiting period has already ended.
 export function bindSelectedChoiceRetry(section, canRetry, submit) {

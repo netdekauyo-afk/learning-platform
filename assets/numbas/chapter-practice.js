@@ -1,4 +1,7 @@
-import { chapterQuestionExam, examQuestions, questionIds, readExamSource, mainQuestionSet } from "./question-progress.js?v=chapter-direct-1";
+import { chapterQuestionExam, examQuestions, questionIds, readExamSource, mainQuestionSet,
+  calculationId, calculationProgress, calculationResume, calculationResumeKey, readCalculationHistory,
+  initializeRecognitionRule } from "./question-progress.js?v=training-1";
+import { lessonHistoryKey } from "./lesson-pass.js";
 import { exerciseSettings } from "./exercise-settings.js?v=continuous-1";
 
 const host = document.getElementById("numbas-host");
@@ -23,7 +26,7 @@ function makeArrow(direction, label) {
   return button;
 }
 
-function mountProgress(questions, ids, show) {
+function mountProgress(questions, ids, show, calculation) {
   const progress = document.createElement("div");
   progress.className = "continuous-progress";
   const line = document.createElement("div");
@@ -64,7 +67,7 @@ function mountProgress(questions, ids, show) {
       const questionLabel = typeof name === "string" && name.trim() ? name : question.name || `問題 ${groupIndex + 1}`;
       tab.textContent = individual ? questionLabel : group.name;
       tab.addEventListener("click", () => {
-        if (group.tabMode === "group" && group === questions[current]?.group) return;
+        if (!calculation && group.tabMode === "group" && group === questions[current]?.group) return;
         if (target !== ids[current]) void show(index);
       });
       tabs.set(target, tab);
@@ -137,6 +140,290 @@ function allowEquationWrap(section) {
   }
 }
 
+// Keep the full, original exam indices even when only missed questions are visible.
+// Only in-progress rounds need a bookmark. Lifetime and review counts always come
+// from the unmodified history, including attempts made before this feature.
+function prepareCalculation({ questions, ids, progress, show, cancelAdvance, schedule, updateControls, historyKey }) {
+  const path = location.pathname;
+  const startedAt = initializeRecognitionRule();
+  const positions = new Map(ids.map((id, i) => [id, i]));
+  const groups = new Map();
+  for (const [i, { group }] of questions.entries()) {
+    const tabGroup = progress.tabs.has(ids[i]) ? ids[i] : group;
+    if (!groups.has(tabGroup)) groups.set(tabGroup, []);
+    groups.get(tabGroup).push(i);
+  }
+  const meterBox = progress.meter.parentElement;
+  const tabs = document.querySelector(".question-type-tabs");
+  const controls = document.createElement("div");
+  controls.className = "training-modes";
+  controls.setAttribute("role", "group");
+  controls.setAttribute("aria-label", "練習方法");
+  (tabs || meterBox).before(controls);
+  const actions = document.createElement("div");
+  actions.className = "training-actions";
+  const message = document.createElement("p");
+  message.className = "training-message";
+  message.setAttribute("role", "status");
+  meterBox.after(actions, message);
+
+  function button(container, label, action) {
+    const el = document.createElement("button");
+    el.type = "button";
+    el.textContent = label;
+    el.addEventListener("click", () => { if (!busy) action(); });
+    container.append(el);
+    return el;
+  }
+  const normal = button(controls, "通常練習", () => start(false));
+  const review = button(controls, "復習", () => start(true));
+  const retry = button(actions, "この問題をもう一度", () => show(current));
+  const rewind = button(actions, "このタブの最初から", () => {
+    const indices = groups.get(groupOf(current));
+    atEnd = false;
+    for (const i of indices) done.delete(ids[i]);
+    void show(indices[0]);
+  });
+  const again = button(actions, "もう一度", () => start(reviewing, -1, true));
+  const resume = button(actions, "残りの問題へ", () => show(remaining()[0]));
+  const badges = new Map();
+  for (const [key, tab] of progress.tabs) {
+    const label = document.createElement("span");
+    label.textContent = tab.textContent;
+    const counts = document.createElement("span");
+    counts.className = "training-counts";
+    tab.replaceChildren(label, counts);
+    badges.set(key, counts);
+  }
+
+  let reviewing = false;
+  let data;
+  let done = new Set();
+  let writable = true;
+  let pending = -1;
+  let atEnd = false;
+  let justSaved = false;
+  let stoppedEarly = false;
+  let needsRefresh = false;
+  const eligible = i => i >= 0 && i < ids.length && (!reviewing || data.review.has(ids[i]));
+  const remaining = () => ids.flatMap((id, i) => eligible(i) && !done.has(id) ? [i] : []);
+  const inGroup = (key, unfinished = false) => groups.get(key).filter(i =>
+    eligible(i) && (!unfinished || !done.has(ids[i])));
+  const groupOf = i => progress.tabs.has(ids[i]) ? ids[i] : questions[i].group;
+
+  function refresh() {
+    const records = readCalculationHistory(historyKey);
+    writable = records !== null;
+    data = calculationProgress(ids, records || [], startedAt);
+    return records?.at(-1);
+  }
+
+  function save(index) {
+    if (!writable || index < 0) return;
+    const saved = calculationResume(path);
+    saved[reviewing ? "review" : "normal"] = atEnd ? { finished: true } :
+      { nextId: ids[index], correctIds: [...done], finished: false };
+    try {
+      localStorage.setItem(calculationResumeKey(path), JSON.stringify(saved));
+      // A bookmarked question wins on entry. Keep it in step with an early
+      // reload during the one-second advance delay, too.
+      const url = new URL(location.href);
+      if (!reviewing && url.searchParams.has("question") && url.searchParams.get("question") !== ids[index]) {
+        url.searchParams.set("question", ids[index]);
+        history.replaceState(history.state, "", url);
+      }
+    } catch {
+      writable = false;
+      message.textContent = "再開位置を保存できません。";
+    }
+  }
+
+  function draw() {
+    const left = atEnd ? [] : remaining();
+    // A solved review item can leave the live pool immediately. Count it once
+    // in this round, including after reload, and never feed it to auto-advance.
+    const total = done.size + left.length;
+    const empty = reviewing && !total;
+    const group = current >= 0 ? groupOf(current) : null;
+    normal.setAttribute("aria-pressed", String(!reviewing));
+    review.setAttribute("aria-pressed", String(reviewing));
+    normal.disabled = busy || !reviewing;
+    review.disabled = busy || reviewing || !data.review.size;
+    review.textContent = writable ? "復習 " + data.review.size + "問" : "復習 —";
+    for (const [key, badge] of badges) {
+      const indices = groups.get(key);
+      const n = indices.filter(i => data.correct.has(ids[i])).length;
+      const count = inGroup(key).length;
+      badge.textContent = (writable ? "正解 " + n + " / " + indices.length : "記録を確認できません") +
+        (reviewing ? "　復習 " + count : "");
+      const tab = progress.tabs.get(key);
+      tab.disabled = busy || !count;
+      tab.setAttribute("aria-selected", String(group === key));
+      if (group === key) host.setAttribute("aria-labelledby", tab.id);
+    }
+    meterBox.hidden = empty;
+    actions.hidden = empty;
+    retry.hidden = rewind.hidden = reviewing;
+    again.hidden = !atEnd || (reviewing && !data.review.size);
+    again.textContent = reviewing ? "もう一度復習" : "もう一度";
+    resume.hidden = !stoppedEarly || !left.length;
+    for (const control of actions.children) control.disabled = busy;
+    progress.meter.max = total || 1;
+    progress.meter.value = done.size;
+    progress.score.textContent = "今回 " + done.size + " / " + total + " 問 正解";
+    counter.textContent = reviewing ? "元の" + progressLabel + " " + (current + 1) + "・残り " + left.length + "問" :
+      progressLabel + " " + (current + 1) + " / " + ids.length;
+    const wait = data.review.get(ids[current]);
+    let notice = "";
+    if (!writable) notice = "学習記録または再開位置を保存できません。";
+    else if (reviewing && !data.review.size) notice = "復習する問題はありません。";
+    else if (atEnd) notice = reviewing ? "今回の復習は終わりです。" : "全問正解です。";
+    if ((reviewing || done.has(ids[current])) && wait > Date.now()) {
+      const time = new Date(wait).toLocaleString("ja-JP", {
+        month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit",
+      });
+      notice += time + " 以降にもう一度正解すると、復習から外れます。";
+    }
+    if (message.textContent !== notice) message.textContent = notice;
+  }
+
+  function start(mode, direct = -1, fresh = false) {
+    cancelAdvance();
+    pending = -1;
+    reviewing = mode;
+    refresh();
+    const bookmark = fresh ? null : calculationResume(path)[mode ? "review" : "normal"];
+    const saved = bookmark?.finished ? null : bookmark;
+    const completed = Array.isArray(saved?.correctIds) ? saved.correctIds : [];
+    done = new Set(completed.filter(id => data.correct.has(id)));
+    atEnd = stoppedEarly = false;
+    const url = new URL(location.href);
+    if (mode) url.searchParams.set("practice", "review");
+    else url.searchParams.delete("practice");
+    if (direct < 0) url.searchParams.delete("question");
+    if (url.href !== location.href) history.replaceState(history.state, "", url);
+
+    if (mode && !data.review.size) {
+      done.clear();
+      current = -1;
+      host.replaceChildren();
+      host.removeAttribute("aria-labelledby");
+      delete host.dataset.historyQuestionId;
+      status.textContent = "";
+      draw();
+      return;
+    }
+    if (!remaining().length) done.clear();
+    let index = positions.get(saved?.nextId) ?? -1;
+    if (!mode && !bookmark && !fresh && data.last && data.correct.size < ids.length) {
+      const lastIndex = positions.get(data.last.questionId);
+      index = data.last.kind === "wrong" ? lastIndex : lastIndex + 1;
+      if (index >= ids.length) index = ids.findIndex(id => !data.correct.has(id));
+    }
+    if (direct >= 0) index = direct;
+    else if (!eligible(index) || (mode && done.has(ids[index]))) {
+      const left = remaining();
+      index = left.find(i => i > index) ?? left[0];
+    }
+    void show(index);
+  }
+
+  function step(offset) {
+    if (current < 0) return -1;
+    for (let i = current + offset; questions[i] && questions[i].group === questions[current].group; i += offset) {
+      if (eligible(i)) return i;
+    }
+    return -1;
+  }
+
+  function choose(index) {
+    const key = groupOf(index);
+    if (current >= 0 && groupOf(current) === key && eligible(current)) return;
+    const nextIndex = (reviewing ? inGroup(key, true)[0] : undefined) ?? inGroup(key)[0];
+    if (nextIndex !== undefined) void show(nextIndex);
+  }
+
+  function shown(index) {
+    pending = -1;
+    stoppedEarly = false;
+    if (atEnd) done.clear();
+    atEnd = false;
+    justSaved = false;
+    save(index);
+  }
+
+  function editing() {
+    if (pending < 0) return;
+    pending = -1;
+    save(current);
+  }
+
+  host.addEventListener("classroom:history-changed", () => {
+    const entry = refresh();
+    if (entry?.questionId === ids[current] && entry.kind !== "reveal") {
+      justSaved = true;
+      if (entry.kind === "wrong") save(current);
+    }
+    draw();
+  });
+  host.addEventListener("classroom:history-save-failed", () => {
+    writable = false;
+    draw();
+  });
+
+  function scored(index, part, isCurrent) {
+    const saved = justSaved;
+    justSaved = false;
+    if (!part.answered || part.isDirty || !(part.marks > 0 && part.score >= part.marks)) return;
+    done.add(ids[index]);
+    const left = remaining();
+    atEnd = !left.length;
+    const group = questions[index].group;
+    const following = left.find(i => i > index);
+    const canLeave = group.autoAdvanceToNextGroup !== false &&
+      !left.some(i => questions[i].group === group);
+    pending = group.autoAdvance !== false && following !== undefined &&
+      (questions[following].group === group || canLeave) ? following : -1;
+    stoppedEarly = !atEnd && pending < 0;
+    if (saved) save(pending >= 0 ? pending : stoppedEarly ? left[0] : index);
+    updateControls();
+    if (pending < 0) return;
+    schedule(() => {
+      if (isCurrent() && !part.isDirty && eligible(pending)) void show(pending);
+    }, exerciseSettings.continuousAdvanceDelayMs);
+  }
+
+  function restore() {
+    if (busy) {
+      needsRefresh = true;
+      return;
+    }
+    needsRefresh = false;
+    refresh();
+    if (reviewing && !atEnd && !eligible(current) && !done.has(ids[current])) {
+      start(true);
+    } else {
+      if (pending >= 0 && !eligible(pending)) {
+        cancelAdvance();
+        pending = -1;
+        const left = remaining();
+        if (left.length) return void show(left.find(i => i > current) ?? left[0]);
+        atEnd = true;
+        save(current);
+      }
+      updateControls();
+    }
+  }
+  window.addEventListener("pageshow", event => { if (event.persisted) restore(); });
+  window.addEventListener("storage", event => {
+    if (event.key === historyKey || event.key === null) restore();
+  });
+  return { start, step, choose, draw, shown, editing, scored, refreshIfNeeded() {
+    if (needsRefresh) restore();
+  } };
+}
+
+
 try {
   const original = host.dataset.examSource;
   const originalData = await readExamSource(original, { retry: continuous });
@@ -173,20 +460,30 @@ try {
   const ids = fixedSet ? (view.split ? questions.map(({ question }) => question.parts[0].customName) : fixedSet.ids) : await chapterHistoryIds(questions, data.classroomEmptyAdviceHistoryIds);
   if (new Set(ids).size !== ids.length) throw new Error("問題の識別が重複しています。");
   const requestedIndex = fixedSet ? ids.indexOf(requestedId) : -1;
+  const calculation = continuous && fixedSet && !view.split && calculationId(location.pathname) === chapterId;
+  if (calculation) host.dataset.calculationTraining = "";
   // Keep this optional request off the exercise loading and marking path.
   const related = fixedSet && import("./related-questions.js").catch(() => null);
-  const urls = questions.map((item) => URL.createObjectURL(new Blob([
+  const questionUrl = item => URL.createObjectURL(new Blob([
     JSON.stringify(chapterQuestionExam(data, item))
-  ], { type: "application/json" })));
+  ], { type: "application/json" }));
+  // A training set can contain hundreds of items. Only make the cards that
+  // are actually opened, including when the review pool is empty.
+  const urls = calculation ? [] : questions.map(questionUrl);
   const { prepareRuntime, bootExam } = await import("./loader.js?v=continuous-feedback-1");
   await prepareRuntime({ retryResources: continuous });
-  const progress = continuous ? mountProgress(questions, ids, show) : null;
+  const progress = continuous ? mountProgress(questions, ids, index => training ? training.choose(index) : show(index), calculation) : null;
   const correctIds = new Set();
   let advanceTimer;
   const cancelAdvance = () => clearTimeout(advanceTimer);
+  const training = calculation && prepareCalculation({
+    questions, ids, progress, show, cancelAdvance, updateControls, historyKey: lessonHistoryKey(location.pathname, "basic"),
+    schedule(fn, ms) { advanceTimer = setTimeout(fn, ms); },
+  });
+  const destination = offset => training ? training.step(offset) : current + offset;
 
   function canMove(offset) {
-    const target = questions[current + offset];
+    const target = questions[destination(offset)];
     return !busy && target && (!continuous || target.group === questions[current].group);
   }
 
@@ -194,6 +491,7 @@ try {
     counter.textContent = `${progressLabel} ${current + 1} / ${questions.length}`;
     previous.disabled = !canMove(-1);
     next.disabled = !canMove(1);
+    if (training) return training.draw();
     if (!progress) return;
     for (const [target, tab] of progress.tabs) {
       const selected = target === ids[current] || target === questions[current].group;
@@ -212,14 +510,23 @@ try {
     const group = questions[index].group;
     const isCurrent = () => !busy && !exam.inert && exam.isConnected && host.dataset.historyQuestionId === questionId;
     const input = section.querySelector("input.numberentry");
+    const cancelPending = () => {
+      cancelAdvance();
+      if (training && isCurrent()) training.editing();
+    };
     for (const field of section.querySelectorAll("input.numberentry")) {
-      field.addEventListener("input", cancelAdvance);
-      field.addEventListener("compositionstart", cancelAdvance);
+      field.addEventListener("input", cancelPending);
+      field.addEventListener("compositionstart", cancelPending);
     }
-    part.events.on("pre-submit", cancelAdvance);
+    if (training && part.type === "1_n_2") section.addEventListener("change", cancelPending);
+    part.events.on("pre-submit", cancelPending);
     part.events.on("post-submit", () => {
       if (!isCurrent()) return;
       cancelAdvance();
+      if (training) {
+        if (part.answered && !part.isDirty && part.marks > 0 && part.score >= part.marks) allowEquationWrap(section);
+        return training.scored(index, part, isCurrent);
+      }
       if (!part.answered || part.isDirty || !(part.marks > 0 && part.score >= part.marks)) return;
       allowEquationWrap(section);
       if (!correctIds.has(questionId)) {
@@ -261,6 +568,7 @@ try {
     updateControls();
     if (continuous && host.firstElementChild) host.firstElementChild.inert = true;
     status.textContent = isLowerElementary ? "もんだいを よみこんでいます。" : "問題を読み込んでいます。";
+    urls[index] ??= questionUrl(questions[index]);
     host.dataset.examSource = urls[index];
     host.dataset.historyQuestionId = ids[index];
     host.dataset.historyQuestionNumber = String(index + 1);
@@ -273,7 +581,8 @@ try {
       await waitForControls(exam);
       await exam.exam.signals.on("begin");
       if (continuous) await connectQuestion(exam, index, focusPrompt);
-      if (requestedIndex >= 0 && focusPrompt) {
+      if (training) training.shown(index);
+      if (!training && requestedIndex >= 0 && focusPrompt) {
         const url = new URL(location.href);
         url.searchParams.set("question", ids[index]);
         history.replaceState(history.state, "", url);
@@ -284,15 +593,17 @@ try {
       status.textContent = isLowerElementary ? "もんだいを ひょうじできませんでした。" : "問題を表示できませんでした。";
     } finally {
       busy = false;
+      if (training) training.refreshIfNeeded();
       updateControls();
     }
   }
-  previous.addEventListener("click", () => { if (canMove(-1)) void show(current - 1); });
-  next.addEventListener("click", () => { if (canMove(1)) void show(current + 1); });
+  previous.addEventListener("click", () => { if (canMove(-1)) void show(destination(-1)); });
+  next.addEventListener("click", () => { if (canMove(1)) void show(destination(1)); });
   if (continuous) window.addEventListener("pagehide", cancelAdvance);
   const moved = fixedSet && requestedIndex < 0 && requestedId?.startsWith(chapterId + "-M")
     && await (await related)?.movedQuestionURL(requestedId, params.get("relatedGroup"));
   if (moved) location.replace(moved.href);
+  else if (training) training.start(requestedIndex < 0 && params.get("practice") === "review", requestedIndex);
   else await show(Math.max(0, requestedIndex));
 } catch (error) {
   console.error(error);

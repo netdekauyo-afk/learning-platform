@@ -265,3 +265,70 @@ body.lesson-summary {
 }
 
 #numbas-host .worksheet-hints .hint-content[hidden] { display: none; }
+
+/* Calculation training lists share the same chapter cards at every grade. */
+body[data-calculation-training] {
+  .curriculum-list { display: grid; gap: 14px; }
+  .chapter-single {
+    background: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: 14px;
+    min-width: 0;
+  }
+  .chapter-summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 11rem 7.25rem;
+    grid-template-rows: auto auto;
+    align-items: center;
+    gap: .5rem .75rem;
+    padding: 1rem;
+  }
+  .chapter-name { margin: 0; font-size: 1.08rem; line-height: 1.45; }
+  .training-summary {
+    display: grid;
+    grid-column: 1;
+    gap: .5rem;
+    min-height: 2.4rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  progress {
+    width: 100%;
+    height: .55rem;
+    appearance: none;
+    border: 0;
+    border-radius: 1rem;
+    overflow: hidden;
+    background: var(--color-bg);
+    accent-color: var(--color-accent);
+  }
+  progress::-webkit-progress-bar { background: var(--color-bg); }
+  progress::-webkit-progress-value { background: var(--color-accent); border-radius: 1rem; }
+  progress::-moz-progress-bar { background: var(--color-accent); }
+  .chapter-question-link {
+    grid-area: 1 / 2 / 3 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.875rem;
+    padding: .45rem .35rem;
+    color: var(--color-heading);
+    border: 1px solid var(--color-accent);
+    border-radius: .55rem;
+    font-weight: 650;
+    text-align: center;
+    text-decoration: none;
+    background: color-mix(in srgb, var(--color-surface-hover) 80%, var(--color-accent));
+  }
+  .training-review { grid-column: 3; border-color: var(--color-border); background: var(--color-surface-hover); }
+  a.chapter-question-link[href]:hover { border-color: var(--color-heading); }
+  .training-review[aria-disabled="true"] { background: var(--color-bg); cursor: default; border-style: dashed; }
+  @media (max-width: 42rem) {
+    .chapter-summary { grid-template-columns: 1.6fr 1fr; gap: .7rem .5rem; padding: .82rem; }
+    .chapter-name, .training-summary { grid-column: 1 / -1; }
+    .chapter-question-link { grid-area: auto; font-size: .94rem; }
+  }
+  @media (max-width: 21rem) {
+    .chapter-summary { grid-template-columns: 1fr; }
+  }
+}
