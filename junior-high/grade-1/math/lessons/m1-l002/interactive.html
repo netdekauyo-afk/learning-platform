@@ -6,146 +6,115 @@
 <title>素因数分解の意味・60を分けよう | Classroom</title>
 <link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
 <style>
-:root { font-size:clamp(1rem,2.1vw,1.25rem); --prime:#91c9f9; --remainder:#ffbb70; }
-*, *::before, *::after { box-sizing:border-box; }
-body { margin:0; min-height:0; line-height:1.65; font-variant-numeric:tabular-nums; }
-main { max-width:47.5rem; margin:auto; padding:1rem; color:var(--color-heading,#fff); background:var(--color-surface,#1a2a3d); border:1px solid var(--color-border,#466a8c); border-radius:1rem; }
-h1 { font-size:1.2rem; margin:0 0 .6rem; line-height:1.5; }
-h2 { font-size:1rem; margin:.9rem 0 .3rem; }
-p { margin:.45rem 0; }
-.example, .diagram, .current, #result:not(:empty) { background:var(--color-bg,#0d1622); border-radius:.65rem; padding:.8rem; margin:.7rem 0; }
-.example svg { display:block; width:100%; max-width:16rem; height:auto; margin:.2rem auto; }
-.example svg text { fill:currentColor; font-family:inherit; font-size:16px; text-anchor:middle; dominant-baseline:middle; }
-.example svg line { stroke:var(--color-border,#466a8c); stroke-width:2; }
-.example svg circle { fill:var(--color-surface,#1a2a3d); stroke:var(--color-border,#466a8c); stroke-width:1.5; }
-.example svg .prime { stroke:var(--prime); }
-.equation { text-align:center; font-size:1.25rem; font-weight:700; }
-.factors { display:flex; flex-wrap:wrap; gap:.3rem; align-items:center; justify-content:center; margin:.45rem 0; }
-button { min-height:46px; border:1px solid var(--color-border,#466a8c); border-radius:.5rem; padding:.45rem .8rem; font:inherit; color:inherit; background:var(--color-surface-hover,#22374f); font-weight:650; cursor:pointer; }
-button:hover:not(:disabled) { border-color:var(--prime); }
-button:focus-visible,input:focus-visible { outline:3px solid var(--prime); outline-offset:2px; }
-.factor { min-width:46px; font-size:1.15rem; }
-.factor[aria-pressed="true"] { border:2px solid var(--prime); background:#244b70; }
-.factor.prime { border-color:var(--prime); }
-.factor .mark { color:var(--prime); font-size:.85em; }
-.action { width:100%; background:var(--color-accent,#5e97c8); color:var(--color-bg,#0d1622); margin:.5rem 0; border:0; }
-.action:disabled { opacity:.5; cursor:default; }
-.reset { display:block; width:100%; margin:.8rem 0 0; }
-.slider-label { display:flex; align-items:center; justify-content:space-between; gap:.5rem; font-weight:650; }
-#amount { font-size:1.35rem; }
-input[type=range] { display:block; width:100%; height:44px; margin:0; accent-color:var(--prime); cursor:pointer; touch-action:pan-y; }
-.ticks { display:flex; justify-content:space-between; padding:0 10px; }
-#groups { display:grid; grid-template-columns:repeat(auto-fit,minmax(58px,1fr)); gap:5px; }
-.group { min-height:37px; border:1px solid var(--color-border,#466a8c); border-radius:5px; background:var(--color-surface,#1a2a3d); padding:5px; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:3px; align-content:center; }
-.group i { background:var(--prime); aspect-ratio:1; border-radius:1px; max-width:12px; }
-.group.partial { border-color:var(--remainder); }
-.group.partial i { background:var(--remainder); }
-.stats { display:grid; grid-template-columns:1fr 1fr; gap:.5rem; margin:.65rem 0 .3rem; }
-.stats div { background:var(--color-surface,#1a2a3d); padding:.45rem .6rem; border-radius:.4rem; }
-.stats strong { display:block; font-size:1.3rem; }
-#rem.has-remainder { color:var(--remainder); }
-#result:not(:empty) { border-left:.25rem solid var(--color-success,#78cfa5); }
-[hidden] { display:none!important; }
-@media(max-width:400px){main{padding:.65rem} .example,.diagram,.current,#result:not(:empty){padding:.6rem} .group{padding:4px;gap:2px} button{padding:.4rem .6rem}}
+:root{font-size:clamp(1rem,2.1vw,1.25rem);--prime:#8ad8b0;--selected:#91c9f9;--wrong:#ffbb70;--row:76px}
+*{box-sizing:border-box}body{margin:0;min-height:0;line-height:1.65;font-variant-numeric:tabular-nums}
+main{max-width:47.5rem;margin:auto;padding:1rem;color:var(--color-heading,#fff)}
+h1{font-size:1.2rem;margin:0 0 .45rem}h2{font-size:1rem;margin:.8rem 0 .25rem}p{margin:.45rem 0}
+.tree-wrap,.error,.result{background:var(--color-bg,#0d1622);border-radius:.65rem;padding:.7rem;margin:.7rem 0}
+.tree{position:relative;display:grid;align-items:center;justify-items:center;isolation:isolate}
+.tree svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;overflow:visible}
+.tree line{stroke:var(--color-border,#466a8c);stroke-width:1.8;vector-effect:non-scaling-stroke}
+.node,button{min-height:44px;border:1px solid var(--color-border,#466a8c);border-radius:.5rem;background:var(--color-surface-hover,#22374f);color:inherit;font:inherit;font-weight:650}
+button{cursor:pointer;padding:.45rem .5rem}
+button:focus-visible{outline:3px solid var(--selected);outline-offset:2px}
+button:hover{border-color:var(--selected)}
+.node{display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.1;min-width:46px;height:48px;max-width:100%;padding:3px 7px;font-size:1.05rem;z-index:1}
+.node span{font-size:.7rem;margin-top:3px;font-weight:600}
+.node.past{background:var(--color-surface,#1a2a3d)}
+.node.prime{border:2px solid var(--prime);background:var(--color-surface,#1a2a3d);color:var(--prime)}
+.node[aria-pressed=true]{border:2px solid var(--selected);background:#244b70}
+.equation{text-align:center;font-size:1.25rem;font-weight:700;overflow-wrap:anywhere}
+#choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#choices button[aria-pressed=true]{border:2px solid var(--wrong);color:var(--wrong)}
+#message{min-height:1.65em}
+.error{border-left:3px solid var(--wrong)}
+.error h2,.result h2{margin-top:0}
+.group-row{display:grid;grid-template-columns:minmax(0,1fr) 4.1em;gap:8px;align-items:center;margin:4px 0}
+.slots{display:grid;grid-template-columns:repeat(var(--size),minmax(0,1fr));gap:3px;padding:4px;border:1px solid var(--color-border,#466a8c);border-radius:4px;max-width:22rem}
+.slot{aspect-ratio:1;max-height:24px;border-radius:2px;background:var(--selected)}
+.incomplete .slots{border-color:var(--wrong)}
+.incomplete .slot{background:var(--wrong)}
+.incomplete .slot.empty{background:transparent;border:1px dashed var(--wrong)}
+.group-label{font-size:.8rem;white-space:nowrap}
+.incomplete .group-label,.wrong-text{color:var(--wrong);font-weight:700}
+.result{border-left:3px solid var(--prime)}
+.result h2{color:var(--prime)}
+.reset{width:100%;margin-top:.5rem}
+[hidden]{display:none!important}
+@media(max-width:400px){main{padding:.45rem}.tree-wrap,.error,.result{padding:.45rem}.slots{gap:2px;padding:3px}.group-row{gap:5px}.node{min-width:44px;padding:2px 4px}.equation{font-size:1.15rem}}
 </style>
 </head>
 <body>
 <main>
-<h1>60を素因数分解しよう。</h1>
-<p>素因数分解とは、ある数を素数だけのかけ算にすることです。素数は、1とその数自身のほかに約数を持たない、1より大きい整数です。</p>
-<div class="example">
-<h2 style="margin-top:0">例：12を素因数分解する</h2>
-<svg viewBox="0 0 280 130" role="img" aria-label="12を2と6に分け、6を2と3に分ける。最後に2、2、3が残る。">
-<line x1="140" y1="18" x2="70" y2="61"/><line x1="140" y1="18" x2="210" y2="61"/><line x1="210" y1="61" x2="175" y2="111"/><line x1="210" y1="61" x2="245" y2="111"/>
-<circle cx="140" cy="18" r="16"/><circle class="prime" cx="70" cy="61" r="16"/><circle cx="210" cy="61" r="16"/><circle class="prime" cx="175" cy="111" r="16"/><circle class="prime" cx="245" cy="111" r="16"/>
-<text x="140" y="18">12</text><text x="70" y="61">2</text><text x="210" y="61">6</text><text x="175" y="111">2</text><text x="245" y="111">3</text>
-</svg>
-<p>12を2と6の積に分け、6をさらに2と3の積に分けます。2と3は素数なので、これ以上2以上の整数の積に分けられません。</p>
-<p class="equation"><math><mn>12</mn><mo>=</mo><mn>2</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>3</mn></math></p>
-</div>
-<p>60でも同じことをやってみましょう。すべての数が素数になれば正解です。</p>
-<div class="current">
-<p><strong>① 分ける数を選ぼう</strong></p>
-<div class="factors" id="factors" role="group" aria-label="現在のかけ算。分けたい数を選びます。"></div>
-<p>チェックマークがついた数は素数です。</p>
+<h1>60を素数だけのかけ算にしよう。</h1>
+<p>木の枝の先にある数を押して、割り切れる数を下のボタンから探そう。割り切れると、枝が2本に分かれます。枝の先がすべて素数になれば正解です。</p>
+<div class="tree-wrap">
+<div id="tree" class="tree" role="group" aria-label="素因数分解の樹形図"></div>
+<p class="equation" id="equation" aria-live="polite"></p>
 </div>
 <section id="operation">
-<h2>② 同じ個数の組に分けよう</h2>
-<p id="instruction"></p>
-<label class="slider-label" for="per-group">1組あたり <strong id="amount"></strong></label>
-<input type="range" id="per-group" min="2" max="10" step="1" value="4">
-<div class="ticks" aria-hidden="true"><span>2</span><span>10</span></div>
-<div class="diagram">
-<div id="groups" aria-hidden="true"></div>
-<div class="stats" aria-live="polite" aria-atomic="true"><div>できた組<strong id="whole"></strong></div><div>余り<strong id="rem"></strong></div></div>
-<p id="feedback" role="status"></p>
-</div>
-<h2>③ 分け方を確定しよう</h2>
-<button type="button" class="action" id="split">分ける</button>
-<p>すべての数が素数になるまで繰り返しましょう。</p>
+<h2 id="instruction"></h2>
+<div id="choices" role="group" aria-labelledby="instruction"></div>
+<p id="message" role="status">2以上の整数で、余りなく分けられる数を探そう。</p>
+<section id="error" class="error" hidden>
+<h2 id="error-title"></h2>
+<div id="groups" role="img"></div>
+<p id="error-equation" class="equation"></p>
+<p id="error-reason" class="wrong-text"></p>
+<p>最後の組だけ個数が違います。別の数で分けてみよう。</p>
 </section>
-<div id="result" role="status" hidden>
-<strong>正解！ 素因数分解が完成しました。</strong>
+</section>
+<section id="result" class="result" role="status" hidden>
+<h2>正解！ すべて素数になりました。</h2>
 <p class="equation"><math><mn>60</mn><mo>=</mo><mn>2</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>3</mn><mo>×</mo><mn>5</mn></math></p>
-<p>最初にどのように分けても、最後に残る素数は同じです。別の分け方でも確かめてみましょう。</p>
-</div>
-<button type="button" class="reset" id="reset">最初からやり直す</button>
+<p>分ける順序が違っても、最後に残る素数は同じです。別の分け方でも確かめてみよう。</p>
+</section>
+<button type="button" id="reset" class="reset">最初からやり直す</button>
 </main>
 <script>
-function isPrime(n){if(!Number.isInteger(n)||n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true}
-function canSplit(n,w){return Number.isInteger(w)&&w>=2&&w<n&&n%w===0}
-function splitFactors(factors,index,w){const n=factors[index];if(!canSplit(n,w))return factors.slice();return [...factors.slice(0,index),w,n/w,...factors.slice(index+1)]}
-const el=id=>document.getElementById(id);
-const slider=el("per-group");
-let factors=[60], selected=0;
-function renderFactors(focusIndex){
-  const box=el("factors");
-  const prefix=document.createElement("strong"); prefix.textContent="60 =";
-  box.replaceChildren(prefix);
-  factors.forEach((n,i)=>{
-    if(i){const times=document.createElement("span");times.textContent="×";box.append(times)}
-    const b=document.createElement("button"); b.type="button"; b.className="factor";
-    b.textContent=n; b.setAttribute("aria-pressed",String(i===selected));
-    b.setAttribute("aria-label",n+(isPrime(n)?"、素数":"、分けられる数"));
-    if(isPrime(n)){b.classList.add("prime");const mark=document.createElement("span");mark.className="mark";mark.textContent=" ✓";mark.setAttribute("aria-hidden","true");b.append(mark)}
-    b.addEventListener("click",()=>{selected=i;slider.value=2;renderFactors(i);renderOperation()});
-    box.append(b); if(i===focusIndex)b.focus({preventScroll:true});
-  });
+function prime(n){if(!Number.isInteger(n)||n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true}
+function fresh(){return [{id:"r",n:60,d:0,split:false}]}
+function leaves(nodes){return nodes.filter(a=>!a.split).sort((a,b)=>a.id.localeCompare(b.id))}
+function candidates(n){return Array.from({length:Math.min(10,n-1)-1},(_,i)=>i+2)}
+function attempt(nodes,id,v){const a=nodes.find(x=>x.id===id&&!x.split&&!prime(x.n));if(!a||!candidates(a.n).includes(v))return null;const q=Math.floor(a.n/v),r=a.n%v;if(r)return {nodes,n:a.n,v,q,r};return {nodes:[...nodes.map(x=>x.id===id?{...x,split:true}:x),{id:id+"0",n:v,d:a.d+1,split:false},{id:id+"1",n:q,d:a.d+1,split:false}],n:a.n,v,q,r:0}}
+function layout(nodes){const ls=leaves(nodes);return nodes.map(a=>{const s=ls.findIndex(x=>x.id.startsWith(a.id)),count=ls.filter(x=>x.id.startsWith(a.id)).length;return {...a,s,count,x:(s+count/2)*100/ls.length}})}
+const el=id=>document.getElementById(id), NS="http://www.w3.org/2000/svg";
+let nodes=fresh(),selected="r",failed=null,message="";
+function renderTree(){
+ const tree=el("tree"),ls=leaves(nodes),positions=layout(nodes),depth=Math.max(...nodes.map(a=>a.d)),height=76*(depth+1);
+ tree.style.gridTemplateColumns="repeat("+ls.length+",minmax(0,1fr))";
+ tree.style.gridTemplateRows="repeat("+(depth+1)+",var(--row))";
+ const svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox","0 0 100 "+height);svg.setAttribute("preserveAspectRatio","none");svg.setAttribute("aria-hidden","true");
+ for(const a of positions.filter(a=>a.d>0)){const p=positions.find(x=>x.id===a.id.slice(0,-1)),line=document.createElementNS(NS,"line");line.setAttribute("x1",p.x);line.setAttribute("y1",p.d*76+62);line.setAttribute("x2",a.x);line.setAttribute("y2",a.d*76+14);svg.append(line)}
+ tree.replaceChildren(svg);
+ for(const a of positions){
+  const actionable=!a.split&&!prime(a.n),node=document.createElement(actionable?"button":"div");
+  node.className="node"+(a.split?" past":prime(a.n)?" prime":"");
+  node.style.gridColumn=(a.s+1)+" / span "+a.count;node.style.gridRow=a.d+1;node.textContent=a.n;
+  if(actionable){node.type="button";node.dataset.id=a.id;node.setAttribute("aria-pressed",String(a.id===selected));node.setAttribute("aria-label",a.n+"を分ける");if(a.id===selected){const label=document.createElement("span");label.textContent="選択中";node.append(label)}node.addEventListener("click",()=>{selected=a.id;failed=null;message="";render();tree.querySelector('[data-id="'+selected+'"]').focus({preventScroll:true})})}
+  else if(!a.split){const label=document.createElement("span");label.textContent="素数";node.append(label)}
+  tree.append(node);
+ }
+ el("equation").textContent="60 = "+ls.map(a=>a.n).join(" × ");
 }
-function renderOperation(){
-  const done=factors.every(isPrime);
-  el("operation").hidden=done; el("result").hidden=!done;
-  if(done)return;
-  const n=factors[selected],w=slider.valueAsNumber,whole=Math.floor(n/w),rem=n%w;
-  el("instruction").textContent=n+"個のブロックを、余りが出ないように分けてみましょう。";
-  el("amount").textContent=w+"個"; slider.setAttribute("aria-valuetext",w+"個");
-  const groups=el("groups"); groups.replaceChildren();
-  for(let i=0;i<Math.ceil(n/w);i++){
-    const count=Math.min(w,n-i*w), group=document.createElement("div"); group.className="group"+(count<w?" partial":"");
-    for(let j=0;j<count;j++)group.append(document.createElement("i"));
-    groups.append(group);
-  }
-  el("whole").textContent=whole+"組";el("rem").textContent=rem+"個";
-  el("rem").classList.toggle("has-remainder",rem!==0);
-  const valid=canSplit(n,w);
-  el("split").disabled=!valid;
-  el("split").textContent=valid?n+"を"+w+"と"+n/w+"に分ける":"分ける";
-  el("feedback").textContent=isPrime(n)?n+"は素数です。上からチェックマークのついていない数を選びましょう。":valid?n+" = "+w+" × "+n/w+"。余りがないので、2つの数の積に分けられます。":w>=n?"もっと小さな数で分けてみましょう。":"余りが出ています。スライダーを動かしてみましょう。";
+function renderError(){
+ el("error").hidden=!failed;if(!failed)return;
+ const {n,v,q,r}=failed;el("error-title").textContent=n+"個を"+v+"個ずつ並べると…";
+ const groups=el("groups");groups.replaceChildren();groups.setAttribute("aria-label",v+"個の組が"+q+"組と、余り"+r+"個");
+ for(let i=0;i<=q;i++){const last=i===q,row=document.createElement("div"),slots=document.createElement("div"),label=document.createElement("span");row.className="group-row"+(last?" incomplete":"");slots.className="slots";slots.style.setProperty("--size",v);label.className="group-label";label.textContent=last?"余り"+r+"個":(i+1)+"組目";for(let j=0;j<v;j++){const tile=document.createElement("span");tile.className="slot"+(last&&j>=r?" empty":"");slots.append(tile)}row.append(slots,label);groups.append(row)}
+ el("error-equation").textContent=n+" = "+v+" × "+q+" + "+r;
+ el("error-reason").textContent=r+"個余ってしまいました。";
 }
-slider.addEventListener("input",renderOperation);
-el("split").addEventListener("click",()=>{
-  const n=factors[selected],w=slider.valueAsNumber;
-  if(!canSplit(n,w))return;
-  factors=splitFactors(factors,selected,w);
-  selected=Math.max(0,factors.findIndex(n=>!isPrime(n)));
-  slider.value=2;renderFactors();renderOperation();
-  if(factors.every(isPrime)){
-    el("result").setAttribute("tabindex","-1");el("result").focus({preventScroll:true});
-    requestAnimationFrame(()=>requestAnimationFrame(()=>el("result").scrollIntoView({block:"nearest"})));
-  }else{el("factors").querySelectorAll("button")[selected].focus({preventScroll:true})}
-});
-el("reset").addEventListener("click",()=>{factors=[60];selected=0;slider.value=4;renderFactors(0);renderOperation()});
-renderFactors();renderOperation();
+function render(){
+ renderTree();const ls=leaves(nodes),done=ls.every(a=>prime(a.n));el("operation").hidden=done;el("result").hidden=!done;
+ if(done)return;
+ const a=ls.find(x=>x.id===selected);el("instruction").textContent=a.n+"をどの数で分ける？";el("message").textContent=message||"2以上の整数で、余りなく分けられる数を探そう。";
+ const choices=el("choices");choices.replaceChildren();
+ for(const v of candidates(a.n)){const b=document.createElement("button");b.type="button";b.textContent=v;b.setAttribute("aria-pressed",String(failed?.v===v));b.addEventListener("click",()=>{const r=attempt(nodes,selected,v);if(!r)return;if(r.r){failed=r;message="割り切れません。下の図を見てみよう。";render();choices.querySelector('[aria-pressed="true"]').focus({preventScroll:true});return}nodes=r.nodes;failed=null;message=r.n+" = "+r.v+" × "+r.q+" に分けられました。";selected=leaves(nodes).find(x=>!prime(x.n))?.id??"";render();if(selected)el("tree").querySelector('[data-id="'+selected+'"]').focus({preventScroll:true});else{el("result").tabIndex=-1;el("result").focus({preventScroll:true});requestAnimationFrame(()=>requestAnimationFrame(()=>el("result").scrollIntoView({block:"nearest"})))}});choices.append(b)}
+ renderError();
+}
+el("reset").addEventListener("click",()=>{nodes=fresh();selected="r";failed=null;message="";render();el("tree").querySelector("button").focus({preventScroll:true})});
+render();
 </script>
 </body>
 </html>
