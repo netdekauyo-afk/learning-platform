@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>素因数分解の一意性・108個のタイル | Classroom</title>
+<link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<style>
+:root{font-size:clamp(1rem,2.1vw,1.25rem);--old:#5294d4;--new:#55ad95;--extra:#df9947}
+*{box-sizing:border-box}
+body{margin:0;min-height:0;line-height:1.65;font-variant-numeric:tabular-nums}
+main{max-width:47.5rem;margin:auto;padding:1rem;color:var(--color-heading,#fff)}
+h1{font-size:1.2rem;margin:0 0 .45rem}p{margin:.45rem 0}
+.board-panel{background:var(--color-bg,#0d1622);border-radius:.65rem;padding:.65rem;margin:.7rem 0}
+.stats{display:flex;justify-content:space-between;gap:.5rem;align-items:end;margin:.2rem 0 .6rem}
+.stats strong{display:block;font-size:1.45rem;line-height:1.3}
+.stats .goal{text-align:right}
+.board,.overflow-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px}
+.board{border:2px solid var(--color-border,#466a8c);border-radius:6px;padding:4px}
+.tile{aspect-ratio:1;border-radius:2px;border:1px solid transparent;min-width:0}
+.tile.empty{background:transparent;border-color:var(--color-border,#466a8c)}
+.tile.old{background:var(--old)}.tile.new{background:var(--new)}.tile.extra{background:var(--extra)}
+#overflow{margin:.65rem 0 0;border-left:3px solid var(--extra);padding:.4rem .4rem .4rem .65rem}
+#overflow p{margin:0 0 .3rem;font-weight:650}
+.legend{display:flex;flex-wrap:wrap;gap:.35rem .85rem;margin:.55rem 0 .25rem;font-size:.85rem}
+.legend span{display:inline-flex;align-items:center;gap:.35rem}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px}
+.legend .old{background:var(--old)}.legend .new{background:var(--new)}.legend .extra{background:var(--extra)}
+.controls,.counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.65rem 0}
+button{min-height:46px;border:1px solid var(--color-border,#466a8c);border-radius:.5rem;background:var(--color-surface-hover,#22374f);color:inherit;font:inherit;font-weight:650;cursor:pointer;padding:.4rem .5rem}
+button.multiply{background:#244b70;border-color:var(--color-accent,#5e97c8)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid var(--color-heading,#fff);outline-offset:2px}
+.counts div{background:var(--color-surface,#1a2a3d);padding:.5rem;border-radius:.45rem}
+.counts strong{display:block;font-size:1.3rem}
+.formula-label{margin:.7rem 0 .25rem}
+.equation{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.2em;font-size:1.2rem;font-weight:650;line-height:1.6;margin:.2rem 0 .65rem}
+.equation math{color:inherit}
+#feedback{border-left:3px solid var(--color-border,#466a8c);padding:.5rem .65rem;margin:.55rem 0;background:var(--color-surface,#1a2a3d);border-radius:.3rem}
+#feedback.correct{border-color:var(--new)}#feedback.wrong{border-color:var(--extra)}
+#feedback p{margin:.25rem 0}
+[hidden]{display:none!important}
+@media(max-width:400px){main{padding:.45rem}.board-panel{padding:.4rem}.board,.overflow-grid{gap:2px}.board{padding:3px}.equation{font-size:1.05rem}.legend{gap:.3rem .6rem}}
+</style>
+</head>
+<body>
+<main>
+<h1>タイルを108個ぴったり作ろう！</h1>
+<p>最初はタイルが1個あります。「2倍にする」を押すとタイルの数が2倍に、「3倍にする」を押すと3倍になります。</p>
+<p>何回ずつ押せば、108個のマスを余りなく埋められるでしょうか。</p>
+<div class="board-panel">
+<div class="stats"><div>現在のタイル<strong id="total"></strong></div><div class="goal">目標<strong>108個</strong></div></div>
+<div id="board" class="board" role="img"></div>
+<section id="overflow" hidden><p id="overflow-label"></p><div id="overflow-grid" class="overflow-grid" role="img"></div></section>
+<div class="legend" aria-hidden="true"><span><i class="old"></i>もとのタイル</span><span><i class="new"></i>増えたタイル</span><span id="extra-legend" hidden><i class="extra"></i>余ったタイル</span></div>
+</div>
+<div class="controls" role="group" aria-label="タイルを増やす">
+<button id="times2" class="multiply" type="button">2倍にする</button>
+<button id="times3" class="multiply" type="button">3倍にする</button>
+</div>
+<div id="feedback" role="status" aria-live="polite"></div>
+<div class="counts"><div>2倍にした回数<strong id="count2"></strong></div><div>3倍にした回数<strong id="count3"></strong></div></div>
+<p class="formula-label">今までの操作</p>
+<div id="expanded" class="equation"></div>
+<p class="formula-label">累乗で表すと</p>
+<div id="powers" class="equation"></div>
+<div class="controls" role="group" aria-label="操作をやり直す"><button id="undo" type="button">1回戻す</button><button id="reset" type="button">最初から</button></div>
+</main>
+<script>
+function state(ops){const total=ops.reduce((p,x)=>p*x,1),previous=ops.length?total/ops[ops.length-1]:1;return {total,previous,a:ops.filter(x=>x===2).length,b:ops.filter(x=>x===3).length,missing:Math.max(0,108-total),extra:Math.max(0,total-108)}}
+function multiply(ops,k){return state(ops).total>=108||![2,3].includes(k)?ops.slice():[...ops,k]}
+function undo(ops){return ops.slice(0,-1)}
+function tileType(i,s){return i>=108?"extra":i>=s.total?"empty":i<s.previous?"old":"new"}
+const el=id=>document.getElementById(id), NS="http://www.w3.org/1998/Math/MathML";
+let ops=[];
+function mathElement(tag,text){const x=document.createElementNS(NS,tag);if(text!==undefined)x.textContent=text;return x}
+function token(parent,parts){const m=mathElement("math");for(const part of parts)m.append(part);parent.append(m)}
+function num(n){return mathElement("mn",String(n))}
+function op(x){return mathElement("mo",x)}
+function power(base,exponent){const x=mathElement("msup");x.append(num(base),num(exponent));return x}
+function renderFormula(s){
+ const expanded=el("expanded"),powers=el("powers");expanded.replaceChildren();powers.replaceChildren();
+ token(expanded,[num(1)]);
+ for(const k of ops)token(expanded,[op("×"),num(k)]);
+ token(expanded,[op("="),num(s.total)]);
+ if(s.a)token(powers,[power(2,s.a)]);
+ if(s.b)token(powers,[...(s.a?[op("×")]:[]),power(3,s.b)]);
+ if(!s.a&&!s.b)token(powers,[num(1)]);
+ token(powers,[op("="),num(s.total)]);
+}
+function makeTile(type){const x=document.createElement("span");x.className="tile "+type;x.setAttribute("aria-hidden","true");return x}
+function render(){
+ const s=state(ops),board=el("board"),overflow=el("overflow-grid");
+ el("total").textContent=s.total+"個";el("count2").textContent=s.a+"回";el("count3").textContent=s.b+"回";
+ board.replaceChildren();for(let i=0;i<108;i++)board.append(makeTile(tileType(i,s)));
+ board.setAttribute("aria-label","108個のマスのうち"+Math.min(s.total,108)+"個が埋まり、"+s.missing+"個が空いています。");
+ el("overflow").hidden=!s.extra;el("extra-legend").hidden=!s.extra;
+ overflow.replaceChildren();if(s.extra){el("overflow-label").textContent="枠からはみ出したタイル："+s.extra+"個";overflow.setAttribute("aria-label","余ったタイル"+s.extra+"個");for(let i=0;i<s.extra;i++)overflow.append(makeTile("extra"))}
+ const f=el("feedback");f.className=s.total===108?"correct":s.extra?"wrong":"";
+ f.replaceChildren();
+ const strong=document.createElement("strong"),p=document.createElement("p");
+ if(s.total===108){strong.textContent="正解！ 108個ぴったりになりました。";p.textContent="2倍にする操作が2回、3倍にする操作が3回です。順番を変えても同じ108個になるか試してみよう。"}
+ else if(s.extra){strong.textContent=s.extra+"個多すぎます。";p.textContent="オレンジ色のタイルが枠からはみ出しています。1回戻して、別の増やし方を試そう。"}
+ else{strong.textContent="あと"+s.missing+"個分のマスが空いています。";p.textContent=""}
+ f.append(strong);if(p.textContent)f.append(p);
+ el("times2").disabled=s.total>=108;el("times3").disabled=s.total>=108;el("undo").disabled=!ops.length;
+ renderFormula(s);
+}
+el("times2").addEventListener("click",()=>{ops=multiply(ops,2);render()});
+el("times3").addEventListener("click",()=>{ops=multiply(ops,3);render()});
+el("undo").addEventListener("click",()=>{ops=undo(ops);render()});
+el("reset").addEventListener("click",()=>{ops=[];render()});
+render();
+</script>
+</body>
+</html>
