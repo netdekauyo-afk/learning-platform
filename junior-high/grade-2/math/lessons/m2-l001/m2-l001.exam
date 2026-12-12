@@ -3,7 +3,7 @@
   "name": "m2-l001 マジックシートの仕組みと文字の必要性",
   "metadata": {
     "licence": "None specified",
-    "description": "中学2年数学 第1時限「マジックシートの仕組みと文字の必要性」の宿題用確認問題"
+    "description": "中学2年数学・第1時限。主問題3問（確認・文章題・使い分け）。補助問題は未収録。"
   },
   "extensions": [],
   "custom_part_types": [],
@@ -22,7 +22,9 @@
     },
     "reverse": true,
     "browse": true,
-    "enterreviewmode": true
+    "enterreviewmode": true,
+    "navigatemode": "menu",
+    "autoSubmit": true
   },
   "timing": {
     "allowPause": false,
@@ -42,60 +44,90 @@
     "allowrevealanswer": true,
     "messages": [],
     "advice": "",
-    "intro": ""
+    "intro": "",
+    "showactualmarkwhen": "always",
+    "showtotalmarkwhen": "always",
+    "showanswerstatewhen": "always",
+    "showpartfeedbackmessageswhen": "always"
   },
   "duration": 0,
   "question_groups": [
     {
-      "name": "問題",
+      "name": "第1時限",
       "pickingStrategy": "all-ordered",
       "pickQuestions": 0,
       "questionNames": [
-        ""
+        "M1　確認",
+        "M2　文章題",
+        "M3　使い分け"
       ],
       "variable_overrides": [],
       "questions": [
         {
-          "name": "マジックシートの仕組みと文字の必要性",
+          "name": "M1　確認",
           "extensions": [],
           "custom_part_types": [],
           "variable_groups": [],
-          "variables": {},
-          "ungrouped_variables": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
           "tags": [
             "1章 式の計算",
             "１ 式の計算",
-            "level:basic"
+            "level:basic",
+            "m2-l001-M1",
+            "classroom:retry-by-choice",
+            "ability:基本",
+            "classroom:history-from:legacy-basic"
           ],
           "metadata": {
             "licence": "None specified",
             "description": ""
           },
-          "statement": "<p>次の手順で計算すると、答えはいつも同じ数になるというマジックがあります。</p><p>手順：思い浮かべた数を2倍する → 10をたす → 2でわる → もとの数をひく</p>",
+          "statement": "<p>次の手順で計算すると、答えはいつも同じ数になるというマジックがあります。</p><p>手順：思い浮かべた数を <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>2</mn></math> 倍する → <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>10</mn></math> をたす → <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>2</mn></math> でわる → もとの数をひく</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
           "advice": "",
           "rulesets": {},
           "parts": [
             {
-              "type": "numberentry",
-              "useCustomName": false,
-              "customName": "",
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m2-l001-M1",
+              "prompt": "<p>もとの数が <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>13</mn></math> のとき、最後の答えはいくつですか。正しいものを1つ選びなさい。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
               "marks": 1,
+              "choices": [
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>5</mn></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>18</mn></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>23</mn></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>10</mn></math>"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "正解です。手順の順に計算すると、<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>13</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>26</mn></math>、<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>26</mn><mo>+</mo><mn>10</mn><mo>=</mo><mn>36</mn></math>、<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>36</mn><mo>÷</mo><mn>2</mn><mo>=</mo><mn>18</mn></math>、<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>18</mn><mo>−</mo><mn>13</mn><mo>=</mo><mn>5</mn></math> となります。",
+                "誤答です。「<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>2</mn></math> でわる」のあとにまだ手順が残っています。最後の手順まで忘れずに計算しましょう。",
+                "誤答です。途中の「<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>2</mn></math> でわる」手順を飛ばしていないか、最初から1つずつ確かめましょう。",
+                "誤答です。<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>10</mn></math> をたす前の数だけを <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>2</mn></math> でわっていないか、手順を確認しましょう。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
               "showCorrectAnswer": true,
               "showFeedbackIcon": true,
-              "allowFractions": false,
-              "mustBeReduced": false,
-              "mustBeReducedPC": 0,
-              "displayAnswer": "5",
-              "notationStyles": [
-                "plain",
-                "en",
-                "si-en"
-              ],
-              "correctAnswerStyle": "plain",
-              "minValue": 5,
-              "maxValue": 5,
-              "correctAnswerFraction": false,
-              "showFractionHint": true,
+              "showCellAnswerState": true,
               "stepsPenalty": 0,
               "steps": [
                 {
@@ -115,33 +147,26 @@
                   "prompt": "<p>ヒント：手順の順に、1つずつ計算していこう。</p>"
                 }
               ],
-              "scripts": {},
-              "variableReplacements": [],
-              "variableReplacementStrategy": "originalfirst",
-              "adaptiveMarkingPenalty": 0,
-              "customMarkingAlgorithm": "",
-              "extendBaseMarkingAlgorithm": true,
-              "unitTests": [],
-              "prompt": "<p>もとの数が13のとき、最後の答えはいくつですか。答えを数値で入力しなさい。</p>",
-              "precisionType": "none",
-              "precision": 0,
-              "precisionPartialCredit": 0,
-              "precisionMessage": "You have not given your answer to the correct precision.",
-              "requirePrecision": false,
-              "showPrecisionHint": true
+              "nextParts": [],
+              "exploreObjective": "確認"
             }
           ],
           "preamble": {
-            "js": "",
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm2-l001', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
             "css": ""
           },
           "variablesTest": {
             "condition": "",
             "maxRuns": 100
           },
-          "partsMode": "all",
-          "maxMarks": 0,
-          "objectives": [],
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "確認",
+              "limit": 1
+            }
+          ],
           "penalties": [],
           "showObjectivesNames": "when-active",
           "showPenaltiesNames": "when-active",
@@ -150,7 +175,208 @@
             "pi,π": true,
             "i": true
           },
-          "constants": []
+          "constants": [],
+          "customName": "M1　確認",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M2　文章題",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
+          "tags": [
+            "1章 式の計算",
+            "１ 式の計算",
+            "level:basic",
+            "m2-l001-M2",
+            "classroom:retry-by-choice",
+            "ability:文章題"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>マジックシートや数当てマジックの仕組みを説明するには、思い浮かべた数を文字で表して手順どおりに式をつくります。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
+          "advice": "",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m2-l001-M2",
+              "prompt": "<p>ある数に <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>4</mn></math> をたしてから <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn></math> 倍し、さらに <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>12</mn></math> をひくマジックを考えました。もとの数を <math xmlns='http://www.w3.org/1998/Math/MathML'><mi>n</mi></math> として、この手順を文字式で表したものとして正しいものを1つ選びなさい。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
+              "marks": 1,
+              "choices": [
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn><mo>(</mo><mi>n</mi><mo>+</mo><mn>4</mn><mo>)</mo><mo>−</mo><mn>12</mn></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn><mi>n</mi><mo>+</mo><mn>4</mn><mo>−</mo><mn>12</mn></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn><mo>(</mo><mi>n</mi><mo>+</mo><mn>4</mn><mo>)</mo><mo>+</mo><mn>12</mn></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn><mo>(</mo><mi>n</mi><mo>+</mo><mn>4</mn><mo>−</mo><mn>12</mn><mo>)</mo></math>"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "正解です。もとの数 <math xmlns='http://www.w3.org/1998/Math/MathML'><mi>n</mi></math> に <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>4</mn></math> をたすと <math xmlns='http://www.w3.org/1998/Math/MathML'><mi>n</mi><mo>+</mo><mn>4</mn></math>、これを <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn></math> 倍するとかっこを付けて <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn><mo>(</mo><mi>n</mi><mo>+</mo><mn>4</mn><mo>)</mo></math>、さらに <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>12</mn></math> をひくので <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn><mo>(</mo><mi>n</mi><mo>+</mo><mn>4</mn><mo>)</mo><mo>−</mo><mn>12</mn></math> となります（計算すると <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn><mi>n</mi></math> になり、どんな数でももとの数の <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn></math> 倍になります）。",
+                "誤答です。「<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>4</mn></math> をたしてから <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn></math> 倍する」という手順と、式の中で <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn></math> 倍している部分が一致しているか確かめましょう。",
+                "誤答です。最後の「<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>12</mn></math> をひく」という操作を表す符号を確認しましょう。",
+                "誤答です。<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>3</mn></math> 倍するのはどこまでの計算なのか、手順の順番を確かめてかっこの範囲を見直しましょう。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": true,
+              "stepsPenalty": 0,
+              "steps": [],
+              "nextParts": [],
+              "exploreObjective": "文章題"
+            }
+          ],
+          "preamble": {
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm2-l001', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "文章題",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M2　文章題",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M3　使い分け",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
+          "tags": [
+            "1章 式の計算",
+            "１ 式の計算",
+            "level:basic",
+            "m2-l001-M3",
+            "classroom:retry-by-choice",
+            "ability:使い分け"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>数当てマジックやマジックシートの仕組みを調べるとき、具体的な数で試す方法と、文字を使って式で表す方法があります。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
+          "advice": "",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m2-l001-M3",
+              "prompt": "<p>ある計算の手順について「どんな数を選んでもいつも同じ関係が成り立つこと」を説明したいとき、最も適切な方法として正しいものを1つ選びなさい。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
+              "marks": 1,
+              "choices": [
+                "もとの数を <math xmlns='http://www.w3.org/1998/Math/MathML'><mi>a</mi></math> などの文字で表して手順どおりに式をつくり、すべての数について成り立つことを説明する",
+                "もとの数を <math xmlns='http://www.w3.org/1998/Math/MathML'><mn>5</mn></math> にして1回計算し、結果が成り立つことを確かめて説明する",
+                "もとの数を文字で表した式をつくれば、それだけでいつも同じ関係が成り立つことを説明できたと考える",
+                "文字は1つの決まった数しか表せないので、文字は使わず具体的な数だけで説明する"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "正解です。具体的な数で試すだけでは、試していない数でも成り立つと言い切れません。<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>a</mi></math> や <math xmlns='http://www.w3.org/1998/Math/MathML'><mi>n</mi></math> などの文字を使って表すことで、すべての数についていつでも成り立つことをまとめて説明できます。",
+                "誤答です。1つの具体的な数で成り立ったとしても、別の数では成り立たないかもしれません。すべての数について言える方法を考えましょう。",
+                "誤答です。式をつくっただけで説明を終えていませんか。その式から、もとの数と計算結果の関係を読み取れるか考えましょう。",
+                "誤答です。文字は1つの決まった数だけを表すのではなく、いろいろな数を代表して表すために使います。文字の役割を確認しましょう。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": true,
+              "stepsPenalty": 0,
+              "steps": [],
+              "nextParts": [],
+              "exploreObjective": "使い分け"
+            }
+          ],
+          "preamble": {
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm2-l001', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "使い分け",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M3　使い分け",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
         }
       ]
     }
