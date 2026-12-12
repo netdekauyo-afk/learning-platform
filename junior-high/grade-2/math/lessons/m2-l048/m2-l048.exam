@@ -3,7 +3,7 @@
   "name": "m2-l048 n角形の内角の和の説明",
   "metadata": {
     "licence": "None specified",
-    "description": "中学2年数学 第48時限「n角形の内角の和の説明」の宿題用確認問題"
+    "description": "中学2年数学・第48時限。主問題3問（確認・文章題・使い分け）。補助問題は未収録。"
   },
   "extensions": [],
   "custom_part_types": [],
@@ -22,7 +22,9 @@
     },
     "reverse": true,
     "browse": true,
-    "enterreviewmode": true
+    "enterreviewmode": true,
+    "navigatemode": "menu",
+    "autoSubmit": true
   },
   "timing": {
     "allowPause": false,
@@ -42,60 +44,90 @@
     "allowrevealanswer": true,
     "messages": [],
     "advice": "",
-    "intro": ""
+    "intro": "",
+    "showactualmarkwhen": "always",
+    "showtotalmarkwhen": "always",
+    "showanswerstatewhen": "always",
+    "showpartfeedbackmessageswhen": "always"
   },
   "duration": 0,
   "question_groups": [
     {
-      "name": "問題",
+      "name": "第48時限",
       "pickingStrategy": "all-ordered",
       "pickQuestions": 0,
       "questionNames": [
-        ""
+        "M1　確認",
+        "M2　文章題",
+        "M3　使い分け"
       ],
       "variable_overrides": [],
       "questions": [
         {
-          "name": "n角形の内角の和の説明",
+          "name": "M1　確認",
           "extensions": [],
           "custom_part_types": [],
           "variable_groups": [],
-          "variables": {},
-          "ungrouped_variables": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
           "tags": [
             "4章 平行と合同",
             "１ 説明のしくみ",
-            "level:basic"
+            "level:basic",
+            "m2-l048-M1",
+            "classroom:retry-by-choice",
+            "ability:基本",
+            "classroom:history-from:legacy-basic"
           ],
           "metadata": {
             "licence": "None specified",
             "description": ""
           },
-          "statement": "<p>n角形は、1つの頂点から対角線を引くと（n−2）個の三角形に分けられるので、内角の和は180°×（n−2）で求められます。</p>",
+          "statement": "<p><math xmlns='http://www.w3.org/1998/Math/MathML'><mi>n</mi></math>角形は、1つの頂点から対角線を引くと<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>n</mi><mo>−</mo><mn>2</mn></math>個の三角形に分けられるので、内角の和は<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>180</mn><mo>°</mo><mo>×</mo><mo>(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo>)</mo></math>で求められます。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
           "advice": "",
           "rulesets": {},
           "parts": [
             {
-              "type": "numberentry",
-              "useCustomName": false,
-              "customName": "",
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m2-l048-M1",
+              "prompt": "<p>八角形の内角の和は何度ですか。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
               "marks": 1,
+              "choices": [
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>1080</mn><mo>°</mo></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>1440</mn><mo>°</mo></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>900</mn><mo>°</mo></math>",
+                "<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>1800</mn><mo>°</mo></math>"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "正解です。八角形では<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>n</mi><mo>=</mo><mn>8</mn></math>なので、内角の和は<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>180</mn><mo>°</mo><mo>×</mo><mo>(</mo><mn>8</mn><mo>−</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>180</mn><mo>°</mo><mo>×</mo><mn>6</mn><mo>=</mo><mn>1080</mn><mo>°</mo></math>です。",
+                "誤答です。<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>n</mi><mo>−</mo><mn>2</mn></math>の引き算をせず、頂点の数<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>8</mn></math>をそのまま掛けています。八角形がいくつの三角形に分かれるかを確かめましょう。",
+                "誤答です。三角形の個数と対角線の本数を同じものとして扱っていないか確認しましょう。",
+                "誤答です。<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>8</mn></math>から<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>2</mn></math>を引くところを足してしまっています。符号に注意して計算し直しましょう。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
               "showCorrectAnswer": true,
               "showFeedbackIcon": true,
-              "allowFractions": false,
-              "mustBeReduced": false,
-              "mustBeReducedPC": 0,
-              "displayAnswer": "1080",
-              "notationStyles": [
-                "plain",
-                "en",
-                "si-en"
-              ],
-              "correctAnswerStyle": "plain",
-              "minValue": 1080,
-              "maxValue": 1080,
-              "correctAnswerFraction": false,
-              "showFractionHint": true,
+              "showCellAnswerState": true,
               "stepsPenalty": 0,
               "steps": [
                 {
@@ -115,33 +147,26 @@
                   "prompt": "<p>ヒント：八角形が何個の三角形に分けられるかを考えて、公式にあてはめよう。</p>"
                 }
               ],
-              "scripts": {},
-              "variableReplacements": [],
-              "variableReplacementStrategy": "originalfirst",
-              "adaptiveMarkingPenalty": 0,
-              "customMarkingAlgorithm": "",
-              "extendBaseMarkingAlgorithm": true,
-              "unitTests": [],
-              "prompt": "<p>八角形の内角の和は何度ですか。単位は°（度）として、数値だけを入力しなさい。</p>",
-              "precisionType": "none",
-              "precision": 0,
-              "precisionPartialCredit": 0,
-              "precisionMessage": "You have not given your answer to the correct precision.",
-              "requirePrecision": false,
-              "showPrecisionHint": true
+              "nextParts": [],
+              "exploreObjective": "確認"
             }
           ],
           "preamble": {
-            "js": "",
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm2-l048', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
             "css": ""
           },
           "variablesTest": {
             "condition": "",
             "maxRuns": 100
           },
-          "partsMode": "all",
-          "maxMarks": 0,
-          "objectives": [],
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "確認",
+              "limit": 1
+            }
+          ],
           "penalties": [],
           "showObjectivesNames": "when-active",
           "showPenaltiesNames": "when-active",
@@ -150,7 +175,208 @@
             "pi,π": true,
             "i": true
           },
-          "constants": []
+          "constants": [],
+          "customName": "M1　確認",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M2　文章題",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
+          "tags": [
+            "4章 平行と合同",
+            "１ 説明のしくみ",
+            "level:basic",
+            "m2-l048-M2",
+            "classroom:retry-by-choice",
+            "ability:文章題"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>内角の和から、もとの多角形が何角形かを求めてみましょう。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
+          "advice": "",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m2-l048-M2",
+              "prompt": "<p>美術の授業で、ある多角形の形をしたタイルの内角をすべて測って合計したところ、<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>1620</mn><mo>°</mo></math>になりました。このタイルは何角形ですか。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
+              "marks": 1,
+              "choices": [
+                "十一角形",
+                "九角形",
+                "七角形",
+                "十二角形"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "正解です。<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>n</mi></math>角形とすると<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>180</mn><mo>°</mo><mo>×</mo><mo>(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>1620</mn><mo>°</mo></math>となります。両辺を<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>180</mn><mo>°</mo></math>でわると<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>n</mi><mo>−</mo><mn>2</mn><mo>=</mo><mn>9</mn></math>となり、<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>n</mi><mo>=</mo><mn>9</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>11</mn></math>なので十一角形です。",
+                "誤答です。<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>1620</mn><mo>°</mo><mo>÷</mo><mn>180</mn><mo>°</mo><mo>=</mo><mn>9</mn></math>は「分けられる三角形の個数（<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>n</mi><mo>−</mo><mn>2</mn></math>）」です。ここから頂点の数<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>n</mi></math>を求める手順を忘れないようにしましょう。",
+                "誤答です。<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>n</mi><mo>−</mo><mn>2</mn></math>の値から<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>n</mi></math>を求めるとき、<math xmlns='http://www.w3.org/1998/Math/MathML'><mn>2</mn></math>を足すところを逆に引いてしまっています。移項するときの符号を見直しましょう。",
+                "誤答です。分けられる三角形の個数を<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>n</mi><mo>−</mo><mn>3</mn></math>（対角線の本数）と取り違えて計算しています。内角の和の公式で使われる式を確かめましょう。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": true,
+              "stepsPenalty": 0,
+              "steps": [],
+              "nextParts": [],
+              "exploreObjective": "文章題"
+            }
+          ],
+          "preamble": {
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm2-l048', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "文章題",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M2　文章題",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
+        },
+        {
+          "name": "M3　使い分け",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {
+            "from_wrong": {
+              "name": "from_wrong",
+              "definition": "false",
+              "templateType": "anything",
+              "description": "主問題の誤答から開いた補助問題だけで真。"
+            }
+          },
+          "ungrouped_variables": [
+            "from_wrong"
+          ],
+          "tags": [
+            "4章 平行と合同",
+            "１ 説明のしくみ",
+            "level:basic",
+            "m2-l048-M3",
+            "classroom:retry-by-choice",
+            "ability:使い分け"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p><math xmlns='http://www.w3.org/1998/Math/MathML'><mi>n</mi></math>角形の1つの頂点から対角線を引くとき、対角線の本数と分けられる三角形の個数を区別して理解することが大切です。</p><p><button type=\"button\" data-classroom-menu=\"yes\">3問の一覧へ</button></p>",
+          "advice": "",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "m2-l048-M3",
+              "prompt": "<p><math xmlns='http://www.w3.org/1998/Math/MathML'><mi>n</mi></math>角形の1つの頂点から対角線をすべて引いたとき、「分けられる三角形の個数」と「引ける対角線の本数」を正しく表す組み合わせはどれですか。</p><p><span data-classroom-result=\"yes\" role=\"status\" aria-live=\"polite\"></span></p>",
+              "marks": 1,
+              "choices": [
+                "三角形の個数は<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>n</mi><mo>−</mo><mn>2</mn></math>個、対角線の本数は<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>n</mi><mo>−</mo><mn>3</mn></math>本",
+                "三角形の個数は<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>n</mi><mo>−</mo><mn>3</mn></math>個、対角線の本数は<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>n</mi><mo>−</mo><mn>2</mn></math>本",
+                "三角形の個数は<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>n</mi><mo>−</mo><mn>2</mn></math>個、対角線の本数は<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>n</mi><mo>−</mo><mn>2</mn></math>本",
+                "三角形の個数は<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>n</mi></math>個、対角線の本数は<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>n</mi><mo>−</mo><mn>3</mn></math>本"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "正解です。1つの頂点から自分自身と両隣の計3頂点には対角線を引けないため対角線は<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>n</mi><mo>−</mo><mn>3</mn></math>本になり、それによって分けられる三角形は対角線より1つ多い<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>n</mi><mo>−</mo><mn>2</mn></math>個になります。",
+                "誤答です。三角形の個数と対角線の本数を、四角形などの小さい多角形でそれぞれ確かめましょう。",
+                "誤答です。対角線を1本引くと図形がいくつに分かれるか、小さい多角形で確かめてみましょう。",
+                "誤答です。三角形の個数を頂点の数と同じ<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>n</mi></math>個としていますが、それは「内部の1点」から各頂点へ線分を引いたときの個数です。今回は1つの頂点から対角線を引く場合なので区別しましょう。"
+              ],
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "shuffleChoices": true,
+              "minAnswers": 1,
+              "maxAnswers": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "showCellAnswerState": true,
+              "stepsPenalty": 0,
+              "steps": [],
+              "nextParts": [],
+              "exploreObjective": "使い分け"
+            }
+          ],
+          "preamble": {
+            "js": "// Keep the authored part ID even when Explore gives a visited part a button label or a new path.\nfunction definitionId(part) {\n    return part.json?.customName || part.xml?.getAttribute('customname') || part.xml?.getAttribute('customName');\n}\n\n// The host can consume these independent submissions without treating an optional part as progress.\n// The exam does not write to Classroom's recognition or persistent history.\nquestion.classroomAttempts = [];\nquestion.events.on('addExtraPart', function (part) {\n    const id = definitionId(part);\n    const parent = part.previousPart;\n    const fromWrong = Boolean(parent && part.getScope().getVariable('from_wrong').value);\n    let newSelection = false;\n    let lastChoice = -1;\n\n    // Let an embedding host submit first when it already implements immediate marking.\n    part.events.on('storeAnswer', function () {\n        if (!part.stagedAnswer?.some(row => row[0]) || part.resuming || question.exam.loading) return;\n        newSelection = true;\n        queueMicrotask(function () {\n            if (part.isDirty && !part.locked && !part.submitting) part.submit();\n        });\n    });\n\n    if (fromWrong) {\n        part.display?.html_promise.then(function () { part.openSteps(); });\n    }\n\n    part.events.on('post-submit', function () {\n        if (!part.answered || part.resuming || question.exam.loading || question.exam.mode === 'review') return;\n        const choice = part.ticks.findIndex(row => row[0]);\n        if (choice < 0 || (!newSelection && choice === lastChoice)) return;\n        newSelection = false;\n        lastChoice = choice;\n        const correct = part.score === part.marks;\n        question.classroomAttempts.push({\n            lessonId: 'm2-l048', questionId: id, parentId: parent ? definitionId(parent) : null,\n            role: parent ? 'supplement' : 'main', route: parent ? (fromWrong ? 'wrong' : 'optional') : 'main',\n            choiceIndex: choice, kind: correct ? 'correct' : 'wrong',\n            score: part.score, maximum: part.marks, at: new Date().toISOString()\n        });\n\n        // Mirror the authored Numbas feedback in the prompt so the embedded theme exposes it.\n        part.display?.html_promise.then(function (section) {\n            const output = section.querySelector('[data-classroom-result]');\n            if (output) output.innerHTML = part.settings.distractors[choice][0];\n        });\n    });\n});\n\n// The embedded theme has a native question menu, but omits its return button.\nquestion.signals.on('HTMLAttached', function () {\n    question.display.html_promise.then(function (article) {\n        const back = article.querySelector('[data-classroom-menu]');\n        if (back) back.addEventListener('click', function () { question.exam.showMenu(); });\n    });\n});\n",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "explore",
+          "maxMarks": 1,
+          "objectives": [
+            {
+              "name": "使い分け",
+              "limit": 1
+            }
+          ],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": [],
+          "customName": "M3　使い分け",
+          "objectiveVisibility": "when-active",
+          "penaltyVisibility": "when-active"
         }
       ]
     }
