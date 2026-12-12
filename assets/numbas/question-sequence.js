@@ -3,6 +3,22 @@ import {
   definitionId, isRecognizedCorrect, initializeRecognitionRule, mainSetHistory
 } from "./question-progress.js?v=relocated-main-1";
 
+// Load the lesson's own HTML once and let the page scroll as its content changes.
+function createActivityFrame(src, title) {
+  const frame = document.createElement("iframe");
+  frame.title = title;
+  frame.src = src;
+  frame.addEventListener("load", () => {
+    const body = frame.contentDocument?.body;
+    if (!body) return;
+    new ResizeObserver(() => {
+      const height = Math.ceil(body.getBoundingClientRect().height);
+      if (height) frame.style.height = height + "px";
+    }).observe(body);
+  });
+  return frame;
+}
+
 try {
   const host = document.getElementById("numbas-host");
   const source = host?.dataset.sequenceSource;
@@ -55,24 +71,40 @@ try {
   panel.id = "question-type-panel";
   panel.setAttribute("role", "tabpanel");
 
+  // The optional activity is a tab only. Keep the exam index, IDs and history intact.
+  const interactiveSource = host.dataset.interactiveSrc;
+  const activity = interactiveSource ? document.createElement("div") : null;
+  if (activity) {
+    activity.id = "interactive-panel";
+    activity.setAttribute("role", "tabpanel");
+    activity.hidden = true;
+  }
+
   const defaults = subjectQuestionTypes();
   const labels = questions.map(({ group, groupIndex, question }, index) =>
     set ? set.mains[index].label : questionTypeLabel(question, index, false, {
       defaults, examName: examData.name, groupName: group.questionNames?.[groupIndex]
     }));
-  const buttons = labels.map((label, index) => {
+  const tabLabels = activity ? [...labels, "操作して答えを当てよう"] : labels;
+  const buttons = tabLabels.map((label, index) => {
+    const targetPanel = index < questions.length ? panel : activity;
     const button = document.createElement("button");
     button.type = "button";
     button.id = "question-type-tab-" + (index + 1);
     button.setAttribute("role", "tab");
-    button.setAttribute("aria-controls", panel.id);
+    button.setAttribute("aria-controls", targetPanel.id);
     const title = document.createElement("span");
     title.textContent = label;
-    const mark = document.createElement("span");
-    mark.className = "question-type-mark";
-    mark.setAttribute("aria-hidden", "true");
-    button.append(title, mark);
-    button.addEventListener("click", () => { void showQuestion(index); });
+    button.append(title);
+    if (targetPanel === panel) {
+      const mark = document.createElement("span");
+      mark.className = "question-type-mark";
+      mark.setAttribute("aria-hidden", "true");
+      button.append(mark);
+    } else {
+      activity.setAttribute("aria-labelledby", button.id);
+    }
+    button.addEventListener("click", () => selectTab(index));
     button.addEventListener("keydown", (event) => {
       let target;
       if (event.key === "ArrowRight") target = (index + 1) % buttons.length;
@@ -83,12 +115,26 @@ try {
       event.preventDefault();
       if (!switching) {
         buttons[target].focus();
-        void showQuestion(target);
+        selectTab(target);
       }
     });
     tabs.append(button);
     return button;
   });
+  function selectTab(index) {
+    if (switching) return;
+    const showActivity = index === questions.length;
+    if (activity && panel.hidden !== showActivity) {
+      panel.hidden = showActivity;
+      activity.hidden = !showActivity;
+      if (showActivity && !activity.firstElementChild) {
+        activity.append(createActivityFrame(interactiveSource, tabLabels[index]));
+      }
+      updateControls();
+      host.dispatchEvent(new Event("classroom:panel-change", { bubbles: true }));
+    }
+    if (!showActivity) void showQuestion(index);
+  }
   function setQuestionSource(target = host) {
     target.dataset.examSource = target === host ? source : sources[current];
     target.dataset.historyQuestionId = ids[current] || "";
@@ -102,19 +148,21 @@ try {
       if (Array.isArray(saved)) records = saved;
     } catch { /* Unavailable history leaves the marks unrecognized. */ }
     if (set) records = mainSetHistory(records, set);
-    buttons.forEach((button, index) => {
+    labels.forEach((label, index) => {
+      const button = buttons[index];
       const recognized = !!ids[index] && isRecognizedCorrect(records, ids[index], recognitionStartedAt);
       button.querySelector(".question-type-mark").classList.toggle("is-recognized", recognized);
-      button.setAttribute("aria-label", labels[index] + (recognized ? "、正解認定済み" : "、未認定"));
+      button.setAttribute("aria-label", label + (recognized ? "、正解認定済み" : "、未認定"));
     });
   }
   function updateControls() {
     progress.textContent = "問題 " + (current + 1) + " / " + questions.length;
     previous.disabled = switching || current === 0;
     next.disabled = switching || current === questions.length - 1;
+    const selected = panel.hidden ? questions.length : current;
     buttons.forEach((button, index) => {
-      button.setAttribute("aria-selected", String(index === current));
-      button.tabIndex = index === current ? 0 : -1;
+      button.setAttribute("aria-selected", String(index === selected));
+      button.tabIndex = index === selected ? 0 : -1;
     });
     tabs.setAttribute("aria-busy", String(switching));
     panel.setAttribute("aria-labelledby", buttons[current].id);
@@ -213,6 +261,7 @@ try {
   const basicPanel = document.getElementById("difficulty-basic-panel") || host.parentElement;
   basicPanel.insertBefore(tabs, status);
   basicPanel.insertBefore(panel, status);
+  if (activity) panel.after(activity);
   panel.append(progress, status, host, document.getElementById("question-switcher"));
   if (set) {
     waitForExam(host);
