@@ -24,7 +24,7 @@ async function connect() {
     db.createObjectStore("books", { keyPath: "id", autoIncrement: true })
       .createIndex("path", "path", { unique: true });
     // The raw record lives unmodified inside its envelope. The primary key
-    // [book, sequence] orders equal timestamps and clocks that move backwards.
+    // [book, sequence] is the append cursor, not the order of learning.
     db.createObjectStore("events").createIndex("byQuestion", ["book", "value.questionId"]);
     db.createObjectStore("summaries");
   };
@@ -62,6 +62,22 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const main = e => e && typeof e.questionId === "string" && (e.role == null || e.role === "main") &&
   ["wrong", "correct", "reveal"].includes(e.kind);
 
+// A legacy tab can publish an earlier answer after a newer IDB commit.
+// Keep source metadata outside the answer itself. At the same millisecond
+// replay the legacy stream first, retaining the order within each stream.
+const legacyRows = new WeakSet();
+function readEvent({ value, source }) {
+  if (source !== undefined) legacyRows.add(value);
+  return value;
+}
+
+function byAnswerTime(a, b) {
+  // An undated legacy answer has no reliable time to move it past its
+  // neighbours. As for ties, retain its order within the source.
+  const delta = Date.parse(a.at) - Date.parse(b.at);
+  return delta || Number(legacyRows.has(b)) - Number(legacyRows.has(a));
+}
+
 function countRecord(previous, entry) {
   const count = previous || { id: entry.questionId, correct: false, wrong: 0, reveals: 0 };
   if (entry.kind === "reveal") return { ...count, reveals: count.reveals + 1 };
@@ -91,9 +107,13 @@ async function fingerprint(rows) {
 function verifyImport(rows, copies, sums, startedAt) {
   const imported = copies.filter(x => x.source !== undefined);
   check(imported.length === rows.length);
-  const expected = copies.map(x => x.source === undefined ? x.value : rows[x.source]);
-  const actual = copies.map(x => x.value);
   check(imported.every((x, i) => x.source === i && same(x.value, rows[i])));
+  // Compare original fields in source order above, then verify the two
+  // independent views in the same time order used for recognition.
+  const expected = rows.concat(copies.filter(x => x.source === undefined).map(x => x.value));
+  for (const row of rows) legacyRows.add(row);
+  expected.sort(byAnswerTime);
+  const actual = copies.map(readEvent).sort(byAnswerTime);
   const counts = summarize(expected);
   check(counts.size === sums.length && sums.every(s => same(s, counts.get(s.id))));
   const ids = [...counts.keys()];
@@ -196,11 +216,11 @@ export function applyCalculationEvents(state, records, active, startedAt, saved)
     if (!added.has(id)) added.set(id, []);
     added.get(id).push(e);
     if (!saved) counts.set(id, countRecord(counts.get(id), e));
-    if (e.kind !== "reveal") last = e;
+    if (e.kind !== "reveal" && (!last || byAnswerTime(last, e) <= 0)) last = e;
   }
   if (saved) for (const s of saved) if (active.has(s.id)) counts.set(s.id, s);
   for (const [id, tail] of added) {
-    const rows = (history.get(id) || []).concat(tail);
+    const rows = (history.get(id) || []).concat(tail).sort(byAnswerTime);
     history.set(id, rows);
     const s = counts.get(id);
     check(s);
@@ -250,7 +270,7 @@ export async function openCalculation(path, ids, startedAt) {
         !book ? request(sums.getAll(summaryRange(current.id))) : null,
       ]);
       check(tail.length === current.seq - offset);
-      const values = tail.map(e => e.value);
+      const values = tail.map(readEvent);
       if (entry) {
         check(main(entry) && active.has(entry.questionId));
         events.add({ book: current.id, value: entry }, [current.id, ++current.seq]);

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { applyCalculationEvents, mergeBookmark, openCalculation } from "../assets/numbas/calculation-store.js";
-import { calculationProgress, RECOGNITION_WAIT_MS } from "../assets/numbas/question-progress.js";
+import { calculationProgress, recognitionState, RECOGNITION_WAIT_MS } from "../assets/numbas/question-progress.js";
 
 const start = Date.parse("2026-01-01T00:00:00Z");
 const ids = ["em5-ct002-M4", "em5-ct002-M5", "em5-ct002-M6"];
@@ -78,4 +78,48 @@ test("通常教材・別教材・重複IDはIndexedDBを開く前に除外する
     [path, [a, a]], [path, []]]) {
     await assert.rejects(openCalculation(where, keys, start), /照合/);
   }
+});
+
+// The old tab records first, but its storage notification can arrive after
+// the new answer. Compare both the live view and a reopen with event order.
+for (const [label, kind, delay] of [
+  ["解答確認直後の正解は待機中", "reveal", 1000],
+  ["誤答から24時間直前の正解は待機中", "wrong", RECOGNITION_WAIT_MS - 1],
+  ["誤答から24時間ちょうどの正解は認定", "wrong", RECOGNITION_WAIT_MS],
+  ["誤答から24時間を過ぎた正解は認定", "wrong", RECOGNITION_WAIT_MS + 1],
+]) {
+  test("旧タブの遅延取込後も" + label, () => {
+    const older = event(a, kind, 0), answer = event(a, "correct", delay);
+    const expected = [older, answer];
+    const original = calculationProgress(ids, expected, start);
+    const initial = applyCalculationEvents(null, [answer], active, start);
+    const updated = applyCalculationEvents(initial, [older], active, start);
+    const reopened = applyCalculationEvents(null, [answer, older], active, start, [...updated.counts.values()]);
+    for (const state of [updated, reopened]) {
+      assert.deepEqual(state.last, answer);
+      assert.deepEqual(state.history.get(a), expected);
+      assert.deepEqual(state.review, original.review);
+      assert.deepEqual(state.correct, original.correct);
+      assert.deepEqual(recognitionState(state.history.get(a), a, start),
+        { recognized: delay >= RECOGNITION_WAIT_MS, waitUntil: delay >= RECOGNITION_WAIT_MS ? 0 : start + RECOGNITION_WAIT_MS });
+    }
+  });
+}
+
+test("別問の最新採点と待機の起点は遅れて届いた誤答や解答確認でずれない", () => {
+  const first = event(a, "reveal", 0), mistake = event(a, "wrong", 1000);
+  const latest = event(b, "correct", 3000);
+  const initial = applyCalculationEvents(null, [latest], active, start);
+  const state = applyCalculationEvents(initial, [mistake, first], active, start);
+  assert.deepEqual(state.last, latest);
+  assert.equal(state.review.get(a), start + RECOGNITION_WAIT_MS);
+  assert.deepEqual(state.history.get(a), [first, mistake]);
+  assert.deepEqual(initial.history.get(b), [latest]);
+});
+
+test("時刻のない旧正答を元の誤答より前に移さない", () => {
+  const undated = { kind: "correct", questionId: a };
+  const state = compare([event(a, "wrong", 0), undated]);
+  assert.equal(state.review.size, 0);
+  assert.deepEqual(state.last, undated);
 });

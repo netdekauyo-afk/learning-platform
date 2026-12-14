@@ -33,6 +33,46 @@ setup = """async () => {
 }"""
 
 
+def delayed_import(old, new):
+    # Keep the reader open without an automatic storage listener, so the
+    # legacy notification is delivered only after the new answer is committed.
+    for num, kind, delay in [(1, "reveal", 1000), (2, "wrong", 86400001), (3, "wrong", 0)]:
+        path = f"/elementary/grade-5/calculation-training/chapters/em5-ct9{num}/questions.html"
+        qid = f"em5-ct9{num}-M1"
+        key = "classroom:practice-history:v1:" + path
+        new.evaluate("""async ([path, id]) => {
+          const {openCalculation} = await import('/assets/numbas/calculation-store.js');
+          window.reopen = () => openCalculation(path, [id], 0);
+          window.store = await reopen();
+        }""", [path, qid])
+        old.evaluate("""([key, id, kind]) => localStorage.setItem(key, JSON.stringify([
+          {questionId:id, kind, at:'2026-01-01T00:00:00.000Z'}
+        ]))""", [key, qid, kind])
+        results = new.evaluate("""async ([id, delay]) => {
+          const {recognitionState} = await import('/assets/numbas/question-progress.js?v=training-1');
+          const answer = {...wrong, questionId:id, kind:'correct', score:2,
+            at:new Date(Date.UTC(2026,0,1)+delay).toISOString()};
+          await store.commit({mode:'normal', round:0, entry:answer});
+          const snapshot = () => {
+            const rows = store.data.history.get(id);
+            return [rows.map(r => r.kind), store.data.last.kind, recognitionState(rows, id, 0),
+              store.data.review.get(id) ?? null];
+          };
+          await store.sync(true);
+          const live = snapshot();
+          store.close();
+          window.store = await reopen();
+          const restored = snapshot();
+          store.close();
+          return [live, restored];
+        }""", [qid, delay])
+        recognized = delay >= 86400000
+        deadline = 0 if recognized else 1767312000000  # 2026-01-02 00:00 UTC
+        expected = [[kind, "correct"], "correct", {"recognized": recognized, "waitUntil": deadline},
+                    deadline if kind == "wrong" and not recognized else None]
+        assert results == [expected, expected], results
+
+
 def check(pw, origin, profile):
     def launch():
         return pw.chromium.launch_persistent_context(
@@ -58,6 +98,9 @@ def check(pw, origin, profile):
     page.goto(origin + "/assets/numbas/exercise-settings.js")
     assert not page.evaluate("indexedDB.databases().then(ds => ds.some(x => x.name === 'classroom-calculation'))")
     a = prepare(page)
+    old = prepare(context.new_page())
+    delayed_import(old, a)
+    old.close()
     a.evaluate("""() => {
       localStorage.setItem(key, JSON.stringify(Array(410).fill(wrong)));
       const add = IDBObjectStore.prototype.add;
