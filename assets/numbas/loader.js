@@ -239,6 +239,7 @@ async function installPracticeReview(examElement, examHost, historyKey, level, {
   }
   const questionId = main?.id || examHost.dataset.historyQuestionId || "";
   const questionNumber = set ? set.ids.indexOf(questionId) + 1 : examHost.dataset.historyQuestionNumber || "";
+  const training = examHost.trainingHistory;
   const previousPage = examHost.dataset.previousHistoryPage;
   const previousKey = previousPage && practiceHistoryKey(level, new URL(previousPage, location.href).pathname);
 
@@ -294,6 +295,10 @@ async function installPracticeReview(examElement, examHost, historyKey, level, {
         parentId: support ? questionId : null, role: support ? "supplement" : "main",
         route: support ? routes.get(part) : "main" };
     } else if (questionId) entry = { ...entry, questionId };
+    if (training && !support) {
+      training.record({ ...entry, at: new Date().toISOString() });
+      return true;
+    }
     const tracker = support ? null : lessonPassTracker;
     const before = tracker?.capture();
     const records = appendPracticeHistory(key, entry);
@@ -328,7 +333,8 @@ async function installPracticeReview(examElement, examHost, historyKey, level, {
       routes.set(part, fromWrong ? "wrong" : "optional");
     }
     const repeatCanCount = () => !support && canRecordRepeatedCorrect(
-      questionHistory(readPracticeHistory(historyKey)), questionId || null, recognitionStartedAt
+      training ? training.records(questionId) : questionHistory(readPracticeHistory(historyKey)),
+      questionId || null, training?.ruleStart ?? recognitionStartedAt
     );
     part.events.on("post-submit", () => {
       if (!part.answered || !Number.isFinite(Number(part.score)) ||
@@ -532,16 +538,18 @@ async function installPracticeReview(examElement, examHost, historyKey, level, {
     }
   }
   updateViews.push(() => {
-    const allHistory = readPracticeHistory(historyKey);
+    const allHistory = training ? training.records(questionId) : readPracticeHistory(historyKey);
     const history = questionHistory(allHistory);
-    const wrong = history.filter((item) => item.kind === "wrong").length;
-    const reveals = history.filter((item) => item.kind === "reveal").length;
+    const counts = training?.counts(questionId);
+    const wrong = counts?.wrong ?? history.filter((item) => item.kind === "wrong").length;
+    const reveals = counts?.reveals ?? history.filter((item) => item.kind === "reveal").length;
     const prefix = questionId ? "設問" + questionNumber + "の学習履歴：" : "学習履歴：";
     const revealCount = reveals > 0 || !showsAnswerOnCard(primaryPart) ? "・解答確認" + reveals + "回" : "";
     summary.textContent = prefix + "誤答" + wrong + "回" + revealCount;
     renderHistory(list, history);
     if (questionId) {
-      const older = (set ? mainSetHistory(allHistory, set) : allHistory).filter((item) => !item.questionId || !legacyKnownQuestionIds.includes(item.questionId));
+      const older = training ? training.older() : (set ? mainSetHistory(allHistory, set) : allHistory)
+        .filter((item) => !item.questionId || !legacyKnownQuestionIds.includes(item.questionId));
       if (set) {
         for (const level of ["standard", "advanced"]) older.push(...readPracticeHistory(practiceHistoryKey(level)));
         older.push(...readPracticeHistory(supportHistoryKey).filter((item) => !activeQuestionIds.includes(item.parentId)));
@@ -559,6 +567,7 @@ async function installPracticeReview(examElement, examHost, historyKey, level, {
       renderHistory(supportList, supportHistory);
     }
   });
+  if (training) training.refresh = refresh;
   refresh();
 
   button.addEventListener("click", () => {

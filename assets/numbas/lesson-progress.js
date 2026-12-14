@@ -1,6 +1,6 @@
 import { examQuestions, questionIds, questionProgress, isRecognizedCorrect, initializeRecognitionRule, readExamSource,
-  mainQuestionSet, subjectQuestionTypes, mainSetHistory, calculationId, calculationProgress,
-  calculationResume, calculationResumeKey, readCalculationHistory, readCalculationIds } from "./question-progress.js?v=training-1";
+  mainQuestionSet, subjectQuestionTypes, mainSetHistory, calculationId,
+  readCalculationIds } from "./question-progress.js?v=training-1";
 
 const prefix = "classroom:practice-history:v1:";
 const marks = Object.freeze({ single: "○", oneOfTwo: "◯", both: "◎" });
@@ -44,8 +44,15 @@ function prepareTrainingList() {
       });
       try {
         card.ids = await readIds(card.path);
-        if (card.ids) card.update();
-        else card.unavailable();
+        if (card.ids) {
+          const { openCalculation } = await import("./calculation-store.js");
+          card.store = await openCalculation(card.path, card.ids, recognitionStartedAt);
+          card.store.watch(async legacy => {
+            try { await card.store.sync(legacy); card.update(); }
+            catch { card.unavailable(); }
+          });
+          card.update();
+        } else card.unavailable();
       } catch { card.unavailable(); }
     }
     worker?.terminate();
@@ -66,7 +73,6 @@ function prepareTrainingList() {
     if (!id || url.origin !== location.origin) continue;
     const row = normal.closest(".chapter-summary");
     const name = row.querySelector(".chapter-name").textContent.trim();
-    const key = prefix + url.pathname;
     const summary = document.createElement("div");
     const count = document.createElement("span");
     const bar = document.createElement("progress");
@@ -90,7 +96,7 @@ function prepareTrainingList() {
     }
     setReview(null);
     const card = {
-      key, path: url.pathname, resumeKey: calculationResumeKey(url.pathname),
+      path: url.pathname,
       unavailable() {
         count.textContent = "進捗を表示できません";
         bar.hidden = true;
@@ -98,11 +104,8 @@ function prepareTrainingList() {
         setReview(null);
       },
       update() {
-        if (!this.ids) return;
-        const records = readCalculationHistory(key);
-        if (!records) return this.unavailable();
-        const { correct, review, last } = calculationProgress(this.ids, records, recognitionStartedAt);
-        const saved = calculationResume(url.pathname).normal;
+        const { correct, review, last } = this.store.data;
+        const saved = this.store.resume.normal;
         const finished = saved?.finished ?? (correct.size === this.ids.length);
         normal.textContent = finished ? "通常練習・もう一度" :
           saved?.nextId || last ? "通常練習・続きから" : "通常練習";
@@ -118,10 +121,6 @@ function prepareTrainingList() {
     else pending.push(card);
   }
   if (!observer) void loadVisible();
-  window.addEventListener("pageshow", () => cards.forEach(card => card.update()));
-  window.addEventListener("storage", event => cards.forEach(card => {
-    if (!event.key || event.key === card.key || event.key === card.resumeKey) card.update();
-  }));
 }
 
 if (document.body?.hasAttribute("data-calculation-training")) prepareTrainingList();

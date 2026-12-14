@@ -1,7 +1,5 @@
 import { chapterQuestionExam, examQuestions, questionIds, readExamSource, mainQuestionSet,
-  calculationId, calculationProgress, calculationResume, calculationResumeKey, readCalculationHistory,
-  initializeRecognitionRule } from "./question-progress.js?v=training-1";
-import { lessonHistoryKey } from "./lesson-pass.js";
+  calculationId, initializeRecognitionRule } from "./question-progress.js?v=training-1";
 import { exerciseSettings } from "./exercise-settings.js?v=continuous-1";
 
 const host = document.getElementById("numbas-host");
@@ -143,9 +141,7 @@ function allowEquationWrap(section) {
 // Keep the full, original exam indices even when only missed questions are visible.
 // Only in-progress rounds need a bookmark. Lifetime and review counts always come
 // from the unmodified history, including attempts made before this feature.
-function prepareCalculation({ questions, ids, progress, show, cancelAdvance, schedule, updateControls, historyKey }) {
-  const path = location.pathname;
-  const startedAt = initializeRecognitionRule();
+function prepareCalculation({ questions, ids, progress, show, cancelAdvance, schedule, updateControls, store }) {
   const positions = new Map(ids.map((id, i) => [id, i]));
   const groups = new Map();
   for (const [i, { group }] of questions.entries()) {
@@ -181,7 +177,8 @@ function prepareCalculation({ questions, ids, progress, show, cancelAdvance, sch
   const rewind = button(actions, "このタブの最初から", () => {
     const indices = groups.get(groupOf(current));
     atEnd = false;
-    for (const i of indices) done.delete(ids[i]);
+    reset = indices.map(i => ids[i]);
+    for (const id of reset) done.delete(id);
     void show(indices[0]);
   });
   const again = button(actions, "もう一度", () => start(reviewing, -1, true));
@@ -197,12 +194,21 @@ function prepareCalculation({ questions, ids, progress, show, cancelAdvance, sch
   }
 
   let reviewing = false;
-  let data;
+  let data = store.data;
   let done = new Set();
   let writable = true;
   let pending = -1;
   let atEnd = false;
-  let justSaved = false;
+  let reset = false;
+  let round = 0;
+  let writing = false;
+  const waiting = [];
+  let checkLegacy = false;
+  let editingVersion = 0;
+  let failure;
+  let initial = false;
+  const mode = () => reviewing ? "review" : "normal";
+  const blocked = () => busy || writing || !!failure;
   let stoppedEarly = false;
   let needsRefresh = false;
   const eligible = i => i >= 0 && i < ids.length && (!reviewing || data.review.has(ids[i]));
@@ -211,31 +217,92 @@ function prepareCalculation({ questions, ids, progress, show, cancelAdvance, sch
     eligible(i) && (!unfinished || !done.has(ids[i])));
   const groupOf = i => progress.tabs.has(ids[i]) ? ids[i] : questions[i].group;
 
-  function refresh() {
-    const records = readCalculationHistory(historyKey);
-    writable = records !== null;
-    data = calculationProgress(ids, records || [], startedAt);
-    return records?.at(-1);
+  function setQuestionURL(index) {
+    const url = new URL(location.href);
+    if (!reviewing && url.searchParams.has("question") && url.searchParams.get("question") !== ids[index]) {
+      url.searchParams.set("question", ids[index]);
+      history.replaceState(history.state, "", url);
+    }
   }
 
-  function save(index) {
-    if (!writable || index < 0) return;
-    const saved = calculationResume(path);
-    saved[reviewing ? "review" : "normal"] = atEnd ? { finished: true } :
-      { nextId: ids[index], correctIds: [...done], finished: false };
-    try {
-      localStorage.setItem(calculationResumeKey(path), JSON.stringify(saved));
-      // A bookmarked question wins on entry. Keep it in step with an early
-      // reload during the one-second advance delay, too.
-      const url = new URL(location.href);
-      if (!reviewing && url.searchParams.has("question") && url.searchParams.get("question") !== ids[index]) {
-        url.searchParams.set("question", ids[index]);
-        history.replaceState(history.state, "", url);
-      }
-    } catch {
-      writable = false;
-      message.textContent = "再開位置を保存できません。";
+  function fail(error, retry) {
+    if (failure) return;
+    cancelAdvance();
+    pending = -1;
+    writable = false;
+    host.inert = true;
+    const again = document.createElement("button");
+    again.type = "button";
+    again.textContent = "保存を再試行";
+    again.addEventListener("click", () => {
+      failure = null;
+      again.disabled = true;
+      void retry();
+    }, { once: true });
+    const text = error.name === "QuotaExceededError" ? "保存容量が不足しています。" : "学習記録を保存できません。";
+    failure = { text: text + "ページを閉じると未保存の内容が失われます。", again };
+    updateControls();
+  }
+
+  async function save(action, onSuccess) {
+    // A second submit (e.g. a fast correction) may arrive before a strict
+    // transaction completes. Keep it behind the first, including on retry.
+    if (writing || failure) {
+      waiting.push(() => save(action, onSuccess));
+      return;
     }
+    writing = true;
+    updateControls();
+    let plan;
+    try {
+      plan = await store.commit(action);
+    } catch (error) {
+      writing = false;
+      fail(error, () => save(action, onSuccess));
+      return;
+    }
+    writing = false;
+    writable = true;
+    host.inert = false;
+    data = store.data;
+    if (action.mode === mode()) {
+      round = store.round(mode());
+      if (plan) {
+        done = plan.done;
+        atEnd = plan.finished;
+        setQuestionURL(plan.index);
+        onSuccess?.(plan);
+      } else if (action.plan) {
+        // Someone else finished/restarted the round while this tab was open.
+        // Its answer is committed, but its stale position did not win.
+        cancelAdvance();
+        pending = -1;
+        readRound();
+      }
+    }
+    if (action.entry) {
+      host.trainingHistory.refresh?.();
+      host.dispatchEvent(new CustomEvent("classroom:history-changed", { bubbles: true }));
+    }
+    updateControls();
+    if (waiting.length) return waiting.shift()();
+    if (!busy && needsRefresh) restore();
+    if (checkLegacy) void sync(true);
+  }
+
+  function bookmark(index) {
+    if (!writable || index < 0) return;
+    const restart = reset;
+    reset = false;
+    return save({ mode: mode(), round, reset: restart, plan: (_, solved) =>
+      ({ done: solved, finished: atEnd, index, nextId: ids[index] }) });
+  }
+
+  function readRound() {
+    const saved = store.resume[mode()];
+    atEnd = !!saved?.finished;
+    const completed = Array.isArray(saved?.correctIds) ? saved.correctIds : [];
+    done = new Set(completed.filter(id => data.correct.has(id)));
   }
 
   function draw() {
@@ -247,8 +314,8 @@ function prepareCalculation({ questions, ids, progress, show, cancelAdvance, sch
     const group = current >= 0 ? groupOf(current) : null;
     normal.setAttribute("aria-pressed", String(!reviewing));
     review.setAttribute("aria-pressed", String(reviewing));
-    normal.disabled = busy || !reviewing;
-    review.disabled = busy || reviewing || !data.review.size;
+    normal.disabled = blocked() || !reviewing;
+    review.disabled = blocked() || reviewing || !data.review.size;
     review.textContent = writable ? "復習 " + data.review.size + "問" : "復習 —";
     for (const [key, badge] of badges) {
       const indices = groups.get(key);
@@ -257,7 +324,7 @@ function prepareCalculation({ questions, ids, progress, show, cancelAdvance, sch
       badge.textContent = (writable ? "正解 " + n + " / " + indices.length : "記録を確認できません") +
         (reviewing ? "　復習 " + count : "");
       const tab = progress.tabs.get(key);
-      tab.disabled = busy || !count;
+      tab.disabled = blocked() || !count;
       tab.setAttribute("aria-selected", String(group === key));
       if (group === key) host.setAttribute("aria-labelledby", tab.id);
     }
@@ -267,7 +334,8 @@ function prepareCalculation({ questions, ids, progress, show, cancelAdvance, sch
     again.hidden = !atEnd || (reviewing && !data.review.size);
     again.textContent = reviewing ? "もう一度復習" : "もう一度";
     resume.hidden = !stoppedEarly || !left.length;
-    for (const control of actions.children) control.disabled = busy;
+    for (const control of actions.children) control.disabled = blocked();
+    if (blocked()) previous.disabled = next.disabled = true;
     progress.meter.max = total || 1;
     progress.meter.value = done.size;
     progress.score.textContent = "今回 " + done.size + " / " + total + " 問 正解";
@@ -284,15 +352,20 @@ function prepareCalculation({ questions, ids, progress, show, cancelAdvance, sch
       });
       notice += time + " 以降にもう一度正解すると、復習から外れます。";
     }
-    if (message.textContent !== notice) message.textContent = notice;
+    if (failure) message.replaceChildren(failure.text, failure.again);
+    else if (message.textContent !== notice) message.textContent = notice;
   }
 
   function start(mode, direct = -1, fresh = false) {
     cancelAdvance();
     pending = -1;
     reviewing = mode;
-    refresh();
-    const bookmark = fresh ? null : calculationResume(path)[mode ? "review" : "normal"];
+    data = store.data;
+    const key = mode ? "review" : "normal";
+    const bookmark = fresh ? null : store.resume[key];
+    round = store.round(key);
+    reset = fresh || !!bookmark?.finished;
+    initial = !reset && direct < 0;
     const saved = bookmark?.finished ? null : bookmark;
     const completed = Array.isArray(saved?.correctIds) ? saved.correctIds : [];
     done = new Set(completed.filter(id => data.correct.has(id)));
@@ -313,7 +386,7 @@ function prepareCalculation({ questions, ids, progress, show, cancelAdvance, sch
       draw();
       return;
     }
-    if (!remaining().length) done.clear();
+    if (!remaining().length) { done.clear(); reset = true; }
     let index = positions.get(saved?.nextId) ?? -1;
     if (!mode && !bookmark && !fresh && data.last && data.correct.size < ids.length) {
       const lastIndex = positions.get(data.last.questionId);
@@ -343,86 +416,114 @@ function prepareCalculation({ questions, ids, progress, show, cancelAdvance, sch
     if (nextIndex !== undefined) void show(nextIndex);
   }
 
-  function shown(index) {
+  function shown(index, advanced) {
     pending = -1;
     stoppedEarly = false;
-    if (atEnd) done.clear();
+    if (atEnd) { done.clear(); reset = true; }
     atEnd = false;
-    justSaved = false;
-    save(index);
+    // Merely loading an existing bookmark must not override another tab.
+    const opening = initial;
+    initial = false;
+    if (!advanced && (!opening || reset)) return bookmark(index);
   }
 
   function editing() {
+    editingVersion++;
     if (pending < 0) return;
     pending = -1;
-    save(current);
+    void bookmark(current);
   }
 
-  host.addEventListener("classroom:history-changed", () => {
-    const entry = refresh();
-    if (entry?.questionId === ids[current] && entry.kind !== "reveal") {
-      justSaved = true;
-      if (entry.kind === "wrong") save(current);
-    }
-    draw();
-  });
-  host.addEventListener("classroom:history-save-failed", () => {
-    writable = false;
-    draw();
-  });
-
-  function scored(index, part, isCurrent) {
-    const saved = justSaved;
-    justSaved = false;
-    if (!part.answered || part.isDirty || !(part.marks > 0 && part.score >= part.marks)) return;
-    done.add(ids[index]);
-    const left = remaining();
-    atEnd = !left.length;
+  function record(entry) {
+    const index = positions.get(entry.questionId);
+    const version = editingVersion;
+    const solved = entry.kind === "correct";
+    const reviewMode = reviewing;
     const group = questions[index].group;
-    const following = left.find(i => i > index);
-    const canLeave = group.autoAdvanceToNextGroup !== false &&
-      !left.some(i => questions[i].group === group);
-    pending = group.autoAdvance !== false && following !== undefined &&
-      (questions[following].group === group || canLeave) ? following : -1;
-    stoppedEarly = !atEnd && pending < 0;
-    if (saved) save(pending >= 0 ? pending : stoppedEarly ? left[0] : index);
-    updateControls();
-    if (pending < 0) return;
-    schedule(() => {
-      if (isCurrent() && !part.isDirty && eligible(pending)) void show(pending);
-    }, exerciseSettings.continuousAdvanceDelayMs);
+    const plan = (latest, completed) => {
+      const left = ids.flatMap((id, i) =>
+        (!reviewMode || latest.review.has(id)) && !completed.has(id) ? [i] : []);
+      const finished = solved && !left.length;
+      const following = left.find(i => i > index);
+      const canLeave = group.autoAdvanceToNextGroup !== false &&
+        !left.some(i => questions[i].group === group);
+      const auto = solved && group.autoAdvance !== false && following !== undefined &&
+        (questions[following].group === group || canLeave);
+      const next = auto ? following : solved && left.length ? left[0] : index;
+      return { done: completed, finished, index: next, nextId: ids[next], auto };
+    };
+    void save({ mode: mode(), round, entry, solved: solved && entry.questionId,
+      plan: entry.kind === "reveal" ? null : plan }, result => {
+      if (current !== index || version !== editingVersion || !solved) return;
+      pending = result.auto ? result.index : -1;
+      stoppedEarly = !atEnd && pending < 0;
+      if (pending >= 0) schedule(() => {
+        if (!blocked() && current === index && version === editingVersion && eligible(pending)) {
+          void show(pending, true);
+        }
+      }, exerciseSettings.continuousAdvanceDelayMs);
+    });
   }
+
+  host.trainingHistory = {
+    ruleStart: store.ruleStart,
+    records: id => data.history.get(id) || [],
+    counts: id => data.counts.get(id),
+    older: () => data.older,
+    record,
+  };
 
   function restore() {
-    if (busy) {
+    if (blocked()) {
       needsRefresh = true;
       return;
     }
     needsRefresh = false;
-    refresh();
+    data = store.data;
+    host.trainingHistory.refresh?.();
+    readRound();
+    if (round !== store.round(mode())) {
+      // Keep the displayed question. A stale submission cannot reopen a
+      // completed round or undo a reset that another tab committed.
+      cancelAdvance();
+      pending = -1;
+    }
     if (reviewing && !atEnd && !eligible(current) && !done.has(ids[current])) {
       start(true);
     } else {
-      if (pending >= 0 && !eligible(pending)) {
+      if (pending >= 0 && (!eligible(pending) || done.has(ids[pending]))) {
         cancelAdvance();
         pending = -1;
         const left = remaining();
-        if (left.length) return void show(left.find(i => i > current) ?? left[0]);
+        if (left.length) return void show(left.find(i => i > current) ?? left[0], true);
         atEnd = true;
-        save(current);
       }
       updateControls();
     }
   }
-  window.addEventListener("pageshow", event => { if (event.persisted) restore(); });
-  window.addEventListener("storage", event => {
-    if (event.key === historyKey || event.key === null) restore();
-  });
-  return { start, step, choose, draw, shown, editing, scored, refreshIfNeeded() {
+  async function sync(legacy) {
+    if (failure || writing) {
+      checkLegacy = true;
+      return;
+    }
+    checkLegacy = false;
+    try {
+      await store.sync(legacy);
+      if (failure) return;
+      if (waiting.length && !writing) return waiting.shift()();
+      writable = true;
+      host.inert = false;
+      restore();
+    } catch (error) {
+      if (writing) checkLegacy = true;
+      else fail(error, () => sync(true));
+    }
+  }
+  store.watch(sync);
+  return { start, step, choose, draw, shown, editing, blocked, refreshIfNeeded() {
     if (needsRefresh) restore();
   } };
 }
-
 
 try {
   const original = host.dataset.examSource;
@@ -470,14 +571,27 @@ try {
   // A training set can contain hundreds of items. Only make the cards that
   // are actually opened, including when the review pool is empty.
   const urls = calculation ? [] : questions.map(questionUrl);
-  const { prepareRuntime, bootExam } = await import("./loader.js?v=continuous-feedback-1");
+  const { prepareRuntime, bootExam } = calculation ? await import("./loader.js?v=training-storage-1") :
+    await import("./loader.js?v=continuous-feedback-1");
+  let store;
+  if (calculation) {
+    try {
+      const { openCalculation } = await import("./calculation-store.js");
+      store = await openCalculation(location.pathname, ids, initializeRecognitionRule());
+    } catch (error) {
+      status.textContent = error.name === "QuotaExceededError" ?
+        "保存容量が不足しています。学習記録を確認できません。" :
+        "学習記録を確認できません。ページを読み込み直してください。";
+      throw error;
+    }
+  }
   await prepareRuntime({ retryResources: continuous });
   const progress = continuous ? mountProgress(questions, ids, index => training ? training.choose(index) : show(index), calculation) : null;
   const correctIds = new Set();
   let advanceTimer;
   const cancelAdvance = () => clearTimeout(advanceTimer);
   const training = calculation && prepareCalculation({
-    questions, ids, progress, show, cancelAdvance, updateControls, historyKey: lessonHistoryKey(location.pathname, "basic"),
+    questions, ids, progress, show, cancelAdvance, updateControls, store,
     schedule(fn, ms) { advanceTimer = setTimeout(fn, ms); },
   });
   const destination = offset => training ? training.step(offset) : current + offset;
@@ -525,7 +639,7 @@ try {
       cancelAdvance();
       if (training) {
         if (part.answered && !part.isDirty && part.marks > 0 && part.score >= part.marks) allowEquationWrap(section);
-        return training.scored(index, part, isCurrent);
+        return; // The committed history drives progress and auto-advance.
       }
       if (!part.answered || part.isDirty || !(part.marks > 0 && part.score >= part.marks)) return;
       allowEquationWrap(section);
@@ -559,8 +673,8 @@ try {
     });
   }
 
-  async function show(index) {
-    if (busy || index < 0 || index >= questions.length) return;
+  async function show(index, advanced = false) {
+    if (busy || (training && training.blocked()) || index < 0 || index >= questions.length) return;
     cancelAdvance();
     const focusPrompt = current !== -1;
     busy = true;
@@ -581,7 +695,7 @@ try {
       await waitForControls(exam);
       await exam.exam.signals.on("begin");
       if (continuous) await connectQuestion(exam, index, focusPrompt);
-      if (training) training.shown(index);
+      if (training) await training.shown(index, advanced);
       if (!training && requestedIndex >= 0 && focusPrompt) {
         const url = new URL(location.href);
         url.searchParams.set("question", ids[index]);
@@ -607,5 +721,5 @@ try {
   else await show(Math.max(0, requestedIndex));
 } catch (error) {
   console.error(error);
-  status.textContent = isLowerElementary ? "もんだいを よみこめませんでした。" : "問題を読み込めませんでした。";
+  if (!status.textContent.includes("学習記録")) status.textContent = isLowerElementary ? "もんだいを よみこめませんでした。" : "問題を読み込めませんでした。";
 }
