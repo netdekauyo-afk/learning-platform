@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ぶろっくで くらべよう｜小1算数 第3時限・試作</title>
+  <!--
+    独立した操作型教材の試作。外部ファイル・通信・保存・親画面への通知は不要。
+    参考: https://github.com/netdekauyo-afk/learning-platform/commit/3797538ffde8147ec4e1a7b5f508dbee95596f96
+    内容: elementary/grade-1/math/lessons/em1-l003/em1-l003.exam (2026-12-15取得)
+    第2時限の配色、buttonによるタップ操作、ResizeObserver、教材内だけの判定を踏襲。
+    元問題のブロックの色・角丸を再利用。物の図は数量を表す文字なしのSVG。
+    各物に属するブロックDOMを一つだけ作り、対応台と比較台の間を移動する。
+  -->
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      font-size: 18px;
+      --bg: #0D1622;
+      --text: #FFFFFF;
+      --surface: #1A2A3D;
+      --border: #466A8C;
+      --hover: #22374F;
+      --accent: #5E97C8;
+      --success: #3E9C87;
+      --success-bg: #122B25;
+      --mark: #F48B82;
+      --upper: #79d2fa;
+      --upper-edge: #cceaff;
+      --lower: #ffd479;
+      --lower-edge: #ffecbf;
+      background: var(--bg);
+      color: var(--text);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 0; line-height: 1.65; background: var(--bg); color: var(--text); }
+    [hidden] { display: none !important; }
+    button { font: inherit; color: var(--text); }
+    button {
+      min-width: 44px; min-height: 48px; padding: 8px 14px;
+      border: 2px solid var(--border); border-radius: 12px;
+      background: var(--surface); font-weight: 650; cursor: pointer;
+      touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+    }
+    @media (hover: hover) { button:not(:disabled):hover { background: var(--hover); } }
+    button:focus-visible, summary:focus-visible, [tabindex="-1"]:focus-visible {
+      outline: 3px solid var(--text); outline-offset: 4px;
+    }
+    button:disabled { cursor: default; border-style: dashed; }
+    button[aria-pressed="true"] { border-color: var(--text); background: var(--hover); }
+    p, h1, h2, h3 { margin: 0; }
+    main { max-width: 880px; margin: 0 auto; padding: 24px; }
+    header { margin-bottom: 18px; }
+    .eyebrow { font-size: 17px; margin-bottom: 4px; }
+    h1 { font-size: clamp(26px, 4.6vw, 34px); line-height: 1.45; letter-spacing: .025em; }
+    .lead { margin-top: 8px; font-size: 20px; }
+    .scene-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
+    .scene-nav button { padding: 9px 4px; border-width: 0 0 4px; border-radius: 10px 10px 0 0; }
+    .scene-nav button[aria-pressed="true"] { border-bottom-color: var(--text); }
+    .step-list { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 0; margin: 0 0 14px; font-size: 17px; }
+    .step-list li { border-bottom: 3px solid transparent; }
+    .step-list li[aria-current="step"] { border-bottom-color: var(--text); font-weight: 700; }
+    .play-card { padding: 18px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); }
+    h2 { font-size: 23px; line-height: 1.5; }
+    .instruction { margin-top: 6px; }
+    .source-board { margin-top: 14px; padding: 12px 12px 2px; background: var(--bg); border: 1px solid var(--border); border-radius: 14px; }
+    .object-row + .object-row { margin-top: 6px; border-top: 1px solid var(--border); padding-top: 10px; }
+    .row-label { display: flex; align-items: center; gap: 9px; font-size: 20px; font-weight: 700; }
+    .swatch { flex: 0 0 18px; height: 18px; width: 18px; border: 1px solid; border-radius: 4px; }
+    [data-color="0"] { background: var(--upper); border-color: var(--upper-edge); }
+    [data-color="1"] { background: var(--lower); border-color: var(--lower-edge); }
+    .items { position: relative; min-height: 98px; margin-top: 5px; }
+    .object { position: absolute; padding: 4px; border-radius: 12px; z-index: 2; min-height: 44px; }
+    .object[aria-pressed="true"] { border-color: var(--item-edge); background: var(--surface); box-shadow: inset 0 -3px 0 var(--item-color); }
+    .object svg { width: 100%; height: 100%; display: block; pointer-events: none; }
+    .object[data-row="0"] { --item-color: var(--upper); --item-edge: var(--upper-edge); }
+    .object[data-row="1"] { --item-color: var(--lower); --item-edge: var(--lower-edge); }
+    .stem { position: absolute; width: 2px; height: 13px; background: var(--text); pointer-events: none; }
+    .block { position: absolute; width: 28px; height: 28px; border: 2px solid; border-radius: 5px; pointer-events: none; z-index: 2; }
+    .block[data-row="0"] { background: var(--upper); border-color: var(--upper-edge); }
+    .block[data-row="1"] { background: var(--lower); border-color: var(--lower-edge); }
+    .block.extra { outline: 3px dashed var(--text); outline-offset: 3px; }
+    .block.paired { box-shadow: 0 0 0 2px var(--success); }
+    .status { border-left: 4px solid var(--accent); padding: 7px 11px; margin-top: 12px; min-height: 44px; }
+    .status.ready { border-left-color: var(--success); }
+    .status.retry { border-left-color: var(--mark); }
+    .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .tools button { flex: 1 1 160px; }
+    .primary { background: var(--hover); border-color: var(--accent); font-size: 21px; }
+    .primary:disabled { border-color: var(--border); background: var(--surface); }
+    #collect { display: block; width: 100%; margin-top: 14px; min-height: 56px; }
+    .compare-surface { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; margin-top: 14px; padding: 10px 0; }
+    .bar-control { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 12px; }
+    .arrow-buttons { display: flex; gap: 8px; }
+    .arrow { font-size: 28px; line-height: 1; padding: 5px 10px; width: 52px; height: 48px; }
+    .arrow:disabled { background: var(--bg); }
+    .compare-board { position: relative; height: 140px; margin: 4px 0; }
+    .compare-board svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .start-line { stroke: var(--text); stroke-width: 3; stroke-linecap: round; }
+    .separate-start { stroke: var(--text); stroke-width: 2; stroke-dasharray: 5 5; }
+    .pair-line { stroke: var(--border); stroke-width: 2; stroke-dasharray: 4 4; }
+    .attention-line { stroke: var(--success); stroke-width: 3; }
+    .compare-board.align-error { outline: 2px dashed var(--mark); outline-offset: -3px; }
+    #answer-section { margin-top: 22px; }
+    .answers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+    .answer { min-height: 98px; padding: 8px 4px; line-height: 1.55; }
+    .answer span { display: block; }
+    .answer svg { width: 34px; height: 34px; vertical-align: middle; margin-bottom: 2px; }
+    .equal-symbol { font-size: 30px; line-height: 34px; margin-bottom: 2px; }
+    .answer[aria-pressed="true"], .number[aria-pressed="true"] { box-shadow: inset 0 -4px 0 var(--accent); }
+    .answer.wrong, .number.wrong { border-color: var(--mark); }
+    #count-section { margin-top: 16px; }
+    #count-title { font-size: 20px; }
+    .number-options { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 7px; margin-top: 8px; }
+    .number { padding-inline: 3px; min-height: 48px; }
+    #check { display: block; width: min(100%, 330px); margin: 16px auto 0; min-height: 54px; }
+    #feedback { margin-top: 14px; border: 2px solid var(--border); border-radius: 12px; padding: 14px; }
+    #feedback.correct { border-color: var(--success); background: var(--success-bg); }
+    #feedback.retry { border-color: var(--mark); }
+    .feedback-head { display: flex; align-items: center; gap: 10px; }
+    .feedback-head strong { font-size: 22px; }
+    .result-ring { display: inline-block; width: 28px; height: 28px; border: 4px solid var(--mark); border-radius: 50%; flex: 0 0 28px; }
+    .result-cross { width: 28px; font-size: 30px; line-height: 1; flex: 0 0 28px; }
+    #feedback p { margin-top: 8px; }
+    #next { margin-top: 12px; width: 100%; }
+    details { margin-top: 18px; font-size: 17px; }
+    summary { min-height: 44px; cursor: pointer; padding: 8px 0; }
+    details ol { margin: 6px 0 12px; padding-left: 1.4em; }
+    details li { margin-top: 6px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 600px) {
+      main { padding: 16px 12px 24px; }
+      .lead { font-size: 18px; }
+      .scene-nav { gap: 6px; }
+      .scene-nav button { font-size: 17px; padding-inline: 2px; }
+      .play-card { padding: 12px 10px; }
+      h2 { font-size: 21px; }
+      .source-board { padding: 10px 7px 0; }
+      .row-label { font-size: 19px; }
+      .bar-control { padding-inline: 10px; }
+      .arrow-buttons { gap: 6px; }
+      .arrow { width: 48px; }
+      .tools { flex-wrap: nowrap; }
+      .tools button { flex: 1 1 0; padding-inline: 4px; font-size: 17px; }
+      .answers { gap: 6px; }
+      .answer { font-size: 17px; }
+      .number-options { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      #count-title { font-size: 19px; }
+      .step-list { gap: 8px 14px; }
+    }
+    @media (max-width: 350px) {
+      main { padding-inline: 8px; }
+      .play-card { padding-inline: 8px; }
+      .source-board { padding-inline: 4px; }
+      .scene-nav button { font-size: 16px; }
+      .step-list { font-size: 16px; gap: 8px 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">1ねん さんすう</p>
+      <h1>ぶろっくで くらべよう</h1>
+      <p class="lead">ひとつに ひとつ。ならべて くらべよう。</p>
+    </header>
+    <nav class="scene-nav" aria-label="もんだいを えらぶ">
+      <button type="button" data-scene="0" aria-pressed="true" aria-label="もんだい 1、おやつ">1 おやつ</button>
+      <button type="button" data-scene="1" aria-pressed="false" aria-label="もんだい 2、ほん">2 ほん</button>
+      <button type="button" data-scene="2" aria-pressed="false" aria-label="もんだい 3、おやつ">3 おやつ</button>
+      <button type="button" data-scene="3" aria-pressed="false" aria-label="もんだい 4、ほん">4 ほん</button>
+    </nav>
+    <ol class="step-list" aria-label="あそびかたの じゅんばん">
+      <li data-step="1" aria-current="step">① おく</li>
+      <li data-step="2">② そろえる</li>
+      <li data-step="3">③ くらべる</li>
+    </ol>
+    <section id="mapping-stage" class="play-card" aria-labelledby="mapping-title">
+      <h2 id="mapping-title" tabindex="-1">① ぶろっくを おこう</h2>
+      <p class="instruction">えを ひとつずつ タップしてね。</p>
+      <div id="source-board" class="source-board" aria-label="ものに ぶろっくを おく">
+        <div class="object-row">
+          <h3 class="row-label"><span class="swatch" data-color="0" aria-hidden="true"></span><span data-name="0">けーき</span></h3>
+          <div id="items-0" class="items" role="group" aria-label="けーき"></div>
+        </div>
+        <div class="object-row">
+          <h3 class="row-label"><span class="swatch" data-color="1" aria-hidden="true"></span><span data-name="1">ぷりん</span></h3>
+          <div id="items-1" class="items" role="group" aria-label="ぷりん"></div>
+        </div>
+      </div>
+      <p id="mapping-status" class="status" role="status" aria-live="polite" aria-atomic="true">もういちど タップすると、とれるよ。</p>
+      <div class="tools">
+        <button type="button" id="undo" disabled>ひとつ もどす</button>
+        <button type="button" id="reset-map">やりなおす</button>
+      </div>
+      <button type="button" id="collect" class="primary" disabled>ぶろっくを ならべる</button>
+    </section>
+    <section id="comparison-stage" class="play-card" aria-labelledby="comparison-title" hidden>
+      <h2 id="comparison-title" tabindex="-1">② はしを そろえよう</h2>
+      <p class="instruction">← →で れつを うごかして、<br>ひだりの はしを そろえてね。</p>
+      <div class="compare-surface">
+        <div class="bar-control">
+          <h3 class="row-label"><span class="swatch" data-color="0" aria-hidden="true"></span><span data-name="0">けーき</span></h3>
+          <div class="arrow-buttons">
+            <button type="button" class="arrow" data-move-row="0" data-direction="-1" aria-label="けーきの れつを ひだりへ">←</button>
+            <button type="button" class="arrow" data-move-row="0" data-direction="1" aria-label="けーきの れつを みぎへ">→</button>
+          </div>
+        </div>
+        <div id="compare-board" class="compare-board" role="img" aria-label="はしを そろえる ぶろっくの れつ" aria-describedby="align-status">
+          <svg id="guides" aria-hidden="true"></svg>
+        </div>
+        <div class="bar-control">
+          <h3 class="row-label"><span class="swatch" data-color="1" aria-hidden="true"></span><span data-name="1">ぷりん</span></h3>
+          <div class="arrow-buttons">
+            <button type="button" class="arrow" data-move-row="1" data-direction="-1" aria-label="ぷりんの れつを ひだりへ">←</button>
+            <button type="button" class="arrow" data-move-row="1" data-direction="1" aria-label="ぷりんの れつを みぎへ">→</button>
+          </div>
+        </div>
+      </div>
+      <p id="align-status" class="status" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="tools">
+        <button type="button" id="return-map">えに もどす</button>
+        <button type="button" id="reset-compare">やりなおす</button>
+      </div>
+      <section id="answer-section" aria-labelledby="answer-title" hidden>
+        <h2 id="answer-title">③ どちらが おおい？</h2>
+        <div class="answers" role="group" aria-labelledby="answer-title">
+          <button type="button" class="answer" data-answer="0" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><use id="answer-icon-0" href="#cake-picture"/></svg><span data-name="0">けーき</span><span>が おおい</span></button>
+          <button type="button" class="answer" data-answer="equal" aria-pressed="false"><span class="equal-symbol" aria-hidden="true">＝</span><span>おなじ かず</span></button>
+          <button type="button" class="answer" data-answer="1" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><use id="answer-icon-1" href="#pudding-picture"/></svg><span data-name="1">ぷりん</span><span>が おおい</span></button>
+        </div>
+        <div id="count-section" hidden>
+          <h3 id="count-title">いくつ おおい？</h3>
+          <div id="number-options" class="number-options" role="group" aria-labelledby="count-title"></div>
+        </div>
+        <button type="button" id="check" class="primary" disabled>たしかめる</button>
+        <div id="feedback" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+        <button type="button" id="next" hidden>つぎの もんだい</button>
+      </section>
+    </section>
+    <details>
+      <summary>あそびかた</summary>
+      <ol>
+        <li>えを タップして、ひとつに ひとつ、ぶろっくを おこう。もういちど おすと とれるよ。</li>
+        <li>ぜんぶ おいたら「ぶろっくを ならべる」を おそう。</li>
+        <li>← →で れつを うごかして、ひだりの はしを そろえよう。</li>
+        <li>どちらが いくつ おおいかな？ えらんで「たしかめる」を おそう。おなじなら「おなじ かず」だよ。</li>
+      </ol>
+      <p>「えに もどす」で、もとの ならびかたに もどせるよ。</p>
+      <p>キーボードでは Tabで えらび、Enterか スペースで おせます。</p>
+    </details>
+    <noscript><p>この もんだいには JavaScriptが ひつようです。</p></noscript>
+  </main>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden">
+    <defs>
+      <symbol id="cake-picture" viewBox="0 0 48 48">
+        <path d="M6 23h36v17H6z" fill="#f1c78f" stroke="#fff0d8" stroke-width="1.5"/>
+        <path d="M6 29h36v5H6z" fill="#c84d62"/>
+        <path d="M5 24c0-5 5-10 19-10s19 5 19 10v4c-4 4-8-3-12 0s-7 3-11 0-7 3-11 0l-4-1z" fill="#fff5df"/>
+        <path d="M19 13c0-7 10-7 10 0 0 4-5 7-5 7s-5-3-5-7z" fill="#ee6475" stroke="#a72e4e"/>
+        <path d="m21 9 3-5 3 5" fill="#6fb77a"/>
+        <path d="M4 41h40" stroke="#cceaff" stroke-width="2.5" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="pudding-picture" viewBox="0 0 48 48">
+        <ellipse cx="24" cy="39" rx="20" ry="5" fill="#cceaff"/>
+        <path d="M14 13h20l6 24c-7 6-25 6-32 0z" fill="#ffdb78" stroke="#ffeab3" stroke-width="1.5"/>
+        <path d="M13 15c5 4 17 4 22 0l-2-5H15z" fill="#9b5137"/>
+        <ellipse cx="24" cy="10" rx="9" ry="3" fill="#b86b43"/>
+        <path d="m17 22-2 10" stroke="#fff0bb" stroke-width="3" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="storybook-picture" viewBox="0 0 48 48">
+        <path d="M8 7h29a3 3 0 0 1 3 3v30H10a4 4 0 0 1-4-4V10a3 3 0 0 1 2-3z" fill="#63bde9" stroke="#cceaff" stroke-width="1.5"/>
+        <path d="M11 7v28" stroke="#285e94" stroke-width="3"/>
+        <path d="M10 35h30v6H10a3 3 0 0 1 0-6z" fill="#fff2d9"/>
+        <circle cx="30" cy="17" r="4" fill="#ffdb78"/>
+        <path d="m16 29 7-10 6 7 4-4 5 7z" fill="#2e754f"/>
+        <path d="M12 38h25" stroke="#be9b75"/>
+      </symbol>
+      <symbol id="encyclopedia-picture" viewBox="0 0 48 48">
+        <path d="M8 6h29a3 3 0 0 1 3 3v31H10a4 4 0 0 1-4-4V10a4 4 0 0 1 2-4z" fill="#e9b653" stroke="#ffecbf" stroke-width="1.5"/>
+        <path d="M11 7v29" stroke="#965c2b" stroke-width="3"/>
+        <path d="M10 35h30v7H10a3.5 3.5 0 0 1 0-7z" fill="#fff2d9"/>
+        <circle cx="26" cy="21" r="9" fill="#90d6ff" stroke="#386f86"/>
+        <path d="m21 14 4 2 1 4-4 3-4-2m13-7-2 4 4 3-1 5-3 2-2-5-3-2" fill="#458e66"/>
+        <path d="M12 39h25" stroke="#be9b75"/>
+      </symbol>
+    </defs>
+  </svg>
+  <script>
+  (() => {
+    'use strict';
+    const NS = 'http://www.w3.org/2000/svg';
+    const scenes = [
+      { names: ['けーき', 'ぷりん'], icons: ['cake', 'pudding'], counts: [4, 6], unit: 'こ', layout: 'regular', offsets: [0, 1] },
+      { names: ['えほん', 'ずかん'], icons: ['storybook', 'encyclopedia'], counts: [7, 5], unit: 'さつ', layout: 'regular', offsets: [1, 0] },
+      { names: ['けーき', 'ぷりん'], icons: ['cake', 'pudding'], counts: [5, 5], unit: 'こ', layout: 'spread', offsets: [0, 2] },
+      { names: ['えほん', 'ずかん'], icons: ['storybook', 'encyclopedia'], counts: [4, 5], unit: 'さつ', layout: 'spread', offsets: [1, 0] }
+    ];
+    const $ = id => document.getElementById(id);
+    const mappingStage = $('mapping-stage');
+    const comparisonStage = $('comparison-stage');
+    const sourceBoard = $('source-board');
+    const board = $('compare-board');
+    const guides = $('guides');
+    const sourceRows = [$('items-0'), $('items-1')];
+    const sceneButtons = [...document.querySelectorAll('[data-scene]')];
+    const answerButtons = [...document.querySelectorAll('[data-answer]')];
+    const moveButtons = [...document.querySelectorAll('[data-move-row]')];
+    let sceneIndex = 0;
+    let phase = 'mapping';
+    let offsets = [0, 1];
+    let records = [];
+    let history = [];
+    let answer = null;
+    let count = null;
+    let lastResult = null;
+    const current = () => scenes[sceneIndex];
+    const allPlaced = () => records.length > 0 && records.every(r => r.placed);
+    const aligned = () => phase === 'comparison' && offsets[0] === offsets[1];
+    const correctKind = () => current().counts[0] === current().counts[1] ? 'equal' : current().counts[0] > current().counts[1] ? '0' : '1';
+    const difference = () => Math.abs(current().counts[0] - current().counts[1]);
+
+    function message(id, text, kind = '') {
+      $(id).textContent = text;
+      $(id).className = 'status' + (kind ? ' ' + kind : '');
+    }
+    function setStep(step) {
+      document.querySelectorAll('[data-step]').forEach(el => {
+        if (Number(el.dataset.step) === step) el.setAttribute('aria-current', 'step');
+        else el.removeAttribute('aria-current');
+      });
+    }
+    function clearAnswer() {
+      answer = null;
+      count = null;
+      lastResult = null;
+      $('feedback').hidden = true;
+      $('feedback').replaceChildren();
+      $('next').hidden = true;
+    }
+    function icon(kind) {
+      const svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('viewBox', '0 0 48 48');
+      svg.setAttribute('aria-hidden', 'true');
+      const use = document.createElementNS(NS, 'use');
+      use.setAttribute('href', '#' + kind + '-picture');
+      svg.append(use);
+      return svg;
+    }
+    function buildObjects() {
+      for (const r of records) { r.button.remove(); r.stem.remove(); r.block.remove(); }
+      records = [];
+      for (let row = 0; row < 2; row++) {
+        sourceRows[row].setAttribute('aria-label', current().names[row]);
+        for (let i = 0; i < current().counts[row]; i++) {
+          const id = 'object-' + row + '-' + i;
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'object';
+          button.id = id;
+          button.dataset.row = row;
+          button.dataset.index = i;
+          button.setAttribute('aria-pressed', 'false');
+          button.append(icon(current().icons[row]));
+          const stem = document.createElement('span');
+          stem.className = 'stem';
+          stem.setAttribute('aria-hidden', 'true');
+          const block = document.createElement('span');
+          block.id = 'block-' + row + '-' + i;
+          block.className = 'block';
+          block.dataset.row = row;
+          block.dataset.index = i;
+          block.dataset.owner = id;
+          block.setAttribute('aria-hidden', 'true');
+          const record = { row, index: i, button, stem, block, placed: false };
+          records.push(record);
+          button.addEventListener('click', () => {
+            if (phase !== 'mapping') return;
+            history.push({record, wasPlaced: record.placed});
+            record.placed = !record.placed;
+            renderMapping();
+          });
+          sourceRows[row].append(button, stem, block);
+        }
+      }
+    }
+    function layoutObjects() {
+      if (phase !== 'mapping') return;
+      const width = sourceRows[0].clientWidth;
+      if (!width) return;
+      const size = width < 390 ? 44 : 56;
+      const maxPerLine = Math.max(1, Math.floor((width - 2) / (size + 2)));
+      const largest = Math.max(...current().counts);
+      for (let row = 0; row < 2; row++) {
+        const rowRecords = records.filter(r => r.row === row);
+        const n = rowRecords.length;
+        const perLine = Math.ceil(n / Math.ceil(n / maxPerLine));
+        const lineHeight = size + 49;
+        sourceRows[row].style.height = (Math.ceil(n / perLine) * lineHeight + 5) + 'px';
+        rowRecords.forEach(r => {
+          const line = Math.floor(r.index / perLine);
+          const column = r.index % perLine;
+          const lineCount = Math.min(perLine, n - line * perLine);
+          let step;
+          if (current().layout === 'spread' && row === 0) {
+            step = lineCount === 1 ? 0 : (width - size - 4) / (lineCount - 1);
+          } else if (current().layout === 'spread') {
+            step = size + 4;
+          } else {
+            const slots = Math.min(largest, maxPerLine);
+            step = slots === 1 ? 0 : Math.min(size + 18, (width - size - 4) / (slots - 1));
+          }
+          const left = 2 + column * step;
+          const top = 3 + line * lineHeight;
+          Object.assign(r.button.style, {left: left + 'px', top: top + 'px', width: size + 'px', height: size + 'px'});
+          Object.assign(r.stem.style, {left: (left + size / 2 - 1) + 'px', top: (top + size) + 'px'});
+          Object.assign(r.block.style, {left: (left + size / 2 - 14) + 'px', top: (top + size + 14) + 'px', width: '28px', height: '28px'});
+        });
+      }
+    }
+    function renderMapping() {
+      sourceBoard.dataset.placed = records.filter(r => r.placed).length;
+      sourceBoard.dataset.total = records.length;
+      sourceBoard.dataset.complete = String(allPlaced());
+      for (const r of records) {
+        r.button.setAttribute('aria-pressed', String(r.placed));
+        r.button.setAttribute('aria-label', current().names[r.row] + ' ' + (r.index + 1) + (r.placed ? '、ぶろっくを おいた。もういちどで とる' : '、ぶろっくを おく'));
+        r.stem.hidden = !r.placed;
+        r.block.hidden = !r.placed;
+        r.block.className = 'block';
+      }
+      $('undo').disabled = history.length === 0;
+      $('collect').disabled = !allPlaced();
+      message('mapping-status', allPlaced() ? 'ひとつに ひとつ、おけたね。ならべて くらべよう。' : records.some(r => r.placed) ? 'ぶろっくが ない えにも、おいてね。' : 'もういちど タップすると、とれるよ。', allPlaced() ? 'ready' : '');
+    }
+    function svgElement(tag, attrs) {
+      const el = document.createElementNS(NS, tag);
+      for (const [key, val] of Object.entries(attrs)) el.setAttribute(key, val);
+      return el;
+    }
+    function layoutBlocks() {
+      if (phase !== 'comparison') return;
+      const width = board.clientWidth;
+      if (!width) return;
+      // 両列で共通の尺度。最大7個 + 左右移動2区画を必ず画面内に収める。
+      const cell = Math.min(55, Math.floor((width - 28) / 9));
+      const size = Math.min(38, cell - 5);
+      const left = 14;
+      const y = [18, 88];
+      const common = Math.min(...current().counts);
+      guides.replaceChildren();
+      guides.setAttribute('viewBox', '0 0 ' + width + ' 140');
+      for (const r of records) {
+        const x = left + (offsets[r.row] + r.index) * cell;
+        Object.assign(r.block.style, {left: x + 'px', top: y[r.row] + 'px', width: size + 'px', height: size + 'px'});
+        r.block.className = 'block';
+        if (aligned() && lastResult !== null) {
+          if (r.index >= common) r.block.classList.add('extra');
+          else if (difference() === 0) r.block.classList.add('paired');
+        }
+      }
+      const start = offsets.map(offset => left + offset * cell - 6);
+      if (aligned()) {
+        guides.append(svgElement('line', {x1: start[0], x2: start[0], y1: 9, y2: y[1] + size + 8, class: 'start-line'}));
+        for (let i = 0; i < common; i++) {
+          const x = left + (offsets[0] + i) * cell + size / 2;
+          guides.append(svgElement('line', {x1: x, x2: x, y1: y[0] + size + 3, y2: y[1] - 3, class: 'pair-line' + (lastResult !== null ? ' attention-line' : '')}));
+        }
+      } else {
+        for (let row = 0; row < 2; row++) guides.append(svgElement('line', {x1: start[row], x2: start[row], y1: y[row] - 9, y2: y[row] + size + 9, class: 'separate-start'}));
+      }
+      board.dataset.aligned = String(aligned());
+      board.dataset.offsetUpper = offsets[0];
+      board.dataset.offsetLower = offsets[1];
+      board.setAttribute('aria-label', current().names[0] + 'の ぶろっく ' + current().counts[0] + 'こ。' + current().names[1] + 'の ぶろっく ' + current().counts[1] + 'こ。' + (aligned() ? 'ひだりの はしが そろっている。' : 'ひだりの はしが ずれている。'));
+    }
+    function renderComparison() {
+      const ready = aligned();
+      setStep(ready ? 3 : 2);
+      moveButtons.forEach(button => {
+        const row = Number(button.dataset.moveRow);
+        const next = offsets[row] + Number(button.dataset.direction);
+        button.disabled = next < 0 || next > 2;
+      });
+      $('answer-section').hidden = !ready;
+      $('count-section').hidden = answer === null || answer === 'equal';
+      answerButtons.forEach(button => {
+        button.setAttribute('aria-pressed', String(answer === button.dataset.answer));
+        button.classList.toggle('wrong', lastResult === false && answer === button.dataset.answer && answer !== correctKind());
+      });
+      $('number-options').querySelectorAll('[data-number]').forEach(button => {
+        button.setAttribute('aria-pressed', String(count === Number(button.dataset.number)));
+        button.classList.toggle('wrong', lastResult === false && count === Number(button.dataset.number) && count !== difference());
+      });
+      $('check').disabled = !ready || answer === null || (answer !== 'equal' && count === null);
+      layoutBlocks();
+    }
+    function alignMessage() {
+      message('align-status', aligned() ? 'はしが そろったね。はみだした ぶろっくは あるかな？' : 'ひだりの はしが ずれているよ。← →で そろえよう。', aligned() ? 'ready' : '');
+    }
+    function toComparison() {
+      if (!allPlaced() || phase !== 'mapping') return;
+      phase = 'comparison';
+      offsets = [...current().offsets];
+      clearAnswer();
+      for (const r of records) board.append(r.block);
+      mappingStage.hidden = true;
+      comparisonStage.hidden = false;
+      renderComparison();
+      alignMessage();
+      $('comparison-title').focus({preventScroll: true});
+      comparisonStage.scrollIntoView({block: 'start'});
+    }
+    function toMapping() {
+      phase = 'mapping';
+      clearAnswer();
+      for (const r of records) sourceRows[r.row].append(r.block);
+      comparisonStage.hidden = true;
+      mappingStage.hidden = false;
+      setStep(1);
+      layoutObjects();
+      renderMapping();
+      $('mapping-title').focus({preventScroll: true});
+      mappingStage.scrollIntoView({block: 'start'});
+    }
+    function loadScene(index, focus = false) {
+      sceneIndex = index;
+      phase = 'mapping';
+      offsets = [...current().offsets];
+      history = [];
+      clearAnswer();
+      mappingStage.hidden = false;
+      comparisonStage.hidden = true;
+      board.classList.remove('align-error');
+      guides.replaceChildren();
+      document.querySelectorAll('[data-name]').forEach(el => { el.textContent = current().names[Number(el.dataset.name)]; });
+      moveButtons.forEach(button => button.setAttribute('aria-label', current().names[Number(button.dataset.moveRow)] + 'の れつを ' + (button.dataset.direction === '-1' ? 'ひだりへ' : 'みぎへ')));
+      for (let row = 0; row < 2; row++) $('answer-icon-' + row).setAttribute('href', '#' + current().icons[row] + '-picture');
+      sceneButtons.forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.scene) === index)));
+      $('number-options').replaceChildren();
+      for (let n = 1; n <= 7; n++) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'number';
+        button.dataset.number = n;
+        button.textContent = n + current().unit;
+        button.setAttribute('aria-pressed', 'false');
+        button.addEventListener('click', () => {
+          if (!aligned() || answer === null || answer === 'equal') return;
+          count = n;
+          lastResult = null;
+          $('feedback').hidden = true;
+          $('next').hidden = true;
+          alignMessage();
+          renderComparison();
+        });
+        $('number-options').append(button);
+      }
+      buildObjects();
+      setStep(1);
+      layoutObjects();
+      renderMapping();
+      if (focus) {
+        $('mapping-title').focus({preventScroll: true});
+        mappingStage.scrollIntoView({block: 'start'});
+      }
+    }
+    function explain(correct) {
+      const feedback = $('feedback');
+      feedback.replaceChildren();
+      feedback.hidden = false;
+      feedback.className = correct ? 'correct' : 'retry';
+      const head = document.createElement('div');
+      head.className = 'feedback-head';
+      const mark = document.createElement('span');
+      mark.className = correct ? 'result-ring' : 'result-cross';
+      mark.setAttribute('aria-hidden', 'true');
+      if (!correct) mark.textContent = '×';
+      const title = document.createElement('strong');
+      title.textContent = correct ? 'せいかい！' : 'ぶろっくを みなおそう。';
+      head.append(mark, title);
+      const text = document.createElement('p');
+      if (correct) {
+        text.textContent = correctKind() === 'equal'
+          ? 'どちらも はみださないね。おなじ かずだよ。'
+          : current().names[Number(correctKind())] + 'の ぶろっくが ' + difference() + 'こ はみだしたね。' + current().names[Number(correctKind())] + 'が ' + difference() + current().unit + ' おおいよ。';
+      } else if (correctKind() === 'equal') {
+        text.textContent = 'ひとつずつ せんを たどって、れつの おわりを みよう。はみだした ぶろっくは あるかな？';
+      } else if (answer !== correctKind()) {
+        text.textContent = 'てんてんで かこんだ ぶろっくを みてね。はみだして いるのは、どちらかな？';
+      } else {
+        text.textContent = 'てんてんで かこんだ ぶろっくを、ひとつずつ かぞえて みよう。';
+      }
+      feedback.append(head, text);
+      if (correct && current().layout === 'spread') {
+        const discovery = document.createElement('p');
+        discovery.textContent = 'えの あいだが ひろくても、かずは かわらないね。「えに もどす」で みくらべよう。';
+        feedback.append(discovery);
+      }
+      if (!correct) {
+        const retry = document.createElement('p');
+        retry.textContent = 'もういちど えらんで、たしかめよう。';
+        feedback.append(retry);
+      }
+      $('next').hidden = !correct;
+      $('next').textContent = sceneIndex === scenes.length - 1 ? 'もんだい 1へ' : 'つぎの もんだい';
+      if (correct) alignMessage();
+      else message('align-status', correctKind() === 'equal' ? 'ふたつの れつの おわりを、みくらべてね。' : 'てんてんの わくの ぶろっくを、みなおそう。', 'retry');
+    }
+
+    sceneButtons.forEach(button => button.addEventListener('click', () => loadScene(Number(button.dataset.scene), true)));
+    $('undo').addEventListener('click', () => {
+      if (phase !== 'mapping' || !history.length) return;
+      const change = history.pop();
+      change.record.placed = change.wasPlaced;
+      renderMapping();
+    });
+    $('reset-map').addEventListener('click', () => loadScene(sceneIndex, true));
+    $('reset-compare').addEventListener('click', () => loadScene(sceneIndex, true));
+    $('collect').addEventListener('click', toComparison);
+    $('return-map').addEventListener('click', toMapping);
+    moveButtons.forEach(button => button.addEventListener('click', () => {
+      if (phase !== 'comparison') return;
+      const row = Number(button.dataset.moveRow);
+      const newOffset = offsets[row] + Number(button.dataset.direction);
+      if (newOffset < 0 || newOffset > 2) return;
+      offsets[row] = newOffset;
+      clearAnswer();
+      renderComparison();
+      alignMessage();
+    }));
+    answerButtons.forEach(button => button.addEventListener('click', () => {
+      if (!aligned()) return;
+      answer = button.dataset.answer;
+      count = null;
+      lastResult = null;
+      $('feedback').hidden = true;
+      $('next').hidden = true;
+      alignMessage();
+      renderComparison();
+    }));
+    $('check').addEventListener('click', () => {
+      if (!aligned() || answer === null || (answer !== 'equal' && count === null)) return;
+      lastResult = answer === correctKind() && (answer === 'equal' || count === difference());
+      explain(lastResult);
+      renderComparison();
+      if (lastResult) $('feedback').scrollIntoView({block: 'nearest'});
+      else board.scrollIntoView({block: 'center'});
+    });
+    $('next').addEventListener('click', () => loadScene((sceneIndex + 1) % scenes.length, true));
+    loadScene(0);
+    const layout = () => { if (phase === 'mapping') layoutObjects(); else layoutBlocks(); };
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver(layout);
+      observer.observe(sourceRows[0]);
+      observer.observe(board);
+    } else window.addEventListener('resize', layout);
+  })();
+  </script>
+</body>
+</html>
