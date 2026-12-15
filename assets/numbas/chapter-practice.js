@@ -660,8 +660,9 @@ try {
       }, exerciseSettings.continuousAdvanceDelayMs);
     });
 
-    if (focusPrompt || input) requestAnimationFrame(() => {
-      if (!isCurrent()) return;
+    if (!focusPrompt && !input) return;
+    return () => {
+      if (!isCurrent() || host.inert || section.contains(exam.shadowRoot.activeElement)) return;
       const prompt = section.querySelector(".classroom-question-card > .prompt");
       if (input) input.focus({ preventScroll: true });
       else {
@@ -670,7 +671,7 @@ try {
       }
       const top = prompt.getBoundingClientRect().top;
       if (top < 0 || top >= window.innerHeight) prompt.scrollIntoView({ block: "start", behavior: "instant" });
-    });
+    };
   }
 
   async function show(index, advanced = false) {
@@ -689,12 +690,13 @@ try {
     host.dataset.historyQuestionIds = JSON.stringify(ids);
     // Only legacy-history classification needs the IDs from both chapter modes.
     if (view.split) host.dataset.legacyKnownQuestionIds = JSON.stringify(fixedSet.ids);
+    let focusQuestion;
     try {
       await bootExam(host, status, "basic", false);
       const exam = host.querySelector("numbas-exam");
       await waitForControls(exam);
       await exam.exam.signals.on("begin");
-      if (continuous) await connectQuestion(exam, index, focusPrompt);
+      if (continuous) focusQuestion = await connectQuestion(exam, index, focusPrompt);
       if (training) await training.shown(index, advanced);
       if (!training && requestedIndex >= 0 && focusPrompt) {
         const url = new URL(location.href);
@@ -705,11 +707,14 @@ try {
     } catch (error) {
       console.error(error);
       status.textContent = isLowerElementary ? "もんだいを ひょうじできませんでした。" : "問題を表示できませんでした。";
+      return;
     } finally {
       busy = false;
       if (training) training.refreshIfNeeded();
       updateControls();
     }
+    // A frame requested before the bookmark write finishes can run while busy.
+    if (focusQuestion) requestAnimationFrame(focusQuestion);
   }
   previous.addEventListener("click", () => { if (canMove(-1)) void show(destination(-1)); });
   next.addEventListener("click", () => { if (canMove(1)) void show(destination(1)); });
