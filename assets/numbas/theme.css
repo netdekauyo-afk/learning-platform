@@ -634,6 +634,19 @@
   }
   .classroom-question-card .student.answer { min-width: 0; max-width: 100%; }
   .type-numberentry .classroom-question-card .student.answer { width: min(100%, 16rem); }
+  .classroom-numeric-warning, .classroom-numeric-warning > .student.answer { display: contents; }
+  .classroom-numeric-warning .warnings {
+    position: static;
+    grid-column: 1 / -1;
+    order: 1;
+    box-sizing: border-box;
+    width: auto;
+    max-width: 100%;
+    margin: 0;
+    padding: .4em;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
   .sites-worksheet-ready .classroom-card-part > .submit-and-feedback { display: none; }
   .classroom-question-card .check-answers { margin: 0; }
   .type-numberentry .classroom-question-card > .answer-label {
@@ -871,6 +884,14 @@
     .type-numberentry .classroom-question-card > .check-answers {
       grid-area: 4 / 1;
       width: min(100%, 16rem);
+    }
+    .type-numberentry .classroom-numeric-warning .warnings {
+      grid-area: 4 / 1;
+      font-size: .9em;
+      line-height: 1.4;
+    }
+    .type-numberentry .classroom-question-card:has(.classroom-numeric-warning .shown) > .check-answers {
+      grid-row: 5;
     }
   }
   @media (max-width: 500px) {

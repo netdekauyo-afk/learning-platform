@@ -10,7 +10,7 @@ const engine = new URL("./engine/", import.meta.url);
 const resource = (path) => new URL(path, engine).href;
 const stylesheetURLs = [
   resource("numbas-runtime/numbas.css"),
-  new URL("./theme.css?v=lesson-choice-submit-1", import.meta.url).href,
+  new URL("./theme.css?v=numeric-warning-1", import.meta.url).href,
 ];
 
 // Load the shared home/list storage helper without delaying or changing Numbas.
@@ -851,6 +851,24 @@ function arrangeQuestionCard(part, question, section, prompt, attachArrow, retry
   card.append(answer);
   const keypad = section.querySelector(":scope > :is(.number-pad-panel, .number-pad)");
   if (keypad) card.append(keypad);
+
+  // Give the bound alert a grid row outside narrow inputs, fractions and exponents.
+  // Numbas 9 looks up :scope > .student.answer .warnings on display.html.
+  if (part.type === "gapfill") part.display.html = card;
+  for (const field of part.type === "gapfill" ? part.gaps : [part]) {
+    if (field.type !== "numberentry") continue;
+    const source = field === part ? answer : field.display.html.querySelector(":scope > .student.answer");
+    const warning = source?.querySelector(":scope > .warnings");
+    if (!warning) continue;
+    const row = document.createElement("div");
+    row.className = "classroom-numeric-warning";
+    const holder = document.createElement("span");
+    holder.className = "student answer";
+    holder.append(warning);
+    row.append(holder);
+    card.append(row);
+    field.display.html = row;
+  }
 
   const feedback = authoredResult || addMarkedResult(part, question, answer, retry, continuous);
   const paragraph = feedback.parentElement;
