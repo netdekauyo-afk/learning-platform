@@ -9,7 +9,8 @@ import subprocess
 import sys
 from threading import Thread
 import uuid
-from data import HERE, Job, digest, parse_exam, qs, require, tag, write
+from data import (HERE, Job, digest, displayed_feedback, displayed_statement, parse_exam,
+                  qs, require, tag, write)
 
 
 def extract(job, n, ref, inventory=False):
@@ -37,13 +38,15 @@ def extract(job, n, ref, inventory=False):
         if not inventory:
             # The current authoring rule is four choices. Never infer an exception from a broken file.
             require(len(choices) == 4, f'{key}: 正式な四択教材の対象外です。実操作は未検証')
-            require(len(p['steps']) == 1 and p['steps'][0]['prompt'].strip(),
-                    f'{key}: ヒントなしの形式は実操作の対象外')
+            for step in p['steps']:
+                require(step['type'] == 'information' and not step.get('marks') and step['prompt'].strip()
+                        and not step.get('steps') and not step.get('nextParts'), f'{key}: 不正な情報ヒント')
             if ref is None:
                 require('classroom:retry-by-choice' in q['tags'] and
                         all(isinstance(s, str) and s.strip() for s in p['distractors']),
                         f'{key}: 再挑戦設定か選択肢別説明がありません')
-        questions.append(dict(p, state=q['statement'], hint=p['steps'][0]['prompt'] if p['steps'] else '',
+        questions.append(dict(p, state=displayed_statement(q['statement']), feedback=displayed_feedback(q),
+                              hint=p['steps'][0]['prompt'] if p['steps'] else '',
                               tag=tag(q), advice=q['advice'], name=q['customName']))
     return dict(raw=raw.decode('utf-8'), sha256=digest(raw), qs=questions)
 
@@ -102,7 +105,7 @@ def main(job, mode):
         from refcheck import references
         if mode == 'full':
             references(job, run)
-        audit(job, run, independent=mode == 'full')
+        pending = audit(job, run, independent=mode == 'full')
         Thread(target=server.serve_forever, daemon=True).start()
         try:
             for width in job.widths:
@@ -115,6 +118,10 @@ def main(job, mode):
     node('qa.cjs')
     (job.out / 'preview.html').rename(job.out / 'report.html')
     print(job.out / 'report.html', 'ブラウザ照合完了' if mode == 'full' else '実操作のみ。独立検算・原本照合は未検証')
+
+    if pending:
+        print(f'保留 {pending} 問。要独立検算・表記の指摘は audit.json と HTML を参照してください。')
+        raise SystemExit(2)
 
 
 if __name__ == '__main__':

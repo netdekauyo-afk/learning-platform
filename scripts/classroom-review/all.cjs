@@ -7,25 +7,32 @@ async function inspect(p,q,k=-1){
  const clear=s=>s.replace(/[\s\u200b]/g,''), err=[], fields={}, dim=[]
  const select=(e,sel)=>Array.from(e.querySelectorAll(sel))
  const children=e=>[...e.children].map(a=>a.localName+':'+[...a.attributes].filter(z=>!['xmlns','style','class','id'].includes(z.name)).map(z=>[z.name,z.value].join('=')).sort().join(',')+'['+children(a)+']').join('/')
- const math=e=>select(e,'math').map(a=>[children(a),a.textContent,[...a.querySelectorAll('mn,mo,mtext')].map(z=>z.textContent)])
+ const math=e=>select(e,'math').map(a=>[children(a),a.textContent,[...a.querySelectorAll('mn,mo,mi,mtext')].map(z=>z.textContent)])
  const sig=e=>select(e,'svg,table').map(a=>[a.localName,children(a),a.textContent.replace(/\s/g,'')])
  function check(name,el,str){
    if(!el){err.push([name,'missing']);return}
    let src=document.createElement('div');src.innerHTML=str
    let cp=el.cloneNode(true);cp.querySelectorAll('.classroom-result-heading, input, .sr-only').forEach(x=>x.remove())
+   if(name==='statement'){
+     for(const nav of select(el,'button[data-classroom-menu]'))if(nav.getClientRects().length)err.push([name,'menu visible'])
+     select(cp,'button[data-classroom-menu]').forEach(x=>x.remove())
+   }
    const pairs=[['text',clear(cp.textContent),clear(src.textContent)],['math',math(cp),math(src)],['fig',sig(cp),sig(src)]]
    for(const [what,a,b] of pairs)if(JSON.stringify(a)!==JSON.stringify(b))err.push([name,what,JSON.stringify(a).slice(0,420),JSON.stringify(b).slice(0,420)])
    if(!el.getClientRects().length)err.push([name,'hidden'])
-   for(let x of select(el,'math,svg,table,mn,mtext,mo')){let b=x.getBoundingClientRect();if(b.width<1||b.height<1||x.localName==='math'&&x.namespaceURI!=='http://www.w3.org/1998/Math/MathML')err.push([name,'bad node',x.outerHTML.slice(0,120)])}
+   for(let x of select(el,'math,svg,table,mn,mi,mtext,mo')){let b=x.getBoundingClientRect();if(b.width<1||b.height<1||x.localName==='math'&&x.namespaceURI!=='http://www.w3.org/1998/Math/MathML')err.push([name,'bad node',x.outerHTML.slice(0,120)])}
    fields[name]={text:cp.textContent.trim(),markup:cp.innerHTML,math:math(cp).length,svg:select(cp,'svg').length,tables:select(cp,'table').length}
  }
  let labels=select(r,'.radiogroup label').filter(e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().height),result=r.querySelector('[data-classroom-result]'),card=select(r,'.classroom-question-card').find(e=>e.getBoundingClientRect().height)
  if(k<0){
- check('statement',r.querySelector('.statement'),q.state)
+ const statement=r.querySelector('.statement')
+ if(q.state.trim())check('statement',statement,q.state)
+ else if(statement?.textContent.trim()||statement?.querySelector('math,svg,table,img'))err.push(['statement','unexpected'])
  check('prompt',card.querySelector(':scope > .prompt'),q.prompt)
- check('hint',card.querySelector('.lesson-hint .prompt'),q.hint)
+ if(q.hint)check('hint',card.querySelector('.lesson-hint .prompt'),q.hint)
+ else if(card.querySelector('.lesson-hint .prompt')?.textContent.trim())err.push(['hint','unexpected'])
  labels.forEach(x=>{let j=x.querySelector('input').value;check('c'+j,x,q.choices[j])})
- }else check('feed',result,q.distractors[k])
+ }else check('feed',result,q.feedback[k])
  for(const e of select(r,'.statement svg text[fill]')){
    const fill=e.getAttribute('fill')
    if(!CSS.supports('color',fill))continue
@@ -64,10 +71,20 @@ try{for(const l of job.lessons){
  for(let i=0;i<qs.length;i++){
    const size=qs[i].choices.length
    const q=qs[i];id=q.customName;await tab(p,(i+1)%qs.length);await tab(p,i)
-   const hint=p.locator('.lesson-hint button:visible').first()
-   await hint.click();await p.locator('.lesson-hint .prompt:visible').first().waitFor()
+   const hint=p.locator('.lesson-hint button:visible'),body=p.locator('.lesson-hint .prompt:visible')
+   if(q.hint){
+     if(!await body.count()){
+       assert.equal(await hint.count(),1,id+' hint control')
+       await hint.click();await body.first().waitFor()
+     }
+     assert.equal(await body.count(),1,id+' hint')
+   }else{
+     assert.equal(await p.locator('.lesson-hint:visible').count(),0,id+' unexpected hint')
+     assert.equal(await body.count(),0)
+   }
+   assert.equal(await hint.count(),0,id+' unexpected hint control')
    assert.equal((await history(p)).length,prior)
-   let read=await inspect(p,q);let rec={id,read,res:[]};assert.equal(read.width,w);assert.equal(read.rows.length,size)
+   let read=await inspect(p,q);let rec={id,read,hintShown:!!await body.count(),res:[]};assert.equal(read.width,w);assert.equal(read.rows.length,size)
    let order=read.rows.map(x=>x.i);assert.equal(new Set(order).size,size)
    assert.deepEqual(read.err,[],id+' DOM '+JSON.stringify(read.err))
    await shot(p,id+'-pre');let missed=[]

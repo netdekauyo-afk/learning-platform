@@ -42,7 +42,10 @@ def check_old(old, stored, restored, baseline, n, counter):
         assert sorted(h['choiceIndex'] for h in q['rows'][1:]) == list(range(size))
         for s, h in zip(q['ui'], q['rows']):
             k = h['choiceIndex']
-            assert h['answer'] == text(source['choices'][k]) and '（'+h['answer']+'）' in s
+            choice = source['choices'][k]
+            blocks = re.sub(r'(</(?:div|p)>)(?=<(?:div|p)\b)', r'\1\n', choice)
+            assert h['answer'] in (text(choice), text(blocks))
+            assert '（'+h['answer']+'）' in s
             assert h['kind'] == ('correct' if source['matrix'][k] else 'wrong')
             counter['oldRows'] += 1
         states = timer['st']
@@ -68,8 +71,14 @@ def checks(job, manifest):
     expected = m['ids']
     assert set(old) == set(ready) == selected and len(selected) == audit['tot']['lessons'] > 0
     assert expected and set(expected) == set(audit['D']) and len(expected) == audit['tot']['Q']
-    assert audit['tot']['C'] == m['choices'] and audit['tot'].get('independent', 0) == (
-        len(expected) if m['mode'] == 'full' else 0)
+    assert audit['tot']['C'] == m['choices']
+    pending = sum(bool(a['issues']) for a in audit['D'].values())
+    assert audit['tot'].get('pending', 0) == pending
+    assert audit['tot'].get('independent', 0) == sum(
+        a['independent'] is not None and not any(s.startswith('要独立検算') for s in a['issues'])
+        for a in audit['D'].values())
+    if m['mode'] == 'browser':
+        assert all(a['independent'] is None for a in audit['D'].values())
     if m['mode'] == 'full':
         assert set(get('refcheck')) == selected
         assert read(job.path('checks')) == {k: a['independent'] for k, a in audit['D'].items()}
@@ -124,7 +133,13 @@ def checks(job, manifest):
                 assert sorted(z['k'] for z in q['res']) == list(range(size)) and len(q['items']) == size
                 assert sorted(row['i'] for row in q['read']['rows']) == list(range(size))
                 fields = q['read']['fields']
-                target = dict(statement=t['state'], prompt=t['prompt'], hint=t['hint'])
+                target = dict(prompt=t['prompt'])
+                if t['state'].strip():
+                    target['statement'] = t['state']
+                assert q['hintShown'] == bool(t['hint'])
+                r['hint' if t['hint'] else 'noHint'] += 1
+                if t['hint']:
+                    target['hint'] = t['hint']
                 target.update({f'c{j}': z for j, z in enumerate(t['choices'])})
                 assert set(fields) == set(target)
                 assert all(same(fields[k]['text'], text(v)) for k, v in target.items())
@@ -138,14 +153,18 @@ def checks(job, manifest):
                 for kind in ('math', 'tables', 'svg'):
                     assert count[kind] == audit['D'][key][kind], (key, kind)
                 r.update(count)
+                comparisons = audit['D'][key]['pairs']
+                assert [(a['left'], a['right']) for a in comparisons] == [
+                    (x+1, y+1) for x in range(size) for y in range(x+1, size)]
                 r.update(questions=1, pairs=comb(size, 2))
+                r['pendingPairs'] += sum(a['status'] != '異なる計算結果' for a in comparisons)
                 for j, res in enumerate(q['res']):
                     k, z, state = res['k'], res['r'], res['t']
                     assert res['pre'] == prior+j and z['score'] == t['matrix'][k]
                     assert z['questionId'] == key and z['choiceIndex'] == k and z['maximum'] == 1
                     item = q['items'][-1-j]
                     assert z['answer'] == fields[f'c{k}']['text'] and '（'+z['answer']+'）' in item['text'] and not item['over']
-                    assert set(state['fields']) == {'feed'} and same(state['fields']['feed']['text'], text(t['distractors'][k]))
+                    assert set(state['fields']) == {'feed'} and same(state['fields']['feed']['text'], text(t['feedback'][k]))
                     good = bool(z['score'])
                     assert good == (j == size-1) and z['kind'] == ('correct' if good else 'wrong')
                     assert state['heading'] == ('◯正解' if good else '☓不正解')
@@ -160,6 +179,8 @@ def checks(job, manifest):
         assert seen == expected and r['lessons'] == len(selected)
         assert r['correct'] == len(expected) and r['wrong'] == audit['tot']['F']
         assert r['correct']+r['wrong'] == m['choices'] and r['pairs'] == audit['tot']['pairs']
+        assert r['pendingPairs'] == audit['tot'].get('pendingPairs', 0)
+        assert r['hint'] + r['noHint'] == len(expected)
         assert r['oldRows'] == m['choices'] + len(expected)
         assert all(r['clock_'+stage] == len(expected) for stage in ('wrong', 'early', 'boundary', 'renewed'))
         # Clock's 'wrong' count is kept separate from choice grading.
@@ -174,3 +195,6 @@ if __name__ == '__main__':
     m['rows'] = {int(k): v for k, v in m['rows'].items()}
     print('既存の実行記録を再集計', m['run'])
     checks(job, m)
+    if load(job, m, 'audit')['tot'].get('pending'):
+        print('保留あり。問題ごとの audit.json を確認してください。')
+        raise SystemExit(2)

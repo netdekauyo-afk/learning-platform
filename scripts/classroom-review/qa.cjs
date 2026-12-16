@@ -7,12 +7,18 @@ const {resolve}=require('node:path')
   const p=await page(b,job.widths[0]),errs=[]
   p.on('pageerror',e=>errs.push(e.message))
   await p.goto(pathToFileURL(resolve('preview.html')).href)
+  await p.locator('#overview > summary').click()
+  await p.locator('#scope').waitFor({state:'visible'})
   const meta=await p.evaluate(()=>({ids,run:M.run,widths,images:M.photos,loaded:Object.keys(P).length,
     counts:M.counts,title:document.title,scope:$('scope').innerText}))
   assert.deepEqual(meta.ids,job.ids)
   assert.deepEqual(meta.widths,job.widths)
   assert.equal(meta.run,job.run)
   assert.equal(meta.counts.C,job.choices)
+  const held=await p.evaluate(()=>ids.filter(k=>D[k].issues.length).length)
+  assert.equal(meta.counts.pending||0,held)
+  assert(meta.scope.includes('保留　'+held+'問'))
+  if(held)assert((await p.locator('#mode').innerText()).includes('保留 '+held+'問'))
   assert(meta.images>0 && meta.images===meta.loaded)
   const broken=await p.evaluate(async()=>{
     const bad=[],items=Object.entries(P)
@@ -41,6 +47,9 @@ const {resolve}=require('node:path')
            $('evidence').querySelectorAll('table').length!==2*widths.length||
            $('images').querySelectorAll('img').length!==widths.length||
            document.body.innerText.includes('undefined')||document.body.innerText.includes('Invalid Date')||
+           $('item').querySelectorAll('.issues li').length!==D[k].issues.length||
+           (D[k].issues.length&&!$('item').innerText.includes('保留'))||
+           $('item').querySelectorAll('.chip').length!==D[k].pairs.length||
            (!D[k].independent&&!$('item').innerText.includes('独立検算は未検証')))bad.push([k,ex,$("lessons").innerText,document.body.innerText.split("\n").filter(t=>/undefined|Invalid Date/.test(t))])
       }
       return bad

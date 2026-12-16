@@ -64,14 +64,14 @@ def report(job, manifest):
             a = audit['D'][key]
             d['ids'].append(key)
             r = dict(l=n, id=key, i=i+1, name=q['name'], f=[fields(old), fields(q)],
-                     advice=[safe(old['advice']), safe(q['advice'])], size=len(q['choices']),
+                     advice=[safe(t['feedback'][t['matrix'].index(1)]) for t in (old, q)], size=len(q['choices']),
                      marked=[t['matrix'].index(1)+1 for t in (old, q)], views={}, **a)
             for w in job.widths:
                 z = ui[w]['L'][i]
                 rd = z['read']
                 info = []
                 actual = [rd['fields'][x] for x in ['statement', 'prompt', 'hint'] +
-                          [f'c{j}' for j in range(r['size'])]]
+                          [f'c{j}' for j in range(r['size'])] if x in rd['fields']]
                 ordered = {b['k']: b for b in z['res']}
                 actual += [ordered[j]['t']['fields']['feed'] for j in range(r['size'])]
                 for j, b in enumerate(z['res']):

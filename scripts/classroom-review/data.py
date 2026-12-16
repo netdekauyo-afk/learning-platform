@@ -67,6 +67,36 @@ def parts(q):
             *p['choices'], *p['distractors']]
 
 
+def displayed_statement(src):
+    # Only the legacy navigation button is hidden by the Classroom theme.
+    if 'data-classroom-menu' not in src:
+        return src
+    doc = BS(src, 'html.parser')
+    for button in doc.select('button[data-classroom-menu]'):
+        require(not button.select('math, table, svg'), '一覧ボタン内の教材要素には未対応です')
+        button.decompose()
+    return str(doc)
+
+
+def explanation(src):
+    # loader.js formatExploreResult replaces just the initial status in the first text node.
+    doc = BS(src, 'html.parser')
+    first = next((s for s in doc.strings if s.strip()), None)
+    if first:
+        body = re.sub(r'^\s*(?:正解です|誤答です|不正解です)。\s*', '', first)
+        if body != first:
+            first.replace_with(body)
+            return str(doc)
+    return src
+
+
+def displayed_feedback(q):
+    p = q['parts'][0]
+    authored = bool(BS(p['prompt'], 'html.parser').select_one('[data-classroom-result]'))
+    return [explanation(s) if authored or not correct else q['advice']
+            for s, correct in zip(p['distractors'], p['matrix'])]
+
+
 def tag(q):
     return [a[8:] for a in q['tags'] if a.startswith('ability:')]
 

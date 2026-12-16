@@ -34,9 +34,20 @@ if(require.main===module)(async()=>{
       if(i)await tab(p,i)
       const q=data[i]
       for(const j of q.choices.map((_,j)=>j).sort((a,b)=>q.matrix[a]-q.matrix[b])){
-        const expected=await p.evaluate(source=>{
-          const el=document.createElement('div');el.innerHTML=source
-          return el.textContent.trim()
+        const expected=await p.locator('label:visible:has(input.choice[value="'+j+'"])').evaluate((label,source)=>{
+          const src=document.createElement('div'),el=label.cloneNode(true)
+          src.innerHTML=source
+          el.querySelectorAll('input,.sr-only').forEach(node=>node.remove())
+          const math=root=>[...root.querySelectorAll('math,math *')].map(node=>[node.localName,node.textContent])
+          // Only allow the line break Numbas adds between adjacent blocks.
+          const plain=src.textContent.trim(),live=el.textContent.trim()
+          for(const block of src.querySelectorAll('div,p')){
+            if(block.previousSibling?.matches?.('div,p'))block.before('\n')
+          }
+          if((plain!==live&&src.textContent.trim()!==live)||JSON.stringify(math(src))!==JSON.stringify(math(el))){
+            throw Error('旧教材の選択肢DOM不一致')
+          }
+          return live
         },q.choices[j])
         await pick(p,j);await next(p,++count)
         const r=(await history(p)).at(-1)
