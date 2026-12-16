@@ -20,10 +20,14 @@ def xml(src):
                          ET.XMLParser(resolve_entities=False, no_network=True))
 
 
-def simple(src):
-    """Read Presentation MathML before removing HTML. Never concatenate the children of a fraction/power."""
+def _read_math(src):
+    """Keep identifier/text roles alongside the rendering, including inside powers and fractions."""
+    tokens = []
+
     def rendered(node):
         name = ET.QName(node).localname
+        if name in ('mi', 'mtext'):
+            tokens.append((name, _normalize((node.text or '').strip()) if not len(node) else ''))
         if name in ('mfrac', 'msup'):
             require(len(node) == 2 and not (node.text or '').strip()
                     and all(not (c.tail or '').strip() for c in node), f'{name}: 子要素が不正')
@@ -48,12 +52,21 @@ def simple(src):
         return f'⟦{name}:{value}⟧'
 
     raw = rendered(xml(src)) if re.search(r'<[a-zA-Z]|&(?:#\d+|\w+);', src) else src
+    return _normalize(raw), tuple(tokens)
+
+
+def _normalize(raw):
     raw = re.sub('[⁰¹²³⁴⁵⁶⁷⁸⁹]+', lambda m: '^('+unicodedata.normalize('NFKC', m[0])+')', raw)
     raw = raw.translate(str.maketrans('＋－＝-＊／＾×÷⋅·⁢０１２３４５６７８９．（）',
                                       '+−=−*/^*/***0123456789.()'))
     raw = re.sub('[Ａ-Ｚａ-ｚ]', lambda m: unicodedata.normalize('NFKC', m[0]), raw)
     return re.sub(r'\s+', lambda m: ' ' if m.start() and raw[m.start()-1].isdigit()
                   and raw[m.end():m.end()+1].isdigit() else '', raw)
+
+
+def simple(src):
+    """Text-only view for wording and digit checks, not for evaluating a choice."""
+    return _read_math(src)[0]
 
 
 class Undecided(ValueError):
@@ -120,7 +133,74 @@ QUANTITY = re.compile(r'([+−]?)(\d+(?:\.\d+)?(?:/\d+)?|\(\(\d+(?:\.\d+)?\)/\(\
                       r'('+'|'.join(map(re.escape, sorted(SCALE, key=len, reverse=True)))+r'|[一-龥])')
 
 
-def component(s):
+def _formula(src):
+    """Only supported mi identifiers enter SymPy; mtext must match complete quantity labels.
+
+    >>> def math(body):
+    ...     return '<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow>'+body+'</mrow></math>'
+    >>> variable = math('<mn>2</mn><mi>m</mi>')
+    >>> double = math('<mi>m</mi><mo>+</mo><mi>m</mi>')
+    >>> product = math('<mn>2</mn><mo>×</mo><mi>m</mi>')
+    >>> norm(variable) == norm(double) == norm(product) == '2*m'
+    True
+    >>> length = math('<mn>2</mn><mtext>m</mtext>')
+    >>> cm = math('<mn>200</mn><mtext>cm</mtext>')
+    >>> mm = math('<mn>2000</mn><mtext>mm</mtext>')
+    >>> norm(length) == norm(cm) == norm(mm) == '2000mm'
+    True
+    >>> norm(variable) != norm(length)
+    True
+    >>> norm(math('<mn>2</mn><mi>g</mi>')) == '2*g'
+    True
+    >>> norm(math('<mn>2</mn><mtext>g</mtext>')) is None
+    True
+    >>> all(norm(math('<mn>2</mn><mi>'+u+'</mi>')) is None for u in ('mm', 'cm', 'km'))
+    True
+    >>> norm(math('<mi>x</mi><mo>+</mo><mn>2</mn><mtext>cm</mtext>')) is None
+    True
+    >>> norm(math('<mn>2</mn><mi>m</mi><mo>=</mo><mi>m</mi><mo>+</mo><mi>m</mi>'))
+    '2*m=2*m'
+    >>> def pair(a, b):
+    ...     issues = []
+    ...     rows = compare_choices({'choices': [a, b]}, [norm(a), norm(b)], Counter(), issues)
+    ...     return rows[0]['status'], bool(issues)
+    >>> pair(variable, double), pair(variable, product), pair(length, cm)
+    (('同値', True), ('同値', True), ('同値', True))
+    >>> pair(variable, length)
+    ('異なる計算結果', False)
+    >>> pair('2m', double), pair('2m', 'm+m'), pair('2m', '200cm')
+    (('要独立検算', True), ('要独立検算', True), ('同値', True))
+    >>> pair(math('<mn>2</mn><mtext>s</mtext>'), math('<mn>2</mn><mi>s</mi>'))
+    ('要独立検算', True)
+    >>> from string import ascii_letters
+    >>> all(norm(math(f'<mn>2</mn><mi>{v}</mi>')) ==
+    ...     norm(math(f'<mi>{v}</mi><mo>+</mo><mi>{v}</mi>')) ==
+    ...     norm(math(f'<mn>2</mn><mo>×</mo><mi>{v}</mi>')) == '2*'+v for v in ascii_letters)
+    True
+    >>> all(norm(math(f'<mn>2</mn><mtext>{u}</mtext>')) == str(2*scale)+base
+    ...     and norm(math(f'<mn>2</mn><mi>{u}</mi>')) != str(2*scale)+base
+    ...     for u, (base, scale) in SCALE.items())
+    True
+    """
+    text, tokens = _read_math(src)
+    if not tokens:
+        return text, None  # Preserve the legacy plain-text quantity notation.
+    kinds = {kind for kind, _ in tokens}
+    labels = [label for _, label in tokens]
+    if kinds == {'mi'}:
+        if labels != re.findall(r'[a-zA-Z]', text):
+            raise Undecided('複数文字の識別子または不明な変数')
+        return text, 'mi'
+    if kinds == {'mtext'}:
+        if labels != [m[3] for m in QUANTITY.finditer(text)]:
+            raise Undecided('未対応の単位または文章')
+        return text, 'mtext'
+    raise Undecided('変数と単位・文章の混在')
+
+
+def component(s, role=None):
+    if role == 'mi':
+        return exact(s)
     if s in ('正午', '12時(昼)'):
         return '12時（昼）'
     numbers = list(QUANTITY.finditer(s))
@@ -138,7 +218,7 @@ def component(s):
             total += sign * Rational(exact(amount)) * scale
             unit, previous = base, scale
         return str(total)+unit
-    if numbers and any(m[3] in SCALE for m in numbers):
+    if role == 'mtext' or (numbers and any(m[3] in SCALE for m in numbers)):
         raise Undecided('単位付きの式')
     return exact(s)
 
@@ -162,7 +242,8 @@ def norm(z):
     ValueError: 等式の真偽と指定が不一致: 2×4＝6
     """
     try:
-        sides = [component(s) for s in simple(z).split('=')]
+        text, role = _formula(z)
+        sides = [component(s, role) for s in text.split('=')]
         if len(set(sides)) > 1 and any(re.search(r'[a-zA-Z]', s.removesuffix('mm')) for s in sides):
             # A non-identity can be true at particular values. No implicit assumptions about a variable.
             raise Undecided('変数の条件が必要な等式')
@@ -171,7 +252,11 @@ def norm(z):
         return None
 
 
-def expression(c):
+def expression(src):
+    c, role = _formula(src)
+    if role == 'mi':
+        raise Undecided('変数を含む式に数値の桁・加減条件を適用できません')
+
     def number(s):
         value = norm(s)
         if value and re.fullmatch(r'\d+(?:mm)?', value):
@@ -201,7 +286,7 @@ def confirms(rule, ch, correct):
             require((len(set(sides)) == 1) == correct, f'等式の真偽と指定が不一致: {ch}')
     if not rule or rule.get('equation'):
         return
-    a, b, result = expression(c)
+    a, b, result = expression(ch)
     tests = {
         'operator': '+' if '+' in c else '−' if '−' in c else None, 'operands': [a, b], 'result': result,
         'carry': '+' in c and a % 10 + b % 10 >= 10, 'borrow': '−' in c and a % 10 < b % 10,
@@ -212,6 +297,15 @@ def confirms(rule, ch, correct):
         low, high = rule['range']
         valid = valid and low <= result <= high
     require(valid == correct, f'指定した算術条件に不一致: {ch}')
+
+
+def _ambiguous_unit(rendered, other_value):
+    """A bare unit suffix may be a variable used in the other expression."""
+    text, tokens = rendered
+    if tokens or other_value is None:
+        return False
+    variables = set(re.findall(r'\b[A-Za-z]\b', other_value))
+    return any(m[3] in variables for m in QUANTITY.finditer(text))
 
 
 def verify_answer(key, p, q, values, expected, issues):
@@ -227,8 +321,13 @@ def verify_answer(key, p, q, values, expected, issues):
     assert p['matrix'] == [int(i == ans) for i in range(1, size+1)], key
     require(type(expected['expected']) in (str, float, int) and str(expected['expected']).strip(),
             key + ': 独立検算値が空です')
-    expected_value = norm(str(expected['expected']))
-    if expected_value is None or None in values:
+    target = str(expected['expected'])
+    expected_value = norm(target)
+    rendered = list(map(_read_math, p['choices']))
+    target_source = _read_math(target)
+    if expected_value is None or None in values or any(
+            _ambiguous_unit(target_source, value) or _ambiguous_unit(source, expected_value)
+            for source, value in zip(rendered, values)):
         issues.append('要独立検算：期待値と全候補の自動照合ができません')
     else:
         # An expected number can match a true equation. A false equation cannot match by its RHS.
@@ -246,7 +345,9 @@ def verify_answer(key, p, q, values, expected, issues):
         assert isinstance(meanings, list) and len(meanings) == size and all(map(simple, meanings))
         assert len(set(map(simple, meanings))) == size
     if 'choices' in expected:
-        assert list(map(simple, p['choices'])) == list(map(simple, expected['choices']))
+        for (text, tokens), declared in zip(rendered, expected['choices'], strict=True):
+            wording, roles = _read_math(declared)
+            assert text == wording and (not roles or roles == tokens), key
     rule = expected.get('rule', {})
     allowed = {'operator', 'operands', 'result', 'carry', 'borrow', 'ones', 'firstOnes', 'range'}
     require(isinstance(rule, dict) and (rule == {'equation': True} or set(rule) <= allowed),
@@ -350,14 +451,18 @@ def compare_choices(p, values, totals, issues):
         return sides[0] if len(set(sides)) == 1 else value
 
     pairs = []
-    rendered = list(map(simple, p['choices']))
+    rendered = list(map(_read_math, p['choices']))
+    ambiguous = False
     for x, y in combinations(range(len(values)), 2):
         a, b = values[x], values[y]
-        if not rendered[x] or not rendered[y]:
+        if not rendered[x][0] or not rendered[y][0]:
             status = '要独立検算'
         elif rendered[x] == rendered[y]:
             status = '重複'
         elif a is None or b is None:
+            status = '要独立検算'
+        elif _ambiguous_unit(rendered[x], b) or _ambiguous_unit(rendered[y], a):
+            ambiguous = True
             status = '要独立検算'
         elif key(a) == key(b):
             status = '同値'
@@ -367,6 +472,8 @@ def compare_choices(p, values, totals, issues):
             totals['pendingPairs'] += 1
         totals['pairs'] += 1
         pairs.append(dict(left=x+1, right=y+1, status=status))
+    if ambiguous:
+        issues.append('要独立検算：単位と同じ文字が変数に使われ、タグのない表記を区別できません')
     if None in values:
         issues.append('要独立検算：文章・未対応の式の意味と正答の一意性')
     if any(z['status'] in ('同値', '重複') for z in pairs):
@@ -422,7 +529,7 @@ def audit(job, run, independent=True):
             for name, first, last in [('net', o, p), ('intermediate', o, b), ('extra', b, p)]:
                 assert len(first['choices']) == len(last['choices']) == size
                 changes[name] = [j for j, (v, z) in enumerate(zip(first['choices'], last['choices']))
-                                 if simple(v) != simple(z)]
+                                 if _read_math(v) != _read_math(z)]
                 totals[name+'Q'] += bool(changes[name])
                 totals[name+'C'] += len(changes[name])
             totals['tag change'] += tag(prev) != tag(q)
