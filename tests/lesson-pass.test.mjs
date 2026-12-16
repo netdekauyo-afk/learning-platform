@@ -2,7 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { createLessonPassTracker, lessonHistoryKey, readLessonPass } from "../assets/numbas/lesson-pass.js";
-import { isRecognizedCorrect, mainQuestionSet, RECOGNITION_WAIT_MS as wait } from "../assets/numbas/question-progress.js";
+import { calculationId, calculationResumeKey, isRecognizedCorrect, mainQuestionSet, mainSetHistory,
+  normalizeQuestionPath, readQuestionHistory, RECOGNITION_WAIT_MS as wait } from "../assets/numbas/question-progress.js";
 
 const start = Date.UTC(2026, 10, 26);
 const ruleKey = "classroom:recognition-rule-start:v1";
@@ -51,6 +52,50 @@ function fixture({ descriptor = lesson, initial = {}, locks = { request: async (
     },
   };
 }
+
+test("末尾の /questions だけを正規化し、配信先の接頭辞・難易度・教材の区別を維持する", () => {
+  for (const root of ["", "/learning-platform"]) {
+    const path = root + "/elementary/grade-5/calculation-training/chapters/em5-ct002/questions";
+    assert.equal(calculationId(path), "em5-ct002");
+    assert.equal(calculationId(path.replace("grade-5", "grade-4")), null);
+    assert.equal(calculationResumeKey(path), calculationResumeKey(path + ".html"));
+    for (const level of ["basic", "standard", "advanced"]) {
+      assert.equal(lessonHistoryKey(path, level), lessonHistoryKey(path + ".html", level));
+    }
+    assert.equal(normalizeQuestionPath(path), path + ".html");
+    for (const other of [path + ".html", path + "/", path + ".exam", path + "/notes", root + "/myquestions"]) {
+      assert.equal(normalizeQuestionPath(other), other);
+    }
+  }
+});
+
+test("両URLの履歴を時刻順に参照し、既存の初回合格と補助の区別を保つ", async () => {
+  const short = { ...lesson, pathname: lesson.pathname.slice(0, -5) };
+  const f = fixture();
+  for (const row of threeMains()) await f.submit(row);
+  const legacyKey = key().slice(0, -5);
+  f.values.set(legacyKey, JSON.stringify([event("wrong", 0, ids[0])]));
+  f.values.set(legacyKey + ":support", JSON.stringify([event("correct", wait, ids[0])]));
+  assert.equal(f.read(short).recognizedCount, 2);
+  assert.equal(f.read(short).firstPassedAt, at(3));
+  assert.equal(readQuestionHistory(key() + ":support", f.storage).length, 1);
+  f.put([...threeMains(), event("correct", wait, ids[0])]);
+  assert.equal(f.read(short).currentlyPassed, true);
+  assert.deepEqual(f.read(short), f.read());
+  assert.equal(await createLessonPassTracker(short, f.options).restore(), false);
+  assert.equal(f.writes.filter(k => k === passKey()).length, 1);
+  assert.equal(JSON.parse(f.values.get(legacyKey)).length, 1);
+});
+
+test("拡張子なしの移動前の章から対象IDだけを引き継ぐ", () => {
+  const f = fixture();
+  const path = lesson.pathname.slice(0, -5);
+  const oldKey = key().replace("/lessons/m1-l009/questions.html", "/chapters/chapter-1/questions");
+  const historyFrom = "m1-c001-M3";
+  f.values.set(oldKey, JSON.stringify([event("correct", 1, historyFrom), event("wrong", 2, "m1-c001-M4")]));
+  const set = { lessonId, mains: [{ id: ids[1], historyFrom }] };
+  assert.deepEqual(mainSetHistory([], set, path, f.storage).map(r => r.questionId), [ids[1]]);
+});
 
 test("第9時限の認定を0〜3枠まで計算し、3つ目を保存した時刻だけ記録する", async () => {
   const f = fixture();

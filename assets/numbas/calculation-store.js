@@ -1,8 +1,8 @@
 // Loaded only by calculation-training cards and their lists. Other practice
 // histories, rule start and lesson receipts keep their existing storage.
-import { calculationId, calculationProgress, calculationResume, recognitionState }
-  from "./question-progress.js?v=training-1";
-import { lessonHistoryKey } from "./lesson-pass.js";
+import { calculationId, calculationProgress, calculationResume, recognitionState,
+  normalizeQuestionPath, lessonHistoryKey, extensionlessKey, matchesHistoryKey }
+  from "./question-progress.js?v=questions-path-1";
 
 const database = "classroom-calculation";
 const stores = ["books", "events", "summaries"];
@@ -66,8 +66,8 @@ const main = e => e && typeof e.questionId === "string" && (e.role == null || e.
 // Keep source metadata outside the answer itself. At the same millisecond
 // replay the legacy stream first, retaining the order within each stream.
 const legacyRows = new WeakSet();
-function readEvent({ value, source }) {
-  if (source !== undefined) legacyRows.add(value);
+function readEvent({ value, source, extensionlessSource }) {
+  if (source !== undefined || extensionlessSource !== undefined) legacyRows.add(value);
   return value;
 }
 
@@ -104,13 +104,13 @@ async function fingerprint(rows) {
   return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))).join(".");
 }
 
-function verifyImport(rows, copies, sums, startedAt) {
-  const imported = copies.filter(x => x.source !== undefined);
+function verifyImport(rows, copies, sums, startedAt, field) {
+  const imported = copies.filter(x => x[field] !== undefined);
   check(imported.length === rows.length);
-  check(imported.every((x, i) => x.source === i && same(x.value, rows[i])));
+  check(imported.every((x, i) => x[field] === i && same(x.value, rows[i])));
   // Compare original fields in source order above, then verify the two
   // independent views in the same time order used for recognition.
-  const expected = rows.concat(copies.filter(x => x.source === undefined).map(x => x.value));
+  const expected = copies.map(x => x[field] === undefined ? readEvent(x) : rows[x[field]]);
   for (const row of rows) legacyRows.add(row);
   expected.sort(byAnswerTime);
   const actual = copies.map(readEvent).sort(byAnswerTime);
@@ -136,14 +136,20 @@ const lookup = (books, path) => request(books.index("path").get(path));
 // Legacy pages may still append after cutover. The source array position,
 // never the timestamp or answer, identifies one imported event. A changed or
 // truncated prefix is ambiguous and must not replace the authoritative log.
-async function importLegacy(db, path, startedAt, lastRaw) {
-  const key = lessonHistoryKey(path, "basic");
+// Keep the existing .html checkpoint unchanged. Each localStorage key is
+// append-only independently, even if the other tab appends an older answer.
+async function importLegacy(db, path, startedAt, lastRaw, extensionless = false) {
+  const primary = lessonHistoryKey(path);
+  const key = extensionless ? extensionlessKey(primary) : primary;
+  const field = extensionless ? "extensionlessSource" : "source";
   for (;;) {
     const raw = localStorage.getItem(key);
     if (raw === lastRaw) return raw;
     const rows = readLegacy(raw);
+    const bookBefore = await transact(db, "readonly", books => lookup(books, path));
+    const previous = extensionless ? bookBefore?.extensionless : bookBefore;
+    if (extensionless && raw === null && !previous) return raw;
     const hash = await fingerprint(rows);
-    const previous = await transact(db, "readonly", books => lookup(books, path));
     const prefix = previous?.pending || previous?.source;
     if (prefix) {
       check(rows.length >= prefix.count);
@@ -166,30 +172,31 @@ async function importLegacy(db, path, startedAt, lastRaw) {
           }
           book.id = await request(books.add(book));
         }
-        if (book.source?.hash === hash && !book.pending) return "done";
-        if (book.offset !== expectedOffset || (book.pending && book.pending.hash !== hash &&
-            !same(book.pending, previous?.pending))) return "changed";
-        const end = Math.min(rows.length, book.offset + batchSize);
-        const batch = rows.slice(book.offset, end);
+        const cursor = extensionless ? (book.extensionless ??= { offset: 0 }) : book;
+        if (cursor.source?.hash === hash && !cursor.pending) return "done";
+        if (cursor.offset !== expectedOffset || (cursor.pending && cursor.pending.hash !== hash &&
+            !same(cursor.pending, previous?.pending))) return "changed";
+        const end = Math.min(rows.length, cursor.offset + batchSize);
+        const batch = rows.slice(cursor.offset, end);
         const ids = [...new Set(batch.filter(main).map(e => e.questionId))];
         const counts = new Map(await Promise.all(ids.map(async id =>
           [id, await request(sums.get([book.id, id]))])));
         for (const value of batch) {
-          events.add({ book: book.id, source: book.offset++, value }, [book.id, ++book.seq]);
+          events.add({ book: book.id, [field]: cursor.offset++, value }, [book.id, ++book.seq]);
           if (main(value)) counts.set(value.questionId, countRecord(counts.get(value.questionId), value));
         }
         for (const [id, count] of counts) sums.put(count, [book.id, id]);
-        book.pending = { count: rows.length, hash };
+        cursor.pending = { count: rows.length, hash };
         if (end === rows.length) {
           const [all, saved] = await Promise.all([request(events.getAll(bookRange(book.id))),
             request(sums.getAll(summaryRange(book.id)))]);
           check(all.length === book.seq);
-          verifyImport(rows, all, saved, book.ruleStart ?? startedAt);
-          book.source = book.pending;
-          delete book.pending;
+          verifyImport(rows, all, saved, book.ruleStart ?? startedAt, field);
+          cursor.source = cursor.pending;
+          delete cursor.pending;
         }
         books.put(book);
-        return book.pending ? end : "done";
+        return cursor.pending ? end : "done";
       });
       if (result === "changed") break;
       if (result === "done") {
@@ -248,12 +255,13 @@ export function mergeBookmark(saved, action, correct) {
 }
 
 export async function openCalculation(path, ids, startedAt) {
+  path = normalizeQuestionPath(path);
   const lesson = calculationId(path);
   check(lesson && ids.length && ids.every(id => id.startsWith(lesson + "-") && /^M[1-9]\d*$/.test(id.slice(lesson.length + 1))));
   const active = new Set(ids);
   check(active.size === ids.length);
   const db = await connect();
-  let book, state, lastRaw;
+  let book, state, lastRaw, lastExtensionless;
   let queue = Promise.resolve();
   let changes;
   try { changes = new BroadcastChannel(database); } catch { /* focus/pageshow also refresh */ }
@@ -262,7 +270,7 @@ export async function openCalculation(path, ids, startedAt) {
     const { entry, mode } = action || {};
     const result = await transact(db, action ? "readwrite" : "readonly", async (books, events, sums) => {
       const current = await lookup(books, path);
-      check(current && !current.pending && current.source);
+      check(current && !current.pending && !current.extensionless?.pending && current.source);
       const offset = book?.seq || 0;
       check(current.seq >= offset && (!book || current.id === book.id));
       const [tail, saved] = await Promise.all([
@@ -309,8 +317,10 @@ export async function openCalculation(path, ids, startedAt) {
   }
   async function sync() {
     const raw = await importLegacy(db, path, startedAt, lastRaw);
+    const short = await importLegacy(db, path, startedAt, lastExtensionless, true);
     await update();
     lastRaw = raw;
+    lastExtensionless = short;
   }
   function close() { changes?.close(); db.close(); }
   try { await sync(); } catch (error) { close(); throw error; }
@@ -325,7 +335,7 @@ export async function openCalculation(path, ids, startedAt) {
     watch(refresh) {
       if (changes) changes.onmessage = event => { if (event.data === path) refresh(false); };
       window.addEventListener("storage", event => {
-        if (event.key === null || event.key === lessonHistoryKey(path, "basic")) refresh(true);
+        if (matchesHistoryKey(event.key, lessonHistoryKey(path))) refresh(true);
       });
       window.addEventListener("pageshow", event => { if (event.persisted) refresh(true); });
       window.addEventListener("focus", () => refresh(true));

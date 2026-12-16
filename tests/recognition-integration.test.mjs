@@ -104,6 +104,11 @@ test("国語の実教材の2問は、別々の結果を◯・◎へ反映する"
     for (const callback of listeners.get("pageshow") || []) callback();
     await settle(() => mark.textContent === "◯");
     assert.equal(mark.textContent, "◯");
+    const oldKey = key.slice(0, -5);
+    values.set(oldKey, JSON.stringify([event("correct", wait * 2 + 2, ids[1])]));
+    for (const callback of listeners.get("storage") || []) callback({ key: oldKey });
+    await settle(() => mark.textContent === "◎");
+    assert.equal(mark.textContent, "◎");
   });
 });
 

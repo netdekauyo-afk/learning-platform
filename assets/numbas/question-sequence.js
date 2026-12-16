@@ -1,7 +1,8 @@
 import {
   examQuestions, questionIds, questionTypeLabel, subjectQuestionTypes, mainQuestionSet, readExamSource,
-  definitionId, isRecognizedCorrect, initializeRecognitionRule, mainSetHistory
-} from "./question-progress.js?v=relocated-main-1";
+  definitionId, isRecognizedCorrect, initializeRecognitionRule, mainSetHistory,
+  lessonHistoryKey, readQuestionHistory, matchesHistoryKey
+} from "./question-progress.js?v=questions-path-1";
 
 // Load the lesson's own HTML once and let the page scroll as its content changes.
 function createActivityFrame(src, title) {
@@ -60,7 +61,7 @@ try {
   const progress = document.getElementById("question-progress");
   const previous = document.getElementById("question-previous");
   const next = document.getElementById("question-next");
-  const historyKey = "classroom:practice-history:v1:" + location.pathname;
+  const historyKey = lessonHistoryKey(location.pathname);
 
   const tabs = document.createElement("div");
   tabs.className = "question-type-tabs";
@@ -142,11 +143,7 @@ try {
     target.dataset.historyQuestionIds = JSON.stringify(ids);
   }
   function refreshMarks() {
-    let records = [];
-    try {
-      const saved = JSON.parse(localStorage.getItem(historyKey) || "[]");
-      if (Array.isArray(saved)) records = saved;
-    } catch { /* Unavailable history leaves the marks unrecognized. */ }
+    let records = readQuestionHistory(historyKey) ?? [];
     if (set) records = mainSetHistory(records, set);
     labels.forEach((label, index) => {
       const button = buttons[index];
@@ -251,12 +248,12 @@ try {
   host.addEventListener("classroom:history-changed", refreshMarks);
   window.addEventListener("pageshow", refreshMarks);
   window.addEventListener("storage", (event) => {
-    if (event.key === historyKey || event.key === null || set?.mains.some((main) => main.historyFrom)) refreshMarks();
+    if (matchesHistoryKey(event.key, historyKey) || set?.mains.some((main) => main.historyFrom)) refreshMarks();
   });
 
   setQuestionSource();
   updateControls();
-  const loader = await import("./loader.js?v=relocated-main-1");
+  const loader = await import("./loader.js?v=questions-path-1");
   bootExam = loader.bootExam;
   const basicPanel = host.parentElement;
   basicPanel.insertBefore(tabs, status);

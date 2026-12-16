@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
-import { examQuestions, questionIds } from '../assets/numbas/question-progress.js';
+import { examQuestions, questionIds, lessonHistoryKey, normalizeQuestionPath, readHistoryArray,
+  readQuestionHistory } from '../assets/numbas/question-progress.js';
 
 const commonSource = await readFile(new URL('../assets/curriculum-page.js', import.meta.url), 'utf8');
 const loaderSource = await readFile(new URL('../assets/numbas/loader.js', import.meta.url), 'utf8');
@@ -156,7 +157,7 @@ test('実際の国語教材の設問IDと２問構成を確認してから進む
   assert.equal(context.ClassroomStudyProgress.read().lessons[key], 'j1-l002');
 });
 
-function loaderHarness({ subject = 'math', lessonId = 'm1-l025', level = 'basic', sequence = false, explore = false } = {}) {
+function loaderHarness({ subject = 'math', lessonId = 'm1-l025', level = 'basic', sequence = false, explore = false, extension = '.html' } = {}) {
   const key = `1:${subject}`;
   const localStorage = storage({ [SETTINGS]: JSON.stringify({ lessons: { [key]: lessonId }, startModes: { [key]: 'lesson' } }) });
   const historyKey = 'classroom:practice-history:v1:/learning-platform/junior-high/grade-1/' + subject + '/lessons/' + lessonId + '/questions.html' + (level === 'basic' ? '' : ':' + level);
@@ -176,7 +177,9 @@ function loaderHarness({ subject = 'math', lessonId = 'm1-l025', level = 'basic'
   source = 'const { initializeRecognitionRule, canRecordRepeatedCorrect, bindSelectedChoiceRetry, latestGradedKind, prepareAnswerControl, hasCheckedAnswer, setExerciseLanguage, createDifficultyTabs, applyExerciseSettings } = globalThis.__stub;\n' + source;
   source = source.replace(/^export (?=async function )/gm, '') + '\nglobalThis.__install = installPracticeReview;';
   const context = { URL, localStorage, __stub: stub, __resolved: 0, CustomEvent: class {},
-    location: new URL('https://example.test/learning-platform/junior-high/grade-1/' + subject + '/lessons/' + lessonId + '/questions.html'),
+    normalizeQuestionPath, readHistoryArray, lessonHistoryKey,
+    readQuestionHistory: (key, storage = localStorage, rows) => readQuestionHistory(key, storage, rows),
+    location: new URL('https://example.test/learning-platform/junior-high/grade-1/' + subject + '/lessons/' + lessonId + '/questions' + extension),
     document: { querySelector: () => null, getElementById: () => null, createElement: () => ({}) },
     fetch: async () => ({ ok: false }), console, setTimeout, clearTimeout,
   };
@@ -194,7 +197,7 @@ function loaderHarness({ subject = 'math', lessonId = 'm1-l025', level = 'basic'
     const question = { parts: [primary.value], partsMode: explore ? 'explore' : 'all',
       events: { on: (event, callback) => { questionEvents[event] = callback; } } };
     const exam = { exam: { questionList: [question] } };
-    await context.__install(exam, host, historyKey, level);
+    await context.__install(exam, host, context.practiceHistoryKey(level), level);
     return { submit: primary.submit, addSupport() {
       const support = makePart('p1');
       question.parts.push(support.value);
@@ -213,6 +216,18 @@ test('基礎の誤答では進まず、正答した場合だけ更新を予約�
   p.submit(1);
   assert.equal(JSON.parse(h.localStorage.getItem(SETTINGS)).studyProgressV1[h.key].pending.revision, 0);
   assert.deepEqual(JSON.parse(h.localStorage.getItem(h.historyKey)).map((r) => r.kind), ['wrong', 'correct']);
+});
+
+test('拡張子なしの旧履歴と新しい正答を合わせて進め、旧キーは書き換えない', async () => {
+  const h = loaderHarness({ subject: 'japanese', lessonId: 'j1-l001', sequence: true, extension: '' });
+  const oldKey = h.historyKey.slice(0, -5);
+  const old = JSON.stringify([{ questionId: 'q1', kind: 'correct' }]);
+  h.localStorage.setItem(oldKey, old);
+  (await h.part('q2')).submit(1);
+  assert.deepEqual(JSON.parse(h.localStorage.getItem(SETTINGS)).studyProgressV1[h.key].pending.ids, ['q1', 'q2']);
+  assert.equal(h.localStorage.getItem(oldKey), old);
+  assert.equal(JSON.parse(h.localStorage.getItem(h.historyKey)).length, 1);
+  assert.deepEqual(readQuestionHistory(h.historyKey, h.localStorage).map(r => r.questionId), ['q1', 'q2']);
 });
 
 test('標準問題の正答では共通の再開位置を進めない', async () => {
@@ -279,15 +294,18 @@ test('固定ID教材の進行予約は確定直前の主問題履歴を再確認
   const historyKey = 'classroom:practice-history:v1:/' + 'learning-platform/' + lesson + 'questions.html';
   const rows = [{ dataset: { lessonId: 'm1-l009', mainQuestionSet: 'lessons/m1-l009/m1-l009.exam' } }, { dataset: { lessonId: 'm1-l010' } }];
   const typed = { revision: 8, mode: 'main-set', ids: set.ids, source: root + lesson + 'm1-l009.exam' };
-  for (const scenario of ['correct', 'wrong while awaiting', 'legacy', 'incorrect ids']) {
+  for (const scenario of ['correct', 'mixed paths', 'wrong while awaiting', 'legacy', 'incorrect ids']) {
     const pending = scenario === 'legacy' ? { revision: 8 } : scenario === 'incorrect ids' ? { ...typed, ids: set.ids.slice(1) } : typed;
     const localStorage = storage({ [SETTINGS]: JSON.stringify({ lessons: { [key]: set.lessonId }, studyProgressV1: { [key]: { revision: 8, pending } } }) });
     const answers = set.ids.map((questionId) => ({ questionId, kind: 'correct' }));
-    localStorage.setItem(historyKey, JSON.stringify(answers));
+    if (scenario === 'mixed paths') {
+      localStorage.setItem(historyKey.slice(0, -5), JSON.stringify(answers.slice(0, 2)));
+      localStorage.setItem(historyKey, JSON.stringify(answers.slice(2)));
+    } else localStorage.setItem(historyKey, JSON.stringify(answers));
     const ctx = {
       URL, localStorage, location: new URL(root + 'study-home/'),
       DOMParser: class { parseFromString() { return { querySelectorAll: () => rows }; } },
-      __fixed: { mainQuestionSet, allMainAnswersCorrect, mainSetHistory, readExamSource: async (url) => { assert.equal(url, typed.source); return exam; } },
+      __fixed: { mainQuestionSet, allMainAnswersCorrect, mainSetHistory, lessonHistoryKey, readQuestionHistory, readExamSource: async (url) => { assert.equal(url, typed.source); return exam; } },
       fetch: async (url) => {
         if (String(url).endsWith('/math/')) return { ok: true, text: async () => '' };
         assert.ok(String(url).endsWith('junior-high-grade-1-timing.json'));
@@ -298,10 +316,11 @@ test('固定ID教材の進行予約は確定直前の主問題履歴を再確認
           days: rows.map((row, i) => ({ dateNumber: i + 1, math: [row.dataset.lessonId] })) }) };
       },
     };
-    vm.runInNewContext(commonSource.replace('await import(new URL("assets/numbas/question-progress.js?v=relocated-main-1", root).href)', 'globalThis.__fixed'), ctx);
-    assert.equal(await ctx.ClassroomStudyProgress.resolvePending('1', 'math'), scenario === 'correct', scenario);
+    vm.runInNewContext(commonSource.replace('await import(new URL("assets/numbas/question-progress.js?v=questions-path-1", root).href)', 'globalThis.__fixed'), ctx);
+    const complete = scenario === 'correct' || scenario === 'mixed paths';
+    assert.equal(await ctx.ClassroomStudyProgress.resolvePending('1', 'math'), complete, scenario);
     const result = ctx.ClassroomStudyProgress.read();
-    assert.equal(result.lessons[key], scenario === 'correct' ? 'm1-l010' : set.lessonId, scenario);
+    assert.equal(result.lessons[key], complete ? 'm1-l010' : set.lessonId, scenario);
     assert.equal(result.studyProgressV1[key].pending, null);
     assert.ok(!result.studyProgressV1[key].needsChoice);
   }
