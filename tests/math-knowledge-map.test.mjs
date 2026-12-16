@@ -141,3 +141,35 @@ test('全マップを実際の認定履歴から再計算し、旧難易度履�
   values.set(key(lesson), '{');
   assert.deepEqual(model.readMastery(), { states: assess(passed), unreadable: true });
 });
+ test('all required lessons: recognition counts, retry, and 24-hour recovery', async () => {
+  const { readLessonPass } = await import('../assets/numbas/lesson-pass.js');
+  const base = 'https://example.test/learning-platform/junior-high/math/';
+  const start = Date.UTC(2026, 10, 26);
+  const values = new Map();
+  const storage = { getItem: key => values.get(key) ?? null };
+  const row = (questionId, kind, offset) => ({ questionId, kind, at: new Date(start + offset).toISOString() });
+  for (const id of new Set(Object.values(map.requiredLessons).flat())) {
+    const lesson = map.lessons[id];
+    if (!lesson.materials.questions) continue;
+    const pathname = new URL(lesson.materials.questions, base).pathname;
+    const key = lessonHistoryKey(pathname, 'basic');
+    const ids = lesson.mainIds ?? [];
+    const descriptor = { lessonId: id, pathname, slots: ids.map(questionId => ({level:'basic', questionId})), mains:lesson.mainHistoryAliases };
+    const read = () => readLessonPass(descriptor, {storage, recognitionStartedAt:start});
+    values.clear();
+    values.set(key + ':standard', JSON.stringify([row(ids[0], 'correct', 1)]));
+    if (ids.length !== 3) { assert.equal(read().currentlyPassed, null, id); continue; }
+    for (let n=0;n<=3;n++) {
+      values.set(key, JSON.stringify(ids.slice(0,n).map(q => row(q,'correct',1))));
+      assert.equal(read().recognizedCount,n,id);
+      assert.equal(read().currentlyPassed,n===3,id);
+    }
+    const history = ids.map(q => row(q,'correct',1));
+    history.push(row(ids[2],'wrong',2));
+    values.set(key,JSON.stringify(history));
+    assert.equal(read().currentlyPassed,false,id);
+    history.push(row(ids[2],'correct',86400002));
+    values.set(key,JSON.stringify(history));
+    assert.equal(read().currentlyPassed,true,id);
+  }
+});

@@ -144,19 +144,20 @@ export function readLessonPass(descriptor, options = {}) {
 }
 
 function hasEarlierMode(context, before) {
+  if (context.mains?.some(main => main.historyFrom && main.historyFrom !== "legacy-basic")) return true;
   if (context.fixed && LEVELS.slice(1).some((level) => before[level] === UNREADABLE ||
       before[level].some((row) => mainRecord(row, context.lessonId)))) return true;
   return context.levels.some((level) => before[level].some((row) => mainRecord(row, context.lessonId) &&
     !context.slots.some((slot) => slot.level === level && slot.questionId === (row.questionId ?? null))));
 }
 
-function firstPassTime(context, before, after, attempt, startedAt) {
+function firstPassTime(context, before, after, attempt, startedAt, storage) {
   const { level, records } = attempt;
   const record = records.at(-1);
   const slot = context.slots.find((slot) => slot.level === level &&
     (slot.questionId === null || slot.questionId === record?.questionId));
   if (!before || !slot || record?.kind !== "correct" || !mainRecord(record, context.lessonId) ||
-      !isIsoUtc(record.at) || countRecognized(context, before, startedAt) !== 2 ||
+      !isIsoUtc(record.at) || countRecognized(context, before, startedAt, storage) !== 2 ||
       !sameData(before[level], records.slice(0, -1)) || !sameData(after[level], records) ||
       hasEarlierMode(context, before)) return null;
 
@@ -210,7 +211,7 @@ export function createLessonPassTracker(descriptor, options = {}) {
       try {
         if (!canSave()) return false;
         const firstPassedAt = locked && attempt && !wasPassed ?
-          firstPassTime(context, before, after, attempt, startedAt) : null;
+          firstPassTime(context, before, after, attempt, startedAt, storage) : null;
         const historyHeads = Object.fromEntries(context.levels.map((level) => [level, headOf(evidence[level])]));
         (storage ?? globalThis.localStorage).setItem(context.key, JSON.stringify({ firstPassedAt, historyHeads }));
         return true;
