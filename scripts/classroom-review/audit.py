@@ -511,7 +511,8 @@ def audit(job, run, independent=True):
             assert tag(q) and len(set(tag(q))) == len(tag(q)) and set(tag(q)) <= ABILITIES
             assert q['tags'].count('classroom:retry-by-choice') == 1
             def other_tags(row):
-                return [t for t in row['tags'] if not t.startswith('ability:') and t != 'classroom:retry-by-choice']
+                return [t for t in row['tags'] if not t.startswith('ability:') and t != 'classroom:retry-by-choice' and t != 'level:basic']
+            assert not any(t.startswith('level:') for t in q['tags']), key
             assert other_tags(q) == other_tags(prev)
             assert p['marks'] == o['marks'] == b['marks'] == 1 == p.get('maxMarks', p['marks']) == q['maxMarks']
             assert p['matrix'] == b['matrix'] == o['matrix']

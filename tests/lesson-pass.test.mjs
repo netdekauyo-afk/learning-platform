@@ -100,36 +100,14 @@ test("重複正答や補助だけで別の枠を満たさず、2問・章練習�
   assert.equal(f.record(), null);
 });
 
-test("旧難易度の3枠は別々の既存キーで認定を読み、同じ時限に1件だけ保存する", async () => {
+test("legacy difficulty cannot grant current pass", () => {
   const f = fixture({ descriptor: legacy });
-  for (const [index, { level }] of legacy.slots.entries()) {
-    assert.equal(f.read().recognizedCount, index);
-    assert.equal(f.read().currentlyPassed, false);
-    assert.equal(await f.submit(event("correct", index + 1), level), index === 2);
-  }
-  assert.deepEqual(f.record(), {
-    firstPassedAt: at(3),
-    historyHeads: { basic: [at(1), "correct", null], standard: [at(2), "correct", null], advanced: [at(3), "correct", null] },
-  });
-  assert.equal(f.read().currentlyPassed, true);
-  assert.equal(f.read(lesson).hasPassed, false);
-});
-
-test("別タブの更新をまたいで読んだ難易度の○を同時成立と扱わない", async () => {
-  const f = fixture({ descriptor: legacy });
-  f.put([event("correct", 1)]);
-  f.put([event("correct", 2)], "standard");
-  const getItem = f.storage.getItem;
-  f.storage.getItem = (name) => {
-    if (name === key(legacy, "advanced")) {
-      f.put([event("correct", 1), event("wrong", 3)]);
-      f.put([event("correct", 4)], "advanced");
-    }
-    return getItem(name);
-  };
-  assert.equal(await f.tracker.restore(), false);
+  for (const [index, { level }] of legacy.slots.entries()) f.put([event("correct", index + 1)], level);
+  assert.equal(f.tracker, null);
+  assert.equal(f.read().status, "out-of-scope");
+  assert.equal(f.read().currentlyPassed, null);
+  assert.equal(f.read().hasPassed, false);
   assert.equal(f.record(), null);
-  assert.equal(f.read().recognizedCount, 2);
 });
 
 test("誤答で現在の合格が崩れても、再読込みと24時間後の再認定で初回実績を保持する", async () => {
@@ -205,13 +183,7 @@ test("過去の認定、別方式の履歴、他の難易度の同時更新が�
   assert.equal(await previousMode.submit(threeMains()[2]), true);
   assert.equal(previousMode.record().firstPassedAt, null);
 
-  const timed = fixture({ descriptor: legacy });
-  timed.put([event("correct", 1)]);
-  timed.put([event("correct", 2)], "standard");
-  assert.equal(await timed.submit(event("correct", 3), "advanced", () => {
-    timed.put([event("correct", 2), event("correct", 3)], "standard");
-  }), true);
-  assert.equal(timed.record().firstPassedAt, null);
+
 });
 
 test("壊れた履歴は取得不可、不正な認定開始時刻は既存の読取と一致する", async () => {
@@ -259,7 +231,7 @@ test("履歴の先頭が残る一部欠損と、対象キーの空・置換・�
 test("旧難易度の実績は固定IDへの切替で保持し、根拠キーを消去すると失効する", async () => {
   const f = fixture({ descriptor: legacy });
   for (const [index, { level }] of legacy.slots.entries()) f.put([event("correct", index + 1)], level);
-  await f.tracker.restore();
+  f.values.set(passKey(legacy), JSON.stringify({ firstPassedAt: at(3), historyHeads: { basic: [at(1), "correct", null], standard: [at(2), "correct", null], advanced: [at(3), "correct", null] } }));
   const converted = { ...legacy, slots: ids.map((_, index) => ({ level: "basic", questionId: `m1-l001-M${index + 1}` })) };
   assert.equal(f.read(converted).recognizedCount, 0);
   assert.equal(f.read(converted).hasPassed, true);

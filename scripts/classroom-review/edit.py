@@ -45,7 +45,7 @@ def change(q, expected, update):
     a['distractors'] = explanations
     ability = expected['ability']
     tags = [ability] if isinstance(ability, str) else ability
-    q['tags'] = [s for s in q['tags'] if not s.startswith(('ability:', 'classroom:retry-by-choice'))]
+    q['tags'] = [s for s in q['tags'] if not s.startswith(('ability:', 'classroom:retry-by-choice', 'level:'))]
     q['tags'] += ['classroom:retry-by-choice'] + ['ability:'+t for t in tags]
 
 def carry(a,b):

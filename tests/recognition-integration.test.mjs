@@ -71,19 +71,13 @@ async function withList({ href, rows, difficulty, records, examRaw }, run) {
   }
 }
 
-test("数学の難易度別の○は、それぞれの履歴と24時間判定を使う", async () => {
+test("legacy difficulty marks are not created", async () => {
   const row = new Row("lessons/m1-l001/questions.html");
-  const path = "/learning-platform/junior-high/grade-1/math/lessons/m1-l001/questions.html";
-  const key = "classroom:practice-history:v1:" + path;
-  const basic = [event("wrong", 1), event("correct", 2)];
-  await withList({ href: "https://example.test/learning-platform/junior-high/grade-1/math/index.html", rows: [row], difficulty: true,
-    records: { [key]: JSON.stringify(basic), [key + ":standard"]: JSON.stringify([event("correct", 2)]),
-      [key + ":advanced"]: JSON.stringify([event("wrong", -100), event("correct", -1)]) } }, async ({ values, listeners }) => {
-    assert.deepEqual(row.progress.children.map((mark) => mark.textContent), ["", "○", "○"]);
-    assert.equal(values.get(key), JSON.stringify(basic));
-    values.set(key, JSON.stringify([...basic, event("correct", wait + 1)]));
-    for (const callback of listeners.get("pageshow") || []) callback();
-    assert.deepEqual(row.progress.children.map((mark) => mark.textContent), ["○", "○", "○"]);
+  const key = "classroom:practice-history:v1:/learning-platform/junior-high/grade-1/math/lessons/m1-l001/questions.html";
+  const records = { [key]: JSON.stringify([event("correct", 1)]), [key + ":standard"]: JSON.stringify([event("correct", 2)]) };
+  await withList({ href: "https://example.test/learning-platform/junior-high/grade-1/math/index.html", rows: [row], difficulty: true, records }, async ({ values }) => {
+    assert.equal(row.progress, undefined);
+    for (const [key, value] of Object.entries(records)) assert.equal(values.get(key), value);
   });
 });
 

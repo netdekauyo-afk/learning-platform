@@ -42,6 +42,7 @@ def extract(job, n, ref, inventory=False):
                 require(step['type'] == 'information' and not step.get('marks') and step['prompt'].strip()
                         and not step.get('steps') and not step.get('nextParts'), f'{key}: 不正な情報ヒント')
             if ref is None:
+                require(not any(t.startswith('level:') for t in q['tags']), f'{key}: legacy level tag')
                 require('classroom:retry-by-choice' in q['tags'] and
                         all(isinstance(s, str) and s.strip() for s in p['distractors']),
                         f'{key}: 再挑戦設定か選択肢別説明がありません')

@@ -6,9 +6,9 @@ const start=epoch
 const set=(p,n)=>p.clock.setFixedTime(new Date(start+n*1000))
 const marks=async(a,l,list,name,arr,i)=>{
  let row=a.locator('li[data-lesson-id="'+slug(l)+'"]'),txt=arr.map(b=>b?'○':'').join('.')
- await row.locator('.difficulty-progress-mark').first().waitFor({state:'attached'})
- await a.waitForFunction(([id,txt])=>[...document.querySelectorAll('li[data-lesson-id="'+id+'"] .difficulty-progress-mark')].map(e=>e.textContent).join('.')===txt,[slug(l),txt],{timeout:9000,polling:25})
- let x=await row.evaluate(r=>{let e=r.querySelector('.difficulty-progress');return {label:e.getAttribute('aria-label'),marks:[...e.children].map(c=>c.textContent),drawn:[...e.children].every(c=>!c.textContent||c.getBoundingClientRect().width>0&&c.checkVisibility({visibilityProperty:true}))}})
+ await row.locator('.main-question-progress-mark').first().waitFor({state:'attached'})
+ await a.waitForFunction(([id,txt])=>[...document.querySelectorAll('li[data-lesson-id="'+id+'"] .main-question-progress-mark')].map(e=>e.textContent).join('.')===txt,[slug(l),txt],{timeout:9000,polling:25})
+ let x=await row.evaluate(r=>{let e=r.querySelector('.main-question-progress');return {label:e.getAttribute('aria-label'),marks:[...e.children].map(c=>c.textContent),drawn:[...e.children].every(c=>!c.textContent||c.getBoundingClientRect().width>0&&c.checkVisibility({visibilityProperty:true}))}})
  assert(x.drawn);list[name]=x
  if((i<0||i===D[l].qs.length-1))await row.screenshot({path:out+'/'+l+'-'+name+'.png'})
 }
@@ -38,7 +38,7 @@ try{for(let ver of ['main']){
  let received=new Set(),common=new Set()
  a.on('response',r=>{let p=new URL(r.url()).pathname;if(!r.ok()&&r.status()!==304)errors.push([p,r.status()]);else if(p.endsWith('.exam'))received.add(p);else if(/\.(css|js)$/.test(p))common.add(p)})
  await a.goto(url)
- await a.waitForFunction(n=>document.querySelectorAll('.lesson-item[data-main-question-set] .difficulty-progress').length===n,job.sources.length,{timeout:40000})
+ await a.waitForFunction(n=>document.querySelectorAll('.lesson-item[data-main-question-set] .main-question-progress').length===n,job.sources.length,{timeout:40000})
  assert.deepEqual([...received].sort(),job.sources.map(x=>'/'+x).sort())
  console.log('list ready',w,ver,received.size,common.size)
  for(l of job.lessons){
@@ -78,9 +78,9 @@ try{for(let ver of ['main']){
   }
   rec.finalPass=await readPass();rec.errors=errors;assert.deepEqual(errors,[]);save(dest,rec);console.log('verified',w,ver,l,n,errors.length)
  }
- await a.reload();await a.waitForFunction(n=>document.querySelectorAll('.lesson-item[data-main-question-set] .difficulty-progress').length===n,job.sources.length,{timeout:40000})
+ await a.reload();await a.waitForFunction(n=>document.querySelectorAll('.lesson-item[data-main-question-set] .main-question-progress').length===n,job.sources.length,{timeout:40000})
  let reload={}
  for(l of job.lessons){reload[l]={};await marks(a,l,reload[l],'reload-'+ver,D[l].qs.map(()=>true),-1)}
  assert.deepEqual(errors,[]);save(out+'/reload-'+ver+'.json',{reload,errors});await p.context().close()
 }
-}catch(e){console.error('STOP',l,id,String(e.stack).slice(0,700),JSON.stringify(errors).slice(0,250));await shot(p,'stop').catch(()=>{});if(a)console.log('list',await a.locator('.difficulty-progress').count());process.exitCode=1}finally{await b.close()}})()
+}catch(e){console.error('STOP',l,id,String(e.stack).slice(0,700),JSON.stringify(errors).slice(0,250));await shot(p,'stop').catch(()=>{});if(a)console.log('list',await a.locator('.main-question-progress').count());process.exitCode=1}finally{await b.close()}})()

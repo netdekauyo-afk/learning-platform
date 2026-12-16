@@ -258,7 +258,7 @@ try {
   updateControls();
   const loader = await import("./loader.js?v=relocated-main-1");
   bootExam = loader.bootExam;
-  const basicPanel = document.getElementById("difficulty-basic-panel") || host.parentElement;
+  const basicPanel = host.parentElement;
   basicPanel.insertBefore(tabs, status);
   basicPanel.insertBefore(panel, status);
   if (activity) panel.after(activity);

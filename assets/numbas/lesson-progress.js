@@ -191,57 +191,6 @@ function prepareProgress(row) {
   });
 }
 
-// Some one-question lesson lists show a separate mark for each difficulty.
-// Keep the existing lesson-level history keys and mark appearance unchanged.
-function prepareDifficultyProgress() {
-  const singleQuestionLabel = /\/junior-high\/grade-1\/math(?:\/index\.html|\/)?$/.test(location.pathname) ? subjectQuestionTypes()[0] : "";
-  const levels = singleQuestionLabel ? [{ id: "basic", label: singleQuestionLabel }] : [
-    { id: "basic", label: "基礎" },
-    { id: "standard", label: "標準" },
-    { id: "advanced", label: "発展" },
-  ];
-  const rows = [];
-  document.querySelectorAll(".lesson-item[data-lesson-id]").forEach((row) => {
-    if (row.dataset.mainQuestionSet) return;
-    const questionLink = row.querySelector('a[data-kind="questions"]');
-    const actions = row.querySelector(".lesson-links");
-    if (!actions || !questionLink || questionLink.dataset.published !== "true") return;
-    const pathname = new URL(questionLink.dataset.target, location.href).pathname;
-    const progress = document.createElement("span");
-    progress.className = "difficulty-progress";
-    progress.setAttribute("role", "img");
-    const levelMarks = levels.map((level) => {
-      const mark = document.createElement("span");
-      mark.className = "difficulty-progress-mark";
-      mark.dataset.level = level.id;
-      mark.setAttribute("aria-hidden", "true");
-      progress.append(mark);
-      return { id: level.id, label: level.label, node: mark };
-    });
-    row.insertBefore(progress, actions);
-    rows.push({ progress, marks: levelMarks, pathname });
-  });
-
-  function refreshDifficultyProgress() {
-    rows.forEach((row) => {
-      const labels = [];
-      row.marks.forEach((mark) => {
-        const key = prefix + row.pathname + (mark.id === "basic" ? "" : ":" + mark.id);
-        let correct = false;
-        try {
-          const history = JSON.parse(localStorage.getItem(key) || "[]");
-          correct = isRecognizedCorrect(history, null, recognitionStartedAt);
-        } catch (error) { /* A missing or unreadable record leaves the slot blank. */ }
-        mark.node.textContent = correct ? marks.single : "";
-        labels.push(mark.label + (correct ? "正解" : "未正解"));
-      });
-      row.progress.setAttribute("aria-label", labels.join("、"));
-    });
-  }
-  refreshDifficultyProgress();
-  window.addEventListener("pageshow", refreshDifficultyProgress);
-}
-
 // The course row opts in with the source URL. Its exam supplies all names and IDs.
 async function prepareMainMarks(row) {
   const link = row.querySelector('a[data-kind="questions"][data-published="true"]');
@@ -252,13 +201,13 @@ async function prepareMainMarks(row) {
   const pathname = new URL(link.dataset.target, location.href).pathname;
   const key = prefix + pathname;
   const progress = document.createElement("span");
-  progress.className = "difficulty-progress";
+  progress.className = "main-question-progress";
   progress.setAttribute("role", "img");
-  const palette = ["basic", "standard", "advanced"];
+  const palette = ["1", "2", "3"];
   const nodes = set.mains.map((_, index) => {
     const node = document.createElement("span");
-    node.className = "difficulty-progress-mark";
-    node.dataset.level = palette[index % palette.length];
+    node.className = "main-question-progress-mark";
+    node.dataset.position = palette[index % palette.length];
     node.setAttribute("aria-hidden", "true");
     progress.append(node);
     return node;
@@ -288,14 +237,6 @@ for (const row of document.querySelectorAll("[data-progress-exam]")) {
   if (row.dataset.mainQuestionSet) continue;
   try {
     prepareProgress(row);
-  } catch (error) {
-    console.error("学習状況を表示できませんでした。", error);
-  }
-}
-
-if (document.body?.hasAttribute("data-difficulty-progress")) {
-  try {
-    prepareDifficultyProgress();
   } catch (error) {
     console.error("学習状況を表示できませんでした。", error);
   }

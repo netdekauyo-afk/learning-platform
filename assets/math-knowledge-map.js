@@ -1,6 +1,5 @@
 import { readLessonPass } from "./numbas/lesson-pass.js";
 
-const difficultySlots = ["basic", "standard", "advanced"].map(level => ({ level, questionId: null }));
 const everyRequired = (items, predicate) => items.length > 0 && items.every(predicate);
 const MASTERED = "習得済み";
 const INFERRED = "推定習得済み";
@@ -64,20 +63,21 @@ export function createKnowledgeMastery(data) {
   };
 }
 
-function curriculum(data, base) {
+export function curriculum(data, base, options = {}) {
   const assess = createKnowledgeMastery(data);
   const descriptors = new Map();
   for (const id of new Set(Object.values(data.requiredLessons).flat())) {
     const lesson = data.lessons[id];
-    const slots = lesson.mainIds ? lesson.mainIds.map(questionId => ({ level: "basic", questionId })) : difficultySlots;
+    if (!lesson.mainIds) continue;
+    const slots = lesson.mainIds.map(questionId => ({ level: "basic", questionId }));
     if (!lesson.materials.questions) throw new Error("Missing published lesson");
-    descriptors.set(id, { lessonId: id, pathname: new URL(lesson.materials.questions, base).pathname, slots });
+    descriptors.set(id, { lessonId: id, pathname: new URL(lesson.materials.questions, base).pathname, slots, mains: lesson.mainHistoryAliases });
   }
   function readMastery() {
     const passed = new Set();
     let unreadable = false;
     for (const [id, descriptor] of descriptors) {
-      const current = readLessonPass(descriptor).currentlyPassed;
+      const current = readLessonPass(descriptor, options).currentlyPassed;
       if (current === true) passed.add(id);
       if (current === null) unreadable = true;
     }

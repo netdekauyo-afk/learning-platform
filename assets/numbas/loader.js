@@ -1,7 +1,7 @@
 import { prepareAnswerControl, hasCheckedAnswer, setExerciseLanguage, createCheckAnswersButton, installLessonChoiceCheck } from "./worksheet-controls.js?v=lesson-choice-submit-1";
-import { createDifficultyTabs } from "./difficulty-tabs.js?v=main-question-types-1";
+import { createSingleQuestionTab } from "./single-question-tab.js";
 import { exerciseSettings, applyExerciseSettings } from "./exercise-settings.js?v=continuous-feedback-1";
-import { initializeRecognitionRule, isRecognizedCorrect, canRecordRepeatedCorrect, bindSelectedChoiceRetry, latestGradedKind, definitionId, allMainAnswersCorrect, readExerciseText, mainSetHistory, readCalculationHistory } from "./question-progress.js?v=training-1";
+import { initializeRecognitionRule, isRecognizedCorrect, canRecordRepeatedCorrect, bindSelectedChoiceRetry, latestGradedKind, definitionId, allMainAnswersCorrect, readExerciseText, mainSetHistory, readCalculationHistory, examQuestions, questionTypeLabel } from "./question-progress.js?v=training-1";
 import { createLessonPassTracker, lessonHistoryKey } from "./lesson-pass.js";
 /* One source of Numbas bootstrapping for all Classroom exercise pages. */
 const host = document.querySelector("#numbas-host");
@@ -105,11 +105,10 @@ function queueStudyAdvance(context, ids, source, mainSetReady) {
 const recognitionStartedAt = initializeRecognitionRule();
 
 let lessonPassTracker = null;
-function connectLessonPass(context, ids = null) {
-  if (!context || lessonPassTracker) return;
-  const slots = ids ? ids.map((questionId) => ({ level: "basic", questionId })) :
-    ["basic", "standard", "advanced"].map((level) => ({ level, questionId: null }));
-  lessonPassTracker = createLessonPassTracker({ lessonId: context.lessonId, pathname: location.pathname, slots },
+function connectLessonPass(context, ids = null, mains = null) {
+  if (!context || lessonPassTracker || ids?.length !== 3) return;
+  const slots = ids.map((questionId) => ({ level: "basic", questionId }));
+  lessonPassTracker = createLessonPassTracker({ lessonId: context.lessonId, pathname: location.pathname, slots, mains },
     { recognitionStartedAt });
   if (lessonPassTracker) {
     void lessonPassTracker.restore();
@@ -1126,10 +1125,18 @@ export async function bootExam(examHost, examStatus, level, lessonLayout, author
     const raw = await response.text();
     examData = JSON.parse(raw.replace(/^\s*\/\/[^\n]*\r?\n/, ""));
   }
+  if (!authored && lessonLayout && !examHost.dataset.sequenceSource && examHost === host) {
+    const questions = examQuestions(examData);
+    if (questions.length === 1) {
+      const { question, group, groupIndex } = questions[0];
+      const label = questionTypeLabel(question, 0, false, { examName: examData.name, groupName: group.questionNames?.[groupIndex] });
+      createSingleQuestionTab(host, status, () => isRecognizedCorrect(readPracticeHistory(practiceHistoryKey()), null, recognitionStartedAt), label);
+    }
+  }
   applyExerciseSettings(examData);
   if (authored && lessonLayout && level === "basic") {
     const context = lessonContext();
-    if (context?.lessonId === authored.set.lessonId) connectLessonPass(context, authored.set.ids);
+    if (context?.lessonId === authored.set.lessonId) connectLessonPass(context, authored.set.ids, authored.set.mains);
   }
 
   const continuous = !lessonLayout && examHost.dataset.exerciseMode === "continuous";
@@ -1244,37 +1251,11 @@ async function boot() {
   if (!host || !host.dataset.examSource) throw new Error("問題の参照先が設定されていません。");
   preparePageFrame();
   const lessonMatch = location.pathname.match(/\/junior-high\/grade-1\/math\/lessons\/m1-l(\d{3})\/questions\.html$/);
-  const legacyMathLesson = Boolean(lessonMatch) || /\/junior-high\/grade-2\/math\/lessons\/m2-l\d{3}\/questions\.html$/.test(location.pathname);
-  // All junior-high maths lessons with a single legacy basic exam use the same type tab.
-  const singleQuestionMath = /\/junior-high\/grade-([1-3])\/math\/lessons\/m\1-l\d{3}\/questions\.html$/.test(location.pathname);
-  const lessonLayout = singleQuestionMath || host.hasAttribute("data-difficulty-tabs");
+  const lessonLayout = Boolean(lessonContext()) || Boolean(host.dataset.sequenceSource) || location.pathname.includes("/design/");
   if (lessonMatch) prepareLessonNavigation(Number(lessonMatch[1]));
-  if (host.hasAttribute("data-main-question-set")) return; // The type tabs boot the intact exam once.
+  if (host.hasAttribute("data-main-question-set")) return;
   const runtime = prepareRuntime();
   const initialLoad = host.dataset.sequenceSource === host.dataset.examSource ? runtime : runtime.then(() => bootExam(host, status, "basic", lessonLayout));
-
-  if (lessonLayout) {
-    // The old junior-high maths lessons each have a single basic question.
-    // Keep their basic history keys and use the shared question type name.
-    const singleQuestionLabel = singleQuestionMath ? exerciseSettings.questionTypesBySubject["junior-high/math"][0] : "";
-    // Keep the existing pass-tracker connection unchanged by the visual change.
-    if (!legacyMathLesson && !host.dataset.sequenceSource) connectLessonPass(lessonContext());
-    createDifficultyTabs(host, status, async (examHost, examStatus, level) => {
-      try {
-        const response = await fetch(new URL(examHost.dataset.examSource, location.href));
-        if (response.status === 404) {
-          examStatus.textContent = "問題はまだありません。";
-          return;
-        }
-        if (!response.ok) throw new Error("問題の情報を取得できませんでした。");
-        await initialLoad;
-        await bootExam(examHost, examStatus, level, true);
-      } catch (error) {
-        console.error(error);
-        examStatus.textContent = "問題を表示できませんでした。";
-      }
-    }, (level) => isRecognizedCorrect(readPracticeHistory(practiceHistoryKey(level)), null, recognitionStartedAt), { singleQuestionLabel });
-  }
   await initialLoad;
 }
 boot().catch((error) => {
