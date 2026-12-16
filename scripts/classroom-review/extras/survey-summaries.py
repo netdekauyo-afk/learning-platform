@@ -3,13 +3,18 @@ from collections import Counter, defaultdict
 import hashlib
 import re
 
-repo = Path('review')
-pages = sorted((repo / 'junior-high/grade-1/math/lessons').glob('m1-l*/summary.html'))
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from data import job_arg
+
+job = job_arg()
+repo = job.root
+pages = [repo / job.fp(n).with_name('summary.html') for n in job.numbers]
 styles = defaultdict(list)
 patterns = Counter()
 attrs = defaultdict(list)
 for p in pages:
-    content = p.read_text(encoding='utf-8')
+    content = job.raw(p.relative_to(repo)).decode("utf-8-sig")
     blocks = re.findall(r'<style\b[^>]*>(.*?)</style\s*>', content, re.S | re.I)
     sig = '\n'.join(blocks)
     styles[hashlib.sha256(sig.encode()).hexdigest()[:12]].append(p)
@@ -24,7 +29,7 @@ print('PATTERNS', dict(patterns))
 print('STYLE VARIANTS', len(styles))
 for sha, paths in styles.items():
     print('STYLE', sha, 'count', len(paths), 'first paths', [str(p.relative_to(repo)) for p in paths[:6]])
-    content = paths[0].read_text(encoding='utf-8')
+    content = job.raw(paths[0].relative_to(repo)).decode('utf-8-sig')
     for block in re.findall(r'<style\b[^>]*>(.*?)</style\s*>', content, re.S | re.I):
         print(block.strip())
 print('INLINE BODY STYLES', len(attrs))

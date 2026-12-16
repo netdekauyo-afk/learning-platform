@@ -1,61 +1,176 @@
-from data import *
+"""Reconcile the current run against the requested course, source bytes and all expected IDs."""
 from collections import Counter
-def load(f):return json.load(open(str(f)+'.json'))
-audit=load('audit'); db=audit['D'];src=[load(s) for s in ('main','ready')]
-def checks():
- for w in (1280,390):
-  r=Counter();over=0;frame=0
-  for v in ['main']:
-   tmp=load(f'keep{w}/reload-{v}'); assert not tmp['errors'] and len(tmp['reload'])==20
-   for l in range(21,41):
-    a=load(f'keep{w}/{v}{l}');n=len(src[1][str(l)]['qs'])
-    b=tmp['reload'][str(l)]['reload-'+v]; assert b['drawn'] and b['marks']==['○']*n
-    assert a['received']==156 and len(a['common'])>=6 and not a['errors']
-    assert a['pass']==a['finalPass'] and bool(a['pass'])==(n==3) and all(a['initial']) and a['list']['initial']['marks']==['○']*n
-    if a['pass']:r[v+'pass']+=1
-    for i,q in enumerate(a['old']):
-     assert q['over']==0
-     t=src[0][str(l)]['qs'][i]; assert len(q['ui'])==len(q['rows'])==5 and q['id']==t['customName']
-     assert sorted(h['choiceIndex'] for h in q['rows'][1:])==list(range(4))
-     for s,h in zip(q['ui'],q['rows']):
-      assert h['answer']==t['choices'][h['choiceIndex']] and ('（'+h['answer']+'）') in s and h['questionId']==q['id']
-      assert h['kind']==('correct' if t['matrix'][h['choiceIndex']] else 'wrong')
-      r[v+'Rows']+=1
-     if v=='main':
-      t=a['time'][i];assert t['id']==q['id']
-      from datetime import datetime
-      times=[datetime.fromisoformat(t['st'][f].get('clock',t['st'][f]['at'])) for f in ['wrong','early','boundary','renewed']]
-      assert [(v-times[0]).total_seconds() for v in times]==[0,86399,86400,86401]
-      for phase,t1 in t['st'].items():
-       wanted=[j!=i or phase=='renewed' for j in range(n)]
-       assert t1['tabs']==wanted and t1['drawn'] and t1['marks']==['○' if f else '' for f in wanted]
-       r['clock_'+phase]+=1
-  for l in range(21,41):
-   x=src[1][str(l)]
-   assert raw(l)==x['raw'].encode()
-   u=load(f'ui{w}/{l}');fl=load(f'flow{w}/{l}');n=len(x['qs'])
-   assert u['reloaded'] and not u['errors'] and not fl['errors'] and len(u['L'])==fl['n']==n
-   assert fl['partial']==[True]*(n-1)+[False] and fl['same']['id']==slug(l) and fl['next']['id']==slug(l+1)
-   assert fl['held']==slug(l)+'-M'+str(n) and all(fl['marks']) and bool(fl['pass'])==(n==3)
-   assert fl['next']['opened'].endswith(slug(l+1)+'/questions.html')
-   r['lessons'+str(n)]+=1
-   for i,q in enumerate(u['L']):
-    id=q['id'];t=x['qs'][i]; assert t['customName']==id and [z['k'] for z in sorted(q['res'],key=lambda z:z['k'])]==list(range(4))
-    m=0
-    for st in [q['read']]+[h['t'] for h in q['res']]:
-     assert not st['err'] and not st['leak'] and st['width']==w
-     over=max(over,st['overflow']);frame=max(frame,st['frame'])
-     for fld in st['fields'].values():
-      m+=fld['math']; r['SVG']+=fld['svg'];r['tables']+=fld['tables']
-    assert m==db[id]['math'],(id,m,db[id]['math']);r['math']+=m;r['ids']+=1
-    for j,rs in enumerate(q['res']):
-     k=rs['k']; z=rs['r']; assert rs['pre']==i*4+j and z['score']==t['matrix'][k] and z['questionId']==id and z['choiceIndex']==k
-     item=q['items'][3-j];assert z['answer']==q['read']['fields']['c'+str(k)]['text'] and ('（'+z['answer']+'）') in item['text'] and item['over']==0
-     if not z['score']:
-      assert not any(row['expected'] for row in rs['t']['rows'])
-      assert sum(row['disabled'] and row['cross'] for row in rs['t']['rows'])==j+1 and '答え：' not in rs['t']['fields']['feed']['text']
-     r[z['kind']]+=1
-    for status in ['ok','ng','ng2','ng3','pre']:assert Path(f'ui{w}/{id}-{status}.jpg').stat().st_size>5000
-  assert over==frame==0
-  print(w,over,frame,dict(r))
-if __name__=='__main__':checks()
+from datetime import datetime
+from math import comb
+import re
+from bs4 import BeautifulSoup as BS
+from data import digest, job_arg, read, require
+
+DAY = 24 * 60 * 60
+
+
+def text(s):
+    return BS(s, 'html.parser').get_text().strip()
+
+
+def same(s, t):
+    return re.sub(r'[\s\u200b]', '', s) == re.sub(r'[\s\u200b]', '', t)
+
+
+def load(job, manifest, path):
+    record = read(job.out / (path+'.json'))
+    require(record['run'] == manifest['run'], f'旧実行の混入: {path}')
+    return record['data']
+
+
+def check_old(old, stored, restored, baseline, n, counter):
+    assert not stored['errors'] and stored['initial'] == [True]*n
+    assert len(stored['old']) == len(stored['time']) == n
+    assert stored['pass'] == stored['finalPass'] and bool(stored['pass']) == (n == 3)
+    if stored['pass']:
+        assert stored['pass']['firstPassedAt']
+        counter['passes'] += 1
+    for state in [stored['list']['initial'], restored]:
+        assert state['drawn'] and state['marks'] == ['○']*n
+    for i, source in enumerate(old['qs']):
+        key = source['customName']
+        q, timer = stored['old'][i], stored['time'][i]
+        assert key == q['id'] == timer['id'] and not q['over']
+        size = len(source['choices'])
+        assert len(q['ui']) == len(q['rows']) == size + 1
+        assert q['rows'] == [h for h in baseline if h['questionId'] == key][::-1]
+        assert sorted(h['choiceIndex'] for h in q['rows'][1:]) == list(range(size))
+        for s, h in zip(q['ui'], q['rows']):
+            k = h['choiceIndex']
+            assert h['answer'] == text(source['choices'][k]) and '（'+h['answer']+'）' in s
+            assert h['kind'] == ('correct' if source['matrix'][k] else 'wrong')
+            counter['oldRows'] += 1
+        states = timer['st']
+        phases = ['wrong', 'early', 'boundary', 'renewed']
+        assert set(states) == set(phases)
+        times = [datetime.fromisoformat(states[t].get('clock', states[t]['at'])) for t in phases]
+        assert [(v-times[0]).total_seconds() for v in times] == [0, DAY-1, DAY, DAY+1]
+        assert states['early']['at'] == states['boundary']['at']
+        for phase, st in states.items():
+            wanted = [j != i or phase == 'renewed' for j in range(n)]
+            assert st['tabs'] == wanted and st['drawn'] and st['marks'] == ['○' if v else '' for v in wanted]
+            counter['clock_'+phase] += 1
+
+
+def checks(job, manifest):
+    m = manifest
+    require(m['configHash'] == digest(job.config.read_bytes()), '設定が検証中に変更されました')
+    assert m['lessons'] == job.numbers and m['widths'] == job.widths
+    assert (m['before'], m['after']) == (job.before, job.after)
+    get = lambda f: load(job, m, f)
+    audit, old, ready = get('audit'), get('main'), get('ready')
+    selected = {str(n) for n in job.numbers}
+    expected = m['ids']
+    assert set(old) == set(ready) == selected and len(selected) == audit['tot']['lessons'] > 0
+    assert expected and set(expected) == set(audit['D']) and len(expected) == audit['tot']['Q']
+    assert audit['tot']['C'] == m['choices'] and audit['tot'].get('independent', 0) == (
+        len(expected) if m['mode'] == 'full' else 0)
+    if m['mode'] == 'full':
+        assert set(get('refcheck')) == selected
+        assert read(job.path('checks')) == {k: a['independent'] for k, a in audit['D'].items()}
+    reports = {}
+    for w in job.widths:
+        r = Counter()
+        seen = []
+        for stage, prefix in [('ui', ''), ('main', ''), ('keep', 'main'), ('flow', '')]:
+            names = {prefix + str(n) + '.json' for n in job.numbers}
+            if stage == 'keep':
+                names.add('reload-main.json')
+            actual = {p.name for p in (job.out / f'{stage}{w}').glob('*.json')}
+            require(actual == names, f'{stage}{w}: 対象ファイル不一致 {actual ^ names}')
+        reload = get(f'keep{w}/reload-main')
+        assert not reload['errors'] and set(reload['reload']) == selected
+        for number in job.numbers:
+            l = str(number)
+            row = m['rows'][number]
+            src = ready[l]
+            path = job.fp(number)
+            assert src['raw'].encode() == job.raw(path) and old[l]['raw'].encode() == job.raw(path, job.before)
+            assert digest(src['raw'].encode()) == src['sha256'] and digest(old[l]['raw'].encode()) == old[l]['sha256']
+            store, kept = get(f'main{w}/{l}'), get(f'keep{w}/main{l}')
+            records = store['classroom:practice-history:v1:/'+row['page']]
+            assert len(records) == sum(len(q['choices'])+1 for q in old[l]['qs'])
+            assert kept['l'] == number and kept['received'] == len(m['sources'])
+            assert {'/assets/style.css', '/assets/curriculum-page.js', '/assets/curriculum-actions.js',
+                    '/assets/numbas/lesson-progress.js', '/assets/numbas/question-progress.js',
+                    '/assets/numbas/exercise-settings.js'} <= set(kept['common'])
+            ui, flow = get(f'ui{w}/{l}'), get(f'flow{w}/{l}')
+            n = len(src['qs'])
+            assert ui['reloaded'] and not ui['errors'] and not flow['errors']
+            assert len(ui['L']) == flow['n'] == len(old[l]['qs']) == n
+            check_old(old[l], kept, reload['reload'][l]['reload-main'], records, n, r)
+            assert flow['partial'] == [True]*(n-1)+[False] and flow['same']['id'] == row['id']
+            assert flow['same']['opened'] == '/'+row['page']
+            assert flow['held'] == src['qs'][-1]['customName'] and flow['marks'] == [True]*n
+            assert bool(flow['pass']) == (n == 3) and flow['status']['status'] == ('ok' if n == 3 else 'out-of-scope')
+            if row['next']:
+                assert flow['next']['id'] == row['next']['id'] and flow['next']['opened'] == '/'+row['next']['page']
+                r['advanced'] += 1
+            else:
+                assert flow['next']['completed'] and flow['next']['id'] == row['id']
+                r['completed'] += 1
+            r['lessons'] += 1
+            prior = 0
+            for index, q in enumerate(ui['L']):
+                key, t = q['id'], src['qs'][index]
+                seen.append(key)
+                assert t['customName'] == key
+                size = len(t['choices'])
+                assert sorted(z['k'] for z in q['res']) == list(range(size)) and len(q['items']) == size
+                assert sorted(row['i'] for row in q['read']['rows']) == list(range(size))
+                fields = q['read']['fields']
+                target = dict(statement=t['state'], prompt=t['prompt'], hint=t['hint'])
+                target.update({f'c{j}': z for j, z in enumerate(t['choices'])})
+                assert set(fields) == set(target)
+                assert all(same(fields[k]['text'], text(v)) for k, v in target.items())
+                count = Counter()
+                for st in [q['read']] + [h['t'] for h in q['res']]:
+                    assert not st['err'] and not st['leak'] and st['width'] == w
+                    assert st['overflow'] == st['frame'] == 0
+                    for field in st['fields'].values():
+                        count.update(dom=1, math=field['math'], svg=field['svg'], tables=field['tables'])
+                assert count['dom'] == len(target)+size
+                for kind in ('math', 'tables', 'svg'):
+                    assert count[kind] == audit['D'][key][kind], (key, kind)
+                r.update(count)
+                r.update(questions=1, pairs=comb(size, 2))
+                for j, res in enumerate(q['res']):
+                    k, z, state = res['k'], res['r'], res['t']
+                    assert res['pre'] == prior+j and z['score'] == t['matrix'][k]
+                    assert z['questionId'] == key and z['choiceIndex'] == k and z['maximum'] == 1
+                    item = q['items'][-1-j]
+                    assert z['answer'] == fields[f'c{k}']['text'] and '（'+z['answer']+'）' in item['text'] and not item['over']
+                    assert set(state['fields']) == {'feed'} and same(state['fields']['feed']['text'], text(t['distractors'][k]))
+                    good = bool(z['score'])
+                    assert good == (j == size-1) and z['kind'] == ('correct' if good else 'wrong')
+                    assert state['heading'] == ('◯正解' if good else '☓不正解')
+                    if not good:
+                        assert not any(a['expected'] for a in state['rows'])
+                        assert sum(a['disabled'] and a['cross'] for a in state['rows']) == j+1
+                        assert '答え：' not in state['fields']['feed']['text']
+                    r[z['kind']] += 1
+                prior += size
+                for status in ['ok', 'pre', 'ng'] + ['ng'+str(i) for i in range(2, size)]:
+                    assert (job.out / f'ui{w}/{key}-{status}.jpg').stat().st_size > 5000
+        assert seen == expected and r['lessons'] == len(selected)
+        assert r['correct'] == len(expected) and r['wrong'] == audit['tot']['F']
+        assert r['correct']+r['wrong'] == m['choices'] and r['pairs'] == audit['tot']['pairs']
+        assert r['oldRows'] == m['choices'] + len(expected)
+        assert all(r['clock_'+stage] == len(expected) for stage in ('wrong', 'early', 'boundary', 'renewed'))
+        # Clock's 'wrong' count is kept separate from choice grading.
+        reports[w] = dict(r, frame=0, overflow=0)
+        print('照合', w, reports[w], flush=True)
+    return reports
+
+
+if __name__ == '__main__':
+    job = job_arg()
+    m = read(job.out / 'run.json')
+    m['rows'] = {int(k): v for k, v in m['rows'].items()}
+    print('既存の実行記録を再集計', m['run'])
+    checks(job, m)

@@ -1,9 +1,9 @@
-const {launch,page,qurl,base,slug,url,fs,assert}=require('./peek.cjs');
-const {state,history,wait,tab,mark,pick,next,historyKey,passKey}=require('./old.cjs');
-const w=+process.argv[2],D=require('./ready.json'),out='ui'+w
+const {launch,page,qurl,slug,assert,job,w,load,save,output,feedbackPhase}=require('./peek.cjs')
+const {history,wait,tab,next}=require('./old.cjs')
+const D=load('ready.json'),out=output('ui')
 const shot=async(p,n)=>p.screenshot({path:out+'/'+n+'.jpg',type:'jpeg',quality:85,fullPage:true,animations:'disabled'})
 async function inspect(p,q,k=-1){
- return await p.locator('article.question:visible').first().evaluate((r,{q,k})=>{
+ return await p.locator('article.question:visible').first().evaluate((r,{q,k,captionColor})=>{
  const clear=s=>s.replace(/[\s\u200b]/g,''), err=[], fields={}, dim=[]
  const select=(e,sel)=>Array.from(e.querySelectorAll(sel))
  const children=e=>[...e.children].map(a=>a.localName+':'+[...a.attributes].filter(z=>!['xmlns','style','class','id'].includes(z.name)).map(z=>[z.name,z.value].join('=')).sort().join(',')+'['+children(a)+']').join('/')
@@ -26,7 +26,20 @@ async function inspect(p,q,k=-1){
  check('hint',card.querySelector('.lesson-hint .prompt'),q.hint)
  labels.forEach(x=>{let j=x.querySelector('input').value;check('c'+j,x,q.choices[j])})
  }else check('feed',result,q.distractors[k])
- for(const e of select(r,".statement svg text"))if(e.getAttribute("fill")==="#332a24"&&getComputedStyle(e).fill!=="rgb(51, 42, 36)")err.push(["svg fill",getComputedStyle(e).fill]);for(const e of select(r,".statement caption"))if(getComputedStyle(e).color!=="rgb(255, 255, 255)")err.push(["caption",getComputedStyle(e).color]);let overflow=Math.max(0,document.documentElement.scrollWidth-innerWidth),frame=0
+ for(const e of select(r,'.statement svg text[fill]')){
+   const fill=e.getAttribute('fill')
+   if(!CSS.supports('color',fill))continue
+   const sample=document.createElement('span')
+   sample.style.setProperty('color',fill,'important')
+   document.body.append(sample)
+   const expected=getComputedStyle(sample).color
+   sample.remove()
+   if(getComputedStyle(e).fill!==expected)err.push(['svg fill',getComputedStyle(e).fill,expected])
+ }
+ for(const e of select(r,'.statement caption')){
+   if(getComputedStyle(e).color!==captionColor)err.push(['caption',getComputedStyle(e).color,captionColor])
+ }
+ let overflow=Math.max(0,document.documentElement.scrollWidth-innerWidth),frame=0
  for(let x of [...labels,card,...select(r,'.statement,.lesson-hint .prompt,[data-classroom-result],table,svg,math,.classroom-question-card > .prompt')]){
   if(!x.checkVisibility({visibilityProperty:true}))continue
   let b=x.getBoundingClientRect(),v=Math.max(0,b.right-innerWidth,-b.left,x.clientWidth?x.scrollWidth-x.clientWidth:0)
@@ -39,32 +52,34 @@ async function inspect(p,q,k=-1){
  }
  if(overflow>1||frame>1)err.push(['overflow',overflow,frame,dim])
  return {fields,err,overflow,frame,heading:result?.querySelector('strong')?.textContent,rows:labels.map(x=>({i:+x.querySelector('input').value,disabled:x.querySelector('input').disabled,expected:x.closest('li').classList.contains('classroom-expected'),cross:x.closest('li').classList.contains('classroom-choice-mistake')})),leak:select(r,'.correct.answer, .correct-answer,.reveal-answer, .classroom-arrow, .classroom-countdown').filter(x=>x.checkVisibility({visibilityProperty:true})&&x.getBoundingClientRect().height&&x.getBoundingClientRect().width&&x.innerText.trim()).map(x=>x.innerText.slice(0,90)),width:innerWidth}
- },{q,k})
+ },{q,k,captionColor:job.captionColor})
 }
 ;(async()=>{let b=await launch(),p=await page(b,w),errors=[],id='';p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.status()>=400)errors.push(r.url())})
-try{for(let l=21;l<=40;l++){
- const dest=out+'/'+l+'.json';if(process.argv[3]&&process.argv[3]!=="rerun"&&!process.argv.slice(3).includes(String(l)))continue
- let src=p.waitForResponse(r=>r.url().endsWith('/'+slug(l)+'.exam'));await p.goto(qurl(l));await wait(p);assert.equal(await (await src).text(),D[l].raw);
+try{for(const l of job.lessons){
+ const dest=out+'/'+l+'.json'
+ let src=p.waitForResponse(r=>new URL(r.url()).pathname==='/'+job.rows[l].file);await p.goto(qurl(l));await wait(p);assert.equal(await (await src).text(),D[l].raw);
  const qs=D[l].qs,L=[]
  assert.equal(await p.locator('.question-type-tabs [role=tab]').count(),qs.length)
+ let prior=0
  for(let i=0;i<qs.length;i++){
+   const size=qs[i].choices.length
    const q=qs[i];id=q.customName;await tab(p,(i+1)%qs.length);await tab(p,i)
    const hint=p.locator('.lesson-hint button:visible').first()
    await hint.click();await p.locator('.lesson-hint .prompt:visible').first().waitFor()
-   assert.equal((await history(p)).length,4*i)
-   let read=await inspect(p,q);let rec={id,read,res:[]};assert.equal(read.width,w);assert.equal(read.rows.length,4)
-   let order=read.rows.map(x=>x.i);assert.equal(new Set(order).size,4)
-   if(read.err.length)console.log('READ ERROR',id,JSON.stringify(read.err).slice(0,700))
+   assert.equal((await history(p)).length,prior)
+   let read=await inspect(p,q);let rec={id,read,res:[]};assert.equal(read.width,w);assert.equal(read.rows.length,size)
+   let order=read.rows.map(x=>x.i);assert.equal(new Set(order).size,size)
+   assert.deepEqual(read.err,[],id+' DOM '+JSON.stringify(read.err))
    await shot(p,id+'-pre');let missed=[]
    for(let k of order.slice().sort((a,b)=>q.matrix[a]-q.matrix[b])){
-    let cnt=i*4+rec.res.length,good=q.matrix[k]===1,sel=p.locator('label:visible:has(input.choice[value="'+k+'"])')
+    let cnt=prior+rec.res.length,good=q.matrix[k]===1,sel=p.locator('label:visible:has(input.choice[value="'+k+'"])')
     assert.equal(await sel.locator('input').isEnabled(),true)
     await sel.click();await p.waitForTimeout(55)
     let pre=(await history(p)).length;assert.equal(pre,cnt);assert.equal(await p.locator('li.classroom-expected:visible').count(),0)
     if(!missed.length)assert.equal(await p.locator('.classroom-result-heading:visible').count(),0)
     await p.locator('.check-answers:visible').click();await next(p,cnt+1)
     await p.locator('[data-classroom-result]:visible .classroom-result-heading').waitFor()
-    let t=await inspect(p,q,k);if(t.err.length)console.log('UI ERROR',id,k,JSON.stringify(t.err).slice(0,560))
+    let t=await inspect(p,q,k);assert.deepEqual(t.err,[],id+' feedback '+k+' '+JSON.stringify(t.err))
     const r=(await history(p)).at(-1);assert.equal(r.choiceIndex,k);assert.equal(r.questionId,id);assert.equal(r.kind,good?'correct':'wrong');assert.equal(r.maximum,1);assert.equal(r.score,q.matrix[k]);assert.equal(r.role,'main');assert.equal(r.lessonId,slug(l))
     assert.equal(r.answer,read.fields['c'+k].text)
     assert.deepEqual(t.rows.map(o=>o.i),order);assert.deepEqual(t.leak,[])
@@ -74,21 +89,21 @@ try{for(let l=21;l<=40;l++){
     assert.deepEqual(t.rows.filter(x=>x.cross).map(x=>x.i),missed)
     assert(t.rows.every(x=>!x.cross||x.disabled))
     if(!good){assert(t.rows.filter(x=>!x.cross).every(x=>!x.disabled));assert(!t.fields.feed.text.includes('答え：'))}
-    await shot(p,id+(good?'-ok':missed.length===1?'-ng':'-ng'+missed.length))
+    await shot(p,id+'-'+feedbackPhase(rec.res.length,good))
     rec.res.push({k,pre,r,t})
    }
    let d=p.locator('.practice-history:visible').first();if(!await d.evaluate(e=>e.open))await d.locator('summary').click()
    let items=await d.locator('li').evaluateAll(es=>es.map(e=>({text:e.textContent,markup:e.innerHTML,math:e.querySelectorAll('math').length,over:e.scrollWidth-e.clientWidth})))
-   assert.equal(items.length,4)
+   assert.equal(items.length,size);prior+=size
    rec.res.slice().reverse().forEach(({k,r},z)=>{let item=items[z];assert(item.text.includes('（'+r.answer+'）'));assert.equal(item.math,read.fields['c'+k].math);assert.equal(item.over,0);assert(item.text.startsWith(r.kind==='correct'?'○ 正解':'✕ 誤答'))})
    rec.items=items;L.push(rec)
  }
- assert.equal((await history(p)).length,4*qs.length)
+ assert.equal((await history(p)).length,prior)
  let records=await history(p);await p.reload();await wait(p);assert.deepEqual(await history(p),records)
  for(let j=0;j<qs.length;j++){
   await tab(p,j);assert.equal(await p.locator("#numbas-host").getAttribute("data-history-question-id"),qs[j].customName)
   let el=p.locator('.practice-history:visible').first();if(!await el.evaluate(e=>e.open))await el.locator('summary').click()
   assert.deepEqual(await el.locator('li').allTextContents(),L[j].items.map(t=>t.text))
  }
- fs.writeFileSync(dest,JSON.stringify({L,errors,reloaded:true,version:b.version()}));console.log('done',w,l,errors)
+ assert.deepEqual(errors,[]);assert.equal(L.length,qs.length);save(dest,{L,errors,reloaded:true,version:b.version()});console.log('done',w,l,errors)
 }}catch(e){console.error('STOP',id,String(e.stack).slice(0,1100));await shot(p,'stop');process.exitCode=1}finally{await b.close()}})()
