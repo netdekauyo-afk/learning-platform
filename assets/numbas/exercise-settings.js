@@ -9,7 +9,7 @@ export const exerciseSettings = Object.freeze({
     "junior-high/social": ["知識", "理解", "資料読解"],
   },
   supportDelayMs: 10000,
-  continuousAdvanceDelayMs: 1000,
+  continuousAdvanceDelayMs: 3000,
   continuousNumericSubmitDelayMs: 5000,
   shuffleChoices: true,
   // 例外は教材ID、設問名、パート番号（1から）の順に指定する。
