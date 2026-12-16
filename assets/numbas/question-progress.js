@@ -1,3 +1,4 @@
+import { legacyQuestionIds } from "./legacy-question-ids.js";
 import { exerciseSettings } from "./exercise-settings.js?v=shared-design-1";
 
 // Identify a question by its contents, so an edited or reordered question never
@@ -141,9 +142,10 @@ export async function questionIds(questions) {
   return Promise.all(questions.map(async ({ question }) => {
     const bytes = new TextEncoder().encode(JSON.stringify(question));
     const digest = await crypto.subtle.digest("SHA-256", bytes);
-    return "sha256:" + Array.from(new Uint8Array(digest), (byte) =>
+    const id = "sha256:" + Array.from(new Uint8Array(digest), (byte) =>
       byte.toString(16).padStart(2, "0")
     ).join("");
+    return legacyQuestionIds[id] ?? id;
   }));
 }
 

@@ -162,3 +162,19 @@ test("科目の標準名は教材の種類名を優先し、固定ID・実問数
   assert.deepEqual(mainQuestionSet(exam, social).mains.map((m) => m.label), ["史料の比較と根拠の説明", "史料の比較"]);
   assert.deepEqual(await questionIds(examQuestions(exam)), ids);
 });
+
+ test("retired tags preserve historical question IDs without inheriting them after a content edit", async () => {
+  const raw = await readFile(new URL("../junior-high/grade-1/japanese/lessons/j1-l001/j1-l001.exam", import.meta.url), "utf8");
+  const questions = examQuestions(JSON.parse(raw.replace(/^\s*\/\/[^\n]*\r?\n/, "")));
+  const expected = [
+    "sha256:7950e10c9546ccd4542b83b00e7ca569e0c634b21c1618b32a03a57e78927d44",
+    "sha256:d80904792ca727e296ca835c40b9bcfc96b1bb09a3c4ab01271f6aec9bd12cb2"
+  ];
+  assert.deepEqual(await questionIds(questions), expected);
+  assert.ok(questions.every(({question}) => !question.tags.includes("level:basic")));
+  const edited = structuredClone(questions);
+  edited[0].question.statement += " edited";
+  const ids = await questionIds(edited);
+  assert.notEqual(ids[0], expected[0]);
+  assert.equal(ids[1], expected[1]);
+});

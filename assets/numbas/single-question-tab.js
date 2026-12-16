@@ -26,7 +26,7 @@ export function createSingleQuestionTab(host, status, recognized, label) {
   const refresh = () => {
     const earned = recognized();
     mark.classList.toggle("is-recognized", earned);
-    tab.setAttribute("aria-label", label + (earned ? "???????" : "????"));
+    tab.setAttribute("aria-label", label + (earned ? "、正解認定済み" : "、未認定"));
   };
   refresh();
   parent.addEventListener("classroom:history-changed", refresh);
