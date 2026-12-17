@@ -2,7 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { createLessonPassTracker, lessonHistoryKey, readLessonPass } from "../assets/numbas/lesson-pass.js";
-import { isRecognizedCorrect, mainQuestionSet, RECOGNITION_WAIT_MS as wait } from "../assets/numbas/question-progress.js";
+import { calculationId, calculationResumeKey, isRecognizedCorrect, mainQuestionSet, mainSetHistory,
+  normalizeQuestionPath, readQuestionHistory, RECOGNITION_WAIT_MS as wait } from "../assets/numbas/question-progress.js";
 
 const start = Date.UTC(2026, 10, 26);
 const ruleKey = "classroom:recognition-rule-start:v1";
@@ -52,6 +53,50 @@ function fixture({ descriptor = lesson, initial = {}, locks = { request: async (
   };
 }
 
+test("末尾の /questions だけを正規化し、配信先の接頭辞・難易度・教材の区別を維持する", () => {
+  for (const root of ["", "/learning-platform"]) {
+    const path = root + "/elementary/grade-5/calculation-training/chapters/em5-ct002/questions";
+    assert.equal(calculationId(path), "em5-ct002");
+    assert.equal(calculationId(path.replace("grade-5", "grade-4")), null);
+    assert.equal(calculationResumeKey(path), calculationResumeKey(path + ".html"));
+    for (const level of ["basic", "standard", "advanced"]) {
+      assert.equal(lessonHistoryKey(path, level), lessonHistoryKey(path + ".html", level));
+    }
+    assert.equal(normalizeQuestionPath(path), path + ".html");
+    for (const other of [path + ".html", path + "/", path + ".exam", path + "/notes", root + "/myquestions"]) {
+      assert.equal(normalizeQuestionPath(other), other);
+    }
+  }
+});
+
+test("両URLの履歴を時刻順に参照し、既存の初回合格と補助の区別を保つ", async () => {
+  const short = { ...lesson, pathname: lesson.pathname.slice(0, -5) };
+  const f = fixture();
+  for (const row of threeMains()) await f.submit(row);
+  const legacyKey = key().slice(0, -5);
+  f.values.set(legacyKey, JSON.stringify([event("wrong", 0, ids[0])]));
+  f.values.set(legacyKey + ":support", JSON.stringify([event("correct", wait, ids[0])]));
+  assert.equal(f.read(short).recognizedCount, 2);
+  assert.equal(f.read(short).firstPassedAt, at(3));
+  assert.equal(readQuestionHistory(key() + ":support", f.storage).length, 1);
+  f.put([...threeMains(), event("correct", wait, ids[0])]);
+  assert.equal(f.read(short).currentlyPassed, true);
+  assert.deepEqual(f.read(short), f.read());
+  assert.equal(await createLessonPassTracker(short, f.options).restore(), false);
+  assert.equal(f.writes.filter(k => k === passKey()).length, 1);
+  assert.equal(JSON.parse(f.values.get(legacyKey)).length, 1);
+});
+
+test("拡張子なしの移動前の章から対象IDだけを引き継ぐ", () => {
+  const f = fixture();
+  const path = lesson.pathname.slice(0, -5);
+  const oldKey = key().replace("/lessons/m1-l009/questions.html", "/chapters/chapter-1/questions");
+  const historyFrom = "m1-c001-M3";
+  f.values.set(oldKey, JSON.stringify([event("correct", 1, historyFrom), event("wrong", 2, "m1-c001-M4")]));
+  const set = { lessonId, mains: [{ id: ids[1], historyFrom }] };
+  assert.deepEqual(mainSetHistory([], set, path, f.storage).map(r => r.questionId), [ids[1]]);
+});
+
 test("第9時限の認定を0〜3枠まで計算し、3つ目を保存した時刻だけ記録する", async () => {
   const f = fixture();
   f.put([
@@ -100,36 +145,14 @@ test("重複正答や補助だけで別の枠を満たさず、2問・章練習�
   assert.equal(f.record(), null);
 });
 
-test("旧難易度の3枠は別々の既存キーで認定を読み、同じ時限に1件だけ保存する", async () => {
+test("legacy difficulty cannot grant current pass", () => {
   const f = fixture({ descriptor: legacy });
-  for (const [index, { level }] of legacy.slots.entries()) {
-    assert.equal(f.read().recognizedCount, index);
-    assert.equal(f.read().currentlyPassed, false);
-    assert.equal(await f.submit(event("correct", index + 1), level), index === 2);
-  }
-  assert.deepEqual(f.record(), {
-    firstPassedAt: at(3),
-    historyHeads: { basic: [at(1), "correct", null], standard: [at(2), "correct", null], advanced: [at(3), "correct", null] },
-  });
-  assert.equal(f.read().currentlyPassed, true);
-  assert.equal(f.read(lesson).hasPassed, false);
-});
-
-test("別タブの更新をまたいで読んだ難易度の○を同時成立と扱わない", async () => {
-  const f = fixture({ descriptor: legacy });
-  f.put([event("correct", 1)]);
-  f.put([event("correct", 2)], "standard");
-  const getItem = f.storage.getItem;
-  f.storage.getItem = (name) => {
-    if (name === key(legacy, "advanced")) {
-      f.put([event("correct", 1), event("wrong", 3)]);
-      f.put([event("correct", 4)], "advanced");
-    }
-    return getItem(name);
-  };
-  assert.equal(await f.tracker.restore(), false);
+  for (const [index, { level }] of legacy.slots.entries()) f.put([event("correct", index + 1)], level);
+  assert.equal(f.tracker, null);
+  assert.equal(f.read().status, "out-of-scope");
+  assert.equal(f.read().currentlyPassed, null);
+  assert.equal(f.read().hasPassed, false);
   assert.equal(f.record(), null);
-  assert.equal(f.read().recognizedCount, 2);
 });
 
 test("誤答で現在の合格が崩れても、再読込みと24時間後の再認定で初回実績を保持する", async () => {
@@ -205,13 +228,7 @@ test("過去の認定、別方式の履歴、他の難易度の同時更新が�
   assert.equal(await previousMode.submit(threeMains()[2]), true);
   assert.equal(previousMode.record().firstPassedAt, null);
 
-  const timed = fixture({ descriptor: legacy });
-  timed.put([event("correct", 1)]);
-  timed.put([event("correct", 2)], "standard");
-  assert.equal(await timed.submit(event("correct", 3), "advanced", () => {
-    timed.put([event("correct", 2), event("correct", 3)], "standard");
-  }), true);
-  assert.equal(timed.record().firstPassedAt, null);
+
 });
 
 test("壊れた履歴は取得不可、不正な認定開始時刻は既存の読取と一致する", async () => {
@@ -259,7 +276,7 @@ test("履歴の先頭が残る一部欠損と、対象キーの空・置換・�
 test("旧難易度の実績は固定IDへの切替で保持し、根拠キーを消去すると失効する", async () => {
   const f = fixture({ descriptor: legacy });
   for (const [index, { level }] of legacy.slots.entries()) f.put([event("correct", index + 1)], level);
-  await f.tracker.restore();
+  f.values.set(passKey(legacy), JSON.stringify({ firstPassedAt: at(3), historyHeads: { basic: [at(1), "correct", null], standard: [at(2), "correct", null], advanced: [at(3), "correct", null] } }));
   const converted = { ...legacy, slots: ids.map((_, index) => ({ level: "basic", questionId: `m1-l001-M${index + 1}` })) };
   assert.equal(f.read(converted).recognizedCount, 0);
   assert.equal(f.read(converted).hasPassed, true);

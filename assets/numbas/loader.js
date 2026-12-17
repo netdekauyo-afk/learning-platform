@@ -1,11 +1,12 @@
 import { prepareAnswerControl, hasCheckedAnswer, setExerciseLanguage, createCheckAnswersButton, installLessonChoiceCheck } from "./worksheet-controls.js?v=lesson-choice-submit-1";
-import { createDifficultyTabs } from "./difficulty-tabs.js?v=main-question-types-1";
+import { createSingleQuestionTab } from "./single-question-tab.js";
 import { exerciseSettings, applyExerciseSettings } from "./exercise-settings.js?v=continuous-feedback-1";
-import { initializeRecognitionRule, isRecognizedCorrect, canRecordRepeatedCorrect, bindSelectedChoiceRetry, latestGradedKind, definitionId, allMainAnswersCorrect, readExerciseText, mainSetHistory, readCalculationHistory } from "./question-progress.js?v=training-1";
-import { createLessonPassTracker, lessonHistoryKey } from "./lesson-pass.js";
+import { initializeRecognitionRule, isRecognizedCorrect, canRecordRepeatedCorrect, bindSelectedChoiceRetry, latestGradedKind, definitionId, allMainAnswersCorrect, readExerciseText, mainSetHistory, normalizeQuestionPath, readQuestionHistory, readHistoryArray, examQuestions, questionTypeLabel } from "./question-progress.js?v=questions-path-1";
+import { createLessonPassTracker, lessonHistoryKey } from "./lesson-pass.js?v=questions-path-1";
 /* One source of Numbas bootstrapping for all Classroom exercise pages. */
 const host = document.querySelector("#numbas-host");
 const status = document.querySelector("#numbas-status");
+const questionPath = normalizeQuestionPath(location.pathname);
 const engine = new URL("./engine/", import.meta.url);
 const resource = (path) => new URL(path, engine).href;
 const stylesheetURLs = [
@@ -14,12 +15,12 @@ const stylesheetURLs = [
 ];
 
 // Load the shared home/list storage helper without delaying or changing Numbas.
-const studyProgressReady = import(new URL("../curriculum-page.js?v=relocated-main-1", import.meta.url).href)
+const studyProgressReady = import(new URL("../curriculum-page.js?v=questions-path-1", import.meta.url).href)
   .then(() => globalThis.ClassroomStudyProgress || null)
   .catch((error) => { console.error("進み具合の準備に失敗しました。", error); return null; });
 
 function lessonContext() {
-  const match = location.pathname.match(/^(.*\/)(elementary|junior-high)\/grade-(\d+)\/(math|science|english|social|japanese|information)\/lessons\/([^/]+)\/questions\.html$/);
+  const match = questionPath.match(/^(.*\/)(elementary|junior-high)\/grade-(\d+)\/(math|science|english|social|japanese|information)\/lessons\/([^/]+)\/questions\.html$/);
   if (!match) return null;
   const number = Number(match[3]);
   if ((match[2] === "elementary" && (number < 1 || number > 6)) ||
@@ -37,7 +38,7 @@ function preparePageFrame() {
   sheet.href = new URL("./question-tabs.css?v=responsive-question-1", import.meta.url).href;
   document.head.append(sheet);
 
-  const lesson = location.pathname.match(/\/lessons\/[^/]+-l(\d+)\/questions\.html$/);
+  const lesson = questionPath.match(/\/lessons\/[^/]+-l(\d+)\/questions\.html$/);
   const heading = document.querySelector(".site-shell > main h1");
   if (lesson && heading && !/^第\d+(?:時限|回)/.test(heading.textContent.trim())) {
     const prefix = "第" + Number(lesson[1]) + "時限 ";
@@ -105,11 +106,10 @@ function queueStudyAdvance(context, ids, source, mainSetReady) {
 const recognitionStartedAt = initializeRecognitionRule();
 
 let lessonPassTracker = null;
-function connectLessonPass(context, ids = null) {
-  if (!context || lessonPassTracker) return;
-  const slots = ids ? ids.map((questionId) => ({ level: "basic", questionId })) :
-    ["basic", "standard", "advanced"].map((level) => ({ level, questionId: null }));
-  lessonPassTracker = createLessonPassTracker({ lessonId: context.lessonId, pathname: location.pathname, slots },
+function connectLessonPass(context, ids = null, mains = null) {
+  if (!context || lessonPassTracker || ids?.length !== 3) return;
+  const slots = ids.map((questionId) => ({ level: "basic", questionId }));
+  lessonPassTracker = createLessonPassTracker({ lessonId: context.lessonId, pathname: questionPath, slots, mains },
     { recognitionStartedAt });
   if (lessonPassTracker) {
     void lessonPassTracker.restore();
@@ -119,26 +119,23 @@ function connectLessonPass(context, ids = null) {
 
 /* A non-locking answer view and a local practice history. The original .exam files
    and the Numbas score calculation are deliberately left unchanged. */
-function practiceHistoryKey(level = "basic", pathname = location.pathname) {
+function practiceHistoryKey(level = "basic", pathname = questionPath) {
   return lessonHistoryKey(pathname, level);
 }
 
 function readPracticeHistory(key) {
-  try {
-    const value = JSON.parse(localStorage.getItem(key) || "[]");
-    return Array.isArray(value) ? value : [];
-  } catch {
-    return [];
-  }
+  return readQuestionHistory(key) ?? [];
 }
 
 function appendPracticeHistory(key, entry) {
   try {
-    const history = host?.hasAttribute("data-calculation-training") ? readCalculationHistory(key) : readPracticeHistory(key);
+    const history = readHistoryArray(key, localStorage);
     if (!history) return null;
     history.push({ ...entry, at: new Date().toISOString() });
+    const records = readQuestionHistory(key, localStorage, history);
+    if (!records) return null;
     localStorage.setItem(key, JSON.stringify(history));
-    return history;
+    return records;
   } catch {
     return null;
   }
@@ -1118,7 +1115,7 @@ export async function bootExam(examHost, examStatus, level, lessonLayout, author
   let examData = authored?.examData;
   let exploreNavigation, choiceRetryAttempt;
   if (authored) {
-    ({ exploreNavigation, choiceRetryAttempt } = await import("./explore-navigation.js?v=lesson-choice-submit-1"));
+    ({ exploreNavigation, choiceRetryAttempt } = await import("./explore-navigation.js?v=questions-path-1"));
     await prepareRuntime();
   } else {
     const response = await fetch(new URL(examHost.dataset.examSource, location.href));
@@ -1126,10 +1123,18 @@ export async function bootExam(examHost, examStatus, level, lessonLayout, author
     const raw = await response.text();
     examData = JSON.parse(raw.replace(/^\s*\/\/[^\n]*\r?\n/, ""));
   }
+  if (!authored && lessonLayout && !examHost.dataset.sequenceSource && examHost === host) {
+    const questions = examQuestions(examData);
+    if (questions.length === 1) {
+      const { question, group, groupIndex } = questions[0];
+      const label = questionTypeLabel(question, 0, false, { examName: examData.name, groupName: group.questionNames?.[groupIndex] });
+      createSingleQuestionTab(host, status, () => isRecognizedCorrect(readPracticeHistory(practiceHistoryKey()), null, recognitionStartedAt), label);
+    }
+  }
   applyExerciseSettings(examData);
   if (authored && lessonLayout && level === "basic") {
     const context = lessonContext();
-    if (context?.lessonId === authored.set.lessonId) connectLessonPass(context, authored.set.ids);
+    if (context?.lessonId === authored.set.lessonId) connectLessonPass(context, authored.set.ids, authored.set.mains);
   }
 
   const continuous = !lessonLayout && examHost.dataset.exerciseMode === "continuous";
@@ -1243,38 +1248,12 @@ function prepareLessonNavigation(lessonNumber) {
 async function boot() {
   if (!host || !host.dataset.examSource) throw new Error("問題の参照先が設定されていません。");
   preparePageFrame();
-  const lessonMatch = location.pathname.match(/\/junior-high\/grade-1\/math\/lessons\/m1-l(\d{3})\/questions\.html$/);
-  const legacyMathLesson = Boolean(lessonMatch) || /\/junior-high\/grade-2\/math\/lessons\/m2-l\d{3}\/questions\.html$/.test(location.pathname);
-  // All junior-high maths lessons with a single legacy basic exam use the same type tab.
-  const singleQuestionMath = /\/junior-high\/grade-([1-3])\/math\/lessons\/m\1-l\d{3}\/questions\.html$/.test(location.pathname);
-  const lessonLayout = singleQuestionMath || host.hasAttribute("data-difficulty-tabs");
+  const lessonMatch = questionPath.match(/\/junior-high\/grade-1\/math\/lessons\/m1-l(\d{3})\/questions\.html$/);
+  const lessonLayout = Boolean(lessonContext()) || Boolean(host.dataset.sequenceSource) || location.pathname.includes("/design/");
   if (lessonMatch) prepareLessonNavigation(Number(lessonMatch[1]));
-  if (host.hasAttribute("data-main-question-set")) return; // The type tabs boot the intact exam once.
+  if (host.hasAttribute("data-main-question-set")) return;
   const runtime = prepareRuntime();
   const initialLoad = host.dataset.sequenceSource === host.dataset.examSource ? runtime : runtime.then(() => bootExam(host, status, "basic", lessonLayout));
-
-  if (lessonLayout) {
-    // The old junior-high maths lessons each have a single basic question.
-    // Keep their basic history keys and use the shared question type name.
-    const singleQuestionLabel = singleQuestionMath ? exerciseSettings.questionTypesBySubject["junior-high/math"][0] : "";
-    // Keep the existing pass-tracker connection unchanged by the visual change.
-    if (!legacyMathLesson && !host.dataset.sequenceSource) connectLessonPass(lessonContext());
-    createDifficultyTabs(host, status, async (examHost, examStatus, level) => {
-      try {
-        const response = await fetch(new URL(examHost.dataset.examSource, location.href));
-        if (response.status === 404) {
-          examStatus.textContent = "問題はまだありません。";
-          return;
-        }
-        if (!response.ok) throw new Error("問題の情報を取得できませんでした。");
-        await initialLoad;
-        await bootExam(examHost, examStatus, level, true);
-      } catch (error) {
-        console.error(error);
-        examStatus.textContent = "問題を表示できませんでした。";
-      }
-    }, (level) => isRecognizedCorrect(readPracticeHistory(practiceHistoryKey(level)), null, recognitionStartedAt), { singleQuestionLabel });
-  }
   await initialLoad;
 }
 boot().catch((error) => {

@@ -1,4 +1,49 @@
+import { legacyQuestionIds } from "./legacy-question-ids.js";
 import { exerciseSettings } from "./exercise-settings.js?v=shared-design-1";
+
+// Only normalize the final pathname component. Keep the deployment prefix
+// and leave the browser URL, query parameters and fragment alone.
+export function normalizeQuestionPath(pathname) {
+  return pathname.replace(/\/questions$/, "/questions.html");
+}
+
+export function lessonHistoryKey(pathname, level = "basic") {
+  return "classroom:practice-history:v1:" + normalizeQuestionPath(pathname) +
+    (level === "basic" ? "" : ":" + level);
+}
+
+// Existing keys can have a difficulty, :support or a question ID after the path.
+export function extensionlessKey(key) {
+  return key.replace(/\/questions\.html(?=(:[^/]*)?$)/, "/questions");
+}
+
+export function matchesHistoryKey(changed, key) {
+  return changed === null || changed === key || changed === extensionlessKey(key);
+}
+
+export function readHistoryArray(key, storage) {
+  try {
+    const raw = (storage ?? globalThis.localStorage).getItem(key);
+    const records = raw === null ? [] : JSON.parse(raw);
+    if (Array.isArray(records)) return records;
+  } catch { /* Distinguish a damaged history from a first visit. */ }
+  return null;
+}
+
+// Older loaders import this name for single-key reads.
+export { readHistoryArray as readCalculationHistory };
+
+// Keep the two source arrays intact. Only the .html array receives new
+// submissions. Never write this merged view back or deduplicate real attempts.
+export function readQuestionHistory(key, storage, current = readHistoryArray(key, storage)) {
+  const oldKey = extensionlessKey(key);
+  if (!current || oldKey === key) return current;
+  const earlier = readHistoryArray(oldKey, storage);
+  if (!earlier) return null;
+  if (!current.length) return earlier;
+  if (!earlier.length) return current;
+  return earlier.concat(current).sort((a, b) => Date.parse(a?.at) - Date.parse(b?.at));
+}
 
 // Identify a question by its contents, so an edited or reordered question never
 // inherits another question's results merely because it occupies the same slot.
@@ -106,7 +151,7 @@ export function mainQuestionSet(exam, defaults = subjectQuestionTypes()) {
 export function mainSetHistory(records, set, pathname = globalThis.location?.pathname, storage) {
   const aliases = set?.mains?.filter((main) => main.historyFrom) || [];
   if (!aliases.length || !Array.isArray(records)) return records;
-  const course = String(pathname || "").match(/^(.*\/junior-high\/grade-([1-3])\/math)\/lessons\/(m[1-3]-l\d{3})\/questions\.html$/);
+  const course = normalizeQuestionPath(pathname || "").match(/^(.*\/junior-high\/grade-([1-3])\/math)\/lessons\/(m[1-3]-l\d{3})\/questions\.html$/);
   if (!course || course[3] !== set.lessonId) return records;
   const mainRecord = (record) => record && ["correct", "wrong", "reveal"].includes(record.kind) &&
     (record.role == null || record.role === "main");
@@ -119,7 +164,7 @@ export function mainSetHistory(records, set, pathname = globalThis.location?.pat
     if (!former || former[1] !== course[2]) continue;
     const formerPath = course[1] + "/chapters/chapter-" + Number(former[2]) + "/questions.html";
     try {
-      const previous = JSON.parse((storage ?? globalThis.localStorage)?.getItem("classroom:practice-history:v1:" + formerPath) || "[]");
+      const previous = readQuestionHistory(lessonHistoryKey(formerPath), storage);
       if (!Array.isArray(previous)) continue;
       result.push(...previous.filter((record) => mainRecord(record) && record.questionId === main.historyFrom)
         .map((record) => remap(record, main.id)));
@@ -141,9 +186,10 @@ export async function questionIds(questions) {
   return Promise.all(questions.map(async ({ question }) => {
     const bytes = new TextEncoder().encode(JSON.stringify(question));
     const digest = await crypto.subtle.digest("SHA-256", bytes);
-    return "sha256:" + Array.from(new Uint8Array(digest), (byte) =>
+    const id = "sha256:" + Array.from(new Uint8Array(digest), (byte) =>
       byte.toString(16).padStart(2, "0")
     ).join("");
+    return legacyQuestionIds[id] ?? id;
   }));
 }
 
@@ -231,7 +277,7 @@ export function canRecordRepeatedCorrect(records, questionId, startedAt, now = D
 // Training and ordinary chapters use the same runtime. Never opt in by
 // continuous mode alone, or by a title, query parameter or question number.
 export function calculationId(pathname) {
-  const match = pathname.match(/\/(elementary|junior-high)\/grade-(\d+)\/calculation-training\/chapters\/(e?m\d+-ct\d+)\/questions\.html$/);
+  const match = normalizeQuestionPath(pathname).match(/\/(elementary|junior-high)\/grade-(\d+)\/calculation-training\/chapters\/(e?m\d+-ct\d+)\/questions\.html$/);
   if (!match) return null;
   const prefix = match[1] === "elementary" ? "em" : "m";
   return match[3].startsWith(prefix + match[2] + "-ct") ? match[3] : null;
@@ -277,23 +323,18 @@ export function calculationProgress(ids, records, startedAt) {
   return { correct, review, last };
 }
 
-export const calculationResumeKey = pathname => "classroom:calculation-resume:v1:" + pathname;
+export const calculationResumeKey = pathname => "classroom:calculation-resume:v1:" + normalizeQuestionPath(pathname);
 
 export function calculationResume(pathname) {
-  try {
-    const saved = JSON.parse(localStorage.getItem(calculationResumeKey(pathname)));
-    if (saved && typeof saved === "object" && !Array.isArray(saved)) return saved;
-  } catch { /* Missing or invalid bookmarks never invalidate the answer history. */ }
-  return {};
-}
-
-export function readCalculationHistory(key) {
-  try {
-    const raw = localStorage.getItem(key);
-    const records = raw === null ? [] : JSON.parse(raw);
-    if (Array.isArray(records)) return records;
-  } catch { /* Distinguish a damaged history from a first visit. */ }
-  return null;
+  const key = calculationResumeKey(pathname);
+  function read(name) {
+    try {
+      const saved = JSON.parse(localStorage.getItem(name));
+      if (saved && typeof saved === "object" && !Array.isArray(saved)) return saved;
+    } catch { /* Missing or invalid bookmarks never invalidate the answer history. */ }
+    return {};
+  }
+  return { ...read(extensionlessKey(key)), ...read(key) };
 }
 
 // A selected radio does not emit another change event when selected again.

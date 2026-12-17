@@ -1,4 +1,5 @@
 import { exerciseSettings } from "./exercise-settings.js?v=shared-design-1";
+import { normalizeQuestionPath, extensionlessKey, lessonHistoryKey, matchesHistoryKey } from "./question-progress.js?v=questions-path-1";
 
 const compareIds = new Intl.Collator("en", { numeric: true }).compare;
 
@@ -24,11 +25,12 @@ export function choiceRetryAttempt(question, parts, recognized, repeatCanCount) 
   const main = question.parts[0];
   const idOf = (part) => parts[part.index].customName;
   const mainId = idOf(main);
-  const key = "classroom:choice-attempt:v1:" + location.pathname + ":" + mainId;
+  const pathname = normalizeQuestionPath(location.pathname);
+  const key = "classroom:choice-attempt:v1:" + pathname + ":" + mainId;
   const empty = (round) => ({ round, mistakes: [], cards: {}, visited: [], current: mainId });
   let state = empty(0);
   try {
-    const saved = JSON.parse(sessionStorage.getItem(key));
+    const saved = JSON.parse(sessionStorage.getItem(key) ?? sessionStorage.getItem(extensionlessKey(key)));
     if (saved && Number.isInteger(saved.round) && Array.isArray(saved.mistakes) &&
         saved.mistakes.every((item) => Number.isInteger(item?.choice) && item.choice >= 0 && item.choice < main.numAnswers) &&
         Array.isArray(saved.visited) && saved.cards && typeof saved.cards === "object" &&
@@ -199,7 +201,7 @@ export function choiceRetryAttempt(question, parts, recognized, repeatCanCount) 
   question.exam.events.on("changeQuestion", () => { if (question.exam.currentQuestion === question) revisit(); });
   window.addEventListener("pageshow", (event) => { if (event.persisted && question.exam.currentQuestion === question) revisit(); });
   window.addEventListener("storage", (event) => {
-    if (event.key === "classroom:practice-history:v1:" + location.pathname && question.exam.currentQuestion === question) revisit();
+    if (matchesHistoryKey(event.key, lessonHistoryKey(pathname)) && question.exam.currentQuestion === question) revisit();
   });
   return {
     get round() { return state.round; }, get guarded() { return guarded; },

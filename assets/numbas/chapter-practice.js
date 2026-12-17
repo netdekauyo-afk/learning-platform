@@ -1,5 +1,5 @@
 import { chapterQuestionExam, examQuestions, questionIds, readExamSource, mainQuestionSet,
-  calculationId, initializeRecognitionRule } from "./question-progress.js?v=training-1";
+  calculationId, initializeRecognitionRule, normalizeQuestionPath } from "./question-progress.js?v=questions-path-1";
 import { exerciseSettings } from "./exercise-settings.js?v=continuous-1";
 
 const host = document.getElementById("numbas-host");
@@ -561,7 +561,8 @@ try {
   const ids = fixedSet ? (view.split ? questions.map(({ question }) => question.parts[0].customName) : fixedSet.ids) : await chapterHistoryIds(questions, data.classroomEmptyAdviceHistoryIds);
   if (new Set(ids).size !== ids.length) throw new Error("問題の識別が重複しています。");
   const requestedIndex = fixedSet ? ids.indexOf(requestedId) : -1;
-  const calculation = continuous && fixedSet && !view.split && calculationId(location.pathname) === chapterId;
+  const pathname = normalizeQuestionPath(location.pathname);
+  const calculation = continuous && fixedSet && !view.split && calculationId(pathname) === chapterId;
   if (calculation) host.dataset.calculationTraining = "";
   // Keep this optional request off the exercise loading and marking path.
   const related = fixedSet && import("./related-questions.js").catch(() => null);
@@ -571,13 +572,12 @@ try {
   // A training set can contain hundreds of items. Only make the cards that
   // are actually opened, including when the review pool is empty.
   const urls = calculation ? [] : questions.map(questionUrl);
-  const { prepareRuntime, bootExam } = calculation ? await import("./loader.js?v=training-storage-1") :
-    await import("./loader.js?v=continuous-feedback-1");
+  const { prepareRuntime, bootExam } = await import("./loader.js?v=questions-path-1");
   let store;
   if (calculation) {
     try {
-      const { openCalculation } = await import("./calculation-store.js");
-      store = await openCalculation(location.pathname, ids, initializeRecognitionRule());
+      const { openCalculation } = await import("./calculation-store.js?v=questions-path-1");
+      store = await openCalculation(pathname, ids, initializeRecognitionRule());
     } catch (error) {
       status.textContent = error.name === "QuotaExceededError" ?
         "保存容量が不足しています。学習記録を確認できません。" :

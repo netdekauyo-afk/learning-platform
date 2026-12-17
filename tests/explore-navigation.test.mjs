@@ -46,10 +46,9 @@ function events() {
   };
 }
 
-function retryQuestion(t) {
-  const storage = new Map();
+function retryQuestion(t, path = "/questions.html", storage = new Map()) {
   for (const [name, value] of Object.entries({
-    location: new URL("https://example.test/questions.html"), window: new EventTarget(),
+    location: new URL(path, "https://example.test"), window: new EventTarget(),
     sessionStorage: { getItem: (key) => storage.get(key), setItem: (key, data) => storage.set(key, data) },
     Numbas: { jme: { unwrapValue: (answer) => answer } },
   })) {
@@ -85,6 +84,19 @@ function retryQuestion(t) {
   }
   return { storage, branches, main, question, attempt, whenReady, submit };
 }
+
+test("拡張子なしの再挑戦を引き継ぎ、以後は同じ .html キーで保存する", (t) => {
+  const prefix = "classroom:choice-attempt:v1:/questions";
+  const key = prefix + ":" + parent;
+  const old = JSON.stringify({ round: 2, mistakes: [{ choice: 1 }], cards: {}, visited: [], current: parent });
+  const storage = new Map([[key, old]]);
+  const { attempt, main, submit } = retryQuestion(t, "/questions", storage);
+  assert.equal(attempt.round, 2);
+  assert.ok(attempt.hasMistake(main, 1));
+  submit(main, 0, 0);
+  assert.equal(storage.get(key), old);
+  assert.deepEqual(JSON.parse(storage.get(prefix + ".html:" + parent)).mistakes.map(m => m.choice), [1, 0]);
+});
 
 test("再挑戦で正解したら補助を先に生成し、正解した主問題を表示したまま待機を始める", (t) => {
   const { storage, branches, main, question, attempt, whenReady, submit } = retryQuestion(t);

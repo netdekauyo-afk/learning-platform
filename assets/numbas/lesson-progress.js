@@ -1,8 +1,7 @@
 import { examQuestions, questionIds, questionProgress, isRecognizedCorrect, initializeRecognitionRule, readExamSource,
   mainQuestionSet, subjectQuestionTypes, mainSetHistory, calculationId,
-  readCalculationIds } from "./question-progress.js?v=training-1";
+  readCalculationIds, normalizeQuestionPath, lessonHistoryKey, readQuestionHistory, matchesHistoryKey } from "./question-progress.js?v=questions-path-1";
 
-const prefix = "classroom:practice-history:v1:";
 const marks = Object.freeze({ single: "○", oneOfTwo: "◯", both: "◎" });
 const recognitionStartedAt = initializeRecognitionRule();
 
@@ -16,7 +15,7 @@ function prepareTrainingList() {
   async function readIds(path) {
     if (useWorker) {
       try {
-        worker ??= new Worker(new URL("./question-progress.js?v=training-1", import.meta.url),
+        worker ??= new Worker(new URL("./question-progress.js?v=questions-path-1", import.meta.url),
           { type: "module", name: "calculation-list" });
         // The queue has only one outstanding request. A bad exam returns null;
         // only a worker startup failure needs the idle main-thread fallback.
@@ -45,7 +44,7 @@ function prepareTrainingList() {
       try {
         card.ids = await readIds(card.path);
         if (card.ids) {
-          const { openCalculation } = await import("./calculation-store.js");
+          const { openCalculation } = await import("./calculation-store.js?v=questions-path-1");
           card.store = await openCalculation(card.path, card.ids, recognitionStartedAt);
           card.store.watch(async legacy => {
             try { await card.store.sync(legacy); card.update(); }
@@ -69,7 +68,8 @@ function prepareTrainingList() {
   });
   for (const normal of document.querySelectorAll(".chapter-summary a.chapter-question-link")) {
     const url = new URL(normal.href);
-    const id = calculationId(url.pathname);
+    const path = normalizeQuestionPath(url.pathname);
+    const id = calculationId(path);
     if (!id || url.origin !== location.origin) continue;
     const row = normal.closest(".chapter-summary");
     const name = row.querySelector(".chapter-name").textContent.trim();
@@ -96,7 +96,7 @@ function prepareTrainingList() {
     }
     setReview(null);
     const card = {
-      path: url.pathname,
+      path,
       unavailable() {
         count.textContent = "進捗を表示できません";
         bar.hidden = true;
@@ -128,7 +128,7 @@ if (document.body?.hasAttribute("data-calculation-training")) prepareTrainingLis
 function prepareProgress(row) {
   const link = row.querySelector('[data-kind="questions"][data-published="true"]');
   if (!link?.dataset.target) return;
-  const key = prefix + new URL(link.dataset.target, location.href).pathname;
+  const key = lessonHistoryKey(new URL(link.dataset.target, location.href).pathname);
   const mark = document.createElement("span");
   mark.className = "lesson-progress-mark";
   mark.hidden = true;
@@ -158,14 +158,7 @@ function prepareProgress(row) {
 
   const update = () => {
     const sequence = ++updateSequence;
-    let records;
-    try {
-      records = JSON.parse(localStorage.getItem(key) || "[]");
-      if (!Array.isArray(records)) records = [];
-    } catch {
-      mark.hidden = true;
-      return;
-    }
+    const records = readQuestionHistory(key) ?? [];
     // Do not fetch 120 exams for lessons with no identifiable marked answer.
     if (!records.some((record) => record?.questionId && (record.kind === "correct" || record.kind === "wrong"))) {
       mark.hidden = true;
@@ -187,59 +180,8 @@ function prepareProgress(row) {
   update();
   window.addEventListener("pageshow", update);
   window.addEventListener("storage", (event) => {
-    if (event.key === key || event.key === null) update();
+    if (matchesHistoryKey(event.key, key)) update();
   });
-}
-
-// Some one-question lesson lists show a separate mark for each difficulty.
-// Keep the existing lesson-level history keys and mark appearance unchanged.
-function prepareDifficultyProgress() {
-  const singleQuestionLabel = /\/junior-high\/grade-1\/math(?:\/index\.html|\/)?$/.test(location.pathname) ? subjectQuestionTypes()[0] : "";
-  const levels = singleQuestionLabel ? [{ id: "basic", label: singleQuestionLabel }] : [
-    { id: "basic", label: "基礎" },
-    { id: "standard", label: "標準" },
-    { id: "advanced", label: "発展" },
-  ];
-  const rows = [];
-  document.querySelectorAll(".lesson-item[data-lesson-id]").forEach((row) => {
-    if (row.dataset.mainQuestionSet) return;
-    const questionLink = row.querySelector('a[data-kind="questions"]');
-    const actions = row.querySelector(".lesson-links");
-    if (!actions || !questionLink || questionLink.dataset.published !== "true") return;
-    const pathname = new URL(questionLink.dataset.target, location.href).pathname;
-    const progress = document.createElement("span");
-    progress.className = "difficulty-progress";
-    progress.setAttribute("role", "img");
-    const levelMarks = levels.map((level) => {
-      const mark = document.createElement("span");
-      mark.className = "difficulty-progress-mark";
-      mark.dataset.level = level.id;
-      mark.setAttribute("aria-hidden", "true");
-      progress.append(mark);
-      return { id: level.id, label: level.label, node: mark };
-    });
-    row.insertBefore(progress, actions);
-    rows.push({ progress, marks: levelMarks, pathname });
-  });
-
-  function refreshDifficultyProgress() {
-    rows.forEach((row) => {
-      const labels = [];
-      row.marks.forEach((mark) => {
-        const key = prefix + row.pathname + (mark.id === "basic" ? "" : ":" + mark.id);
-        let correct = false;
-        try {
-          const history = JSON.parse(localStorage.getItem(key) || "[]");
-          correct = isRecognizedCorrect(history, null, recognitionStartedAt);
-        } catch (error) { /* A missing or unreadable record leaves the slot blank. */ }
-        mark.node.textContent = correct ? marks.single : "";
-        labels.push(mark.label + (correct ? "正解" : "未正解"));
-      });
-      row.progress.setAttribute("aria-label", labels.join("、"));
-    });
-  }
-  refreshDifficultyProgress();
-  window.addEventListener("pageshow", refreshDifficultyProgress);
 }
 
 // The course row opts in with the source URL. Its exam supplies all names and IDs.
@@ -250,24 +192,22 @@ async function prepareMainMarks(row) {
   const set = mainQuestionSet(await readExamSource(new URL(row.dataset.mainQuestionSet, location.href)));
   if (set.lessonId !== row.dataset.lessonId) throw new Error("授業と教材のIDが一致しません。");
   const pathname = new URL(link.dataset.target, location.href).pathname;
-  const key = prefix + pathname;
+  const key = lessonHistoryKey(pathname);
   const progress = document.createElement("span");
-  progress.className = "difficulty-progress";
+  progress.className = "main-question-progress";
   progress.setAttribute("role", "img");
-  const palette = ["basic", "standard", "advanced"];
+  const palette = ["1", "2", "3"];
   const nodes = set.mains.map((_, index) => {
     const node = document.createElement("span");
-    node.className = "difficulty-progress-mark";
-    node.dataset.level = palette[index % palette.length];
+    node.className = "main-question-progress-mark";
+    node.dataset.position = palette[index % palette.length];
     node.setAttribute("aria-hidden", "true");
     progress.append(node);
     return node;
   });
   row.insertBefore(progress, actions);
   function update() {
-    let records = [];
-    try { records = JSON.parse(localStorage.getItem(key) || "[]"); } catch { /* Unavailable history. */ }
-    records = mainSetHistory(records, set, pathname);
+    const records = mainSetHistory(readQuestionHistory(key) ?? [], set, pathname);
     const labels = set.mains.map(({ id, label }, index) => {
       const recognized = isRecognizedCorrect(records, id, recognitionStartedAt);
       nodes[index].textContent = recognized ? marks.single : "";
@@ -277,7 +217,7 @@ async function prepareMainMarks(row) {
   }
   update();
   window.addEventListener("pageshow", update);
-  window.addEventListener("storage", (event) => { if (event.key === key || event.key === null || set.mains.some((main) => main.historyFrom)) update(); });
+  window.addEventListener("storage", (event) => { if (matchesHistoryKey(event.key, key) || set.mains.some((main) => main.historyFrom)) update(); });
 }
 
 for (const row of document.querySelectorAll(".lesson-item[data-main-question-set]")) {
@@ -288,14 +228,6 @@ for (const row of document.querySelectorAll("[data-progress-exam]")) {
   if (row.dataset.mainQuestionSet) continue;
   try {
     prepareProgress(row);
-  } catch (error) {
-    console.error("学習状況を表示できませんでした。", error);
-  }
-}
-
-if (document.body?.hasAttribute("data-difficulty-progress")) {
-  try {
-    prepareDifficultyProgress();
   } catch (error) {
     console.error("学習状況を表示できませんでした。", error);
   }

@@ -71,19 +71,13 @@ async function withList({ href, rows, difficulty, records, examRaw }, run) {
   }
 }
 
-test("数学の難易度別の○は、それぞれの履歴と24時間判定を使う", async () => {
+test("legacy difficulty marks are not created", async () => {
   const row = new Row("lessons/m1-l001/questions.html");
-  const path = "/learning-platform/junior-high/grade-1/math/lessons/m1-l001/questions.html";
-  const key = "classroom:practice-history:v1:" + path;
-  const basic = [event("wrong", 1), event("correct", 2)];
-  await withList({ href: "https://example.test/learning-platform/junior-high/grade-1/math/index.html", rows: [row], difficulty: true,
-    records: { [key]: JSON.stringify(basic), [key + ":standard"]: JSON.stringify([event("correct", 2)]),
-      [key + ":advanced"]: JSON.stringify([event("wrong", -100), event("correct", -1)]) } }, async ({ values, listeners }) => {
-    assert.deepEqual(row.progress.children.map((mark) => mark.textContent), ["", "○", "○"]);
-    assert.equal(values.get(key), JSON.stringify(basic));
-    values.set(key, JSON.stringify([...basic, event("correct", wait + 1)]));
-    for (const callback of listeners.get("pageshow") || []) callback();
-    assert.deepEqual(row.progress.children.map((mark) => mark.textContent), ["○", "○", "○"]);
+  const key = "classroom:practice-history:v1:/learning-platform/junior-high/grade-1/math/lessons/m1-l001/questions.html";
+  const records = { [key]: JSON.stringify([event("correct", 1)]), [key + ":standard"]: JSON.stringify([event("correct", 2)]) };
+  await withList({ href: "https://example.test/learning-platform/junior-high/grade-1/math/index.html", rows: [row], difficulty: true, records }, async ({ values }) => {
+    assert.equal(row.progress, undefined);
+    for (const [key, value] of Object.entries(records)) assert.equal(values.get(key), value);
   });
 });
 
@@ -110,6 +104,11 @@ test("国語の実教材の2問は、別々の結果を◯・◎へ反映する"
     for (const callback of listeners.get("pageshow") || []) callback();
     await settle(() => mark.textContent === "◯");
     assert.equal(mark.textContent, "◯");
+    const oldKey = key.slice(0, -5);
+    values.set(oldKey, JSON.stringify([event("correct", wait * 2 + 2, ids[1])]));
+    for (const callback of listeners.get("storage") || []) callback({ key: oldKey });
+    await settle(() => mark.textContent === "◎");
+    assert.equal(mark.textContent, "◎");
   });
 });
 
@@ -167,4 +166,20 @@ test("科目の標準名は教材の種類名を優先し、固定ID・実問数
   exam.question_groups[0].questionNames = ["史料の比較と根拠の説明", ""];
   assert.deepEqual(mainQuestionSet(exam, social).mains.map((m) => m.label), ["史料の比較と根拠の説明", "史料の比較"]);
   assert.deepEqual(await questionIds(examQuestions(exam)), ids);
+});
+
+ test("retired tags preserve historical question IDs without inheriting them after a content edit", async () => {
+  const raw = await readFile(new URL("../junior-high/grade-1/japanese/lessons/j1-l001/j1-l001.exam", import.meta.url), "utf8");
+  const questions = examQuestions(JSON.parse(raw.replace(/^\s*\/\/[^\n]*\r?\n/, "")));
+  const expected = [
+    "sha256:7950e10c9546ccd4542b83b00e7ca569e0c634b21c1618b32a03a57e78927d44",
+    "sha256:d80904792ca727e296ca835c40b9bcfc96b1bb09a3c4ab01271f6aec9bd12cb2"
+  ];
+  assert.deepEqual(await questionIds(questions), expected);
+  assert.ok(questions.every(({question}) => !question.tags.includes("level:basic")));
+  const edited = structuredClone(questions);
+  edited[0].question.statement += " edited";
+  const ids = await questionIds(edited);
+  assert.notEqual(ids[0], expected[0]);
+  assert.equal(ids[1], expected[1]);
 });

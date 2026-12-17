@@ -73,6 +73,56 @@ def delayed_import(old, new):
         assert results == [expected, expected], results
 
 
+def mixed_urls(a, b):
+    # The .html stream has already migrated when the second source appears.
+    for page, suffix in [(a, ".html"), (b, "")]:
+        page.evaluate("""async suffix => {
+          const {openCalculation} = await import('/assets/numbas/calculation-store.js');
+          const path = '/learning-platform/elementary/grade-5/calculation-training/chapters/em5-ct901/questions';
+          const id = 'em5-ct901-M1';
+          const short = 'classroom:practice-history:v1:' + path;
+          const primary = short + '.html';
+          const eventAt = (kind, ms) => ({questionId:id, kind, at:new Date(Date.UTC(2026,0,1)+ms).toISOString()});
+          const openPath = () => openCalculation(path + suffix, [id], 0);
+          Object.assign(window, {short, primary, id, eventAt, openPath});
+        }""", suffix)
+    a.evaluate("""async () => {
+      localStorage.setItem(primary, JSON.stringify([eventAt('reveal', 0)]));
+      const first = await openPath();
+      await first.commit({mode:'normal', round:0, solved:id, entry:eventAt('correct',86400001),
+        plan:() => ({finished:true})});
+      first.close();
+      localStorage.setItem(short, JSON.stringify([eventAt('wrong',1)]));
+    }""")
+    for page in (a, b):
+        page.evaluate("() => { window.pendingOpen = openPath() }")
+    for page in (a, b):
+        assert page.evaluate("""async () => {
+          window.mixed = await pendingOpen;
+          return mixed.data.history.get(id).map(x => x.kind).join() === 'reveal,wrong,correct' &&
+            mixed.data.last.kind === 'correct' && !mixed.data.review.has(id) && mixed.resume.normal.finished;
+        }""")
+    b.evaluate("""() => {
+      for (const key of [short, primary]) {
+        const rows = JSON.parse(localStorage.getItem(key));
+        rows.push(eventAt('wrong',86400002));
+        localStorage.setItem(key, JSON.stringify(rows));
+      }
+    }""")
+    for page in (a, b):
+        assert page.evaluate("""async () => {
+          await mixed.sync(true);
+          mixed.close();
+          window.mixed = await openPath();
+          return mixed.data.history.get(id).length === 5 && mixed.data.counts.get(id).wrong === 3 &&
+            mixed.data.review.has(id) && [short,primary].every(k => JSON.parse(localStorage.getItem(k)).length === 2);
+        }""")
+    b.evaluate("localStorage.setItem(short, '[]')")
+    assert a.evaluate("mixed.sync(true).then(() => false, () => mixed.data.history.get(id).length === 5)")
+    for page in (a, b):
+        page.evaluate("mixed.close()")
+
+
 def check(pw, origin, profile):
     def launch():
         return pw.chromium.launch_persistent_context(
@@ -100,6 +150,7 @@ def check(pw, origin, profile):
     a = prepare(page)
     old = prepare(context.new_page())
     delayed_import(old, a)
+    mixed_urls(a, old)
     old.close()
     a.evaluate("""() => {
       localStorage.setItem(key, JSON.stringify(Array(410).fill(wrong)));

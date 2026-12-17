@@ -1,20 +1,19 @@
-import { isRecognizedCorrect } from "./question-progress.js?v=continuous-3";
+import { isRecognizedCorrect, mainSetHistory, lessonHistoryKey, normalizeQuestionPath,
+  readQuestionHistory, readHistoryArray } from "./question-progress.js?v=questions-path-1";
+export { lessonHistoryKey };
 
 const LEVELS = ["basic", "standard", "advanced"];
-const HISTORY_PREFIX = "classroom:practice-history:v1:";
 const PASS_PREFIX = "classroom:lesson-pass:v1:";
 const RULE_KEY = "classroom:recognition-rule-start:v1";
 const KINDS = new Set(["correct", "wrong", "reveal"]);
 const UNREADABLE = Symbol("unreadable");
 
-export function lessonHistoryKey(pathname, level) {
-  return HISTORY_PREFIX + pathname + (level === "basic" ? "" : ":" + level);
-}
-
 function describeLesson(descriptor) {
-  const { lessonId, pathname, slots } = descriptor || {};
+  const { lessonId, slots, mains } = descriptor || {};
+  if (typeof descriptor?.pathname !== "string") return null;
+  const pathname = normalizeQuestionPath(descriptor.pathname);
   const lessonPath = /^\/(?:[^/?#\\]+\/)*(?:elementary\/grade-[1-6]|junior-high\/grade-[1-3])\/(?:math|science|english|social|japanese|information)\/lessons\/([^/?#\\]+)\/questions\.html$/;
-  if (typeof pathname !== "string" || !lessonId || pathname.match(lessonPath)?.[1] !== lessonId) {
+  if (!lessonId || pathname.match(lessonPath)?.[1] !== lessonId) {
     return null;
   }
   const hasThree = Array.isArray(slots) && slots.length === 3;
@@ -22,12 +21,10 @@ function describeLesson(descriptor) {
     typeof slot.questionId === "string" && slot.questionId.startsWith(lessonId + "-") &&
     /^M[1-9]\d*$/.test(slot.questionId.slice(lessonId.length + 1))) &&
     new Set(slots.map((slot) => slot.questionId)).size === 3;
-  const difficulty = hasThree && LEVELS.every((level) =>
-    slots.some((slot) => slot?.level === level && slot.questionId === null));
   return {
-    lessonId, pathname, fixed,
-    slots: fixed || difficulty ? slots : null,
-    levels: fixed ? ["basic"] : LEVELS,
+    lessonId, pathname, fixed, mains,
+    slots: fixed ? slots : null,
+    levels: ["basic"],
     key: PASS_PREFIX + pathname.slice(0, -"/questions.html".length),
   };
 }
@@ -51,22 +48,8 @@ function parse(raw, absent) {
 }
 
 function capture(context, storage) {
-  const readLevel = (level) => read(storage, lessonHistoryKey(context.pathname, level));
-  const snapshot = Object.fromEntries(LEVELS.map((level) => [level, readLevel(level)]));
-  if (context.slots && !context.fixed) {
-    // The three difficulty keys are separate. Reject a mixed read if another tab changed one mid-read.
-    for (const level of context.levels) {
-      if (snapshot[level] !== readLevel(level)) snapshot[level] = UNREADABLE;
-    }
-  }
-  return snapshot;
-}
-
-function histories(snapshot) {
-  return Object.fromEntries(LEVELS.map((level) => {
-    const rows = parse(snapshot[level], []);
-    return [level, Array.isArray(rows) ? rows : UNREADABLE];
-  }));
+  return Object.fromEntries(LEVELS.map(level => [level,
+    readQuestionHistory(lessonHistoryKey(context.pathname, level), storage) ?? UNREADABLE]));
 }
 
 function readStartedAt({ storage, recognitionStartedAt, now = Date.now() }) {
@@ -83,11 +66,12 @@ function mainRecord(row, lessonId) {
     (row.lessonId == null || row.lessonId === lessonId);
 }
 
-function countRecognized(context, allHistories, startedAt) {
+function countRecognized(context, allHistories, startedAt, storage) {
   if (!context.slots || startedAt === UNREADABLE ||
       context.levels.some((level) => allHistories[level] === UNREADABLE)) return null;
   const rowsByLevel = Object.fromEntries(context.levels.map((level) =>
     [level, allHistories[level].filter((row) => mainRecord(row, context.lessonId))]));
+  if (context.mains) rowsByLevel.basic = mainSetHistory(rowsByLevel.basic, { lessonId: context.lessonId, mains: context.mains }, context.pathname, storage);
   try {
     return context.slots.filter(({ level, questionId }) =>
       isRecognizedCorrect(rowsByLevel[level], questionId, startedAt)).length;
@@ -128,14 +112,19 @@ function readReceipt(context, storage, allHistories) {
         allHistories[level] === UNREADABLE) return UNREADABLE;
   }
   // A missing or replaced history invalidates the receipt; an unreadable one does not.
-  return levels.every((level) => sameData(receipt.historyHeads[level], headOf(allHistories[level]))) ?
-    receipt : null;
+  return levels.every((level) => {
+    const head = receipt.historyHeads[level];
+    if (sameData(head, headOf(allHistories[level]))) return true;
+    // An older extensionless answer can precede the original .html receipt.
+    const original = readHistoryArray(lessonHistoryKey(context.pathname, level), storage);
+    return original && sameData(head, headOf(original));
+  }) ? receipt : null;
 }
 
 export function readLessonPass(descriptor, options = {}) {
   const context = describeLesson(descriptor);
-  const allHistories = context ? histories(capture(context, options.storage)) : null;
-  const count = context?.slots ? countRecognized(context, allHistories, readStartedAt(options)) : null;
+  const allHistories = context ? capture(context, options.storage) : null;
+  const count = context?.slots ? countRecognized(context, allHistories, readStartedAt(options), options.storage) : null;
   const receipt = context ? readReceipt(context, options.storage, allHistories) : null;
   const persisted = Boolean(receipt && receipt !== UNREADABLE);
   const unknown = receipt === UNREADABLE || (context?.slots && count === null);
@@ -151,19 +140,20 @@ export function readLessonPass(descriptor, options = {}) {
 }
 
 function hasEarlierMode(context, before) {
+  if (context.mains?.some(main => main.historyFrom && main.historyFrom !== "legacy-basic")) return true;
   if (context.fixed && LEVELS.slice(1).some((level) => before[level] === UNREADABLE ||
       before[level].some((row) => mainRecord(row, context.lessonId)))) return true;
   return context.levels.some((level) => before[level].some((row) => mainRecord(row, context.lessonId) &&
     !context.slots.some((slot) => slot.level === level && slot.questionId === (row.questionId ?? null))));
 }
 
-function firstPassTime(context, before, after, attempt, startedAt) {
+function firstPassTime(context, before, after, attempt, startedAt, storage) {
   const { level, records } = attempt;
   const record = records.at(-1);
   const slot = context.slots.find((slot) => slot.level === level &&
     (slot.questionId === null || slot.questionId === record?.questionId));
   if (!before || !slot || record?.kind !== "correct" || !mainRecord(record, context.lessonId) ||
-      !isIsoUtc(record.at) || countRecognized(context, before, startedAt) !== 2 ||
+      !isIsoUtc(record.at) || countRecognized(context, before, startedAt, storage) !== 2 ||
       !sameData(before[level], records.slice(0, -1)) || !sameData(after[level], records) ||
       hasEarlierMode(context, before)) return null;
 
@@ -197,17 +187,15 @@ export function createLessonPassTracker(descriptor, options = {}) {
   const { storage } = options;
   const snapshot = () => capture(context, storage);
 
-  async function remember(beforeSnapshot, afterSnapshot, attempt) {
+  async function remember(before, after, attempt) {
     // Snapshot synchronously at the call site, then yield to the existing grading and view handlers.
     await Promise.resolve();
     const startedAt = readStartedAt(options);
-    const before = beforeSnapshot ? histories(beforeSnapshot) : null;
-    const after = histories(afterSnapshot);
-    const wasPassed = before && countRecognized(context, before, startedAt) === 3;
-    if (!wasPassed && countRecognized(context, after, startedAt) !== 3) return false;
+    const wasPassed = before && countRecognized(context, before, startedAt, storage) === 3;
+    if (!wasPassed && countRecognized(context, after, startedAt, storage) !== 3) return false;
     const evidence = wasPassed ? before : after;
     const canSave = () => {
-      const current = histories(snapshot());
+      const current = snapshot();
       return readReceipt(context, storage, current) === null &&
         context.levels.every((level) => hasPrefix(current[level], evidence[level]));
     };
@@ -217,7 +205,7 @@ export function createLessonPassTracker(descriptor, options = {}) {
       try {
         if (!canSave()) return false;
         const firstPassedAt = locked && attempt && !wasPassed ?
-          firstPassTime(context, before, after, attempt, startedAt) : null;
+          firstPassTime(context, before, after, attempt, startedAt, storage) : null;
         const historyHeads = Object.fromEntries(context.levels.map((level) => [level, headOf(evidence[level])]));
         (storage ?? globalThis.localStorage).setItem(context.key, JSON.stringify({ firstPassedAt, historyHeads }));
         return true;
