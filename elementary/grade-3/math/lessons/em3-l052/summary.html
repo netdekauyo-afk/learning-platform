@@ -5,29 +5,106 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>第52回 いくつかのぼうグラフを読みくらべよう｜小学3年算数 要約</title>
   <link rel="stylesheet" href="../../../../../assets/style.css">
+  <style>
+    .math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+    .math-line > math[display="block"] { margin: 0; }
+    math { font-size: 1.08em; }
+    .fig { display: block; width: 100%; max-width: 520px; height: auto; margin: 12px auto; }
+    table.data-table { border-collapse: collapse; margin: 12px auto; }
+    table.data-table th, table.data-table td { border: 1px solid #466A8C; padding: 6px 10px; text-align: center; }
+    table.data-table th { background: #22374F; }
+    @media (max-width: 360px) {
+      li:has(> svg.fig:first-child) { list-style: none; margin-inline: calc(-1.2em - 10px) -10px; }
+    }
+  </style>
 </head>
 <body class="lesson-summary">
   <main>
     <nav class="summary-nav" aria-label="ページ移動">
-    <a class="summary-previous" href="../em3-l051/summary.html">← 前の授業へ</a>
-    <a id="summary-back" href="../../">学習一覧に戻る</a>
-    <a class="summary-next" href="../em3-l053/summary.html">次の授業へ →</a>
+      <a class="summary-previous" href="../em3-l051/summary.html">まえの じゅぎょうへ</a>
+      <a id="summary-back" href="../../">← いちらんに もどる</a>
+      <a class="summary-next" href="../em3-l053/summary.html">つぎの じゅぎょうへ</a>
+      <a class="summary-question" href="./questions.html">この じかんの もんだい</a>
     </nav>
     <h1>第52回 いくつかのぼうグラフを読みくらべよう</h1>
 
     <section class="goal">
       <h2>学習のねらい</h2>
-      <p><ruby>複数<rt>ふくすう</rt></ruby>の<ruby>棒グラフ<rt>ぼうぐらふ</rt></ruby>を組み合わせて読み取り、データからわかることを<ruby>説明<rt>せつめい</rt></ruby>できるようになる。</p>
+      <p>いくつかの<ruby>棒グラフ<rt>ぼうぐらふ</rt></ruby>を組み合わせて読み取り、データからわかることを<ruby>説明<rt>せつめい</rt></ruby>できるようになる。</p>
     </section>
 
     <section class="points">
       <h2><ruby>重要<rt>じゅうよう</rt></ruby>ポイント</h2>
       <ul>
-      <li>たとえば「午前と午後」や「1組と2組」など、2つの<ruby>棒グラフ<rt>ぼうぐらふ</rt></ruby>を<ruby>並<rt>なら</rt></ruby>べて<ruby>比<rt>くら</rt></ruby>べるとちがいや<ruby>傾向<rt>けいこう</rt></ruby>が見える。</li>
-      <li><ruby>比<rt>くら</rt></ruby>べるグラフどうしで1<ruby>目盛<rt>めも</rt></ruby>りの大きさが同じかどうかを<ruby>最初<rt>さいしょ</rt></ruby>にチェックする。</li>
-      <li>グラフから読み取った<ruby>数値<rt>すうち</rt></ruby>をもとに、「〜が多い」「〜がふえている」と<ruby>根拠<rt>こんきょ</rt></ruby>をそえて<ruby>説明<rt>せつめい</rt></ruby>する。</li>
-      <li><ruby>比<rt>くら</rt></ruby>べる<ruby>手順<rt>てじゅん</rt></ruby>は、①2つのグラフの1<ruby>目盛<rt>めも</rt></ruby>りの大きさがそろっているか<ruby>確認<rt>かくにん</rt></ruby>する、②それぞれの<ruby>項目<rt>こうもく</rt></ruby>の<ruby>値<rt>あたい</rt></ruby>を読み取る、③ちがいを<ruby>数値<rt>すうち</rt></ruby>で<ruby>比<rt>くら</rt></ruby>べる、の<ruby>順<rt>じゅん</rt></ruby>。</li>
-      <li>たとえば、1組が読んだ本12<ruby>冊<rt>さつ</rt></ruby>、2組が9<ruby>冊<rt>さつ</rt></ruby>のグラフなら、「1組のほうが3<ruby>冊<rt>さつ</rt></ruby>多い」のように、読み取った数の<ruby>差<rt>さ</rt></ruby>を使って<ruby>説明<rt>せつめい</rt></ruby>する。</li>
+      <li>たとえば「午前と午後」や「1組と2組」など、2つの<ruby>棒グラフ<rt>ぼうぐらふ</rt></ruby>を<ruby>並<rt>なら</rt></ruby>べて<ruby>比<rt>くら</rt></ruby>べるとちがいが見える。</li>
+      <li><ruby>比<rt>くら</rt></ruby>べるグラフどうしで1<ruby>目盛<rt>めも</rt></ruby>りの大きさが同じかどうかを<ruby>最初<rt>さいしょ</rt></ruby>にチェックする。下の2つのグラフは、どちらも1<ruby>目盛<rt>めも</rt></ruby>りが2さつでそろっている。</li>
+      <li><svg class="fig" viewBox="0 0 520 300" role="img" aria-label="1組が読んだ本の数">
+<text x="260" y="28" font-size="22" fill="#FFFFFF" text-anchor="middle">1組が読んだ本の数</text>
+<text x="20" y="30" font-size="20" fill="#FFFFFF">(さつ)</text>
+<line x1="78" y1="256.0" x2="496" y2="256.0" stroke="#466A8C" stroke-width="1"/>
+<text x="68" y="263.0" font-size="20" fill="#FFFFFF" text-anchor="end">0</text>
+<line x1="78" y1="233.8" x2="496" y2="233.8" stroke="#466A8C" stroke-width="1"/>
+<text x="68" y="240.8" font-size="20" fill="#FFFFFF" text-anchor="end">2</text>
+<line x1="78" y1="211.6" x2="496" y2="211.6" stroke="#466A8C" stroke-width="1"/>
+<text x="68" y="218.6" font-size="20" fill="#FFFFFF" text-anchor="end">4</text>
+<line x1="78" y1="189.3" x2="496" y2="189.3" stroke="#466A8C" stroke-width="1"/>
+<text x="68" y="196.3" font-size="20" fill="#FFFFFF" text-anchor="end">6</text>
+<line x1="78" y1="167.1" x2="496" y2="167.1" stroke="#466A8C" stroke-width="1"/>
+<text x="68" y="174.1" font-size="20" fill="#FFFFFF" text-anchor="end">8</text>
+<line x1="78" y1="144.9" x2="496" y2="144.9" stroke="#466A8C" stroke-width="1"/>
+<text x="68" y="151.9" font-size="20" fill="#FFFFFF" text-anchor="end">10</text>
+<line x1="78" y1="122.7" x2="496" y2="122.7" stroke="#466A8C" stroke-width="1"/>
+<text x="68" y="129.7" font-size="20" fill="#FFFFFF" text-anchor="end">12</text>
+<line x1="78" y1="100.4" x2="496" y2="100.4" stroke="#466A8C" stroke-width="1"/>
+<text x="68" y="107.4" font-size="20" fill="#FFFFFF" text-anchor="end">14</text>
+<line x1="78" y1="78.2" x2="496" y2="78.2" stroke="#466A8C" stroke-width="1"/>
+<text x="68" y="85.2" font-size="20" fill="#FFFFFF" text-anchor="end">16</text>
+<line x1="78" y1="56.0" x2="496" y2="56.0" stroke="#466A8C" stroke-width="1"/>
+<text x="68" y="63.0" font-size="20" fill="#FFFFFF" text-anchor="end">18</text>
+<line x1="78" y1="50" x2="78" y2="256" stroke="#FFFFFF" stroke-width="2"/>
+<line x1="78" y1="256" x2="496" y2="256" stroke="#FFFFFF" stroke-width="2"/>
+<rect x="115.7" y="100.4" width="64.0" height="155.6" fill="#5E97C8"/>
+<text x="147.7" y="286" font-size="20" fill="#FFFFFF" text-anchor="middle">ものがたり</text>
+<rect x="255.0" y="189.3" width="64.0" height="66.7" fill="#3E9C87"/>
+<text x="287.0" y="286" font-size="20" fill="#FFFFFF" text-anchor="middle">ずかん</text>
+<rect x="394.3" y="56.0" width="64.0" height="200.0" fill="#F48B82"/>
+<text x="426.3" y="286" font-size="20" fill="#FFFFFF" text-anchor="middle">まんが</text>
+</svg></li>
+      <li><svg class="fig" viewBox="0 0 520 300" role="img" aria-label="2組が読んだ本の数">
+<text x="260" y="28" font-size="22" fill="#FFFFFF" text-anchor="middle">2組が読んだ本の数</text>
+<text x="20" y="30" font-size="20" fill="#FFFFFF">(さつ)</text>
+<line x1="78" y1="256.0" x2="496" y2="256.0" stroke="#466A8C" stroke-width="1"/>
+<text x="68" y="263.0" font-size="20" fill="#FFFFFF" text-anchor="end">0</text>
+<line x1="78" y1="233.8" x2="496" y2="233.8" stroke="#466A8C" stroke-width="1"/>
+<text x="68" y="240.8" font-size="20" fill="#FFFFFF" text-anchor="end">2</text>
+<line x1="78" y1="211.6" x2="496" y2="211.6" stroke="#466A8C" stroke-width="1"/>
+<text x="68" y="218.6" font-size="20" fill="#FFFFFF" text-anchor="end">4</text>
+<line x1="78" y1="189.3" x2="496" y2="189.3" stroke="#466A8C" stroke-width="1"/>
+<text x="68" y="196.3" font-size="20" fill="#FFFFFF" text-anchor="end">6</text>
+<line x1="78" y1="167.1" x2="496" y2="167.1" stroke="#466A8C" stroke-width="1"/>
+<text x="68" y="174.1" font-size="20" fill="#FFFFFF" text-anchor="end">8</text>
+<line x1="78" y1="144.9" x2="496" y2="144.9" stroke="#466A8C" stroke-width="1"/>
+<text x="68" y="151.9" font-size="20" fill="#FFFFFF" text-anchor="end">10</text>
+<line x1="78" y1="122.7" x2="496" y2="122.7" stroke="#466A8C" stroke-width="1"/>
+<text x="68" y="129.7" font-size="20" fill="#FFFFFF" text-anchor="end">12</text>
+<line x1="78" y1="100.4" x2="496" y2="100.4" stroke="#466A8C" stroke-width="1"/>
+<text x="68" y="107.4" font-size="20" fill="#FFFFFF" text-anchor="end">14</text>
+<line x1="78" y1="78.2" x2="496" y2="78.2" stroke="#466A8C" stroke-width="1"/>
+<text x="68" y="85.2" font-size="20" fill="#FFFFFF" text-anchor="end">16</text>
+<line x1="78" y1="56.0" x2="496" y2="56.0" stroke="#466A8C" stroke-width="1"/>
+<text x="68" y="63.0" font-size="20" fill="#FFFFFF" text-anchor="end">18</text>
+<line x1="78" y1="50" x2="78" y2="256" stroke="#FFFFFF" stroke-width="2"/>
+<line x1="78" y1="256" x2="496" y2="256" stroke="#FFFFFF" stroke-width="2"/>
+<rect x="115.7" y="144.9" width="64.0" height="111.1" fill="#5E97C8"/>
+<text x="147.7" y="286" font-size="20" fill="#FFFFFF" text-anchor="middle">ものがたり</text>
+<rect x="255.0" y="144.9" width="64.0" height="111.1" fill="#3E9C87"/>
+<text x="287.0" y="286" font-size="20" fill="#FFFFFF" text-anchor="middle">ずかん</text>
+<rect x="394.3" y="122.7" width="64.0" height="133.3" fill="#F48B82"/>
+<text x="426.3" y="286" font-size="20" fill="#FFFFFF" text-anchor="middle">まんが</text>
+</svg></li>
+      <li>読み取った数を使って<ruby>説明<rt>せつめい</rt></ruby>する。ものがたりは1組が14さつ、2組が10さつで、<math><mn>14</mn><mo>-</mo><mn>10</mn><mo>=</mo><mn>4</mn></math> だから「1組のほうが4さつ多い」。ずかんは1組が6さつ、2組が10さつで、<math><mn>10</mn><mo>-</mo><mn>6</mn><mo>=</mo><mn>4</mn></math> だから「2組のほうが4さつ多い」。</li>
+      <li><ruby>比<rt>くら</rt></ruby>べる<ruby>手順<rt>てじゅん</rt></ruby>は、①2つのグラフの1<ruby>目盛<rt>めも</rt></ruby>りの大きさがそろっているか<ruby>確認<rt>かくにん</rt></ruby>する、②それぞれの<ruby>項目<rt>こうもく</rt></ruby>の数を読み取る、③ちがいを数で<ruby>比<rt>くら</rt></ruby>べる、の<ruby>順<rt>じゅん</rt></ruby>。</li>
+      <li>たとえば、1組が読んだ本12<ruby>冊<rt>さつ</rt></ruby>、2組が9<ruby>冊<rt>さつ</rt></ruby>のグラフなら、<math><mn>12</mn><mo>-</mo><mn>9</mn><mo>=</mo><mn>3</mn></math> で「1組のほうが3<ruby>冊<rt>さつ</rt></ruby>多い」のように、読み取った数のちがいを使って<ruby>説明<rt>せつめい</rt></ruby>する。</li>
       </ul>
     </section>
 
@@ -41,10 +118,13 @@
 
     <section class="caution">
       <h2><ruby>間違<rt>まちが</rt></ruby>いやすいポイント</h2>
-      <p>なんとなくの<ruby>印象<rt>いんしょう</rt></ruby>ではなく、「何<ruby>冊<rt>さつ</rt></ruby>多い」のように数字を使って<ruby>説明<rt>せつめい</rt></ruby>すると<ruby>説得<rt>せっとく</rt></ruby>力が出るよ。</p>
+      <p>なんとなくの<ruby>印象<rt>いんしょう</rt></ruby>ではなく、「何<ruby>冊<rt>さつ</rt></ruby>多い」のように数字を使って<ruby>説明<rt>せつめい</rt></ruby>すると、わけがはっきりするよ。</p>
     </section>
-  </main>
 
+    <footer>
+      <p>この<ruby>要約<rt>ようやく</rt></ruby>の<ruby>内容<rt>ないよう</rt></ruby>が<ruby>分かれば<rt>わかれば</rt></ruby>、この<ruby>時間<rt>じかん</rt></ruby>の<a href="./questions.html"><ruby>確認問題<rt>かくにんもんだい</rt></ruby></a>に<ruby>取り組めます<rt>とりくめます</rt></ruby>。</p>
+    </footer>
+  </main>
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
 </html>
