@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5までの かずの かぞえかた・よみかた</title>
+  <style>
+    :root {
+      --bg: #0D1622;
+      --card: #1A2A3D;
+      --surface: #132030;
+      --border: #466A8C;
+      --text: #FFFFFF;
+      --muted: #CFE0F2;
+      --correct: #3E9C87;
+      --correct-bg: rgba(62, 156, 135, 0.22);
+      --wrong: #F48B82;
+      --wrong-bg: rgba(244, 139, 130, 0.18);
+      --block: #5CC8FF;
+      --accent: #67B7FF;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Hiragino Maru Gothic ProN", "BIZ UDPGothic", "Yu Gothic", "Meiryo", system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 14px 12px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .badge {
+      align-self: flex-start;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .question {
+      margin: 0;
+      font-size: clamp(1.1rem, 3.6vw, 1.45rem);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .guide {
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(0.9rem, 2.8vw, 1rem);
+    }
+
+    /* テーブルと絵・ブロックの操作エリア */
+    .stage {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stage-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding: 0 4px;
+    }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+      gap: 8px;
+      align-items: stretch;
+      justify-items: center;
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .slot-col {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* みかんボタン */
+    .mikan-btn {
+      position: relative;
+      width: 100%;
+      max-width: 96px;
+      aspect-ratio: 1 / 1;
+      min-width: 48px;
+      min-height: 48px;
+      padding: 4px;
+      border-radius: 14px;
+      border: 2px solid transparent;
+      background: rgba(255, 255, 255, 0.04);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: manipulation;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .mikan-btn:hover {
+      background: rgba(255, 255, 255, 0.09);
+      transform: translateY(-2px);
+    }
+
+    .mikan-btn:active {
+      transform: scale(0.95);
+    }
+
+    .mikan-btn:focus-visible,
+    .num-btn:focus-visible,
+    .action-btn:focus-visible,
+    .count-btn:focus-visible {
+      outline: 3px solid #FFFFFF;
+      outline-offset: 2px;
+    }
+
+    .mikan-btn.is-counted {
+      border-color: var(--block);
+      background: rgba(92, 200, 255, 0.14);
+    }
+
+    .mikan-btn.is-missed {
+      border: 2.5px dashed var(--wrong);
+      background: var(--wrong-bg);
+      animation: pulse-warn 1.1s ease-in-out infinite;
+    }
+
+    .mikan-svg {
+      width: 84%;
+      height: 84%;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* 数えた印 */
+    .check-stamp {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--correct);
+      border: 2px solid #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 0.15s ease, transform 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+      pointer-events: none;
+    }
+
+    .mikan-btn.is-counted .check-stamp {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* みかんが無い（選んだ数が多すぎるとき）の点線枠 */
+    .mikan-ghost {
+      width: 100%;
+      max-width: 96px;
+      aspect-ratio: 1 / 1;
+      min-width: 48px;
+      min-height: 48px;
+      border-radius: 14px;
+      border: 2.5px dashed var(--wrong);
+      background: var(--wrong-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--wrong);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-align: center;
+      padding: 4px;
+    }
+
+    /* 絵とブロックをつなぐ対応線 */
+    .link-line {
+      width: 0;
+      height: 16px;
+      border-left: 2.5px dashed var(--border);
+      transition: border-color 0.15s ease;
+    }
+
+    .link-line.is-active {
+      border-left-style: solid;
+      border-left-color: var(--block);
+    }
+
+    .link-line.is-warn {
+      border-left-style: dashed;
+      border-left-color: var(--wrong);
+    }
+
+    .link-line.is-correct {
+      border-left-style: solid;
+      border-left-color: var(--correct);
+    }
+
+    /* 真下のブロック枠 */
+    .block-slot {
+      width: 100%;
+      max-width: 82px;
+      height: 50px;
+      border-radius: 10px;
+      border: 2px dashed var(--border);
+      background: rgba(13, 22, 34, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .block-slot.has-block {
+      border-style: solid;
+      border-color: rgba(92, 200, 255, 0.65);
+      background: rgba(92, 200, 255, 0.12);
+    }
+
+    .block-slot.is-warn {
+      border: 2.5px dashed var(--wrong);
+      background: var(--wrong-bg);
+    }
+
+    .block-svg {
+      width: 46px;
+      max-width: 92%;
+      height: auto;
+      display: block;
+      animation: pop-in 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+    }
+
+    .warn-q {
+      color: var(--wrong);
+      font-size: 1.15rem;
+      font-weight: 900;
+    }
+
+    /* 選んだ数との対応表示（たしかめる後に必要時のみ表示） */
+    .compare-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .compare-chip {
+      width: 100%;
+      max-width: 82px;
+      min-height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .compare-chip.is-chosen-match {
+      background: rgba(103, 183, 255, 0.22);
+      border: 2px solid var(--accent);
+      color: #FFFFFF;
+    }
+
+    .compare-chip.is-chosen-extra {
+      background: var(--wrong-bg);
+      border: 2px solid var(--wrong);
+      color: var(--wrong);
+    }
+
+    .compare-chip.is-missing-choice {
+      background: transparent;
+      border: 2.5px dashed var(--wrong);
+      color: var(--wrong);
+    }
+
+    .compare-chip.is-solved {
+      background: var(--correct);
+      border: 2px solid var(--correct);
+      color: #FFFFFF;
+    }
+
+    .dot-token {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: currentColor;
+      display: inline-block;
+    }
+
+    .table-bar {
+      height: 6px;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #273D57, #385576, #273D57);
+      margin-top: 2px;
+    }
+
+    /* フィードバック表示 */
+    .feedback {
+      border-radius: 12px;
+      padding: 12px 14px;
+      border: 2px solid transparent;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      font-size: clamp(0.95rem, 2.9vw, 1.08rem);
+      font-weight: 700;
+    }
+
+    .feedback.is-visible {
+      display: flex;
+    }
+
+    .feedback.is-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct);
+      color: #FFFFFF;
+    }
+
+    .feedback.is-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong);
+      color: #FFFFFF;
+    }
+
+    .feedback-reading {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      background: var(--correct);
+      color: #FFFFFF;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    /* 数字選択エリア */
+    .answer-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(0.92rem, 2.8vw, 1.02rem);
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .num-grid.is-needs-choice {
+      padding: 6px;
+      border-radius: 14px;
+      border: 2px dashed var(--wrong);
+      background: var(--wrong-bg);
+    }
+
+    .num-btn {
+      min-height: 66px;
+      padding: 8px 2px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      touch-action: manipulation;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .num-btn:hover {
+      background: #20344C;
+    }
+
+    .num-btn:active {
+      transform: scale(0.96);
+    }
+
+    .num-btn.is-selected {
+      background: #27486B;
+      border-color: var(--block);
+      box-shadow: 0 0 0 2px rgba(92, 200, 255, 0.35);
+    }
+
+    .num-btn.is-correct-choice {
+      background: var(--correct);
+      border-color: #FFFFFF;
+    }
+
+    .num-digit {
+      font-size: clamp(1.45rem, 5vw, 1.85rem);
+      font-weight: 900;
+      line-height: 1.05;
+    }
+
+    .num-kana {
+      font-size: clamp(0.72rem, 2.4vw, 0.9rem);
+      font-weight: 700;
+      color: var(--muted);
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    .num-btn.is-selected .num-kana,
+    .num-btn.is-correct-choice .num-kana {
+      color: #FFFFFF;
+    }
+
+    /* 操作ボタン */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .action-btn {
+      flex: 1 1 160px;
+      min-height: 52px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      font-family: inherit;
+      font-size: clamp(1rem, 3.2vw, 1.12rem);
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .action-btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--correct);
+      border-color: var(--correct);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #20344C;
+    }
+
+    /* もう一度遊ぶ（みかんの数切替） */
+    .replay-box {
+      border-top: 1.5px solid var(--border);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .replay-box.is-highlighted {
+      background: rgba(62, 156, 135, 0.12);
+      border: 2px solid var(--correct);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .replay-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .replay-title {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .count-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .count-btn {
+      min-height: 44px;
+      padding: 6px 2px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: clamp(0.84rem, 2.7vw, 0.95rem);
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .count-btn:hover {
+      background: #20344C;
+    }
+
+    .count-btn.is-current {
+      background: #27486B;
+      border-color: var(--block);
+      color: #FFFFFF;
+    }
+
+    @keyframes pop-in {
+      0% { transform: scale(0.55); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes pulse-warn {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(244, 139, 130, 0.45); }
+      50% { box-shadow: 0 0 0 5px rgba(244, 139, 130, 0); }
+    }
+
+    /* スマホ最小幅 320px 対応 */
+    @media (max-width: 420px) {
+      .app {
+        padding: 8px;
+      }
+
+      .card {
+        padding: 14px 10px;
+        border-radius: 14px;
+        gap: 12px;
+      }
+
+      .stage {
+        padding: 12px 6px 10px;
+      }
+
+      .stage-grid {
+        gap: 4px;
+      }
+
+      .mikan-btn,
+      .mikan-ghost {
+        min-width: 44px;
+        min-height: 44px;
+        border-radius: 10px;
+        padding: 2px;
+      }
+
+      .check-stamp {
+        width: 20px;
+        height: 20px;
+        top: -5px;
+        right: -4px;
+      }
+
+      .block-slot {
+        height: 42px;
+        border-radius: 8px;
+        padding: 3px;
+      }
+
+      .num-grid {
+        gap: 5px;
+      }
+
+      .num-btn {
+        min-height: 60px;
+        border-radius: 10px;
+      }
+
+      .num-kana {
+        font-size: 0.68rem;
+      }
+    }
+    :root {
+      --muted: #FFFFFF;
+    }
+
+    .replay-box {
+      display: none;
+    }
+
+    .replay-box.is-visible {
+      display: flex;
+    }
+
+    .count-row {
+      grid-template-columns: 1fr;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="card" aria-label="5までの かずの かぞえかた・よみかた">
+      <header class="header">
+        <span class="badge">しょう1 さんすう・だい4じげん</span>
+        <h1 class="question">テーブルの うえに みかんが あります。みかんは いくつですか。</h1>
+        <p class="guide">みかんを 1つずつ おそう。もういちど おすと けせるよ。</p>
+      </header>
+
+      <div class="stage">
+        <div id="stageGrid" class="stage-grid" role="group" aria-label="テーブルの うえの みかんと ブロック"></div>
+        <div class="table-bar" aria-hidden="true"></div>
+      </div>
+
+      <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+
+      <div class="answer-section">
+        <p class="section-title">いくつかな？ すうじを えらぼう</p>
+        <div id="numGrid" class="num-grid" role="group" aria-label="1から5の すうじ"></div>
+      </div>
+
+      <div class="actions">
+        <button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+        <button id="resetMarksBtn" type="button" class="action-btn btn-secondary">しるしを けす</button>
+      </div>
+
+      <div id="replayBox" class="replay-box">
+        <div class="replay-head">
+          <p class="replay-title" id="replayTitle">つぎの かずで あそぼう！</p>
+        </div>
+        <div id="countRow" class="count-row" role="group" aria-label="もういちど あそぶ"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const READINGS = {
+        1: "いち",
+        2: "に",
+        3: "さん",
+        4: "よん・し",
+        5: "ご"
+      };
+
+      const state = {
+        total: 3,           // 初めはみかん3こ
+        counted: [false, false, false],
+        selected: null,     // 選んだ数字 (1〜5)
+        feedback: null      // null | "no-choice" | "uncounted" | "too-few" | "too-many" | "correct"
+      };
+
+      const stageGrid = document.getElementById("stageGrid");
+      const statusText = document.getElementById("statusText");
+      const feedbackEl = document.getElementById("feedback");
+      const numGrid = document.getElementById("numGrid");
+      const checkBtn = document.getElementById("checkBtn");
+      const resetMarksBtn = document.getElementById("resetMarksBtn");
+      const replayBox = document.getElementById("replayBox");
+      const replayTitle = document.getElementById("replayTitle");
+      const countRow = document.getElementById("countRow");
+
+      function mikanSvgMarkup() {
+        return `
+          <svg class="mikan-svg" viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <radialGradient id="mikanGrad" cx="38%" cy="32%" r="65%">
+                <stop offset="0%" stop-color="#FFC46B"/>
+                <stop offset="55%" stop-color="#FF9426"/>
+                <stop offset="100%" stop-color="#E46B0A"/>
+              </radialGradient>
+            </defs>
+            <!-- 葉っぱ -->
+            <path d="M33 16 C38 6, 52 7, 54 15 C47 21, 38 21, 33 16 Z" fill="#4ADE80" stroke="#15803D" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M35 15 Q43 13 50 14" fill="none" stroke="#166534" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- へた -->
+            <path d="M31 17 L32 11" stroke="#6B4423" stroke-width="3" stroke-linecap="round"/>
+            <!-- みかん本体 -->
+            <ellipse cx="32" cy="39" rx="23" ry="20" fill="url(#mikanGrad)" stroke="#C25108" stroke-width="2"/>
+            <!-- つや -->
+            <path d="M18 33 C20 26, 26 24, 31 24" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="3" stroke-linecap="round"/>
+            <!-- へた元の星 -->
+            <circle cx="32" cy="20" r="3" fill="#2E7D32"/>
+          </svg>
+        `;
+      }
+
+      function checkSvgMarkup() {
+        return `
+          <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M3 8.5 L6.5 12 L13 4.5" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        `;
+      }
+
+      function blockSvgMarkup() {
+        return `
+          <svg class="block-svg" viewBox="0 0 56 40" aria-hidden="true">
+            <rect x="3" y="5" width="50" height="30" rx="7" fill="#5CC8FF" stroke="#E0F7FF" stroke-width="2"/>
+            <rect x="7" y="9" width="42" height="9" rx="4" fill="rgba(255,255,255,0.38)"/>
+            <rect x="7" y="26" width="42" height="5" rx="2.5" fill="#1C8EC7" opacity="0.55"/>
+          </svg>
+        `;
+      }
+
+      function setTotal(newTotal) {
+        state.total = newTotal;
+        state.counted = Array(newTotal).fill(false);
+        state.selected = null;
+        state.feedback = null;
+        render();
+      }
+
+      function toggleMikan(index) {
+        state.counted[index] = !state.counted[index];
+        if (state.feedback !== null) {
+          state.feedback = null;
+        }
+        render();
+      }
+
+      function selectNumber(n) {
+        state.selected = n;
+        if (state.feedback !== null) {
+          state.feedback = null;
+        }
+        render();
+      }
+
+      function checkAnswer() {
+        if (state.selected === null) {
+          state.feedback = "no-choice";
+          render();
+          return;
+        }
+
+        const allCounted = state.counted.every(Boolean);
+        if (!allCounted) {
+          state.feedback = "uncounted";
+          render();
+          return;
+        }
+
+        if (state.selected === state.total) {
+          state.feedback = "correct";
+        } else if (state.selected < state.total) {
+          state.feedback = "too-few";
+        } else {
+          state.feedback = "too-many";
+        }
+        render();
+      }
+
+      function resetMarks() {
+        state.counted = Array(state.total).fill(false);
+        state.feedback = null;
+        render();
+      }
+
+      function renderStage() {
+        const showTooMany = state.feedback === "too-many" && state.selected > state.total;
+        const cols = showTooMany ? state.selected : state.total;
+        stageGrid.style.setProperty("--cols", cols);
+
+        const countedNum = state.counted.filter(Boolean).length;
+        if (statusText) statusText.textContent = "";
+
+        let html = "";
+        for (let i = 0; i < cols; i++) {
+          const isReal = i < state.total;
+          const isCounted = isReal && state.counted[i];
+          const isMissed = isReal && !isCounted && state.feedback === "uncounted";
+          const isGhost = !isReal;
+
+          // 上段：みかん または 空の点線枠
+          let topHtml = "";
+          if (isReal) {
+            const cls = [
+              "mikan-btn",
+              isCounted ? "is-counted" : "",
+              isMissed ? "is-missed" : ""
+            ].filter(Boolean).join(" ");
+            topHtml = `
+              <button
+                type="button"
+                class="${cls}"
+                data-mikan="${i}"
+                aria-pressed="${isCounted ? "true" : "false"}"
+                aria-label="${i + 1}ばんめの みかん ${isCounted ? "しるしあり" : "しるしなし"}"
+              >
+                ${mikanSvgMarkup()}
+                <span class="check-stamp" aria-hidden="true">${checkSvgMarkup()}</span>
+              </button>
+            `;
+          } else {
+            topHtml = `
+              <div class="mikan-ghost" aria-label="みかんが ない ところ">ないよ</div>
+            `;
+          }
+
+          // 中段：対応線
+          let lineCls = "link-line";
+          if (state.feedback === "correct") {
+            lineCls += " is-correct";
+          } else if (isMissed || isGhost || (state.feedback === "too-few" && i >= state.selected)) {
+            lineCls += " is-warn";
+          } else if (isCounted) {
+            lineCls += " is-active";
+          }
+
+          // 下段：真下のブロック枠
+          let blockCls = "block-slot";
+          let blockInner = "";
+          if (isCounted) {
+            blockCls += " has-block";
+            blockInner = blockSvgMarkup();
+          } else if (isMissed || isGhost) {
+            blockCls += " is-warn";
+            blockInner = isMissed ? `<span class="warn-q" aria-hidden="true">？</span>` : "";
+          }
+
+          // 比較行（たしかめる後の対応表示）
+          let compareHtml = "";
+          if (state.feedback === "too-few") {
+            if (i < state.selected) {
+              compareHtml = `
+                <div class="compare-wrap">
+                  <div class="compare-chip is-chosen-match" aria-hidden="true"><span class="dot-token"></span></div>
+                </div>
+              `;
+            } else {
+              compareHtml = `
+                <div class="compare-wrap">
+                  <div class="compare-chip is-missing-choice" aria-hidden="true">？</div>
+                </div>
+              `;
+            }
+          } else if (state.feedback === "too-many") {
+            if (i < state.total) {
+              compareHtml = `
+                <div class="compare-wrap">
+                  <div class="compare-chip is-chosen-match" aria-hidden="true"><span class="dot-token"></span></div>
+                </div>
+              `;
+            } else {
+              compareHtml = `
+                <div class="compare-wrap">
+                  <div class="compare-chip is-chosen-extra" aria-hidden="true"><span class="dot-token"></span></div>
+                </div>
+              `;
+            }
+          } else if (state.feedback === "correct") {
+            compareHtml = `
+              <div class="compare-wrap">
+                <div class="compare-chip is-solved">${i + 1}</div>
+              </div>
+            `;
+          }
+
+          html += `
+            <div class="slot-col">
+              ${topHtml}
+              <div class="${lineCls}" aria-hidden="true"></div>
+              <div class="${blockCls}">${blockInner}</div>
+              ${compareHtml}
+            </div>
+          `;
+        }
+
+        stageGrid.innerHTML = html;
+      }
+
+      function renderNumbers() {
+        numGrid.classList.toggle("is-needs-choice", state.feedback === "no-choice");
+        let html = "";
+        for (let n = 1; n <= 5; n++) {
+          const isSelected = state.selected === n;
+          const isCorrectChoice = state.feedback === "correct" && isSelected;
+          const cls = [
+            "num-btn",
+            isSelected ? "is-selected" : "",
+            isCorrectChoice ? "is-correct-choice" : ""
+          ].filter(Boolean).join(" ");
+
+          html += `
+            <button
+              type="button"
+              class="${cls}"
+              data-num="${n}"
+              aria-pressed="${isSelected ? "true" : "false"}"
+              aria-label="${n} ${READINGS[n]}"
+            >
+              <span class="num-digit">${n}</span>
+              <span class="num-kana">${READINGS[n]}</span>
+            </button>
+          `;
+        }
+        numGrid.innerHTML = html;
+      }
+
+      function renderFeedback() {
+        feedbackEl.className = "feedback";
+        feedbackEl.innerHTML = "";
+
+        if (!state.feedback) return;
+
+        if (state.feedback === "correct") {
+          feedbackEl.classList.add("is-visible", "is-correct");
+          feedbackEl.innerHTML = `
+            <div>せいかい！ みかんは ${state.total}こ。</div>
+            <div class="feedback-reading">すうじの よみかた ${state.total}（${READINGS[state.total]}）</div>
+          `;
+        } else if (state.feedback === "no-choice") {
+          feedbackEl.classList.add("is-visible", "is-wrong");
+          feedbackEl.textContent = "すうじを 1つ えらんでね。";
+        } else if (state.feedback === "uncounted") {
+          feedbackEl.classList.add("is-visible", "is-wrong");
+          feedbackEl.textContent = "かぞえて いない みかんが あるよ。てんせんを おそう！";
+        } else if (state.feedback === "too-few") {
+          feedbackEl.classList.add("is-visible", "is-wrong");
+          feedbackEl.textContent = "すうじが すくないよ。ブロックが のこって いるね。";
+        } else if (state.feedback === "too-many") {
+          feedbackEl.classList.add("is-visible", "is-wrong");
+          feedbackEl.textContent = "すうじが おおいよ。みかんが ない てんせんが あるね。";
+        }
+      }
+
+      function renderReplay() {
+        const solved = state.feedback === "correct";
+        replayBox.classList.toggle("is-visible", solved);
+        replayBox.classList.toggle("is-highlighted", solved);
+
+        if (!solved) {
+          countRow.innerHTML = "";
+          return;
+        }
+
+        const candidates = [1, 2, 3, 4, 5].filter(function (n) {
+          return n !== state.total;
+        });
+        const nextTotal = candidates[Math.floor(Math.random() * candidates.length)];
+
+        if (replayTitle) {
+          replayTitle.textContent = "つぎの かずで あそぼう！";
+        }
+        countRow.innerHTML = `
+          <button type="button" class="action-btn btn-primary" data-count="${nextTotal}">もういちど あそぶ</button>
+        `;
+      }
+
+      function render() {
+        renderStage();
+        renderNumbers();
+        renderFeedback();
+        renderReplay();
+      }
+
+      stageGrid.addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-mikan]");
+        if (!btn) return;
+        toggleMikan(Number(btn.dataset.mikan));
+      });
+
+      numGrid.addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-num]");
+        if (!btn) return;
+        selectNumber(Number(btn.dataset.num));
+      });
+
+      countRow.addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-count]");
+        if (!btn) return;
+        setTotal(Number(btn.dataset.count));
+      });
+
+      checkBtn.addEventListener("click", checkAnswer);
+      resetMarksBtn.addEventListener("click", resetMarks);
+
+      render();
+    })();
+  </script>
+</body>
+</html>
