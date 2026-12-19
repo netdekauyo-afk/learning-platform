@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>しょう1 さんすう・だい066じげん</title>
+  <style>
+    :root {
+      --bg: #0D1622;
+      --card: #1A2A3D;
+      --surface: #132030;
+      --border: #466A8C;
+      --text: #FFFFFF;
+      --correct: #3E9C87;
+      --correct-bg: rgba(62, 156, 135, 0.22);
+      --wrong: #F48B82;
+      --wrong-bg: rgba(244, 139, 130, 0.18);
+      --block: #5CC8FF;
+      --accent: #67B7FF;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Hiragino Maru Gothic ProN", "BIZ UDPGothic", "Yu Gothic", "Meiryo", system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 14px 12px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .badge {
+      align-self: flex-start;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .question {
+      margin: 0;
+      font-size: clamp(1.08rem, 3.6vw, 1.42rem);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .guide {
+      margin: 0;
+      color: var(--text);
+      font-size: clamp(0.9rem, 2.8vw, 1rem);
+    }
+
+    .stage {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .controls:empty {
+      display: none;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(0.92rem, 2.8vw, 1.02rem);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    button {
+      font-family: inherit;
+      color: var(--text);
+      touch-action: manipulation;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #FFFFFF;
+      outline-offset: 2px;
+    }
+
+    /* 共通：数字選択ボタン */
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(var(--num-cols, 5), minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .num-grid.is-warn-box,
+    .warn-box {
+      padding: 6px;
+      border-radius: 12px;
+      border: 2.5px dashed var(--wrong);
+      background: var(--wrong-bg);
+    }
+
+    .num-btn {
+      min-height: 62px;
+      padding: 6px 2px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .num-btn:hover { background: #20344C; }
+    .num-btn:active { transform: scale(0.96); }
+    .num-btn.is-selected {
+      background: #27486B;
+      border-color: var(--block);
+      box-shadow: 0 0 0 2px rgba(92, 200, 255, 0.35);
+    }
+    .num-btn.is-correct-choice {
+      background: var(--correct);
+      border-color: #FFFFFF;
+    }
+
+    .num-digit {
+      font-size: clamp(1.35rem, 4.8vw, 1.8rem);
+      font-weight: 900;
+      line-height: 1.05;
+    }
+
+    .num-kana {
+      font-size: clamp(0.68rem, 2.3vw, 0.88rem);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    /* 共通：数列カード */
+    .seq-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      max-width: 420px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .seq-box {
+      min-height: 58px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(1.4rem, 5vw, 1.9rem);
+      font-weight: 900;
+    }
+
+    .seq-box.is-blank {
+      border-style: dashed;
+      border-color: var(--block);
+      background: rgba(92, 200, 255, 0.14);
+    }
+
+    .seq-box.is-warn {
+      border: 2.5px dashed var(--wrong);
+      background: var(--wrong-bg);
+    }
+
+    .seq-box.is-ok {
+      border-style: solid;
+      border-color: var(--correct);
+      background: var(--correct-bg);
+    }
+
+    /* 共通：かきかたキャンバス */
+    .trace-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .trace-canvas {
+      width: 220px;
+      height: 220px;
+      max-width: 100%;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: #0F1B2A;
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+    }
+
+    .trace-canvas.is-warn {
+      border: 2.5px dashed var(--wrong);
+    }
+
+    .trace-canvas.is-ok {
+      border: 2.5px solid var(--correct);
+    }
+
+    .trace-tools {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .mini-btn {
+      min-height: 44px;
+      padding: 6px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover { background: #223852; }
+    .mini-btn:active { transform: scale(0.96); }
+
+    /* 共通：ブロック枠・印 */
+    .ten-frame {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .ten-row-label {
+      grid-column: 1 / -1;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .block-cell {
+      height: 46px;
+      border-radius: 10px;
+      border: 2px dashed var(--border);
+      background: rgba(13, 22, 34, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px;
+    }
+
+    .block-cell.has-block {
+      border-style: solid;
+      border-color: rgba(92, 200, 255, 0.7);
+      background: rgba(92, 200, 255, 0.14);
+    }
+
+    .block-cell.is-clickable {
+      cursor: pointer;
+    }
+
+    .block-cell.is-warn {
+      border: 2.5px dashed var(--wrong);
+      background: var(--wrong-bg);
+    }
+
+    .block-cell.is-five-ok {
+      border-color: var(--correct);
+      background: rgba(62, 156, 135, 0.2);
+    }
+
+    .block-svg {
+      width: 42px;
+      max-width: 92%;
+      height: auto;
+      display: block;
+      pointer-events: none;
+    }
+
+    .check-stamp {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--correct);
+      border: 2px solid #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .compare-row {
+      display: grid;
+      grid-template-columns: repeat(var(--cmp-cols, 5), minmax(0, 1fr));
+      gap: 6px;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .compare-chip {
+      min-height: 28px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    .compare-chip.is-match {
+      background: rgba(103, 183, 255, 0.22);
+      border: 2px solid var(--accent);
+    }
+
+    .compare-chip.is-extra {
+      background: var(--wrong-bg);
+      border: 2px solid var(--wrong);
+      color: var(--wrong);
+    }
+
+    .compare-chip.is-missing {
+      border: 2.5px dashed var(--wrong);
+      color: var(--wrong);
+    }
+
+    .dot-token {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: currentColor;
+      display: inline-block;
+    }
+
+    /* フィードバック・操作・再挑戦 */
+    .feedback {
+      border-radius: 12px;
+      padding: 12px 14px;
+      border: 2px solid transparent;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      font-size: clamp(0.95rem, 2.9vw, 1.06rem);
+      font-weight: 700;
+    }
+
+    .feedback.is-visible { display: flex; }
+    .feedback.is-correct { background: var(--correct-bg); border-color: var(--correct); }
+    .feedback.is-wrong { background: var(--wrong-bg); border-color: var(--wrong); }
+
+    .feedback-pill {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      background: var(--correct);
+      color: #FFFFFF;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .action-btn {
+      flex: 1 1 140px;
+      min-height: 50px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      font-size: clamp(0.98rem, 3.2vw, 1.1rem);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .action-btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--correct); border-color: var(--correct); }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-secondary { background: var(--surface); }
+    .btn-secondary:hover { background: #20344C; }
+
+    .replay-box {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      background: rgba(62, 156, 135, 0.12);
+      border: 2px solid var(--correct);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .replay-box.is-visible { display: flex; }
+
+    .dir-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .dir-tag.is-warn {
+      border: 2px dashed var(--wrong);
+      background: var(--wrong-bg);
+    }
+
+    @keyframes pulse-warn {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(244, 139, 130, 0.45); }
+      50% { box-shadow: 0 0 0 5px rgba(244, 139, 130, 0); }
+    }
+
+    .pulse-warn {
+      animation: pulse-warn 1.1s ease-in-out infinite;
+    }
+
+    @media (max-width: 420px) {
+      .app { padding: 8px; }
+      .card { padding: 14px 10px; border-radius: 14px; gap: 12px; }
+      .stage { padding: 10px 6px; gap: 10px; }
+      .num-grid { gap: 4px; }
+      .num-btn { min-height: 56px; border-radius: 10px; }
+      .block-cell { height: 40px; }
+      .trace-canvas { width: 200px; height: 200px; }
+    }
+    .replay-box .action-btn {
+      flex: 0 0 auto;
+      width: 100%;
+    }
+
+    @media (max-width: 420px) {
+      .num-kana {
+        white-space: normal;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+        text-align: center;
+        font-size: 0.64rem;
+        line-height: 1.15;
+      }
+
+      button[data-kid] {
+        width: 44px !important;
+        height: 48px !important;
+        padding: 0 !important;
+      }
+
+      button[data-kid] svg {
+        width: 30px;
+        height: 36px;
+      }
+
+      div:has(> button[data-kid]) {
+        flex-wrap: nowrap !important;
+        gap: 4px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="card" aria-label="しょう1 さんすう">
+      <header class="header">
+        <span id="badge" class="badge">しょう1 さんすう・だい066じげん</span>
+        <h1 id="question" class="question"></h1>
+        <p id="guide" class="guide"></p>
+      </header>
+
+      <div id="stage" class="stage"></div>
+      <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+      <div id="controls" class="controls"></div>
+
+      <div class="actions">
+        <button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+        <button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+      </div>
+
+      <div id="replayBox" class="replay-box">
+        <button id="replayBtn" type="button" class="action-btn btn-primary">もういちど あそぶ</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const LESSON_ID = "066";
+      const el = {
+        badge: document.getElementById("badge"),
+        question: document.getElementById("question"),
+        guide: document.getElementById("guide"),
+        stage: document.getElementById("stage"),
+        feedback: document.getElementById("feedback"),
+        controls: document.getElementById("controls"),
+        checkBtn: document.getElementById("checkBtn"),
+        resetBtn: document.getElementById("resetBtn"),
+        replayBox: document.getElementById("replayBox"),
+        replayBtn: document.getElementById("replayBtn")
+      };
+
+      const READINGS = {
+        1: "いち", 2: "に", 3: "さん", 4: "よん・し", 5: "ご",
+        6: "ろく", 7: "なな・しち", 8: "はち", 9: "きゅう・く", 10: "じゅう"
+      };
+
+      function blockSvg() {
+        return `<svg class="block-svg" viewBox="0 0 56 40" aria-hidden="true">
+          <rect x="3" y="5" width="50" height="30" rx="7" fill="#5CC8FF" stroke="#E0F7FF" stroke-width="2"/>
+          <rect x="7" y="9" width="42" height="9" rx="4" fill="rgba(255,255,255,0.38)"/>
+          <rect x="7" y="26" width="42" height="5" rx="2.5" fill="#1C8EC7" opacity="0.55"/>
+        </svg>`;
+      }
+
+      function checkSvg() {
+        return `<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M3 8.5 L6.5 12 L13 4.5" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`;
+      }
+
+      function setHeader(cfg) {
+        const num = Number(LESSON_ID);
+        el.badge.textContent = cfg.badge || `しょう1 さんすう・だい${isNaN(num) ? LESSON_ID : num}じげん`;
+        el.question.textContent = cfg.question || "";
+        el.guide.textContent = cfg.guide || "";
+      }
+
+      function setFeedback(type, html) {
+        el.feedback.className = "feedback";
+        el.feedback.innerHTML = "";
+        if (type === "correct") {
+          el.feedback.classList.add("is-visible", "is-correct");
+          el.feedback.innerHTML = html;
+        } else if (type === "wrong") {
+          el.feedback.classList.add("is-visible", "is-wrong");
+          el.feedback.innerHTML = html;
+        }
+        el.replayBox.classList.toggle("is-visible", type === "correct");
+      }
+
+      function dist(a, b) {
+        return Math.hypot(a.x - b.x, a.y - b.y);
+      }
+
+      function pointToSegDist(p, a, b) {
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const len2 = dx * dx + dy * dy;
+        if (len2 === 0) return dist(p, a);
+        const t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / len2));
+        return Math.hypot(p.x - (a.x + t * dx), p.y - (a.y + t * dy));
+      }
+
+      function createTracer(canvas, drawGuideFn, onChange) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const size = 220;
+        canvas.width = size * dpr;
+        canvas.height = size * dpr;
+        const ctx = canvas.getContext("2d");
+        ctx.scale(dpr, dpr);
+
+        let strokes = [];
+        let current = null;
+        let highlightError = null;
+
+        function getNorm(e) {
+          const r = canvas.getBoundingClientRect();
+          return {
+            x: (e.clientX - r.left) / r.width,
+            y: (e.clientY - r.top) / r.height
+          };
+        }
+
+        function redraw() {
+          ctx.clearRect(0, 0, size, size);
+          // 十字の補助点線
+          ctx.save();
+          ctx.strokeStyle = "rgba(70, 106, 140, 0.55)";
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([5, 5]);
+          ctx.beginPath();
+          ctx.moveTo(size / 2, 10); ctx.lineTo(size / 2, size - 10);
+          ctx.moveTo(10, size / 2); ctx.lineTo(size - 10, size / 2);
+          ctx.stroke();
+          ctx.restore();
+
+          // お手本・ヒント線
+          drawGuideFn(ctx, size, highlightError);
+
+          // 子どもが描いた線
+          ctx.save();
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          ctx.lineWidth = 10;
+          strokes.forEach((st) => {
+            if (st.length < 2) return;
+            ctx.strokeStyle = highlightError ? "#F48B82" : "#5CC8FF";
+            ctx.beginPath();
+            ctx.moveTo(st[0].x * size, st[0].y * size);
+            for (let i = 1; i < st.length; i++) {
+              ctx.lineTo(st[i].x * size, st[i].y * size);
+            }
+            ctx.stroke();
+          });
+          ctx.restore();
+        }
+
+        canvas.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          canvas.setPointerCapture(e.pointerId);
+          highlightError = null;
+          current = [getNorm(e)];
+          strokes.push(current);
+          if (onChange) onChange();
+          redraw();
+        });
+
+        canvas.addEventListener("pointermove", (e) => {
+          if (!current) return;
+          e.preventDefault();
+          const pt = getNorm(e);
+          const prev = current[current.length - 1];
+          if (dist(pt, prev) > 0.012) {
+            current.push(pt);
+            redraw();
+          }
+        });
+
+        function finish(e) {
+          if (!current) return;
+          if (current.length < 2) strokes.pop();
+          current = null;
+          redraw();
+        }
+        canvas.addEventListener("pointerup", finish);
+        canvas.addEventListener("pointercancel", finish);
+
+        redraw();
+        return {
+          getStrokes: () => strokes,
+          clear: () => { strokes = []; highlightError = null; redraw(); },
+          setError: (err) => { highlightError = err; redraw(); },
+          redraw
+        };
+      }
+
+      function init(lesson) {
+        el.checkBtn.addEventListener("click", () => lesson.check());
+        el.resetBtn.addEventListener("click", () => lesson.reset());
+        el.replayBtn.addEventListener("click", () => (lesson.replay ? lesson.replay() : lesson.reset()));
+        lesson.start();
+      }
+
+      const App = {
+        LESSON_ID, el, READINGS, blockSvg, checkSvg,
+        setHeader, setFeedback, dist, pointToSegDist, createTracer, init
+      };
+
+(() => {
+  const LEFT_INIT = 9;
+  const RIGHT_INIT = 4;
+  const READS = {
+    10: "じゅう",
+    11: "じゅう<wbr>いち",
+    12: "じゅう<wbr>に",
+    13: "じゅう<wbr>さん",
+    14: "じゅう<wbr>よん",
+    15: "じゅう<wbr>ご"
+  };
+
+  let moved = 0; // 0..4
+  let ans = null;
+  let solved = false;
+  let warn = null;
+
+  function blockSvg(color, hi) {
+    return `
+      <svg viewBox="0 0 28 28" style="width:26px;height:26px;display:block;" aria-hidden="true">
+        <rect x="2" y="2" width="24" height="24" rx="5" fill="${color}" stroke="#0D1622" stroke-width="1.5"/>
+        <rect x="5" y="5" width="18" height="6" rx="2" fill="${hi}" opacity="0.6"/>
+      </svg>
+    `;
+  }
+
+  function render() {
+    const inTen = Math.min(moved, 1);
+    const overflow = Math.max(0, moved - 1);
+    const remain = RIGHT_INIT - moved;
+
+    const cells = [];
+    for (let i = 0; i < 10; i++) {
+      let inner = "";
+      let b = "1.5px dashed #466A8C";
+      if (i < LEFT_INIT) {
+        inner = blockSvg("#5CC8FF", "#BAE6FD");
+        b = "1.5px solid #466A8C";
+      } else if (i < LEFT_INIT + inTen) {
+        inner = blockSvg("#FACC15", "#FEF9C3");
+        b = "1.5px solid #FACC15";
+      }
+      cells.push(`<div style="height:34px;border-radius:7px;border:${b};background:#0D1622;display:flex;align-items:center;justify-content:center;">${inner}</div>`);
+    }
+
+    const tenOk = moved === 1;
+
+    App.el.stage.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:10px;width:100%;max-width:380px;margin:0 auto;">
+        <div style="text-align:center;font-size:1.45rem;font-weight:800;letter-spacing:0.06em;">9 ＋ 4 ＝ ${solved ? "13" : "□"}</div>
+
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
+          <div style="background:#132030;border:2px ${warn === "move" || warn === "ans" ? "dashed #F48B82" : (tenOk ? "solid #FACC15" : "solid #466A8C")};border-radius:12px;padding:8px;">
+            <div style="font-size:0.84rem;font-weight:700;margin-bottom:6px;text-align:center;">ひだりの はこ</div>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:4px;">
+              ${cells.join("")}
+            </div>
+            ${overflow > 0 ? `
+              <div style="margin-top:6px;padding:5px;border-radius:8px;border:2px dashed #F48B82;display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:center;">
+                <span style="font-size:0.78rem;font-weight:700;">10より おおいよ</span>
+                ${Array.from({ length: overflow }, () => blockSvg("#FACC15", "#FEF9C3")).join("")}
+              </div>
+            ` : ""}
+          </div>
+
+          <div style="background:#132030;border:2px ${warn === "ans" ? "dashed #F48B82" : "solid #466A8C"};border-radius:12px;padding:8px;display:flex;flex-direction:column;">
+            <div style="font-size:0.84rem;font-weight:700;margin-bottom:6px;text-align:center;">みぎの ブロック</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;align-content:center;justify-content:center;flex:1;min-height:48px;">
+              ${remain > 0 ? Array.from({ length: remain }, () => blockSvg("#FACC15", "#FEF9C3")).join("") : `<span style="font-size:0.82rem;">みぎには ないよ</span>`}
+            </div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button type="button" id="addBtn" class="action-btn btn-primary" style="flex:none;min-height:46px;padding:8px 10px;font-size:0.9rem;" ${moved >= RIGHT_INIT ? "disabled" : ""}>◀ ひだりへ 1こ</button>
+          <button type="button" id="subBtn" class="action-btn btn-secondary" style="flex:none;min-height:46px;padding:8px 10px;font-size:0.9rem;" ${moved <= 0 ? "disabled" : ""}>みぎへ 1こ ▶</button>
+        </div>
+      </div>
+    `;
+
+    App.el.controls.innerHTML = `
+      <div class="section-title">9 ＋ 4 の こたえは いくつ？</div>
+      <div class="num-grid" style="--num-cols:3;">
+        ${[10, 11, 12, 13, 14, 15].map(n => {
+          const sel = ans === n;
+          const isOk = solved && sel;
+          const isWarn = warn === "ans" && sel;
+          const cls = isOk ? "num-btn is-correct-choice" : (sel ? "num-btn is-selected" : "num-btn");
+          const border = isWarn ? "border:2px dashed #F48B82;" : "";
+          return `
+            <button type="button" class="${cls}" data-n="${n}" style="position:relative;${border}">
+              <span class="num-digit">${n}</span>
+              <span class="num-kana">${READS[n]}</span>
+              ${isOk ? `<span class="check-stamp">${App.checkSvg()}</span>` : ""}
+            </button>
+          `;
+        }).join("")}
+      </div>
+    `;
+
+    document.getElementById("subBtn").addEventListener("click", () => {
+      if (moved <= 0) return;
+      moved--; solved = false; warn = null; App.setFeedback(null, ""); render();
+    });
+    document.getElementById("addBtn").addEventListener("click", () => {
+      if (moved >= RIGHT_INIT) return;
+      moved++; solved = false; warn = null; App.setFeedback(null, ""); render();
+    });
+
+    App.el.controls.querySelectorAll("[data-n]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        ans = Number(btn.dataset.n);
+        solved = false; warn = null; App.setFeedback(null, ""); render();
+      });
+    });
+  }
+
+  function check() {
+    if (moved === 0) {
+      warn = "move";
+      render();
+      App.setFeedback("wrong", "みぎから ひだりへ ブロックを うごかして、10の まとまりを つくろう。");
+      return;
+    }
+    if (moved > 1) {
+      warn = "move";
+      render();
+      App.setFeedback("wrong", "ひだりに うごかしすぎて 10より おおく なって いるよ。もどして ちょうど 10に しよう。");
+      return;
+    }
+    if (ans === null) {
+      warn = null;
+      App.setFeedback("wrong", "10と のこりを あわせた こたえを えらぼう。");
+      return;
+    }
+    if (ans !== 13) {
+      warn = "ans";
+      render();
+      App.setFeedback("wrong", "ひだりの 10の まとまりと、みぎに のこった ブロックを あわせて かぞえて みよう。");
+      return;
+    }
+    solved = true;
+    warn = null;
+    render();
+    App.setFeedback("correct", `
+      <div>せいかい！ 9に 1を たして 10。10と のこりの 3で 9＋4＝13 だね。</div>
+      <div class="feedback-pill" style="display:inline-flex;flex-wrap:wrap;gap:2px 8px;align-items:center;">
+        <span style="white-space:nowrap;">すうじの よみかた</span>
+        <span style="white-space:nowrap;">13（じゅうさん）</span>
+      </div>
+    `);
+  }
+
+  function reset() {
+    moved = 0;
+    ans = null;
+    solved = false;
+    warn = null;
+    App.setFeedback(null, "");
+    render();
+  }
+
+  function start() {
+    App.setHeader({
+      question: "9 ＋ 4 の けいさんを しよう。",
+      guide: "みぎから ひだりへ ブロックを うごかして 10の まとまりを つくり、こたえを えらぼう。"
+    });
+    reset();
+  }
+
+  App.init({ start, check, reset, replay: reset });
+})();
+
+    })();
+  </script>
+</body>
+</html>
