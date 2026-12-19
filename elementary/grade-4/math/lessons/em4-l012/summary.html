@@ -5,44 +5,104 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>第12回 折れ線グラフのかき方｜小学4年算数 要約</title>
   <link rel="stylesheet" href="../../../../../assets/style.css">
+  <style>
+    .math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+    .math-line > math[display="block"] { margin: 0; }
+    math { font-size: 1.08em; }
+    .fig { display: block; width: 100%; max-width: 520px; height: auto; margin: 12px auto; }
+    table.data-table { border-collapse: collapse; margin: 12px auto; }
+    table.data-table th, table.data-table td { border: 1px solid #466A8C; padding: 6px 10px; text-align: center; }
+    table.data-table th { background: #22374F; }
+    .fig text:not([stroke]) { paint-order: stroke; stroke: #1A2A3D; stroke-width: 3px; stroke-linejoin: round; }
+    @media (max-width: 400px) {
+      .fig { width: calc(100% + 26px); margin-inline: -13px; }
+      .fig text[font-size="19"], .fig text[font-size="20"], .fig text[font-size="23"] { font-size: 24px; }
+    }
+    @media (max-width: 360px) {
+      table.data-table th, table.data-table td { padding: 6px 4px; line-height: 1.6; }
+      table.data-table tr > :nth-child(1) { min-width: 46px; }
+    }
+  </style>
 </head>
 <body class="lesson-summary">
   <main>
     <nav class="summary-nav" aria-label="ページ移動">
-    <a class="summary-previous" href="../em4-l011/summary.html">← 前の授業へ</a>
-    <a id="summary-back" href="../../">学習一覧に戻る</a>
-    <a class="summary-next" href="../em4-l013/summary.html">次の授業へ →</a>
+      <a class="summary-previous" href="../em4-l011/summary.html"><ruby>前<rt>まえ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>へ</a>
+      <a id="summary-back" href="../../">← <ruby>一覧<rt>いちらん</rt></ruby>にもどる</a>
+      <a class="summary-next" href="../em4-l013/summary.html"><ruby>次<rt>つぎ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>へ</a>
     </nav>
     <h1>第12回 折れ線グラフのかき方</h1>
 
     <section class="goal">
       <h2>学習のねらい</h2>
-      <p>表のデータをもとに、正しい手順で折れ線グラフを<ruby>丁寧<rt>ていねい</rt></ruby>にかけるようになる。</p>
+      <p>表の数をもとに、正しい手順で折れ線グラフを<ruby>丁寧<rt>ていねい</rt></ruby>にかけるようになる。</p>
     </section>
 
     <section class="points">
       <h2>重要ポイント</h2>
       <ul>
-      <li>まず横<ruby>軸<rt>じく</rt></ruby>・<ruby>縦<rt>たて</rt></ruby><ruby>軸<rt>じく</rt></ruby>の<ruby>目盛<rt>めも</rt></ruby>りと単位、表題（タイトル）を書く。</li>
-      <li>表の<ruby>数値<rt>すうち</rt></ruby>に合わせて、横<ruby>軸<rt>じく</rt></ruby>と<ruby>縦<rt>たて</rt></ruby><ruby>軸<rt>じく</rt></ruby>の交わるところにハッキリ点（●）を打つ。</li>
-      <li>打った点を左から順に<ruby>定規<rt>じょうぎ</rt></ruby>を使ってまっすぐな線で結び、折れ線グラフを完成させる。</li>
+      <li>まず横<ruby>軸<rt>じく</rt></ruby>・<ruby>縦<rt>たて</rt></ruby><ruby>軸<rt>じく</rt></ruby>の<ruby>目盛<rt>めも</rt></ruby>りと単位、表題（タイトル）を書く。1<ruby>目盛<rt>めも</rt></ruby>りの大きさも決める。</li>
+      <li>横<ruby>軸<rt>じく</rt></ruby>の<ruby>時刻<rt>じこく</rt></ruby>からまっすぐ上に、<ruby>縦<rt>たて</rt></ruby><ruby>軸<rt>じく</rt></ruby>の気温の目もりからまっすぐ右にたどり、出合うところに点（●）を打つ。</li>
+      <li>打った点を左から順に、<ruby>定規<rt>じょうぎ</rt></ruby>を使ってまっすぐな線で結び、折れ線グラフを完成させる。</li>
       </ul>
     </section>
 
     <section class="example">
       <h2>例題・<ruby>確認<rt>かくにん</rt></ruby>ワーク</h2>
-      <p>【問題】折れ線グラフをかくとき、点を打ったあとに大切なことは何ですか。</p>
-      <div class="answer">
-        <p>【答え】左から順に<ruby>隣<rt>とな</rt></ruby>り合う点どうしを<ruby>定規<rt>じょうぎ</rt></ruby>でまっすぐ結ぶこと、表題や単位の書きわすれがないか<ruby>確認<rt>かくにん</rt></ruby>すること。</p>
-      </div>
+ <p>下の表は、1日の気温を調べたものです。折れ線グラフにかくと、点はどこに打てばよいですか。</p>
+<table class="data-table">
+<tr><th><ruby>時刻<rt>じこく</rt></ruby></th><th>8時</th><th>9時</th><th>10時</th><th>11時</th><th>12時</th></tr>
+<tr><th>気温（℃）</th><td>13</td><td>15</td><td>18</td><td>20</td><td>19</td></tr>
+</table>
+<svg class="fig" viewBox="0 0 520 386" role="img" aria-label="1日の気温の変わり方。8時は13℃、9時は15℃、10時は18℃、11時は20℃、12時は19℃">
+<text x="260" y="32" font-size="23" fill="#FFFFFF" text-anchor="middle" font-weight="bold">1日の気温の変わり方</text>
+<text x="82" y="32" font-size="19" fill="#FFFFFF" text-anchor="middle">(℃)</text>
+<text x="32" y="32" font-size="20" fill="#FFFFFF" text-anchor="middle">気温</text>
+<line x1="78" y1="306.0" x2="486" y2="306.0" stroke="#466A8C" stroke-width="1.2"/>
+<text x="66" y="313.0" font-size="20" fill="#FFFFFF" text-anchor="end">12</text>
+<line x1="78" y1="279.1" x2="486" y2="279.1" stroke="#466A8C" stroke-width="1.2"/>
+<text x="66" y="286.1111111111111" font-size="20" fill="#FFFFFF" text-anchor="end">13</text>
+<line x1="78" y1="252.2" x2="486" y2="252.2" stroke="#466A8C" stroke-width="1.2"/>
+<text x="66" y="259.22222222222223" font-size="20" fill="#FFFFFF" text-anchor="end">14</text>
+<line x1="78" y1="225.3" x2="486" y2="225.3" stroke="#466A8C" stroke-width="1.2"/>
+<text x="66" y="232.33333333333331" font-size="20" fill="#FFFFFF" text-anchor="end">15</text>
+<line x1="78" y1="198.4" x2="486" y2="198.4" stroke="#466A8C" stroke-width="1.2"/>
+<text x="66" y="205.44444444444446" font-size="20" fill="#FFFFFF" text-anchor="end">16</text>
+<line x1="78" y1="171.6" x2="486" y2="171.6" stroke="#466A8C" stroke-width="1.2"/>
+<text x="66" y="178.55555555555554" font-size="20" fill="#FFFFFF" text-anchor="end">17</text>
+<line x1="78" y1="144.7" x2="486" y2="144.7" stroke="#466A8C" stroke-width="1.2"/>
+<text x="66" y="151.66666666666666" font-size="20" fill="#FFFFFF" text-anchor="end">18</text>
+<line x1="78" y1="117.8" x2="486" y2="117.8" stroke="#466A8C" stroke-width="1.2"/>
+<text x="66" y="124.77777777777777" font-size="20" fill="#FFFFFF" text-anchor="end">19</text>
+<line x1="78" y1="90.9" x2="486" y2="90.9" stroke="#466A8C" stroke-width="1.2"/>
+<text x="66" y="97.88888888888889" font-size="20" fill="#FFFFFF" text-anchor="end">20</text>
+<line x1="78" y1="64.0" x2="486" y2="64.0" stroke="#466A8C" stroke-width="1.2"/>
+<text x="66" y="71.0" font-size="20" fill="#FFFFFF" text-anchor="end">21</text>
+<line x1="78" y1="56" x2="78" y2="306" stroke="#FFFFFF" stroke-width="2.5"/>
+<line x1="78" y1="306" x2="494" y2="306" stroke="#FFFFFF" stroke-width="2.5"/>
+<polyline points="114.0,279.1 202.0,225.3 290.0,144.7 378.0,90.9 466.0,117.8" fill="none" stroke="#5E97C8" stroke-width="3.5"/>
+<circle cx="114.0" cy="279.1" r="7" fill="#3E9C87" stroke="#FFFFFF" stroke-width="2"/>
+<text x="114.0" y="338" font-size="20" fill="#FFFFFF" text-anchor="middle">8時</text>
+<circle cx="202.0" cy="225.3" r="7" fill="#3E9C87" stroke="#FFFFFF" stroke-width="2"/>
+<text x="202.0" y="338" font-size="20" fill="#FFFFFF" text-anchor="middle">9時</text>
+<circle cx="290.0" cy="144.7" r="7" fill="#3E9C87" stroke="#FFFFFF" stroke-width="2"/>
+<text x="290.0" y="338" font-size="20" fill="#FFFFFF" text-anchor="middle">10時</text>
+<circle cx="378.0" cy="90.9" r="7" fill="#3E9C87" stroke="#FFFFFF" stroke-width="2"/>
+<text x="378.0" y="338" font-size="20" fill="#FFFFFF" text-anchor="middle">11時</text>
+<circle cx="466.0" cy="117.8" r="7" fill="#3E9C87" stroke="#FFFFFF" stroke-width="2"/>
+<text x="466.0" y="338" font-size="20" fill="#FFFFFF" text-anchor="middle">12時</text>
+<text x="300" y="372" font-size="20" fill="#FFFFFF" text-anchor="end">時刻</text>
+      </svg>
+<div class="answer">
+<p>たとえば10時は、横<ruby>軸<rt>じく</rt></ruby>の10時からまっすぐ上へ進み、<ruby>縦<rt>たて</rt></ruby><ruby>軸<rt>じく</rt></ruby>の18℃の高さに点を打つ。全部の点を打ったら、左から順に<ruby>隣<rt>とな</rt></ruby>り合う点どうしを<ruby>定規<rt>じょうぎ</rt></ruby>でまっすぐ結ぶ。表題や単位の書きわすれがないかも<ruby>確認<rt>かくにん</rt></ruby>する。</p>
+</div>
     </section>
 
     <section class="caution">
       <h2><ruby>間違<rt>まちが</rt></ruby>いやすいポイント</h2>
-      <p>フリーハンドで線を引いたり、点を1つ飛ばして結んだりしないように<ruby>定規<rt>じょうぎ</rt></ruby>を使って<ruby>丁寧<rt>ていねい</rt></ruby>に引こう。</p>
+      <p><ruby>定規<rt>じょうぎ</rt></ruby>を使わずに線を引いたり、点を1つ飛ばして結んだりしないようにしよう。点の位置は、表の数と合っているか1つずつ<ruby>確<rt>たし</rt></ruby>かめよう。</p>
     </section>
   </main>
-
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
 </html>

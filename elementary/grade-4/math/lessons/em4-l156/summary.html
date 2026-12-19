@@ -5,45 +5,97 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>第156回 くり返しを使ったプログラミング｜小学4年算数 要約</title>
   <link rel="stylesheet" href="../../../../../assets/style.css">
+  <style>
+    .math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+    .math-line > math[display="block"] { margin: 0; }
+    math { font-size: 1.08em; }
+    .fig { display: block; width: 100%; max-width: 520px; height: auto; margin: 12px auto; }
+    table.data-table { border-collapse: collapse; margin: 12px auto; }
+    table.data-table th, table.data-table td { border: 1px solid #466A8C; padding: 6px 10px; text-align: center; }
+    table.data-table th { background: #22374F; }
+    @media (max-width: 400px) {
+      .fig { width: calc(100% + 26px); margin-inline: -13px; }
+      .fig text[font-size="19"] { font-size: 24px; }
+    }
+    @media (max-width: 420px) {
+      table.data-table th, table.data-table td { padding: 6px 2px; line-height: 1.6; }
+      .table-scroll { margin-inline: -10px; overflow-x: auto; }
+      table.data-table { width: 100%; font-size: clamp(14px, 4.4vw, 16px); }
+      table.data-table tr > :first-child { width: 23%; }
+    }
+  </style>
 </head>
 <body class="lesson-summary">
   <main>
     <nav class="summary-nav" aria-label="ページ移動">
-    <a class="summary-previous" href="../em4-l155/summary.html">← 前の授業へ</a>
-    <a id="summary-back" href="../../">学習一覧に戻る</a>
-    <a class="summary-next" href="../em4-l157/summary.html">次の授業へ →</a>
+      <a class="summary-previous" href="../em4-l155/summary.html"><ruby>前<rt>まえ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>へ</a>
+      <a id="summary-back" href="../../">← <ruby>一覧<rt>いちらん</rt></ruby>にもどる</a>
+      <a class="summary-next" href="../em4-l157/summary.html"><ruby>次<rt>つぎ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>へ</a>
     </nav>
     <h1>第156回 くり返しを使ったプログラミング</h1>
 
     <section class="goal">
       <h2>学習のねらい</h2>
-      <p>「くり返し」の命令を使って、同じ数を何度もたす（<ruby>累加<rt>るいか</rt></ruby>）や何度もかける（<ruby>累乗<rt>るいじょう</rt></ruby>）計算をプログラミングで考える。</p>
+      <p>「くり返し」の命令を使って、同じ数を何度もたす計算や何度もかける計算をプログラミングで考える。</p>
     </section>
 
     <section class="points">
       <h2>重要ポイント</h2>
       <ul>
       <li>同じ数をくり返し、たしたりかけたりする手順は、コンピュータの「くり返し」命令を使うとすっきり表せる。</li>
-      <li>たとえば「1から始めて毎回2倍する」をくり返すと、2→4→8→16→32…とすごい速さで数が大きくなる。</li>
+      <li>たとえば、はじめの数を1にしてから「今の数を2倍する」という命令をくり返すと、<math><mn>2</mn><mo>→</mo><mn>4</mn><mo>→</mo><mn>8</mn><mo>→</mo><mn>16</mn><mo>→</mo><mn>32</mn><mo>…</mo></math>とすごい速さで数が大きくなる。</li>
       <li>「何回くり返すか」と「はじめの数はいくつか」を正しく<ruby>設定<rt>せってい</rt></ruby>することが大切。</li>
-            <li>同じ数をくり返したす計算も「くり返し」で表せる。たとえば「はじめの数を3として、毎回3をたす」を4回くり返すと、3→6→9→12→15と、一定の数ずつふえていく。</li>
-</ul>
+      <li>同じ数をくり返したす計算も「くり返し」で表せる。たとえばはじめの数を3にしてから「今の数に3をたす」という命令を4回くり返すと、<math><mn>3</mn><mo>→</mo><mn>6</mn><mo>→</mo><mn>9</mn><mo>→</mo><mn>12</mn><mo>→</mo><mn>15</mn></math>と、一定の数ずつふえていく。</li>
+      </ul>
+      <svg class="fig" viewBox="0 0 520 150" role="img" aria-label="はじめの数1に2をかけることを5回くり返すと、2、4、8、16、32とふえていく図">
+<rect x="18" y="40" width="62" height="52" rx="10" fill="#5E97C8" fill-opacity="0.35" stroke="#FFFFFF" stroke-width="2"/>
+<text x="49" y="76" font-size="24" fill="#FFFFFF" text-anchor="middle" font-weight="bold">1</text>
+<text x="49" y="122" font-size="19" fill="#FFFFFF" text-anchor="middle">はじめ</text>
+<line x1="82" y1="66" x2="100" y2="66" stroke="#FFFFFF" stroke-width="3"/>
+<text x="91" y="28" font-size="19" fill="#FFFFFF" text-anchor="middle">×2</text>
+<rect x="102" y="40" width="62" height="52" rx="10" fill="#5E97C8" fill-opacity="0.35" stroke="#FFFFFF" stroke-width="2"/>
+<text x="133" y="76" font-size="24" fill="#FFFFFF" text-anchor="middle" font-weight="bold">2</text>
+<text x="133" y="122" font-size="19" fill="#FFFFFF" text-anchor="middle">1回目</text>
+<line x1="166" y1="66" x2="184" y2="66" stroke="#FFFFFF" stroke-width="3"/>
+<text x="175" y="28" font-size="19" fill="#FFFFFF" text-anchor="middle">×2</text>
+<rect x="186" y="40" width="62" height="52" rx="10" fill="#5E97C8" fill-opacity="0.35" stroke="#FFFFFF" stroke-width="2"/>
+<text x="217" y="76" font-size="24" fill="#FFFFFF" text-anchor="middle" font-weight="bold">4</text>
+<text x="217" y="122" font-size="19" fill="#FFFFFF" text-anchor="middle">2回目</text>
+<line x1="250" y1="66" x2="268" y2="66" stroke="#FFFFFF" stroke-width="3"/>
+<text x="259" y="28" font-size="19" fill="#FFFFFF" text-anchor="middle">×2</text>
+<rect x="270" y="40" width="62" height="52" rx="10" fill="#5E97C8" fill-opacity="0.35" stroke="#FFFFFF" stroke-width="2"/>
+<text x="301" y="76" font-size="24" fill="#FFFFFF" text-anchor="middle" font-weight="bold">8</text>
+<text x="301" y="122" font-size="19" fill="#FFFFFF" text-anchor="middle">3回目</text>
+<line x1="334" y1="66" x2="352" y2="66" stroke="#FFFFFF" stroke-width="3"/>
+<text x="343" y="28" font-size="19" fill="#FFFFFF" text-anchor="middle">×2</text>
+<rect x="354" y="40" width="62" height="52" rx="10" fill="#5E97C8" fill-opacity="0.35" stroke="#FFFFFF" stroke-width="2"/>
+<text x="385" y="76" font-size="24" fill="#FFFFFF" text-anchor="middle" font-weight="bold">16</text>
+<text x="385" y="122" font-size="19" fill="#FFFFFF" text-anchor="middle">4回目</text>
+<line x1="418" y1="66" x2="436" y2="66" stroke="#FFFFFF" stroke-width="3"/>
+<text x="427" y="28" font-size="19" fill="#FFFFFF" text-anchor="middle">×2</text>
+<rect x="438" y="40" width="62" height="52" rx="10" fill="#F48B82" fill-opacity="0.35" stroke="#FFFFFF" stroke-width="2"/>
+<text x="469" y="76" font-size="24" fill="#FFFFFF" text-anchor="middle" font-weight="bold">32</text>
+<text x="469" y="122" font-size="19" fill="#FFFFFF" text-anchor="middle">5回目</text>
+</svg>
+      <div class="table-scroll"><table class="data-table">
+        <tr><th>くり返しの回数</th><th>はじめ</th><th>1回目</th><th>2回目</th><th>3回目</th><th>4回目</th><th>5回目</th></tr>
+        <tr><td>2をかける場合</td><td>1</td><td>2</td><td>4</td><td>8</td><td>16</td><td>32</td></tr>
+      </table></div>
     </section>
 
     <section class="example">
       <h2>例題・<ruby>確認<rt>かくにん</rt></ruby>ワーク</h2>
       <p>【問題】はじめの数を1として、「2をかける」を5回くり返すと、数はいくつになりますか。</p>
       <div class="answer">
-        <p>【答え】1→2→4→8→16→32　答え：32。</p>
+        <p>【答え】<math><mn>1</mn><mo>→</mo><mn>2</mn><mo>→</mo><mn>4</mn><mo>→</mo><mn>8</mn><mo>→</mo><mn>16</mn><mo>→</mo><mn>32</mn></math>　答え：32。</p>
       </div>
     </section>
 
     <section class="caution">
       <h2><ruby>間違<rt>まちが</rt></ruby>いやすいポイント</h2>
-      <p>くり返しの回数が1回ずれると答えが2倍（または半分）になってしまうので、1回目・2回目…と表で<ruby>確<rt>たし</rt></ruby>かめよう。</p>
+      <p>2をかける命令が1回多いと答えは2倍、1回少ないと半分になる。はじめの数を0回目として、1回目・2回目…と表で<ruby>確<rt>たし</rt></ruby>かめよう。</p>
     </section>
   </main>
-
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
 </html>

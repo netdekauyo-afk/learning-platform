@@ -5,58 +5,75 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>第142回 変わり方のきまりを使って問題を解こう｜小学4年算数 要約</title>
   <link rel="stylesheet" href="../../../../../assets/style.css">
+  <style>
+    .math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+    .math-line > math[display="block"] { margin: 0; }
+    math { font-size: 1.08em; }
+    .fig { display: block; width: 100%; max-width: 520px; height: auto; margin: 12px auto; }
+    table.data-table { border-collapse: collapse; margin: 12px auto; }
+    table.data-table th, table.data-table td { border: 1px solid #466A8C; padding: 6px 10px; text-align: center; }
+    table.data-table th { background: #22374F; }
+    @media (max-width: 400px) {
+      .fig { width: calc(100% + 26px); margin-inline: -13px; }
+      .fig text[font-size="20"] { font-size: 24px; }
+    }
+    @media (max-width: 360px) {
+      table.data-table th, table.data-table td { padding: 6px 4px; line-height: 1.6; }
+    }
+  </style>
 </head>
 <body class="lesson-summary">
   <main>
     <nav class="summary-nav" aria-label="ページ移動">
-    <a class="summary-previous" href="../em4-l141/summary.html">← 前の授業へ</a>
-    <a id="summary-back" href="../../">学習一覧に戻る</a>
-    <a class="summary-next" href="../em4-l143/summary.html">次の授業へ →</a>
+      <a class="summary-previous" href="../em4-l141/summary.html"><ruby>前<rt>まえ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>へ</a>
+      <a id="summary-back" href="../../">← <ruby>一覧<rt>いちらん</rt></ruby>にもどる</a>
+      <a class="summary-next" href="../em4-l143/summary.html"><ruby>次<rt>つぎ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>へ</a>
     </nav>
     <h1>第142回 変わり方のきまりを使って問題を<ruby>解<rt>と</rt></ruby>こう</h1>
 
     <section class="goal">
       <h2>学習のねらい</h2>
-      <p>1つふえるごとに決まった数だけふえる関係（一次関数：y＝ax＋bの形）を表から見つけ、式に表して問題を<ruby>解<rt>と</rt></ruby>けるようになる。</p>
+      <p>1つふえるごとに決まった数だけふえる関係を表から見つけ、式に表して問題を<ruby>解<rt>と</rt></ruby>けるようになる。</p>
     </section>
-
     <section class="points">
       <h2>重要ポイント</h2>
+      <table class="data-table">
+        <tr><th>○ 正三角形の数（こ）</th><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+        <tr><th>△ まわりの長さ（cm）</th><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+      </table>
+      <svg class="fig" viewBox="0 0 520 282" role="img" aria-label="1辺1cmの正三角形を横に並べると、まわりの長さは3cm、4cm、5cmと1cmずつふえる"><polygon points="70.0,72.49600000000001 126.0,72.49600000000001 98.0,24" fill="none" stroke="#5E97C8" stroke-width="3"/><text x="196" y="64" fill="#FFFFFF" font-size="20" text-anchor="start">1こで 3cm</text><polygon points="70.0,158.496 126.0,158.496 98.0,110" fill="none" stroke="#5E97C8" stroke-width="3"/><polygon points="98.0,110 154.0,110 126.0,158.496" fill="none" stroke="#5E97C8" stroke-width="3"/><text x="224" y="150" fill="#FFFFFF" font-size="20" text-anchor="start">2こで 4cm</text><polygon points="70.0,244.496 126.0,244.496 98.0,196" fill="none" stroke="#5E97C8" stroke-width="3"/><polygon points="98.0,196 154.0,196 126.0,244.496" fill="none" stroke="#5E97C8" stroke-width="3"/><polygon points="126.0,244.496 182.0,244.496 154.0,196" fill="none" stroke="#5E97C8" stroke-width="3"/><text x="252" y="236" fill="#FFFFFF" font-size="20" text-anchor="start">3こで 5cm</text></svg>
       <ul>
-      <li>たとえば1辺1cmの正三角形を横に○こ<ruby>並<rt>なら</rt></ruby>べたときのまわりの長さ△cmは、1こで3cm、2こで4cm、3こで5cm…と1こふえるごとに1cmふえる。</li>
-      <li>表を<ruby>縦<rt>たて</rt></ruby>に見ると「○＋2＝△」というきまりが見つかり、10こ<ruby>並<rt>なら</rt></ruby>べても 10＋2＝12cm とすぐわかる。</li>
-      <li>正方形を<ruby>並<rt>なら</rt></ruby>べたまわりの長さ（3×○＋1＝△ など）も、表をかいて変化のきまりを見つけると<ruby>簡単<rt>かんたん</rt></ruby>に<ruby>解<rt>と</rt></ruby>ける。</li>
+      <li>1辺が<math><mn>1</mn><mi>cm</mi></math>の正三角形を、上向き、下向きの順にくり返して横一列に<ruby>並<rt>なら</rt></ruby>べる。となりの三角形と1辺をぴったり合わせるよ。○こ<ruby>並<rt>なら</rt></ruby>べたときのまわりの長さ△cmは、1こで3cm、2こで4cm、3こで5cm…と、1こふえるごとに1cmふえる。三角形を1こつけ足すたびに、まわりから1辺がへって、2辺が新しく加わるからだよ。</li>
+      <li>表をたてに見ると <math><mo>○</mo><mo>+</mo><mn>2</mn><mo>=</mo><mo>△</mo></math> というきまりが見つかり、10こ<ruby>並<rt>なら</rt></ruby>べても <math><mn>10</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>12</mn></math> cmとすぐ分かる。</li>
+      <li>1辺が<math><mn>1</mn><mi>cm</mi></math>の正方形を、となりと1辺ずつ合わせて横一列に○こ<ruby>並<rt>なら</rt></ruby>べると、上と下に○本ずつ、左右のはしに1本ずつ辺がある。まわりの長さ△cmは<math><mn>2</mn><mo>×</mo><mo>○</mo><mo>+</mo><mn>2</mn><mo>=</mo><mo>△</mo></math>だよ。</li>
       </ul>
     </section>
-
     <section class="points">
-      <h2><ruby>年齢算<rt>ねんれいざん</rt></ruby>：年れいの差は変わらない</h2>
-      <p>お母さんが32才、子どもが8才のとき、年れいの差は32−8＝24才です。1年たてば2人とも1才ずつ年をとるので、差は24才のままです。</p>
-      <ul>
-      <li>今：お母さん32才、子ども8才（差24才）</li>
-      <li>1年後：お母さん33才、子ども9才（差24才）</li>
-      <li>5年後：お母さん37才、子ども13才（差24才）</li>
-      </ul>
-      <p>では、お母さんの年れいが子どもの2倍になるのは何年後でしょう。2倍になったとき、子どもの年れいを1つ分とすると、お母さんは2つ分です。その差の1つ分は24才のままなので、子どもが24才になったときです。24−8＝16。16年後には子どもが24才、お母さんが48才になります。</p>
-      <p>年れいは変わっても、2人の年れいの差は変わりません。変わらない量を見つけて考える方法を年齢算といいます。</p>
+      <h2>年れいの差は変わらない</h2>
+      <p>お母さんが32才、子どもが8才のとき、年れいの差は <math><mn>32</mn><mo>−</mo><mn>8</mn><mo>=</mo><mn>24</mn></math> 才です。1年たてば2人とも1才ずつ年をとるので、差は24才のままです。</p>
+      <table class="data-table">
+        <tr><th></th><th>今</th><th>1年後</th><th>5年後</th></tr>
+        <tr><td>お母さん</td><td>32才</td><td>33才</td><td>37才</td></tr>
+        <tr><td>子ども</td><td>8才</td><td>9才</td><td>13才</td></tr>
+        <tr><td>差</td><td>24才</td><td>24才</td><td>24才</td></tr>
+      </table>
+      <p>では、お母さんの年れいが子どもの2倍になるのは何年後でしょう。2倍になったとき、子どもの年れいを1つ分とすると、お母さんは2つ分です。その差の1つ分は24才のままなので、子どもが24才になったときです。<math><mn>24</mn><mo>−</mo><mn>8</mn><mo>=</mo><mn>16</mn></math>。16年後には子どもが24才、お母さんが48才になります。</p>
+      <p>毎年同じ日に2人の年れいを<ruby>比<rt>くら</rt></ruby>べると、2人とも1才ずつふえるので、差は変わりません。変わらない量を見つけて考えることが大切です。</p>
       <p>【<ruby>確認<rt>かくにん</rt></ruby>】お父さんは42才、子どもは14才です。お父さんの年れいが子どもの2倍になるのは何年後ですか。</p>
-      <div class="answer"><p>【答え】年れいの差は42−14＝28才。子どもが28才になる28−14＝14年後です。そのときお父さんは56才です。</p></div>
+      <div class="answer"><p>【答え】年れいの差は <math><mn>42</mn><mo>−</mo><mn>14</mn><mo>=</mo><mn>28</mn></math> 才。子どもが28才になる <math><mn>28</mn><mo>−</mo><mn>14</mn><mo>=</mo><mn>14</mn></math> 年後です。そのときお父さんは56才です。</p></div>
     </section>
-
     <section class="example">
       <h2>例題・<ruby>確認<rt>かくにん</rt></ruby>ワーク</h2>
-      <p>【問題】1辺1cmの正三角形を横に1こ<ruby>並<rt>なら</rt></ruby>べるとまわりは3cm、2こで4cm、3こで5cmです。20こ<ruby>並<rt>なら</rt></ruby>べるとまわりの長さは何cmですか。</p>
+      <p>【問題】1辺が<math><mn>1</mn><mi>cm</mi></math>の正三角形を、上向きと下向きが<ruby>交互<rt>こうご</rt></ruby>になるように、1辺ずつ合わせて横一列に<ruby>並<rt>なら</rt></ruby>べます。まわりの長さは1こで3cm、2こで4cm、3こで5cmです。20こ<ruby>並<rt>なら</rt></ruby>べるとまわりの長さは何cmですか。</p>
       <div class="answer">
-        <p>【答え】式：○＋2＝△。20＋2＝22　答え：22cm。</p>
+        <p>【答え】式：<math><mo>○</mo><mo>+</mo><mn>2</mn><mo>=</mo><mo>△</mo></math>。<math><mn>20</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>22</mn></math>　答え：22cm。</p>
       </div>
     </section>
-
     <section class="caution">
       <h2><ruby>間違<rt>まちが</rt></ruby>いやすいポイント</h2>
-      <p>「1こで3cmだから20こで3×20＝60cm」と早とちりしないように、必ず1、2、3、4の表をかいて<ruby>確<rt>たし</rt></ruby>かめよう。</p>
+      <p>「1こで3cmだから20こで <math><mn>3</mn><mo>×</mo><mn>20</mn><mo>=</mo><mn>60</mn></math> cm」と早とちりしないように、1、2、3、4の表をかいて<ruby>確<rt>たし</rt></ruby>かめよう。</p>
     </section>
   </main>
-
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
 </html>
