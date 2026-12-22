@@ -139,6 +139,13 @@
     .report-confirmed .report-item { background: var(--color-bg); }
     .report-confirmed > p { margin: 0; color: var(--color-heading); font-weight: 700; }
     #report-current > h2 { margin: 26px 0 0; color: var(--color-heading); font-size: 1.25rem; }
+    /* On wider screens the subject cards sit in two columns so the page
+       does not grow taller than the window (tablet landscape, PC). */
+    @media (min-width: 640px) {
+      #subject-home .choices, #reselect-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
     /* Keep the start button reachable on a phone: tighten only this page's
        header spacing, leaving the shared design untouched elsewhere. */
     @media (max-width: 600px) {
@@ -820,11 +827,16 @@
   // B方式の控えの数え方：当日の最新採点が正解の問題だけを終わったものとする。
   // 答え確認（reveal）は採点ではないので数えない。
   function remainingFromRecords(records, ids, now) {
+    // 1問だけの授業（理科など）は履歴に問題IDがなく、URL自体が識別になる。
+    const allowUnidentified = ids.length === 1;
     return ids.filter((id) => {
       let latest = null;
       let latestAt = -Infinity;
       for (const record of records) {
-        if (!record || record.questionId !== id) continue;
+        if (!record) continue;
+        const unidentified = record.questionId === null ||
+          record.questionId === undefined || record.questionId === '';
+        if (record.questionId !== id && !(allowUnidentified && unidentified)) continue;
         if (record.kind !== 'correct' && record.kind !== 'wrong') continue;
         if (!isTodayRecord(record, now)) continue;
         const at = Date.parse(record.at) || 0;
@@ -869,7 +881,9 @@
   // Resolve a lesson's question IDs in whichever identification format the
   // material already uses: fixed M1-M3 IDs for main-question-set lessons,
   // content-hash IDs (the same questionIds() the course list uses) for
-  // legacy lessons such as Japanese and science.
+  // legacy lessons such as Japanese. One-question lessons such as science
+  // record no questionId at all; lessonDailyStatus() counts those URL-only
+  // records only when the exam holds exactly one question.
   async function questionSetFor(modules, meta) {
     const examUrl = meta.mainExam || meta.progressExam ||
       modules.daily.lessonExamUrl?.(meta.questions || '', meta.id);
@@ -1025,7 +1039,20 @@
     }
     renderDailyHome();
     if (currentScreen === 'report') renderReport();
-    if (currentScreen === 'reselect') renderReselectCurrent();
+    if (currentScreen === 'reselect') {
+      // 日付（や学年）が変わっていたら、選び直し中の選択も新しい計画に
+      // 合わせ直す。前日の選択が残ったまま表示されないようにする。
+      const rolledOver = previous && (previous.dateKey !== dateKey || previous.grade !== grade);
+      if (rolledOver) {
+        reselectDraft = new Set(planSubjects || []);
+        renderReselect();
+        if (previous.dateKey !== dateKey) {
+          reselectNote.textContent = '日付が変わりました。今日の学習を読み直しました。';
+        }
+      } else {
+        renderReselectCurrent();
+      }
+    }
   }
 
   function subjectCardDetail(subject) {
@@ -1162,7 +1189,8 @@
     const state = dailyState;
     if (!state) return false;
     if (dateRolledOver(state)) {
-      handleDateRollover(homeStatus);
+      // 案内は今開いている画面に出す（非表示のホーム側に書かない）。
+      handleDateRollover(currentScreen === 'reselect' ? reselectNote : homeStatus);
       return false;
     }
     try {

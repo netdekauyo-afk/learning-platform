@@ -283,14 +283,25 @@ function isMainRecord(record) {
 // B方式: completion is decided by each fixed main question's latest graded
 // result today. Reveals never replace a graded result, while a later wrong
 // answer does replace an earlier correct answer.
-export function latestTodayGradedKind(records, questionId, now = new Date()) {
+//
+// One-question lessons (junior-high science, the remaining grade-3 math
+// lessons, ...) are served as a single question on the page, so their
+// history records carry no questionId at all: the lesson URL itself is the
+// identifier. Callers pass allowUnidentified only when the lesson has
+// exactly one main question, so an unidentified record is never spread
+// across several questions.
+export function latestTodayGradedKind(records, questionId, now = new Date(),
+  { allowUnidentified = false } = {}) {
   if (!Array.isArray(records)) return null;
   const today = localDateKey(now);
   let latestKind = null;
   let latestTime = -Infinity;
 
   for (const record of records) {
-    if (!isMainRecord(record) || record.questionId !== questionId ||
+    const unidentified = record?.questionId === null ||
+      record?.questionId === undefined || record?.questionId === "";
+    if (!isMainRecord(record) ||
+        (record.questionId !== questionId && !(allowUnidentified && unidentified)) ||
         (record.kind !== "correct" && record.kind !== "wrong")) continue;
     const at = recordDate(record.at);
     if (!at || localDateKey(at) !== today) continue;
@@ -317,8 +328,11 @@ export function lessonDailyStatus(records, ids, now = new Date()) {
 
   let attempted = 0;
   let correct = 0;
+  // Unidentified (URL-only) records count only for a one-question lesson;
+  // with several main questions they cannot be attributed to any of them.
+  const allowUnidentified = uniqueIds.length === 1;
   for (const id of uniqueIds) {
-    const kind = latestTodayGradedKind(records, id, now);
+    const kind = latestTodayGradedKind(records, id, now, { allowUnidentified });
     if (kind !== null) attempted += 1;
     if (kind === "correct") correct += 1;
   }

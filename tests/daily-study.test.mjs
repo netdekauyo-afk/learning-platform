@@ -379,10 +379,9 @@ test('lessonExamUrlは属性のない教材でも問題ページから教材URL�
   assert.equal(lessonExamUrl('https://example.test/lessons/x/questions.html', '../x'), null);
 });
 
-test('国語・理科形式（内容ハッシュID）でも当日の全問正解で終了になる', () => {
-  // Japanese lessons identify their two questions by content hash; science
-  // lessons have a single hash-identified question. History records carry
-  // those IDs, so the daily status must complete from them alone.
+test('国語形式（内容ハッシュID）でも当日の全問正解で終了になる', () => {
+  // Japanese lessons identify their two questions by content hash, and the
+  // history records carry those IDs.
   const japaneseIds = ['sha256:aaa', 'sha256:bbb'];
   const japaneseRecords = [
     record('correct', 'sha256:aaa', 22, 10, { role: 'main' }),
@@ -395,9 +394,48 @@ test('国語・理科形式（内容ハッシュID）でも当日の全問正解
     record('correct', 'sha256:aaa', 22, 10, { role: 'main' }),
     record('reveal', 'sha256:bbb', 22, 11, { role: 'main' }),
   ], japaneseIds, NOW).complete, false);
+  // An unidentified record cannot stand in for one of several questions.
+  const { questionId: _dropped, ...unidentified } =
+    record('correct', 'sha256:bbb', 22, 10, { role: 'main' });
+  assert.deepEqual(lessonDailyStatus(
+    [record('correct', 'sha256:aaa', 22, 10, { role: 'main' }), unidentified],
+    japaneseIds, NOW),
+    { attempted: 1, correct: 1, total: 2, remaining: 1, complete: false });
+});
+
+test('理科形式（1ページ1問・questionIdなし履歴）でも当日の正解で終了になる', () => {
+  // Real science history, as saved by the existing loader for
+  // /junior-high/grade-1/science/lessons/s1-l001/questions.html: the lesson
+  // URL is the identifier and the record itself has no questionId.
+  const scienceRecord = (kind, day = 22, hour = 10) => ({
+    kind,
+    part: 'p0',
+    answer: '観察した日時・場所・天気もあわせて記録する',
+    score: kind === 'correct' ? 1 : 0,
+    maximum: 1,
+    choiceIndex: 0,
+    at: local(day, hour).toISOString(),
+  });
+  // The exam holds exactly one question, whose content-hash ID is known to
+  // the home page but never appears in the history.
   const scienceIds = ['sha256:ccc'];
+  assert.deepEqual(lessonDailyStatus([scienceRecord('correct')], scienceIds, NOW),
+    { attempted: 1, correct: 1, total: 1, remaining: 0, complete: true });
+  assert.equal(lessonDailyStatus([scienceRecord('correct', 21)], scienceIds, NOW).complete, false);
+  assert.equal(lessonDailyStatus([scienceRecord('wrong')], scienceIds, NOW).complete, false);
+  // B方式 still applies to URL-only records.
+  assert.equal(lessonDailyStatus(
+    [scienceRecord('wrong', 22, 9), scienceRecord('correct', 22, 10)], scienceIds, NOW).complete, true);
+  assert.equal(lessonDailyStatus(
+    [scienceRecord('correct', 22, 9), scienceRecord('wrong', 22, 10)], scienceIds, NOW).complete, false);
+  assert.equal(lessonDailyStatus(
+    [scienceRecord('correct', 22, 9),
+     { kind: 'reveal', part: 'p0', at: local(22, 10).toISOString() }],
+    scienceIds, NOW).complete, true);
+  // A supplement record without an ID does not finish the lesson.
+  assert.equal(lessonDailyStatus(
+    [{ ...scienceRecord('correct'), role: 'supplement' }], scienceIds, NOW).complete, false);
+  // Records that do carry the sole question's ID keep working.
   assert.equal(lessonDailyStatus(
     [record('correct', 'sha256:ccc', 22, 10, { role: 'main' })], scienceIds, NOW).complete, true);
-  assert.equal(lessonDailyStatus(
-    [record('correct', 'sha256:ccc', 21, 10, { role: 'main' })], scienceIds, NOW).complete, false);
 });
