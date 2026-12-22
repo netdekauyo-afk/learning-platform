@@ -87,6 +87,77 @@
     .calendar-holidays ul { margin: 0; padding-left: 1.4em; }
     .calendar-holidays p { margin: 0; }
     .calendar-footer { display: flex; justify-content: space-between; gap: 10px; margin-top: 20px; }
+    .daily-subtitle { margin: -8px 0 18px; color: var(--color-heading); font-size: 1.05rem; }
+    .daily-subtitle:empty { display: none; }
+    .daily-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .daily-actions[hidden], .daily-actions .home-button[hidden] { display: none; }
+    .daily-actions .home-button { min-height: 52px; padding: 10px 22px; font-weight: 700; }
+    .daily-actions .home-button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .daily-actions .daily-emphasis { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-bg); }
+    .daily-actions .daily-emphasis:hover { background: var(--color-accent); filter: brightness(1.12); }
+    #subject-home .choice-card[data-subject] { gap: 14px; }
+    #subject-home .choice-card[data-subject][aria-pressed="true"],
+    .daily-toggle[aria-pressed="true"] { border-color: var(--color-accent); background: var(--color-surface-hover); }
+    .subject-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    #subject-home .subject-name, .daily-toggle .subject-name { color: var(--color-heading); font-size: 1.3rem; font-weight: 650; }
+    #subject-home .subject-detail, .daily-toggle .subject-detail {
+      display: flex; flex-direction: column; gap: 2px;
+      color: var(--color-text); font-size: 0.95rem; font-weight: 400; line-height: 1.5;
+    }
+    #subject-home .subject-detail-line, .daily-toggle .subject-detail-line { color: inherit; font-size: 0.95rem; }
+    #subject-home .subject-mark, .daily-toggle .subject-mark {
+      flex: none; display: inline-grid; place-items: center;
+      width: 2rem; height: 2rem; border-radius: 50%;
+      color: var(--color-accent); font-size: 1.4rem; line-height: 1;
+    }
+    /* Selection marks are square checkboxes, not radio buttons: several
+       subjects can be chosen at once. The finished mark stays round. */
+    #subject-home .subject-mark.is-select, .daily-toggle .subject-mark.is-select { border-radius: 7px; }
+    #subject-home .subject-mark.is-check, .daily-toggle .subject-mark.is-check {
+      border: 2px solid var(--color-accent); background: var(--color-accent);
+      color: var(--color-bg); font-size: 1.15rem; font-weight: 800;
+    }
+    #subject-home .subject-mark.is-empty, .daily-toggle .subject-mark.is-empty { border: 2px solid var(--color-border); }
+    .daily-toggle { gap: 14px; }
+    .daily-current-plan { margin: 0 0 18px; color: var(--color-heading); font-size: 1.05rem; line-height: 1.6; }
+    .report-section { margin-top: 26px; }
+    .report-section h2 { margin: 0 0 12px; color: var(--color-heading); font-size: 1.25rem; }
+    .report-list { display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; }
+    .report-item {
+      padding: 14px 18px; border: 1px solid var(--color-border); border-radius: 12px;
+      background: var(--color-surface); color: var(--color-text); line-height: 1.6;
+    }
+    .report-item .report-subject { color: var(--color-heading); font-weight: 700; }
+    .report-item .report-lesson { display: block; }
+    .report-empty { margin: 0; color: var(--color-text); }
+    .report-note { margin: 14px 0 0; color: var(--color-heading); line-height: 1.6; }
+    .report-confirmed {
+      padding: 14px 18px; border: 2px solid var(--color-accent); border-radius: 12px;
+      background: var(--color-surface); color: var(--color-text); line-height: 1.6;
+    }
+    .report-confirmed .report-list { margin-top: 10px; }
+    .report-confirmed .report-item { background: var(--color-bg); }
+    .report-confirmed > p { margin: 0; color: var(--color-heading); font-weight: 700; }
+    #report-current > h2 { margin: 26px 0 0; color: var(--color-heading); font-size: 1.25rem; }
+    /* On wider screens the subject cards sit in two columns so the page
+       does not grow taller than the window (tablet landscape, PC). */
+    @media (min-width: 640px) {
+      #subject-home .choices, #reselect-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    /* Keep the start button reachable on a phone: tighten only this page's
+       header spacing, leaving the shared design untouched elsewhere. */
+    @media (max-width: 600px) {
+      .site-shell { padding-top: 18px; }
+      .site-header { margin-bottom: 18px; }
+      .site-name { font-size: 2rem; }
+      .grade-control { margin-top: 10px; }
+      #subject-home h1 { margin-bottom: 14px; }
+      .daily-subtitle { margin-bottom: 12px; }
+      #subject-home .choices { gap: 10px; }
+      #subject-home .choice-card[data-subject] { min-height: 64px; padding: 14px 18px; }
+    }
   </style>
   <noscript>
     <style>#subject-home { display: block; } #grade-control-row { display: flex; } #home-actions { display: flex; }</style>
@@ -143,7 +214,8 @@
         </section>
       </section>
       <section id="subject-home" hidden>
-        <h1 id="subject-home-title" tabindex="-1">今日は何を勉強した？</h1>
+        <h1 id="subject-home-title" tabindex="-1">今日は何を勉強する？</h1>
+        <p class="daily-subtitle" id="daily-subtitle"></p>
         <nav class="choices" aria-label="教科を選ぶ">
         <a class="choice-card" data-subject="math" href="../junior-high/grade-1/math/">数学<span aria-hidden="true">›</span></a>
         <a class="choice-card" data-subject="science" href="../junior-high/grade-1/science/">理科<span aria-hidden="true">›</span></a>
@@ -152,8 +224,34 @@
         <a class="choice-card" data-subject="japanese" href="../junior-high/grade-1/japanese/">国語<span aria-hidden="true">›</span></a>
         <a class="choice-card" data-subject="information" href="../junior-high/grade-3/information/" hidden>情報<span aria-hidden="true">›</span></a>
       </nav>
+      <div class="daily-actions" id="daily-actions" hidden>
+        <button class="home-button daily-emphasis" id="daily-start" type="button" disabled>今日の学習を始める</button>
+        <button class="home-button" id="daily-report-open" type="button" hidden>今日の学習を報告する</button>
+        <button class="home-button" id="daily-reselect" type="button" hidden>今日の科目を選び直す</button>
+      </div>
       <p class="home-status" id="home-status" role="status" aria-live="polite"></p>
       <p class="free-study"><a id="free-study" href="../junior-high/grade-1/">すべての授業から自由に選ぶ</a></p>
+      </section>
+      <section class="home-screen" id="reselect-screen" aria-labelledby="reselect-title" hidden>
+        <h1 id="reselect-title" tabindex="-1">今日の科目を選び直す</h1>
+        <p class="daily-current-plan" id="reselect-current"></p>
+        <div class="choices" id="reselect-list" role="group" aria-label="今日勉強する科目を選ぶ"></div>
+        <p class="report-note" id="reselect-note" role="status" aria-live="polite"></p>
+        <div class="daily-actions">
+          <button class="home-button daily-emphasis" id="reselect-confirm" type="button">この計画にする</button>
+          <button class="home-button" id="reselect-cancel" type="button">やめる</button>
+        </div>
+      </section>
+      <section class="home-screen" id="report-screen" aria-labelledby="report-title" hidden>
+        <h1 id="report-title" tabindex="-1">今日の学習の報告</h1>
+        <p class="daily-subtitle" id="report-subtitle"></p>
+        <div id="report-confirmed" hidden></div>
+        <div id="report-current"></div>
+        <p class="report-note" id="report-note" role="status" aria-live="polite"></p>
+        <div class="daily-actions">
+          <button class="home-button daily-emphasis" id="report-confirm" type="button">今日の学習を報告する</button>
+          <button class="home-button" id="report-back" type="button">戻る</button>
+        </div>
       </section>
       <section class="home-screen" id="start-screen" aria-labelledby="start-title" hidden>
         <h1 id="start-title" tabindex="-1">どこから始める？</h1>
@@ -387,6 +485,8 @@
     destination: document.getElementById('destination-screen'),
     today: document.getElementById('today-screen'),
     progress: document.getElementById('progress-screen'),
+    reselect: document.getElementById('reselect-screen'),
+    report: document.getElementById('report-screen'),
     settings: document.getElementById('settings')
   };
   let loadVersion = 0;
@@ -465,7 +565,26 @@
                 month: row.dataset.month || ((row.dataset.semester || '').match(/(\d{1,2})月/) || [])[0] || '',
                 summary: safeTarget(title, base),
                 lesson: safeTarget(row.querySelector('[data-kind="lesson"]'), base),
-                questions: safeTarget(row.querySelector('[data-kind="questions"]'), base)
+                questions: safeTarget(row.querySelector('[data-kind="questions"]'), base),
+                mainExam: (() => {
+                  const path = row.dataset.mainQuestionSet;
+                  if (!path) return null;
+                  try {
+                    const target = new URL(path, base);
+                    return target.origin === base.origin && target.pathname.startsWith(base.pathname) ? target.href : null;
+                  } catch (_) { return null; }
+                })(),
+                // Japanese (and any other legacy-format subject) identifies
+                // its questions by content hash instead of M1-M3 fixed IDs;
+                // the exam URL is still declared on the course row.
+                progressExam: (() => {
+                  const path = row.dataset.progressExam;
+                  if (!path) return null;
+                  try {
+                    const target = new URL(path, base);
+                    return target.origin === base.origin && target.pathname.startsWith(base.pathname) ? target.href : null;
+                  } catch (_) { return null; }
+                })()
               };
             });
           })();
@@ -569,7 +688,11 @@
     subjects.forEach((link) => {
       const subject = link.dataset.subject;
       link.hidden = !hasSubject(selectedGrade, subject);
-      if (subject === 'math' || subject === 'english') link.firstChild.textContent = subjectNames[subject];
+      if (subject === 'math' || subject === 'english') {
+        const nameElement = link.querySelector('.subject-name');
+        if (nameElement) nameElement.textContent = subjectNames[subject];
+        else if (link.firstChild) link.firstChild.textContent = subjectNames[subject];
+      }
       const option = subjectSelect.querySelector(`[value="${subject}"]`);
       if (option) { option.hidden = link.hidden; option.textContent = subjectNames[subject]; }
       link.href = '#';
@@ -606,6 +729,8 @@
     if (screen === 'destination') void showDestination();
     if (screen === 'today') void showToday();
     if (screen === 'progress') void showProgress();
+    if (screen === 'subject') void refreshDaily();
+    if (screen === 'report') void showReport();
     const heading = screens[screen].querySelector('h1');
     if (heading && screen !== 'grade') heading.focus({ preventScroll: true });
   }
@@ -621,6 +746,742 @@
       renderScreen(grades.has(readStorage(gradeKey)) ? 'subject' : 'grade');
     }
   });
+
+  // ---- 今日の学習計画・終了報告 ----
+  // 計画と報告の保存、当日の終了判定は assets/daily-study.js が担当する。
+  // 主問題IDは assets/numbas/question-progress.js の既存の仕組みを再利用する。
+  // どちらか読み込めないときは、従来どおり科目カードからそのまま始める。
+  const subjectHomeTitle = document.getElementById('subject-home-title');
+  const dailySubtitle = document.getElementById('daily-subtitle');
+  const dailyActions = document.getElementById('daily-actions');
+  const dailyStartButton = document.getElementById('daily-start');
+  const dailyReportButton = document.getElementById('daily-report-open');
+  const dailyReselectButton = document.getElementById('daily-reselect');
+  const reselectCurrent = document.getElementById('reselect-current');
+  const reselectList = document.getElementById('reselect-list');
+  const reselectNote = document.getElementById('reselect-note');
+  const reportSubtitle = document.getElementById('report-subtitle');
+  const reportConfirmedBox = document.getElementById('report-confirmed');
+  const reportCurrentBox = document.getElementById('report-current');
+  const reportNote = document.getElementById('report-note');
+  const reportConfirmButton = document.getElementById('report-confirm');
+  let dailyModulesPromise = null;
+  let dailyReady = false;
+  let dailyFallback = false;
+  let dailyVersion = 0;
+  let dailyState = null;
+  let dailyDraft = new Set();
+  let reselectDraft = new Set();
+  const mainSetCache = new Map();
+
+  function loadDailyModules() {
+    if (!dailyModulesPromise) {
+      dailyModulesPromise = Promise.all([
+        import('../assets/daily-study.js'),
+        import('../assets/numbas/question-progress.js')
+      ]).then(([daily, questions]) => ({ daily, questions }));
+      dailyModulesPromise.catch(() => { dailyModulesPromise = null; });
+    }
+    return dailyModulesPromise;
+  }
+
+  function dailyDateKey(daily, now) {
+    for (const argument of [now, now.getTime()]) {
+      try {
+        const key = daily.localDateKey(argument);
+        if (typeof key === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(key)) return key;
+      } catch (_) { /* 次の形を試す */ }
+    }
+    try {
+      const key = daily.localDateKey();
+      if (typeof key === 'string' && key) return key;
+    } catch (_) { /* 下の端末ローカル日付を使う */ }
+    const pad = (value) => String(value).padStart(2, '0');
+    return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  }
+
+  function planSubjectsOf(plan, grade) {
+    const list = Array.isArray(plan) ? plan
+      : Array.isArray(plan?.subjects) ? plan.subjects
+      : Array.isArray(plan?.planSubjects) ? plan.planSubjects : null;
+    if (!list) return null;
+    const seen = new Set();
+    return list.filter((subject) => {
+      if (typeof subject !== 'string' || seen.has(subject) || !hasSubject(grade, subject)) return false;
+      seen.add(subject);
+      return true;
+    });
+  }
+
+  function reportOf(saved) {
+    if (!saved || typeof saved !== 'object') return null;
+    return saved.report && typeof saved.report === 'object' ? saved.report : saved;
+  }
+
+  function isTodayRecord(record, now) {
+    const at = new Date(record?.at);
+    return !Number.isNaN(at.getTime()) &&
+      at.getFullYear() === now.getFullYear() && at.getMonth() === now.getMonth() && at.getDate() === now.getDate();
+  }
+
+  // B方式の控えの数え方：当日の最新採点が正解の問題だけを終わったものとする。
+  // 答え確認（reveal）は採点ではないので数えない。
+  function remainingFromRecords(records, ids, now) {
+    // 1問だけの授業（理科など）は履歴に問題IDがなく、URL自体が識別になる。
+    const allowUnidentified = ids.length === 1;
+    return ids.filter((id) => {
+      let latest = null;
+      let latestAt = -Infinity;
+      for (const record of records) {
+        if (!record) continue;
+        const unidentified = record.questionId === null ||
+          record.questionId === undefined || record.questionId === '';
+        if (record.questionId !== id && !(allowUnidentified && unidentified)) continue;
+        if (record.kind !== 'correct' && record.kind !== 'wrong') continue;
+        if (!isTodayRecord(record, now)) continue;
+        const at = Date.parse(record.at) || 0;
+        if (at >= latestAt) { latestAt = at; latest = record.kind; }
+      }
+      return latest !== 'correct';
+    }).length;
+  }
+
+  function normalizeDailyStatus(raw, records, ids, now) {
+    let finished;
+    let remaining;
+    if (typeof raw === 'boolean') finished = raw;
+    else if (raw && typeof raw === 'object') {
+      finished = raw.finished ?? raw.done ?? raw.complete ?? raw.completed ?? raw.isFinished;
+      if (finished === undefined && typeof raw.status === 'string') {
+        finished = ['finished', 'done', 'complete', 'completed'].includes(raw.status);
+      }
+      remaining = raw.remaining ?? raw.remainingCount ?? raw.left ?? raw.questionsLeft;
+      if (!Number.isFinite(remaining) && Number.isFinite(raw.correctCount) && Number.isFinite(raw.totalCount)) {
+        remaining = raw.totalCount - raw.correctCount;
+      }
+    }
+    if (!Number.isFinite(remaining)) remaining = remainingFromRecords(records, ids, now);
+    remaining = Math.max(0, Math.round(remaining));
+    if (finished === undefined) finished = ids.length > 0 && remaining === 0;
+    if (finished) remaining = 0;
+    return { finished: Boolean(finished), remaining };
+  }
+
+  function firstGradedAt(records, now) {
+    let first = Infinity;
+    for (const record of records) {
+      if (!record || (record.kind !== 'correct' && record.kind !== 'wrong')) continue;
+      if (!isTodayRecord(record, now)) continue;
+      const at = Date.parse(record.at);
+      if (Number.isFinite(at)) first = Math.min(first, at);
+    }
+    return first;
+  }
+
+  // Resolve a lesson's question IDs in whichever identification format the
+  // material already uses: fixed M1-M3 IDs for main-question-set lessons,
+  // content-hash IDs (the same questionIds() the course list uses) for
+  // legacy lessons such as Japanese. One-question lessons such as science
+  // record no questionId at all; lessonDailyStatus() counts those URL-only
+  // records only when the exam holds exactly one question.
+  async function questionSetFor(modules, meta) {
+    const examUrl = meta.mainExam || meta.progressExam ||
+      modules.daily.lessonExamUrl?.(meta.questions || '', meta.id);
+    if (!examUrl) return null;
+    const cacheKey = `${meta.mainExam ? 'main' : 'legacy'}:${examUrl}`;
+    if (!mainSetCache.has(cacheKey)) {
+      const request = (async () => {
+        const exam = await modules.questions.readExamSource(examUrl);
+        if (meta.mainExam) {
+          const set = modules.questions.mainQuestionSet(exam);
+          return { ids: set.ids, mainSet: set };
+        }
+        const questions = modules.questions.examQuestions(exam);
+        const ids = await modules.questions.questionIds(questions);
+        if (!ids.length || new Set(ids).size !== ids.length) return null;
+        return { ids, mainSet: null };
+      })();
+      mainSetCache.set(cacheKey, request);
+      request.catch(() => { if (mainSetCache.get(cacheKey) === request) mainSetCache.delete(cacheKey); });
+    }
+    return mainSetCache.get(cacheKey);
+  }
+
+  // 当日取り組んだ授業1件の結果。主問題を確認できない授業は
+  // 終了扱いにせず unknown として残す。
+  async function evaluateTodayLesson(modules, grade, entry, lessons, now) {
+    const meta = lessons?.find((lesson) => lesson.id === entry.lessonId) || null;
+    const base = {
+      subject: entry.subject,
+      lessonId: entry.lessonId,
+      label: meta ? lessonLabel(meta) : '取り組んだ授業',
+      order: meta ? lessons.indexOf(meta) : Number.MAX_SAFE_INTEGER,
+      firstAt: Array.isArray(entry.records) ? firstGradedAt(entry.records, now) : Infinity,
+      status: 'unknown',
+      remaining: null
+    };
+    if (!meta || !Array.isArray(entry.records)) return base;
+    try {
+      const set = await questionSetFor(modules, meta);
+      if (!set) return base;
+      let records = entry.records;
+      if (set.mainSet) {
+        try {
+          const pathname = meta.questions ? new URL(meta.questions).pathname : '';
+          const merged = modules.questions.mainSetHistory(records, set.mainSet, pathname, localStorage);
+          if (Array.isArray(merged)) records = merged;
+        } catch (_) { /* 移動前の記録が読めなくても当日の記録で判定する */ }
+      }
+      const result = normalizeDailyStatus(
+        modules.daily.lessonDailyStatus(records, set.ids, now), records, set.ids, now);
+      return { ...base, status: result.finished ? 'finished' : 'in-progress', remaining: result.remaining };
+    } catch (_) {
+      return base;
+    }
+  }
+
+  function lessonStatusText(lesson) {
+    if (!lesson) return 'まだ始めていません';
+    if (lesson.status === 'finished') return '終了';
+    if (lesson.status === 'in-progress') return `あと${lesson.remaining}問`;
+    return '取り組みを確認できませんでした';
+  }
+
+  async function refreshDaily() {
+    const version = ++dailyVersion;
+    const grade = gradeControl.value;
+    let modules;
+    try {
+      modules = await loadDailyModules();
+    } catch (_) {
+      if (version !== dailyVersion) return;
+      dailyFallback = true;
+      dailyReady = true;
+      dailyState = null;
+      renderDailyHome();
+      return;
+    }
+    const now = new Date();
+    const dateKey = dailyDateKey(modules.daily, now);
+    let plan = null;
+    let report = null;
+    let entries = [];
+    let readFailed = false;
+    try { plan = planSubjectsOf(modules.daily.readDailyPlan(localStorage, grade, dateKey), grade); }
+    catch (_) { readFailed = true; }
+    try { report = reportOf(modules.daily.readDailyReport(localStorage, grade, dateKey)); }
+    catch (_) { readFailed = true; }
+    try {
+      const collected = modules.daily.collectTodayHistory(localStorage, now);
+      if (Array.isArray(collected)) entries = collected;
+    } catch (_) { readFailed = true; }
+    const planSubjects = plan && plan.length ? plan : null;
+    // 同じ授業の記録が分かれて返っても1件にまとめる。
+    const entryByKey = new Map();
+    for (const entry of entries) {
+      if (!entry || String(entry.grade) !== grade) continue;
+      if (!hasSubject(grade, entry.subject) || typeof entry.lessonId !== 'string' || !entry.lessonId) continue;
+      const key = `${entry.subject}:${entry.lessonId}`;
+      const existing = entryByKey.get(key);
+      if (existing && Array.isArray(existing.records) && Array.isArray(entry.records)) {
+        existing.records = existing.records.concat(entry.records);
+      } else if (!existing) {
+        entryByKey.set(key, { ...entry });
+      }
+    }
+    const todayEntries = [...entryByKey.values()];
+    const involved = [...new Set([...(planSubjects || []), ...todayEntries.map((entry) => entry.subject)])];
+    // 終了した授業の次へ進み具合が移っていれば、現在位置に反映する。
+    await Promise.all((planSubjects || []).map((subject) =>
+      Promise.resolve(progressApi?.resolvePending(grade, subject)).catch(() => false)));
+    syncSettings();
+    const lessonsBySubject = new Map();
+    await Promise.all(involved.map(async (subject) => {
+      try { lessonsBySubject.set(subject, await getLessons(grade, subject)); }
+      catch (_) { lessonsBySubject.set(subject, null); }
+    }));
+    const evaluated = await Promise.all(todayEntries.map((entry) =>
+      evaluateTodayLesson(modules, grade, entry, lessonsBySubject.get(entry.subject), now)));
+    if (version !== dailyVersion || grade !== gradeControl.value) return;
+    const perSubject = new Map();
+    for (const subject of involved) {
+      const lessons = lessonsBySubject.get(subject);
+      const today = evaluated.filter((lesson) => lesson.subject === subject)
+        .sort((a, b) => a.firstAt - b.firstAt || a.order - b.order);
+      const currentId = selectionBySubject[subjectKey(grade, subject)] || null;
+      const currentMeta = currentId && lessons ? lessons.find((lesson) => lesson.id === currentId) || null : null;
+      // 課題として見せる授業は、終了したものがあれば最初の終了授業、
+      // なければ最初に取り組んだ授業。残りは「ほかに勉強したこと」へ回す。
+      const primary = today.find((lesson) => lesson.status === 'finished') || today[0] || null;
+      perSubject.set(subject, {
+        subject,
+        today,
+        primary,
+        additional: today.filter((lesson) => lesson !== primary),
+        finished: today.some((lesson) => lesson.status === 'finished'),
+        currentId,
+        currentLabel: currentMeta ? lessonLabel(currentMeta) : null,
+        currentUnknown: Boolean(currentId) && !currentMeta
+      });
+    }
+    const finishedCount = (planSubjects || []).filter((subject) => perSubject.get(subject)?.finished).length;
+    const previous = dailyState;
+    dailyState = {
+      modules, grade, dateKey, now, planSubjects, report, perSubject,
+      finishedCount,
+      allFinished: Boolean(planSubjects) && finishedCount === planSubjects.length,
+      readFailed
+    };
+    dailyFallback = false;
+    dailyReady = true;
+    if (!previous || previous.grade !== grade || Boolean(previous.planSubjects) !== Boolean(planSubjects)) {
+      dailyDraft = new Set();
+    }
+    renderDailyHome();
+    if (currentScreen === 'report') renderReport();
+    if (currentScreen === 'reselect') {
+      // 日付（や学年）が変わっていたら、選び直し中の選択も新しい計画に
+      // 合わせ直す。前日の選択が残ったまま表示されないようにする。
+      const rolledOver = previous && (previous.dateKey !== dateKey || previous.grade !== grade);
+      if (rolledOver) {
+        reselectDraft = new Set(planSubjects || []);
+        renderReselect();
+        if (previous.dateKey !== dateKey) {
+          reselectNote.textContent = '日付が変わりました。今日の学習を読み直しました。';
+        }
+      } else {
+        renderReselectCurrent();
+      }
+    }
+  }
+
+  function subjectCardDetail(subject) {
+    const state = dailyState;
+    const info = state?.perSubject.get(subject);
+    const lines = [];
+    if (!state) return lines;
+    if (!state.planSubjects) {
+      // 計画を立てる前に解いた分も、そのまま見えるようにする。
+      // ホームは代表の授業だけ。詳しい内容は報告画面で見る。
+      if (info?.primary) lines.push(`${info.primary.label} ${lessonStatusText(info.primary)}`);
+      return lines;
+    }
+    if (!info || !info.today.length) {
+      if (info?.currentLabel) lines.push(info.currentLabel);
+      else if (info?.currentUnknown) lines.push('授業を読み込めませんでした');
+      else lines.push('まだ始めていません');
+      return lines;
+    }
+    // ホームは代表の授業の進捗だけ。追加で取り組んだ授業は報告画面へ。
+    if (info.primary) lines.push(`${info.primary.label} ${lessonStatusText(info.primary)}`);
+    // 今日の結果と教材の現在位置が違うときは、現在位置も並べて見せる。
+    if (info.currentLabel && !info.today.some((lesson) => lesson.lessonId === info.currentId)) {
+      lines.push(`いまの位置：${info.currentLabel}`);
+    }
+    return lines;
+  }
+
+  function renderSubjectCard(link) {
+    const subject = link.dataset.subject;
+    const grade = gradeControl.value;
+    const state = dailyState;
+    const selecting = Boolean(state) && !state.planSubjects;
+    const selected = selecting && dailyDraft.has(subject);
+    const finished = Boolean(state?.planSubjects) && Boolean(state.perSubject.get(subject)?.finished);
+    const main = document.createElement('span');
+    main.className = 'subject-main';
+    const name = document.createElement('span');
+    name.className = 'subject-name';
+    name.textContent = subjectLabel(grade, subject);
+    main.append(name);
+    const lines = subjectCardDetail(subject);
+    if (lines.length) {
+      const detail = document.createElement('span');
+      detail.className = 'subject-detail';
+      for (const line of lines) {
+        const item = document.createElement('span');
+        item.className = 'subject-detail-line';
+        item.textContent = line;
+        detail.append(item);
+      }
+      main.append(detail);
+    }
+    const mark = document.createElement('span');
+    mark.setAttribute('aria-hidden', 'true');
+    if (selecting) {
+      mark.className = `subject-mark is-select ${selected ? 'is-check' : 'is-empty'}`;
+      mark.textContent = selected ? '✓' : '';
+      link.setAttribute('role', 'button');
+      link.setAttribute('aria-pressed', String(selected));
+    } else {
+      mark.className = `subject-mark ${finished ? 'is-check' : ''}`;
+      mark.textContent = finished ? '✓' : '›';
+      link.removeAttribute('role');
+      link.removeAttribute('aria-pressed');
+    }
+    link.replaceChildren(main, mark);
+  }
+
+  function renderDailyHome() {
+    const state = dailyState;
+    const grade = gradeControl.value;
+    if (dailyFallback || !state) {
+      subjectHomeTitle.textContent = '今日は何を勉強する？';
+      dailySubtitle.textContent = '';
+      dailyActions.hidden = true;
+      for (const link of subjects) {
+        link.hidden = !hasSubject(grade, link.dataset.subject);
+        renderSubjectCard(link);
+      }
+      return;
+    }
+    const dateLabel = `${state.now.getMonth() + 1}月${state.now.getDate()}日`;
+    if (!state.planSubjects) {
+      subjectHomeTitle.textContent = '今日は何を勉強する？';
+      dailySubtitle.textContent = state.report
+        ? '今日の学習は報告済みです。科目を選んで、また計画を立てられます。'
+        : '今日勉強する科目を選んでください。';
+      dailyStartButton.hidden = false;
+      dailyStartButton.disabled = dailyDraft.size === 0;
+      dailyReportButton.hidden = !state.report;
+      dailyReportButton.textContent = '今日の報告を見る';
+      dailyReportButton.classList.remove('daily-emphasis');
+      dailyReselectButton.hidden = true;
+    } else {
+      subjectHomeTitle.textContent = `今日の学習 ${dateLabel}`;
+      dailySubtitle.textContent = `${state.finishedCount}/${state.planSubjects.length}科目 終了` +
+        (state.report ? '（報告済み）' : state.allFinished ? '。ぜんぶ終わりました。報告しましょう。' : '');
+      dailyStartButton.hidden = true;
+      dailyReportButton.hidden = false;
+      dailyReportButton.textContent = state.report ? '今日の報告を見る' : '今日の学習を確認する';
+      dailyReportButton.classList.toggle('daily-emphasis', state.allFinished && !state.report);
+      dailyReselectButton.hidden = false;
+    }
+    dailyActions.hidden = false;
+    for (const link of subjects) {
+      const subject = link.dataset.subject;
+      link.hidden = !hasSubject(grade, subject) ||
+        Boolean(state.planSubjects) && !state.planSubjects.includes(subject);
+      renderSubjectCard(link);
+    }
+    if (state.readFailed) homeStatus.textContent = '今日の学習の記録を確認できませんでした。';
+  }
+
+  function orderedSubjects(selected) {
+    return subjects.map((link) => link.dataset.subject).filter((subject) => selected.has(subject));
+  }
+
+  // 画面を開いたまま日付が変わっていたら、前日の計画・報告として保存せず、
+  // 新しい日付の状態を読み直してから操作し直してもらう。
+  function dateRolledOver(state) {
+    const now = new Date();
+    const current = dailyDateKey(state.modules.daily, now);
+    return current !== state.dateKey;
+  }
+
+  function handleDateRollover(statusElement) {
+    void refreshDaily().then(() => {
+      if (statusElement) statusElement.textContent = '日付が変わりました。今日の学習を読み直しました。';
+    });
+  }
+
+  function savePlan(selected, statusText) {
+    const state = dailyState;
+    if (!state) return false;
+    if (dateRolledOver(state)) {
+      // 案内は今開いている画面に出す（非表示のホーム側に書かない）。
+      handleDateRollover(currentScreen === 'reselect' ? reselectNote : homeStatus);
+      return false;
+    }
+    try {
+      const saved = state.modules.daily.saveDailyPlan(
+        localStorage, state.grade, state.dateKey, orderedSubjects(selected), new Date());
+      if (saved === false) throw new Error('save failed');
+    } catch (_) {
+      homeStatus.textContent = '今日の計画を保存できませんでした。';
+      return false;
+    }
+    void refreshDaily().then(() => { if (statusText) homeStatus.textContent = statusText; });
+    return true;
+  }
+
+  dailyStartButton.addEventListener('click', () => {
+    if (!dailyDraft.size) return;
+    savePlan(dailyDraft, '今日の学習を始めましょう。');
+  });
+  dailyReportButton.addEventListener('click', () => navigate('report'));
+  dailyReselectButton.addEventListener('click', () => {
+    if (!dailyState) return;
+    reselectDraft = new Set(dailyState.planSubjects || []);
+    renderReselect();
+    navigate('reselect');
+  });
+
+  function renderReselectCurrent() {
+    const state = dailyState;
+    if (!state) { reselectCurrent.textContent = ''; return; }
+    reselectCurrent.textContent = state.planSubjects
+      ? `いまの計画：${state.planSubjects.map((subject) => subjectLabel(state.grade, subject)).join('・')}`
+      : 'いまの計画はありません。';
+  }
+
+  function renderReselect() {
+    const grade = gradeControl.value;
+    renderReselectCurrent();
+    reselectList.replaceChildren();
+    for (const link of subjects) {
+      const subject = link.dataset.subject;
+      if (!hasSubject(grade, subject)) continue;
+      const selected = reselectDraft.has(subject);
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'choice-card daily-toggle';
+      button.setAttribute('aria-pressed', String(selected));
+      const main = document.createElement('span');
+      main.className = 'subject-main';
+      const name = document.createElement('span');
+      name.className = 'subject-name';
+      name.textContent = subjectLabel(grade, subject);
+      main.append(name);
+      const info = dailyState?.perSubject.get(subject);
+      const lines = [];
+      if (dailyState?.planSubjects?.includes(subject)) lines.push('いまの計画に入っています');
+      if (info?.primary) lines.push(`${info.primary.label} ${lessonStatusText(info.primary)}`);
+      if (lines.length) {
+        const detail = document.createElement('span');
+        detail.className = 'subject-detail';
+        for (const line of lines) {
+          const item = document.createElement('span');
+          item.className = 'subject-detail-line';
+          item.textContent = line;
+          detail.append(item);
+        }
+        main.append(detail);
+      }
+      const mark = document.createElement('span');
+      mark.className = `subject-mark is-select ${selected ? 'is-check' : 'is-empty'}`;
+      mark.setAttribute('aria-hidden', 'true');
+      mark.textContent = selected ? '✓' : '';
+      button.append(main, mark);
+      button.addEventListener('click', () => {
+        if (reselectDraft.has(subject)) reselectDraft.delete(subject);
+        else reselectDraft.add(subject);
+        renderReselect();
+      });
+      reselectList.append(button);
+    }
+    reselectNote.textContent = reselectDraft.size
+      ? `${reselectDraft.size}科目を選びました。`
+      : '科目を選ばないと、今日の計画はなくなります。自由に選んで勉強できます。';
+  }
+
+  document.getElementById('reselect-confirm').addEventListener('click', () => {
+    const statusText = reselectDraft.size
+      ? '今日の計画を変更しました。'
+      : '今日の計画をなくしました。自由に選んで勉強できます。';
+    if (savePlan(reselectDraft, statusText)) backTo('subject');
+  });
+  document.getElementById('reselect-cancel').addEventListener('click', () => backTo('subject'));
+
+  function extraLessonsOf(state) {
+    const extras = [];
+    for (const link of subjects) {
+      const subject = link.dataset.subject;
+      const info = state.perSubject.get(subject);
+      if (!info) continue;
+      const lessons = state.planSubjects?.includes(subject) ? info.additional : info.today;
+      for (const lesson of lessons) extras.push(lesson);
+    }
+    return extras;
+  }
+
+  function reportItem(subjectName, lessonText) {
+    const item = document.createElement('li');
+    item.className = 'report-item';
+    const name = document.createElement('span');
+    name.className = 'report-subject';
+    name.textContent = subjectName;
+    item.append(name);
+    if (lessonText) {
+      const lesson = document.createElement('span');
+      lesson.className = 'report-lesson';
+      lesson.textContent = lessonText;
+      item.append(lesson);
+    }
+    return item;
+  }
+
+  function reportSection(title, items, emptyText) {
+    const section = document.createElement('section');
+    section.className = 'report-section';
+    const heading = document.createElement('h2');
+    heading.textContent = title;
+    section.append(heading);
+    if (items.length) {
+      const list = document.createElement('ul');
+      list.className = 'report-list';
+      list.append(...items);
+      section.append(list);
+    } else {
+      const empty = document.createElement('p');
+      empty.className = 'report-empty';
+      empty.textContent = emptyText;
+      section.append(empty);
+    }
+    return section;
+  }
+
+  function currentReportSections(state) {
+    const taskItems = (state.planSubjects || []).map((subject) => {
+      const info = state.perSubject.get(subject);
+      const name = subjectLabel(state.grade, subject);
+      if (!info?.primary) {
+        return reportItem(`${name}　まだ始めていません`, info?.currentLabel || '');
+      }
+      return reportItem(`${name}　${lessonStatusText(info.primary)}`, info.primary.label);
+    });
+    const extraItems = extraLessonsOf(state).map((lesson) =>
+      reportItem(`${subjectLabel(state.grade, lesson.subject)}　${lessonStatusText(lesson)}`, lesson.label));
+    return [
+      reportSection('今日の課題', taskItems, '今日の計画はありません。'),
+      reportSection('ほかに勉強したこと', extraItems, 'ほかに勉強したことはありません。')
+    ];
+  }
+
+  function confirmedReportBox(state) {
+    const report = state.report;
+    const box = document.createElement('div');
+    box.className = 'report-confirmed';
+    const heading = document.createElement('p');
+    heading.className = 'report-subject';
+    const confirmedAt = new Date(report.confirmedAt || report.reportedAt || '');
+    heading.textContent = Number.isNaN(confirmedAt.getTime())
+      ? '✓ 報告した内容'
+      : `✓ 報告した内容（${confirmedAt.getMonth() + 1}月${confirmedAt.getDate()}日 ${confirmedAt.getHours()}:${String(confirmedAt.getMinutes()).padStart(2, '0')}に報告）`;
+    box.append(heading);
+    if (Array.isArray(report.subjects)) {
+      const items = report.subjects.map((entry) => {
+        const name = entry.subjectName || subjectLabel(state.grade, entry.subject);
+        const lesson = entry.lesson;
+        const status = lesson ? lessonStatusText(lesson) : 'まだ始めていません';
+        return reportItem(`${name}　${status}`, lesson?.label || '');
+      });
+      const list = document.createElement('ul');
+      list.className = 'report-list';
+      list.append(...items);
+      box.append(list);
+      if (Array.isArray(report.extra) && report.extra.length) {
+        const extraHeading = document.createElement('p');
+        extraHeading.className = 'report-subject';
+        extraHeading.textContent = 'ほかに勉強したこと';
+        const extraList = document.createElement('ul');
+        extraList.className = 'report-list';
+        extraList.append(...report.extra.map((lesson) => reportItem(
+          `${lesson.subjectName || subjectLabel(state.grade, lesson.subject)}　${lessonStatusText(lesson)}`,
+          lesson.label || '')));
+        box.append(extraHeading, extraList);
+      }
+    }
+    return box;
+  }
+
+  function renderReport() {
+    const state = dailyState;
+    if (!state) {
+      reportSubtitle.textContent = '';
+      reportConfirmedBox.hidden = true;
+      reportCurrentBox.replaceChildren();
+      reportNote.textContent = '今日の学習の記録を確認できませんでした。';
+      reportConfirmButton.disabled = true;
+      return;
+    }
+    reportSubtitle.textContent = `${state.now.getMonth() + 1}月${state.now.getDate()}日` +
+      (state.planSubjects ? `　${state.finishedCount}/${state.planSubjects.length}科目 終了` : '　今日の計画はありません');
+    if (state.report) {
+      reportConfirmedBox.replaceChildren(confirmedReportBox(state));
+      reportConfirmedBox.hidden = false;
+      const heading = document.createElement('h2');
+      heading.textContent = 'いまの状況';
+      reportCurrentBox.replaceChildren(heading, ...currentReportSections(state));
+      reportNote.textContent = '報告したあとも、科目を変えたり勉強を続けたりできます。いまの状況は上の報告とは別に表示しています。';
+      reportConfirmButton.hidden = true;
+    } else {
+      reportConfirmedBox.hidden = true;
+      reportConfirmedBox.replaceChildren();
+      reportCurrentBox.replaceChildren(...currentReportSections(state));
+      reportConfirmButton.hidden = false;
+      reportConfirmButton.disabled = !state.allFinished;
+      reportNote.textContent = state.allFinished
+        ? 'すべての科目が終わりました。報告できます。'
+        : 'すべての科目が終わると報告できます。';
+    }
+  }
+
+  async function showReport() {
+    await refreshDaily();
+    if (currentScreen === 'report') renderReport();
+  }
+
+  reportConfirmButton.addEventListener('click', () => {
+    const state = dailyState;
+    if (!state || state.report || !state.allFinished) return;
+    if (dateRolledOver(state)) {
+      handleDateRollover(reportNote);
+      return;
+    }
+    const report = {
+      version: 1,
+      grade: state.grade,
+      dateKey: state.dateKey,
+      confirmedAt: new Date().toISOString(),
+      finishedCount: state.finishedCount,
+      totalCount: state.planSubjects.length,
+      subjects: state.planSubjects.map((subject) => {
+        const info = state.perSubject.get(subject);
+        const lesson = info?.primary || null;
+        return {
+          subject,
+          subjectName: subjectLabel(state.grade, subject),
+          finished: Boolean(info?.finished),
+          lesson: lesson ? {
+            lessonId: lesson.lessonId, label: lesson.label,
+            status: lesson.status, remaining: lesson.remaining
+          } : null
+        };
+      }),
+      extra: extraLessonsOf(state).map((lesson) => ({
+        subject: lesson.subject,
+        subjectName: subjectLabel(state.grade, lesson.subject),
+        lessonId: lesson.lessonId, label: lesson.label,
+        status: lesson.status, remaining: lesson.remaining
+      }))
+    };
+    try {
+      const saved = state.modules.daily.saveDailyReport(localStorage, state.grade, state.dateKey, report, new Date());
+      if (saved === false) throw new Error('save failed');
+    } catch (_) {
+      reportNote.textContent = '報告を保存できませんでした。';
+      return;
+    }
+    void refreshDaily().then(() => {
+      if (currentScreen === 'report') {
+        renderReport();
+        reportNote.textContent = '今日の学習を報告しました。報告したあとも、科目を変えたり勉強を続けたりできます。';
+      }
+    });
+  });
+  document.getElementById('report-back').addEventListener('click', () => backTo('subject'));
+
+  function onSubjectCard(subject) {
+    if (!dailyReady) return;
+    if (dailyState && !dailyState.planSubjects) {
+      if (dailyDraft.has(subject)) dailyDraft.delete(subject);
+      else dailyDraft.add(subject);
+      renderDailyHome();
+      return;
+    }
+    void openSubject(subject);
+  }
 
   function showStart(subject, message = '') {
     flowSubject = subject;
@@ -934,7 +1795,8 @@
     draftModes = { ...startModes };
     dirtyLessons = new Set();
     destinationChanged = false;
-    const visible = subjects.filter((link) => !link.hidden).map((link) => link.dataset.subject);
+    const visible = subjects.map((link) => link.dataset.subject)
+      .filter((subject) => hasSubject(gradeControl.value, subject));
     if (!visible.includes(subjectSelect.value)) subjectSelect.value = visible[0];
     settingsGrade.value = gradeControl.value;
     form.elements.destination.value = destination || '';
@@ -979,10 +1841,18 @@
       navigate('subject');
       if (!persisted) homeStatus.textContent = '学年を保存できませんでした。';
     } else if (!persisted) homeStatus.textContent = '学年を保存できませんでした。';
+    if (currentScreen === 'subject') void refreshDaily();
   }
   gradeControl.addEventListener('change', () => changeGrade(gradeControl.value));
   settingsGrade.addEventListener('change', () => changeGrade(settingsGrade.value));
-  subjects.forEach((link) => link.addEventListener('click', (event) => { event.preventDefault(); void openSubject(link.dataset.subject); }));
+  subjects.forEach((link) => {
+    link.addEventListener('click', (event) => { event.preventDefault(); onSubjectCard(link.dataset.subject); });
+    link.addEventListener('keydown', (event) => {
+      if (event.key !== ' ' || !dailyState || dailyState.planSubjects) return;
+      event.preventDefault();
+      onSubjectCard(link.dataset.subject);
+    });
+  });
   document.getElementById('open-settings').addEventListener('click', openSettings);
   document.getElementById('open-progress').addEventListener('click', openProgress);
   document.getElementById('today-progress').addEventListener('click', openProgress);
@@ -1031,12 +1901,15 @@
     syncSettings();
     if (currentScreen === 'today') void showToday();
     if (currentScreen === 'progress') void showProgress();
+    if (currentScreen === 'subject' || currentScreen === 'report' || currentScreen === 'reselect') void refreshDaily();
   });
   window.addEventListener('storage', (event) => {
-    if (event.key !== settingsKey) return;
-    syncSettings();
-    if (currentScreen === 'today') void showToday();
-    if (currentScreen === 'progress') void showProgress();
+    if (event.key === settingsKey) {
+      syncSettings();
+      if (currentScreen === 'today') void showToday();
+      if (currentScreen === 'progress') void showProgress();
+    }
+    if (currentScreen === 'subject' || currentScreen === 'report' || currentScreen === 'reselect') void refreshDaily();
   });
 })();
   </script>
