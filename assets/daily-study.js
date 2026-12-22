@@ -3,6 +3,8 @@
 // Grade values use the study-home codes: elementary grades are "e1".."e6"
 // and junior-high grades are "1".."3". Dates are device-local calendar dates,
 // never UTC dates, so a plan/report changes over at local midnight.
+// Plans and reports are managed per grade: "one report per day" means one
+// per grade per day, so switching grade shows that grade's own plan/report.
 
 const HISTORY_PREFIX = "classroom:practice-history:v1:";
 const HISTORY_KEY_PATTERN =
@@ -133,6 +135,42 @@ export function localDateKey(date = new Date()) {
   return `${year}-${month}-${day}`;
 }
 
+// A screen left open across local midnight still holds yesterday's dateKey.
+// Saving with it would file today's action under yesterday, so savers check
+// the device's current date again at save time.
+export function isCurrentDateKey(dateKey, now = new Date()) {
+  return isDateKey(dateKey) && dateKey === localDateKey(now);
+}
+
+function assertCurrentDateKey(dateKey, now) {
+  if (!isCurrentDateKey(dateKey, now)) {
+    throw new RangeError("dateKey is not the current local date");
+  }
+}
+
+// Lessons without data-main-question-set / data-progress-exam (science,
+// grade-3 Japanese, ...) still keep their exam beside the questions page:
+// lessons/<lessonId>/questions.html -> lessons/<lessonId>/<lessonId>.exam.
+// Returns null when the questions URL does not have that shape.
+export function lessonExamUrl(questionsHref, lessonId) {
+  if (typeof questionsHref !== "string" || typeof lessonId !== "string" ||
+      !/^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(lessonId)) return null;
+  let url;
+  try {
+    url = new URL(questionsHref);
+  } catch {
+    return null;
+  }
+  const suffix = `/lessons/${lessonId}/questions`;
+  const pathname = url.pathname.endsWith(".html")
+    ? url.pathname.slice(0, -".html".length) : url.pathname;
+  if (!pathname.endsWith(suffix)) return null;
+  url.pathname = `${pathname.slice(0, -"/questions".length)}/${lessonId}.exam`;
+  url.search = "";
+  url.hash = "";
+  return url.href;
+}
+
 export function dailyPlanKey(grade, dateKey) {
   return `classroom:daily-plan:v1:${normalizeGrade(grade)}:${normalizeDateKey(dateKey)}`;
 }
@@ -176,6 +214,7 @@ export function readDailyPlan(storage, grade, dateKey) {
 export function saveDailyPlan(storage, grade, dateKey, subjects, now = new Date()) {
   const normalizedGrade = normalizeGrade(grade);
   const normalizedDateKey = normalizeDateKey(dateKey);
+  assertCurrentDateKey(normalizedDateKey, now);
   const key = dailyPlanKey(normalizedGrade, normalizedDateKey);
   const nextSubjects = normalizeSubjects(subjects, { allowEmpty: true });
 
@@ -215,9 +254,13 @@ export function readDailyReport(storage, grade, dateKey) {
   return value;
 }
 
-export function saveDailyReport(storage, grade, dateKey, report) {
+// Pass `now` (the save-time device clock) to reject a stale dateKey from a
+// screen left open across midnight instead of filing the report under the
+// previous day. Callers that omit it keep the previous behaviour.
+export function saveDailyReport(storage, grade, dateKey, report, now) {
   const normalizedGrade = normalizeGrade(grade);
   const normalizedDateKey = normalizeDateKey(dateKey);
+  if (now !== undefined) assertCurrentDateKey(normalizedDateKey, now);
 
   // A confirmed report is immutable for that grade/day. Returning the stored
   // report lets callers display the original confirmation instead of silently

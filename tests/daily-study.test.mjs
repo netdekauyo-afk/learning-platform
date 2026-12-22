@@ -12,6 +12,8 @@ import {
   lessonDailyStatus,
   parseHistoryKey,
   collectTodayHistory,
+  isCurrentDateKey,
+  lessonExamUrl,
 } from '../assets/daily-study.js';
 
 function storage(initial = {}) {
@@ -340,4 +342,62 @@ test('collectTodayHistoryは明示basicを含め、壊れた記録と対象外ki
     records: [record('wrong', 'q1', 22, 9), record('correct', 'q2', 22, 10)],
   }]);
   assert.deepEqual(collectTodayHistory(storage(), NOW), []);
+});
+
+test('日付をまたいだ保存は前日の計画・報告として保存しない', () => {
+  const store = storage();
+  const nextDay = local(23, 1);
+  assert.equal(isCurrentDateKey(DATE, NOW), true);
+  assert.equal(isCurrentDateKey(DATE, nextDay), false);
+  // Screen opened on the 22nd, plan confirmed after midnight on the 23rd.
+  assert.throws(() => saveDailyPlan(store, '1', DATE, ['math'], nextDay), RangeError);
+  assert.equal(readDailyPlan(store, '1', DATE), null);
+  assert.throws(
+    () => saveDailyReport(store, '1', DATE, { confirmedAt: nextDay.toISOString() }, nextDay),
+    RangeError);
+  assert.equal(readDailyReport(store, '1', DATE), null);
+  // The same actions on the current date still save normally.
+  saveDailyPlan(store, '1', '2026-12-23', ['math'], nextDay);
+  assert.deepEqual(readDailyPlan(store, '1', '2026-12-23').subjects, ['math']);
+  const report = saveDailyReport(store, '1', '2026-12-23',
+    { confirmedAt: nextDay.toISOString() }, nextDay);
+  assert.equal(report.date, '2026-12-23');
+});
+
+test('lessonExamUrlは属性のない教材でも問題ページから教材URLを導く', () => {
+  assert.equal(
+    lessonExamUrl('https://example.test/junior-high/grade-1/science/lessons/s1-l001/questions.html', 's1-l001'),
+    'https://example.test/junior-high/grade-1/science/lessons/s1-l001/s1-l001.exam');
+  assert.equal(
+    lessonExamUrl('https://example.test/junior-high/grade-3/japanese/lessons/j3-l001/questions', 'j3-l001'),
+    'https://example.test/junior-high/grade-3/japanese/lessons/j3-l001/j3-l001.exam');
+  assert.equal(
+    lessonExamUrl('https://example.test/junior-high/grade-1/science/lessons/s1-l001/questions.html', 's1-l002'),
+    null);
+  assert.equal(lessonExamUrl('https://example.test/lessons/s1-l001/summary.html', 's1-l001'), null);
+  assert.equal(lessonExamUrl('not a url', 's1-l001'), null);
+  assert.equal(lessonExamUrl('https://example.test/lessons/x/questions.html', '../x'), null);
+});
+
+test('国語・理科形式（内容ハッシュID）でも当日の全問正解で終了になる', () => {
+  // Japanese lessons identify their two questions by content hash; science
+  // lessons have a single hash-identified question. History records carry
+  // those IDs, so the daily status must complete from them alone.
+  const japaneseIds = ['sha256:aaa', 'sha256:bbb'];
+  const japaneseRecords = [
+    record('correct', 'sha256:aaa', 22, 10, { role: 'main' }),
+    record('correct', 'sha256:bbb', 22, 10, { role: 'main' }),
+  ];
+  assert.deepEqual(lessonDailyStatus(japaneseRecords, japaneseIds, NOW),
+    { attempted: 2, correct: 2, total: 2, remaining: 0, complete: true });
+  // One correct plus a reveal is not finished.
+  assert.equal(lessonDailyStatus([
+    record('correct', 'sha256:aaa', 22, 10, { role: 'main' }),
+    record('reveal', 'sha256:bbb', 22, 11, { role: 'main' }),
+  ], japaneseIds, NOW).complete, false);
+  const scienceIds = ['sha256:ccc'];
+  assert.equal(lessonDailyStatus(
+    [record('correct', 'sha256:ccc', 22, 10, { role: 'main' })], scienceIds, NOW).complete, true);
+  assert.equal(lessonDailyStatus(
+    [record('correct', 'sha256:ccc', 21, 10, { role: 'main' })], scienceIds, NOW).complete, false);
 });

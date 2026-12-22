@@ -110,6 +110,9 @@
       width: 2rem; height: 2rem; border-radius: 50%;
       color: var(--color-accent); font-size: 1.4rem; line-height: 1;
     }
+    /* Selection marks are square checkboxes, not radio buttons: several
+       subjects can be chosen at once. The finished mark stays round. */
+    #subject-home .subject-mark.is-select, .daily-toggle .subject-mark.is-select { border-radius: 7px; }
     #subject-home .subject-mark.is-check, .daily-toggle .subject-mark.is-check {
       border: 2px solid var(--color-accent); background: var(--color-accent);
       color: var(--color-bg); font-size: 1.15rem; font-weight: 800;
@@ -136,6 +139,18 @@
     .report-confirmed .report-item { background: var(--color-bg); }
     .report-confirmed > p { margin: 0; color: var(--color-heading); font-weight: 700; }
     #report-current > h2 { margin: 26px 0 0; color: var(--color-heading); font-size: 1.25rem; }
+    /* Keep the start button reachable on a phone: tighten only this page's
+       header spacing, leaving the shared design untouched elsewhere. */
+    @media (max-width: 600px) {
+      .site-shell { padding-top: 18px; }
+      .site-header { margin-bottom: 18px; }
+      .site-name { font-size: 2rem; }
+      .grade-control { margin-top: 10px; }
+      #subject-home h1 { margin-bottom: 14px; }
+      .daily-subtitle { margin-bottom: 12px; }
+      #subject-home .choices { gap: 10px; }
+      #subject-home .choice-card[data-subject] { min-height: 64px; padding: 14px 18px; }
+    }
   </style>
   <noscript>
     <style>#subject-home { display: block; } #grade-control-row { display: flex; } #home-actions { display: flex; }</style>
@@ -551,6 +566,17 @@
                     const target = new URL(path, base);
                     return target.origin === base.origin && target.pathname.startsWith(base.pathname) ? target.href : null;
                   } catch (_) { return null; }
+                })(),
+                // Japanese (and any other legacy-format subject) identifies
+                // its questions by content hash instead of M1-M3 fixed IDs;
+                // the exam URL is still declared on the course row.
+                progressExam: (() => {
+                  const path = row.dataset.progressExam;
+                  if (!path) return null;
+                  try {
+                    const target = new URL(path, base);
+                    return target.origin === base.origin && target.pathname.startsWith(base.pathname) ? target.href : null;
+                  } catch (_) { return null; }
                 })()
               };
             });
@@ -840,13 +866,31 @@
     return first;
   }
 
-  async function mainSetFor(questions, examUrl) {
-    if (!mainSetCache.has(examUrl)) {
-      const request = (async () => questions.mainQuestionSet(await questions.readExamSource(examUrl)))();
-      mainSetCache.set(examUrl, request);
-      request.catch(() => { if (mainSetCache.get(examUrl) === request) mainSetCache.delete(examUrl); });
+  // Resolve a lesson's question IDs in whichever identification format the
+  // material already uses: fixed M1-M3 IDs for main-question-set lessons,
+  // content-hash IDs (the same questionIds() the course list uses) for
+  // legacy lessons such as Japanese and science.
+  async function questionSetFor(modules, meta) {
+    const examUrl = meta.mainExam || meta.progressExam ||
+      modules.daily.lessonExamUrl?.(meta.questions || '', meta.id);
+    if (!examUrl) return null;
+    const cacheKey = `${meta.mainExam ? 'main' : 'legacy'}:${examUrl}`;
+    if (!mainSetCache.has(cacheKey)) {
+      const request = (async () => {
+        const exam = await modules.questions.readExamSource(examUrl);
+        if (meta.mainExam) {
+          const set = modules.questions.mainQuestionSet(exam);
+          return { ids: set.ids, mainSet: set };
+        }
+        const questions = modules.questions.examQuestions(exam);
+        const ids = await modules.questions.questionIds(questions);
+        if (!ids.length || new Set(ids).size !== ids.length) return null;
+        return { ids, mainSet: null };
+      })();
+      mainSetCache.set(cacheKey, request);
+      request.catch(() => { if (mainSetCache.get(cacheKey) === request) mainSetCache.delete(cacheKey); });
     }
-    return mainSetCache.get(examUrl);
+    return mainSetCache.get(cacheKey);
   }
 
   // 当日取り組んだ授業1件の結果。主問題を確認できない授業は
@@ -862,15 +906,18 @@
       status: 'unknown',
       remaining: null
     };
-    if (!meta?.mainExam || !Array.isArray(entry.records)) return base;
+    if (!meta || !Array.isArray(entry.records)) return base;
     try {
-      const set = await mainSetFor(modules.questions, meta.mainExam);
+      const set = await questionSetFor(modules, meta);
+      if (!set) return base;
       let records = entry.records;
-      try {
-        const pathname = meta.questions ? new URL(meta.questions).pathname : '';
-        const merged = modules.questions.mainSetHistory(records, set, pathname, localStorage);
-        if (Array.isArray(merged)) records = merged;
-      } catch (_) { /* 移動前の記録が読めなくても当日の記録で判定する */ }
+      if (set.mainSet) {
+        try {
+          const pathname = meta.questions ? new URL(meta.questions).pathname : '';
+          const merged = modules.questions.mainSetHistory(records, set.mainSet, pathname, localStorage);
+          if (Array.isArray(merged)) records = merged;
+        } catch (_) { /* 移動前の記録が読めなくても当日の記録で判定する */ }
+      }
       const result = normalizeDailyStatus(
         modules.daily.lessonDailyStatus(records, set.ids, now), records, set.ids, now);
       return { ...base, status: result.finished ? 'finished' : 'in-progress', remaining: result.remaining };
@@ -881,7 +928,7 @@
 
   function lessonStatusText(lesson) {
     if (!lesson) return 'まだ始めていません';
-    if (lesson.status === 'finished') return '終了 ✓';
+    if (lesson.status === 'finished') return '終了';
     if (lesson.status === 'in-progress') return `あと${lesson.remaining}問`;
     return '取り組みを確認できませんでした';
   }
@@ -988,7 +1035,8 @@
     if (!state) return lines;
     if (!state.planSubjects) {
       // 計画を立てる前に解いた分も、そのまま見えるようにする。
-      for (const lesson of info?.today || []) lines.push(`${lesson.label} ${lessonStatusText(lesson)}`);
+      // ホームは代表の授業だけ。詳しい内容は報告画面で見る。
+      if (info?.primary) lines.push(`${info.primary.label} ${lessonStatusText(info.primary)}`);
       return lines;
     }
     if (!info || !info.today.length) {
@@ -997,7 +1045,8 @@
       else lines.push('まだ始めていません');
       return lines;
     }
-    for (const lesson of info.today) lines.push(`${lesson.label} ${lessonStatusText(lesson)}`);
+    // ホームは代表の授業の進捗だけ。追加で取り組んだ授業は報告画面へ。
+    if (info.primary) lines.push(`${info.primary.label} ${lessonStatusText(info.primary)}`);
     // 今日の結果と教材の現在位置が違うときは、現在位置も並べて見せる。
     if (info.currentLabel && !info.today.some((lesson) => lesson.lessonId === info.currentId)) {
       lines.push(`いまの位置：${info.currentLabel}`);
@@ -1033,7 +1082,7 @@
     const mark = document.createElement('span');
     mark.setAttribute('aria-hidden', 'true');
     if (selecting) {
-      mark.className = `subject-mark ${selected ? 'is-check' : 'is-empty'}`;
+      mark.className = `subject-mark is-select ${selected ? 'is-check' : 'is-empty'}`;
       mark.textContent = selected ? '✓' : '';
       link.setAttribute('role', 'button');
       link.setAttribute('aria-pressed', String(selected));
@@ -1077,7 +1126,7 @@
         (state.report ? '（報告済み）' : state.allFinished ? '。ぜんぶ終わりました。報告しましょう。' : '');
       dailyStartButton.hidden = true;
       dailyReportButton.hidden = false;
-      dailyReportButton.textContent = state.report ? '今日の報告を見る' : '今日の学習を報告する';
+      dailyReportButton.textContent = state.report ? '今日の報告を見る' : '今日の学習を確認する';
       dailyReportButton.classList.toggle('daily-emphasis', state.allFinished && !state.report);
       dailyReselectButton.hidden = false;
     }
@@ -1095,9 +1144,27 @@
     return subjects.map((link) => link.dataset.subject).filter((subject) => selected.has(subject));
   }
 
+  // 画面を開いたまま日付が変わっていたら、前日の計画・報告として保存せず、
+  // 新しい日付の状態を読み直してから操作し直してもらう。
+  function dateRolledOver(state) {
+    const now = new Date();
+    const current = dailyDateKey(state.modules.daily, now);
+    return current !== state.dateKey;
+  }
+
+  function handleDateRollover(statusElement) {
+    void refreshDaily().then(() => {
+      if (statusElement) statusElement.textContent = '日付が変わりました。今日の学習を読み直しました。';
+    });
+  }
+
   function savePlan(selected, statusText) {
     const state = dailyState;
     if (!state) return false;
+    if (dateRolledOver(state)) {
+      handleDateRollover(homeStatus);
+      return false;
+    }
     try {
       const saved = state.modules.daily.saveDailyPlan(
         localStorage, state.grade, state.dateKey, orderedSubjects(selected), new Date());
@@ -1151,7 +1218,7 @@
       const info = dailyState?.perSubject.get(subject);
       const lines = [];
       if (dailyState?.planSubjects?.includes(subject)) lines.push('いまの計画に入っています');
-      for (const lesson of info?.today || []) lines.push(`${lesson.label} ${lessonStatusText(lesson)}`);
+      if (info?.primary) lines.push(`${info.primary.label} ${lessonStatusText(info.primary)}`);
       if (lines.length) {
         const detail = document.createElement('span');
         detail.className = 'subject-detail';
@@ -1164,7 +1231,7 @@
         main.append(detail);
       }
       const mark = document.createElement('span');
-      mark.className = `subject-mark ${selected ? 'is-check' : 'is-empty'}`;
+      mark.className = `subject-mark is-select ${selected ? 'is-check' : 'is-empty'}`;
       mark.setAttribute('aria-hidden', 'true');
       mark.textContent = selected ? '✓' : '';
       button.append(main, mark);
@@ -1330,6 +1397,10 @@
   reportConfirmButton.addEventListener('click', () => {
     const state = dailyState;
     if (!state || state.report || !state.allFinished) return;
+    if (dateRolledOver(state)) {
+      handleDateRollover(reportNote);
+      return;
+    }
     const report = {
       version: 1,
       grade: state.grade,
@@ -1358,7 +1429,7 @@
       }))
     };
     try {
-      const saved = state.modules.daily.saveDailyReport(localStorage, state.grade, state.dateKey, report);
+      const saved = state.modules.daily.saveDailyReport(localStorage, state.grade, state.dateKey, report, new Date());
       if (saved === false) throw new Error('save failed');
     } catch (_) {
       reportNote.textContent = '報告を保存できませんでした。';
