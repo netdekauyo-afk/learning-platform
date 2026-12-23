@@ -272,7 +272,9 @@ for (const row of document.querySelectorAll(".lesson-item[data-main-question-set
 }
 
 for (const row of document.querySelectorAll("[data-progress-exam]")) {
-  if (row.dataset.mainQuestionSet) continue;
+  // Rows may also carry data-main-question-set (Japanese after history
+  // unification); they are excluded from per-question ○ above, so the
+  // ◯/◎ mark must still be prepared here.
   try {
     prepareProgress(row);
   } catch (error) {

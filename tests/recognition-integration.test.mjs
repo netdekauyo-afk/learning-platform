@@ -112,6 +112,27 @@ test("国語の実教材の2問は、別々の結果を◯・◎へ反映する"
   });
 });
 
+test("両属性を持つ国語の行でも◯/◎が出て、主問題○は出ない", async () => {
+  const examRaw = await readFile(new URL("../junior-high/grade-1/japanese/lessons/j1-l001/j1-l001.exam", import.meta.url), "utf8");
+  const exam = JSON.parse(examRaw.replace(/^\s*\/\/[^\n]*\r?\n/, ""));
+  const set = mainQuestionSet(exam);
+  const row = new Row("lessons/j1-l001/questions.html", "lessons/j1-l001/j1-l001.exam");
+  row.dataset.lessonId = set.lessonId;
+  row.dataset.mainQuestionSet = "lessons/j1-l001/j1-l001.exam";
+  const key = "classroom:practice-history:v1:/learning-platform/junior-high/grade-1/japanese/lessons/j1-l001/questions.html";
+  const records = set.ids.map((id, index) => ({
+    ...event("correct", index + 1, id),
+    v: 2, lessonId: set.lessonId, role: "main", parentId: null, level: "basic",
+  }));
+  await withList({ href: "https://example.test/learning-platform/junior-high/grade-1/japanese/index.html", rows: [row], difficulty: false,
+    records: { [key]: JSON.stringify(records) }, examRaw }, async ({ settle }) => {
+    const mark = row.link.nextElement;
+    await settle(() => mark?.textContent === "◎");
+    assert.equal(mark.hidden, false);
+    assert.equal(row.progress, undefined);
+  });
+});
+
 test("固定ID式の一覧は教材にある数と種類を使い、補助・旧正答を数えない", async () => {
   const raw = await readFile(new URL("../junior-high/grade-1/math/lessons/m1-l009/m1-l009.exam", import.meta.url), "utf8");
   const exam = JSON.parse(raw.slice(raw.indexOf("\n") + 1));
