@@ -384,7 +384,7 @@
   </dialog>
 
   <script src="../assets/calendar.js?v=20261122-date-numbers"></script>
-  <script src="../assets/curriculum-page.js?v=20261124-study-progress"></script>
+  <script src="../assets/curriculum-page.js?v=history-unification-1"></script>
   <script>
 (() => {
   'use strict';
@@ -574,9 +574,8 @@
                     return target.origin === base.origin && target.pathname.startsWith(base.pathname) ? target.href : null;
                   } catch (_) { return null; }
                 })(),
-                // Japanese (and any other legacy-format subject) identifies
-                // its questions by content hash instead of M1-M3 fixed IDs;
-                // the exam URL is still declared on the course row.
+                // Japanese rows also declare the exam here for their ◯/◎
+                // list mark; identity itself is the fixed IDs in the exam.
                 progressExam: (() => {
                   const path = row.dataset.progressExam;
                   if (!path) return null;
@@ -777,9 +776,10 @@
   function loadDailyModules() {
     if (!dailyModulesPromise) {
       dailyModulesPromise = Promise.all([
-        import('../assets/daily-study.js'),
-        import('../assets/numbas/question-progress.js')
-      ]).then(([daily, questions]) => ({ daily, questions }));
+        import('../assets/daily-study.js?v=history-unification-1'),
+        import('../assets/numbas/question-progress.js?v=history-unification-1'),
+        import('../assets/numbas/history-normalize.js?v=history-unification-1')
+      ]).then(([daily, questions, normalize]) => ({ daily, questions, normalize }));
       dailyModulesPromise.catch(() => { dailyModulesPromise = null; });
     }
     return dailyModulesPromise;
@@ -878,28 +878,20 @@
     return first;
   }
 
-  // Resolve a lesson's question IDs in whichever identification format the
-  // material already uses: fixed M1-M3 IDs for main-question-set lessons,
-  // content-hash IDs (the same questionIds() the course list uses) for
-  // legacy lessons such as Japanese. One-question lessons such as science
-  // record no questionId at all; lessonDailyStatus() counts those URL-only
-  // records only when the exam holds exactly one question.
+  // Every published lesson authors fixed IDs now. Resolve them from the
+  // exam and keep the normalization context so hash-era (Japanese) and
+  // URL-era (science) records from earlier today still count.
   async function questionSetFor(modules, meta) {
     const examUrl = meta.mainExam || meta.progressExam ||
       modules.daily.lessonExamUrl?.(meta.questions || '', meta.id);
     if (!examUrl) return null;
-    const cacheKey = `${meta.mainExam ? 'main' : 'legacy'}:${examUrl}`;
+    const cacheKey = examUrl;
     if (!mainSetCache.has(cacheKey)) {
       const request = (async () => {
         const exam = await modules.questions.readExamSource(examUrl);
-        if (meta.mainExam) {
-          const set = modules.questions.mainQuestionSet(exam);
-          return { ids: set.ids, mainSet: set };
-        }
-        const questions = modules.questions.examQuestions(exam);
-        const ids = await modules.questions.questionIds(questions);
-        if (!ids.length || new Set(ids).size !== ids.length) return null;
-        return { ids, mainSet: null };
+        const set = modules.questions.mainQuestionSet(exam);
+        const context = await modules.normalize.lessonHistoryContext(exam, set);
+        return { ids: set.ids, mainSet: set, context };
       })();
       mainSetCache.set(cacheKey, request);
       request.catch(() => { if (mainSetCache.get(cacheKey) === request) mainSetCache.delete(cacheKey); });
@@ -925,13 +917,13 @@
       const set = await questionSetFor(modules, meta);
       if (!set) return base;
       let records = entry.records;
-      if (set.mainSet) {
-        try {
-          const pathname = meta.questions ? new URL(meta.questions).pathname : '';
-          const merged = modules.questions.mainSetHistory(records, set.mainSet, pathname, localStorage);
-          if (Array.isArray(merged)) records = merged;
-        } catch (_) { /* 移動前の記録が読めなくても当日の記録で判定する */ }
-      }
+      try {
+        const pathname = meta.questions ? new URL(meta.questions).pathname : '';
+        const merged = modules.questions.mainSetHistory(records, set.mainSet, pathname, localStorage);
+        if (Array.isArray(merged)) records = merged;
+      } catch (_) { /* 移動前の記録が読めなくても当日の記録で判定する */ }
+      records = modules.normalize.selectNormalizedHistory(
+        modules.normalize.normalizeHistory(records, { ...set.context, level: 'basic' }));
       const result = normalizeDailyStatus(
         modules.daily.lessonDailyStatus(records, set.ids, now), records, set.ids, now);
       return { ...base, status: result.finished ? 'finished' : 'in-progress', remaining: result.remaining };

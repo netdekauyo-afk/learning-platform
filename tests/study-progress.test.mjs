@@ -151,7 +151,7 @@ test('実際の国語教材の設問IDと２問構成を確認してから進む
       throw Error('unexpected fetch ' + url);
     },
   };
-  const source = commonSource.replace('await import(new URL("assets/numbas/question-progress.js?v=20261123-shared", root).href)', 'await globalThis.__questionModule()');
+  const source = commonSource.replace('await import(new URL("assets/numbas/question-progress.js?v=history-unification-1", root).href)', 'await globalThis.__questionModule()');
   vm.runInNewContext(source, context);
   assert.equal(await context.ClassroomStudyProgress.resolvePending('1', 'japanese'), true);
   assert.equal(context.ClassroomStudyProgress.read().lessons[key], 'j1-l002');
@@ -316,7 +316,11 @@ test('固定ID教材の進行予約は確定直前の主問題履歴を再確認
           days: rows.map((row, i) => ({ dateNumber: i + 1, math: [row.dataset.lessonId] })) }) };
       },
     };
-    vm.runInNewContext(commonSource.replace('await import(new URL("assets/numbas/question-progress.js?v=questions-path-1", root).href)', 'globalThis.__fixed'), ctx);
+    const { normalizeHistory, lessonHistoryContext } = await import('../assets/numbas/history-normalize.js');
+    ctx.__normalize = { normalizeHistory, lessonHistoryContext };
+    vm.runInNewContext(commonSource
+      .replaceAll('await import(new URL("assets/numbas/question-progress.js?v=history-unification-1", root).href)', 'globalThis.__fixed')
+      .replace('await import(new URL("assets/numbas/history-normalize.js?v=history-unification-1", root).href)', 'globalThis.__normalize'), ctx);
     const complete = scenario === 'correct' || scenario === 'mixed paths';
     assert.equal(await ctx.ClassroomStudyProgress.resolvePending('1', 'math'), complete, scenario);
     const result = ctx.ClassroomStudyProgress.read();

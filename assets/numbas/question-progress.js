@@ -1,4 +1,5 @@
 import { legacyQuestionIds } from "./legacy-question-ids.js";
+import { contentQuestionId } from "./history-normalize.js";
 import { exerciseSettings } from "./exercise-settings.js?v=shared-design-1";
 
 // Only normalize the final pathname component. Keep the deployment prefix
@@ -107,7 +108,8 @@ export function questionTypeLabel(question, index, useFullName = false, {
   return name && !generic && (useFullName || shortName) ? name : "問題" + (index + 1);
 }
 
-// Only explicitly opted-in lessons use authored IDs. Existing sequences keep their content hashes.
+// Every published lesson authors fixed IDs now; this reads them in both the
+// explore (supplement-branch) and single-part forms.
 export function mainQuestionSet(exam, defaults = subjectQuestionTypes()) {
   const lessonId = String(exam.name || "").trim().split(/\s+/)[0];
   const seen = new Set();
@@ -116,8 +118,12 @@ export function mainQuestionSet(exam, defaults = subjectQuestionTypes()) {
     const id = parts[0]?.customName;
     const marks = parts[0]?.type === "gapfill" && !Number(parts[0].marks)
       ? parts[0].gaps?.reduce((sum, gap) => sum + Number(gap.marks), 0) : parts[0]?.marks;
-    if (!lessonId || question.partsMode !== "explore" || !(Number(marks) > 0) ||
-        typeof id !== "string" || !id.startsWith(lessonId + "-") || !/^M[1-9]\d*$/.test(id.slice(lessonId.length + 1))) {
+    // Explore lessons carry supplement branches; Japanese/science lessons
+    // are single-part "all" questions. Both now author the same fixed ID.
+    const explore = question.partsMode === "explore";
+    if (!lessonId || !(Number(marks) > 0) ||
+        typeof id !== "string" || !id.startsWith(lessonId + "-") || !/^M[1-9]\d*$/.test(id.slice(lessonId.length + 1)) ||
+        (!explore && parts.length !== 1)) {
       throw new Error("教材の主問題IDを確認できませんでした。");
     }
     for (const [i, part] of parts.entries()) {
@@ -182,13 +188,13 @@ export function allMainAnswersCorrect(records, ids) {
   return ids.length > 0 && ids.every((id) => latestGradedKind(records, id) === "correct");
 }
 
+// Content-hash identity, kept only to read hash-era records (and the
+// non-fixed chapter sets outside the unification). contentQuestionId strips
+// the authored fixed ID, so a question keeps the hash it had before the
+// unification gave it a fixed ID.
 export async function questionIds(questions) {
   return Promise.all(questions.map(async ({ question }) => {
-    const bytes = new TextEncoder().encode(JSON.stringify(question));
-    const digest = await crypto.subtle.digest("SHA-256", bytes);
-    const id = "sha256:" + Array.from(new Uint8Array(digest), (byte) =>
-      byte.toString(16).padStart(2, "0")
-    ).join("");
+    const id = await contentQuestionId(question);
     return legacyQuestionIds[id] ?? id;
   }));
 }

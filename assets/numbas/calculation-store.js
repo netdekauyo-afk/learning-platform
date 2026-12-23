@@ -2,7 +2,7 @@
 // histories, rule start and lesson receipts keep their existing storage.
 import { calculationId, calculationProgress, calculationResume, recognitionState,
   normalizeQuestionPath, lessonHistoryKey, extensionlessKey, matchesHistoryKey }
-  from "./question-progress.js?v=questions-path-1";
+  from "./question-progress.js?v=history-unification-1";
 
 const database = "classroom-calculation";
 const stores = ["books", "events", "summaries"];

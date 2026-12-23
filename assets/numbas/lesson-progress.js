@@ -1,8 +1,37 @@
 import { examQuestions, questionIds, questionProgress, isRecognizedCorrect, initializeRecognitionRule, readExamSource,
   mainQuestionSet, subjectQuestionTypes, mainSetHistory, calculationId,
-  readCalculationIds, normalizeQuestionPath, lessonHistoryKey, readQuestionHistory, matchesHistoryKey } from "./question-progress.js?v=questions-path-1";
+  readCalculationIds, normalizeQuestionPath, lessonHistoryKey, readQuestionHistory, matchesHistoryKey } from "./question-progress.js?v=history-unification-1";
+import { normalizeHistory, lessonHistoryContext } from "./history-normalize.js?v=history-unification-1";
 
 const marks = Object.freeze({ single: "○", oneOfTwo: "◯", both: "◎" });
+
+// Shared main-question mark layout for lists that do not style it themselves
+// (science, grade-3 math, advance lessons). Japanese rows keep their ◯/◎
+// mark inside the links, so they are excluded from the extra grid column.
+try {
+  const style = document.createElement("style");
+  style.textContent = `
+    .lesson-item[data-main-question-set]:not([data-progress-exam]) {
+      grid-template-columns: 2.6rem minmax(0, 1fr) auto auto;
+    }
+    .main-question-progress {
+      display: inline-flex; align-items: baseline; justify-content: center;
+      gap: 3px; white-space: nowrap; font-size: 1rem; font-weight: 700;
+    }
+    .main-question-progress-mark { display: inline-block; width: 1em; text-align: center; }
+    .main-question-progress-mark[data-position="1"] { color: #FF5A62; }
+    .main-question-progress-mark[data-position="2"] { color: #FFD447; }
+    .main-question-progress-mark[data-position="3"] { color: #FF79B0; }
+    @media (max-width: 640px) {
+      .lesson-item[data-main-question-set]:not([data-progress-exam]) {
+        grid-template-columns: 2.1rem minmax(0, 1fr) auto;
+      }
+      .lesson-item[data-main-question-set]:not([data-progress-exam]) > .lesson-links {
+        grid-column: 2 / -1;
+      }
+    }`;
+  document.head?.append(style);
+} catch { /* Marks still render without the shared layout. */ }
 const recognitionStartedAt = initializeRecognitionRule();
 
 // Keep normal links usable while the visible cards are populated one at a time.
@@ -15,7 +44,7 @@ function prepareTrainingList() {
   async function readIds(path) {
     if (useWorker) {
       try {
-        worker ??= new Worker(new URL("./question-progress.js?v=questions-path-1", import.meta.url),
+        worker ??= new Worker(new URL("./question-progress.js?v=history-unification-1", import.meta.url),
           { type: "module", name: "calculation-list" });
         // The queue has only one outstanding request. A bad exam returns null;
         // only a worker startup failure needs the idle main-thread fallback.
@@ -44,7 +73,7 @@ function prepareTrainingList() {
       try {
         card.ids = await readIds(card.path);
         if (card.ids) {
-          const { openCalculation } = await import("./calculation-store.js?v=questions-path-1");
+          const { openCalculation } = await import("./calculation-store.js?v=history-unification-1");
           card.store = await openCalculation(card.path, card.ids, recognitionStartedAt);
           card.store.watch(async legacy => {
             try { await card.store.sync(legacy); card.update(); }
@@ -146,8 +175,13 @@ function prepareProgress(row) {
         const questions = examQuestions(exam);
         // These markers represent two independently marked, single-part questions.
         if (questions.length !== 2 || questions.some(({ question }) => question.parts?.length !== 1)) return null;
-        const ids = await questionIds(questions);
-        return new Set(ids).size === 2 ? ids : null;
+        let set = null;
+        try { set = mainQuestionSet(exam); } catch { /* cached pre-unification exam */ }
+        if (!set) {
+          const ids = await questionIds(questions);
+          return new Set(ids).size === 2 ? { ids, context: null } : null;
+        }
+        return { ids: set.ids, context: await lessonHistoryContext(exam, set) };
       })().catch((error) => {
         idsPromise = undefined;
         throw error;
@@ -159,14 +193,19 @@ function prepareProgress(row) {
   const update = () => {
     const sequence = ++updateSequence;
     const records = readQuestionHistory(key) ?? [];
-    // Do not fetch 120 exams for lessons with no identifiable marked answer.
-    if (!records.some((record) => record?.questionId && (record.kind === "correct" || record.kind === "wrong"))) {
+    // Do not fetch 120 exams for lessons with no marked answer at all.
+    if (!records.some((record) => record?.kind === "correct" || record?.kind === "wrong")) {
       mark.hidden = true;
       return;
     }
-    void loadQuestionIds().then((ids) => {
+    void loadQuestionIds().then((loaded) => {
       if (sequence !== updateSequence) return;
-      const count = ids ? questionProgress(records, ids, recognitionStartedAt) : 0;
+      const ids = loaded?.ids;
+      const judged = loaded?.context
+        ? normalizeHistory(records, { ...loaded.context, level: "basic" })
+            .filter((record) => record.identified && record.role === "main" && record.level === "basic")
+        : records;
+      const count = ids ? questionProgress(judged, ids, recognitionStartedAt) : 0;
       mark.hidden = count === 0;
       mark.textContent = count === 2 ? marks.both : count === 1 ? marks.oneOfTwo : "";
       const description = "基礎問題2問中" + count + "問正解";
@@ -189,8 +228,11 @@ async function prepareMainMarks(row) {
   const link = row.querySelector('a[data-kind="questions"][data-published="true"]');
   const actions = row.querySelector(".lesson-links");
   if (!link?.dataset.target || !actions) return;
-  const set = mainQuestionSet(await readExamSource(new URL(row.dataset.mainQuestionSet, location.href)));
-  if (set.lessonId !== row.dataset.lessonId) throw new Error("授業と教材のIDが一致しません。");
+  const exam = await readExamSource(new URL(row.dataset.mainQuestionSet, location.href));
+  const set = mainQuestionSet(exam);
+  const rowId = row.dataset.lessonId || row.dataset.advanceId || row.id;
+  if (set.lessonId !== rowId) throw new Error("授業と教材のIDが一致しません。");
+  const historyContext = await lessonHistoryContext(exam, set);
   const pathname = new URL(link.dataset.target, location.href).pathname;
   const key = lessonHistoryKey(pathname);
   const progress = document.createElement("span");
@@ -207,7 +249,10 @@ async function prepareMainMarks(row) {
   });
   row.insertBefore(progress, actions);
   function update() {
-    const records = mainSetHistory(readQuestionHistory(key) ?? [], set, pathname);
+    const records = normalizeHistory(
+      mainSetHistory(readQuestionHistory(key) ?? [], set, pathname),
+      { ...historyContext, level: "basic" })
+      .filter((record) => record.identified && record.role === "main" && record.level === "basic");
     const labels = set.mains.map(({ id, label }, index) => {
       const recognized = isRecognizedCorrect(records, id, recognitionStartedAt);
       nodes[index].textContent = recognized ? marks.single : "";
@@ -221,11 +266,15 @@ async function prepareMainMarks(row) {
 }
 
 for (const row of document.querySelectorAll(".lesson-item[data-main-question-set]")) {
+  // Japanese rows keep the ◯/◎ progress mark below instead of per-question ○.
+  if (row.dataset.progressExam) continue;
   void prepareMainMarks(row).catch((error) => console.error("主問題の学習状況を表示できませんでした。", error));
 }
 
 for (const row of document.querySelectorAll("[data-progress-exam]")) {
-  if (row.dataset.mainQuestionSet) continue;
+  // Rows may also carry data-main-question-set (Japanese after history
+  // unification); they are excluded from per-question ○ above, so the
+  // ◯/◎ mark must still be prepared here.
   try {
     prepareProgress(row);
   } catch (error) {

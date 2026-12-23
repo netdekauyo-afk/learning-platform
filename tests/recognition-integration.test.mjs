@@ -54,7 +54,7 @@ async function withList({ href, rows, difficulty, records, examRaw }, run) {
   try {
     const moduleFile = new URL("../assets/numbas/lesson-progress.js", import.meta.url);
     const source = (await readFile(moduleFile, "utf8")).replace(
-      /from "(\.\/question-progress\.js[^"]*)"/, (_, dependency) => 'from "' + new URL(dependency, moduleFile).href + '"'
+      /from "(\.\/[^"]+)"/g, (_, dependency) => 'from "' + new URL(dependency, moduleFile).href + '"'
     );
     await import("data:text/javascript;base64," + Buffer.from(source).toString("base64") + "#" + Math.random());
     const settle = async (ready = () => true) => {
@@ -109,6 +109,27 @@ test("国語の実教材の2問は、別々の結果を◯・◎へ反映する"
     for (const callback of listeners.get("storage") || []) callback({ key: oldKey });
     await settle(() => mark.textContent === "◎");
     assert.equal(mark.textContent, "◎");
+  });
+});
+
+test("両属性を持つ国語の行でも◯/◎が出て、主問題○は出ない", async () => {
+  const examRaw = await readFile(new URL("../junior-high/grade-1/japanese/lessons/j1-l001/j1-l001.exam", import.meta.url), "utf8");
+  const exam = JSON.parse(examRaw.replace(/^\s*\/\/[^\n]*\r?\n/, ""));
+  const set = mainQuestionSet(exam);
+  const row = new Row("lessons/j1-l001/questions.html", "lessons/j1-l001/j1-l001.exam");
+  row.dataset.lessonId = set.lessonId;
+  row.dataset.mainQuestionSet = "lessons/j1-l001/j1-l001.exam";
+  const key = "classroom:practice-history:v1:/learning-platform/junior-high/grade-1/japanese/lessons/j1-l001/questions.html";
+  const records = set.ids.map((id, index) => ({
+    ...event("correct", index + 1, id),
+    v: 2, lessonId: set.lessonId, role: "main", parentId: null, level: "basic",
+  }));
+  await withList({ href: "https://example.test/learning-platform/junior-high/grade-1/japanese/index.html", rows: [row], difficulty: false,
+    records: { [key]: JSON.stringify(records) }, examRaw }, async ({ settle }) => {
+    const mark = row.link.nextElement;
+    await settle(() => mark?.textContent === "◎");
+    assert.equal(mark.hidden, false);
+    assert.equal(row.progress, undefined);
   });
 });
 

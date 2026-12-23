@@ -1,8 +1,9 @@
 import { prepareAnswerControl, hasCheckedAnswer, setExerciseLanguage, createCheckAnswersButton, installLessonChoiceCheck } from "./worksheet-controls.js?v=lesson-choice-submit-1";
 import { createSingleQuestionTab } from "./single-question-tab.js";
 import { exerciseSettings, applyExerciseSettings } from "./exercise-settings.js?v=continuous-feedback-1";
-import { initializeRecognitionRule, isRecognizedCorrect, canRecordRepeatedCorrect, bindSelectedChoiceRetry, latestGradedKind, definitionId, allMainAnswersCorrect, readExerciseText, mainSetHistory, normalizeQuestionPath, readQuestionHistory, readHistoryArray, examQuestions, questionTypeLabel } from "./question-progress.js?v=questions-path-1";
-import { createLessonPassTracker, lessonHistoryKey } from "./lesson-pass.js?v=questions-path-1";
+import { initializeRecognitionRule, isRecognizedCorrect, canRecordRepeatedCorrect, bindSelectedChoiceRetry, latestGradedKind, definitionId, allMainAnswersCorrect, readExerciseText, mainSetHistory, normalizeQuestionPath, readQuestionHistory, readHistoryArray, examQuestions, questionTypeLabel, mainQuestionSet } from "./question-progress.js?v=history-unification-1";
+import { normalizeHistory, lessonHistoryContext } from "./history-normalize.js?v=history-unification-1";
+import { createLessonPassTracker, lessonHistoryKey } from "./lesson-pass.js?v=history-unification-1";
 /* One source of Numbas bootstrapping for all Classroom exercise pages. */
 const host = document.querySelector("#numbas-host");
 const status = document.querySelector("#numbas-status");
@@ -15,7 +16,7 @@ const stylesheetURLs = [
 ];
 
 // Load the shared home/list storage helper without delaying or changing Numbas.
-const studyProgressReady = import(new URL("../curriculum-page.js?v=questions-path-1", import.meta.url).href)
+const studyProgressReady = import(new URL("../curriculum-page.js?v=history-unification-1", import.meta.url).href)
   .then(() => globalThis.ClassroomStudyProgress || null)
   .catch((error) => { console.error("進み具合の準備に失敗しました。", error); return null; });
 
@@ -224,7 +225,8 @@ function hasAuthoredExploreControls(question) {
 }
 
 async function installPracticeReview(examElement, examHost, historyKey, level, {
-  set = null, main = null, question = examElement.exam?.questionList?.[0], retry = null
+  set = null, main = null, question = examElement.exam?.questionList?.[0], retry = null,
+  historyContext = null
 } = {}) {
   if (!question?.parts?.length) return;
   // Some lesson pages replace the card in place. Capture its identity now,
@@ -244,10 +246,20 @@ async function installPracticeReview(examElement, examHost, historyKey, level, {
   // new attempts belong to this page, and unrelated questions stay separate.
   function questionHistory(records) {
     if (!questionId) return records;
-    if (set) return mainSetHistory(records, set).filter((item) => item?.questionId === questionId);
-    const current = records.filter((item) => item?.questionId === questionId);
-    if (!previousKey || previousKey === historyKey) return current;
-    const earlier = readPracticeHistory(previousKey).filter((item) => item?.questionId === questionId);
+    if (!set && !/-M[1-9]\d*(?:-S[1-9]\d*)?$/.test(questionId)) {
+      // Non-fixed chapter sets (outside the unification) keep hash identity.
+      const current = records.filter((item) => item?.questionId === questionId);
+      if (!previousKey || previousKey === historyKey) return current;
+      const earlier = readPracticeHistory(previousKey)
+        .filter((item) => item?.questionId === questionId);
+      return earlier.concat(current).sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+    }
+    const mine = (items) => normalizedRecords(items).filter((item) =>
+      item.identified && item.questionId === questionId &&
+      item.role === "main" && item.level === level);
+    const current = mine(records);
+    if (set || !previousKey || previousKey === historyKey) return current;
+    const earlier = mine(readPracticeHistory(previousKey));
     return earlier.concat(current).sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
   }
 
@@ -279,6 +291,28 @@ async function installPracticeReview(examElement, examHost, historyKey, level, {
     // Unsplit and older entry points retain the existing active-ID fallback.
   }
 
+  // Unified history: new records carry fixed IDs; hash-era and URL-era
+  // records are read through the normalization layer, never rewritten.
+  const parseDatasetJson = (value, fallback) => {
+    try { return JSON.parse(value || "null") ?? fallback; } catch { return fallback; }
+  };
+  const fixedIdPattern = /^(.+)-M([1-9]\d*)(?:-S([1-9]\d*))?$/;
+  const historyLessonId = historyContext?.lessonId || examHost.dataset.historyLessonId ||
+    set?.lessonId || fixedIdPattern.exec(questionId)?.[1] || null;
+  const normalizeContext = {
+    lessonId: historyLessonId,
+    mainIds: historyContext?.mainIds || (set ? set.ids :
+      legacyKnownQuestionIds.length ? legacyKnownQuestionIds : activeQuestionIds),
+    hashToFixed: historyContext?.hashToFixed ||
+      parseDatasetJson(examHost.dataset.historyHashMap, {}),
+    historyFrom: historyContext?.historyFrom ||
+      parseDatasetJson(examHost.dataset.historyFromMap, {}),
+    level,
+  };
+  const normalizedRecords = (records, support = false) => normalizeHistory(
+    set ? mainSetHistory(records, set) : records,
+    { ...normalizeContext, support });
+
   // Record each submitted answer after Numbas has marked it. Wrong answers remain
   // recorded even if the learner later submits a correct answer.
   const lastSubmission = new WeakMap();
@@ -288,9 +322,20 @@ async function installPracticeReview(examElement, examHost, historyKey, level, {
   const save = (entry, messageElement, support = false, part = primaryPart) => {
     const key = support ? supportHistoryKey : historyKey;
     if (set) {
-      entry = { ...entry, lessonId: set.lessonId, questionId: definitionId(part),
+      entry = { ...entry, v: 2, lessonId: set.lessonId, questionId: definitionId(part),
         parentId: support ? questionId : null, role: support ? "supplement" : "main",
-        route: support ? routes.get(part) : "main" };
+        level, route: support ? routes.get(part) : "main" };
+    } else if (questionId && fixedIdPattern.test(questionId)) {
+      // Fixed-ID lessons/chapters/training outside the explore set path
+      // (Japanese, science, grade-3 math, chapter sets) write the same v2
+      // shape. Non-fixed chapter sets keep their hash ID as before.
+      const partId = definitionId(part);
+      const supplement = support && typeof partId === "string" &&
+        fixedIdPattern.test(partId) && fixedIdPattern.exec(partId)[3];
+      entry = { ...entry, v: 2, lessonId: historyLessonId,
+        questionId: supplement ? partId : questionId,
+        parentId: supplement ? questionId : null,
+        role: supplement ? "supplement" : "main", level };
     } else if (questionId) entry = { ...entry, questionId };
     if (training && !support) {
       training.record({ ...entry, at: new Date().toISOString() });
@@ -374,7 +419,7 @@ async function installPracticeReview(examElement, examHost, historyKey, level, {
       if (set && !support && (saved || score < maximum)) {
         const context = lessonContext();
         if (context && context.lessonId === set.lessonId) {
-          const ready = saved && score >= maximum && allMainAnswersCorrect(mainSetHistory(readPracticeHistory(historyKey), set), set.ids);
+          const ready = saved && score >= maximum && allMainAnswersCorrect(normalizedRecords(readPracticeHistory(historyKey)), set.ids);
           const source = new URL(examHost.dataset.sequenceSource, location.href).href;
           if (queueStudyAdvance(context, set.ids, source, ready)) {
             void studyProgressReady.then((api) => api?.resolvePending(context.grade, context.subject));
@@ -417,9 +462,22 @@ async function installPracticeReview(examElement, examHost, historyKey, level, {
               Number(item.score) >= Number(item.marks) && String(item.display?.studentAnswer?.() ?? "").trim())) return;
         let ids = null;
         let source = null;
-        if (examHost.dataset.sequenceSource) {
-          // Existing Japanese sequences provide stable IDs for two questions.
-          // Validate the original question structure before advancing.
+        let mainSetReady;
+        if (questionId && fixedIdPattern.test(questionId) &&
+            activeQuestionIds.length && activeQuestionIds.every((id) => fixedIdPattern.test(id)) &&
+            activeQuestionIds.includes(questionId)) {
+          // Unified fixed-ID lesson (Japanese sequence, one-question
+          // science/grade-3 math): advance when every main question's
+          // latest graded result, old formats included, is correct.
+          if (parts.length !== 1) return;
+          const records = normalizedRecords(readPracticeHistory(historyKey));
+          if (!allMainAnswersCorrect(records, activeQuestionIds)) return;
+          ids = activeQuestionIds.slice();
+          source = new URL(examHost.dataset.sequenceSource || examHost.dataset.examSource, location.href).href;
+          mainSetReady = true;
+        } else if (examHost.dataset.sequenceSource) {
+          // Legacy hash-ID sequence (cached pre-unification exam): validate
+          // the original question structure before advancing.
           if (parts.length !== 1 || !questionId || activeQuestionIds.length !== 2 ||
               new Set(activeQuestionIds).size !== 2 || !activeQuestionIds.includes(questionId)) return;
           const other = activeQuestionIds.find((id) => id !== questionId);
@@ -427,7 +485,7 @@ async function installPracticeReview(examElement, examHost, historyKey, level, {
           ids = activeQuestionIds.slice();
           source = new URL(examHost.dataset.sequenceSource, location.href).href;
         } else if (questionId || activeQuestionIds.length) return;
-        if (!queueStudyAdvance(context, ids, source)) return;
+        if (!queueStudyAdvance(context, ids, source, mainSetReady)) return;
         void studyProgressReady.then((api) => api?.resolvePending(context.grade, context.subject));
       } catch (error) { console.error("進み具合を更新できませんでした。", error); }
     });
@@ -545,8 +603,11 @@ async function installPracticeReview(examElement, examHost, historyKey, level, {
     summary.textContent = prefix + "誤答" + wrong + "回" + revealCount;
     renderHistory(list, history);
     if (questionId) {
-      const older = training ? training.older() : (set ? mainSetHistory(allHistory, set) : allHistory)
-        .filter((item) => !item.questionId || !legacyKnownQuestionIds.includes(item.questionId));
+      const older = training ? training.older()
+        : (set || fixedIdPattern.test(questionId))
+          ? normalizedRecords(allHistory).filter((item) => !item.identified || !item.known)
+          : allHistory.filter((item) => !item.questionId ||
+              !legacyKnownQuestionIds.includes(item.questionId));
       if (set) {
         for (const level of ["standard", "advanced"]) older.push(...readPracticeHistory(practiceHistoryKey(level)));
         older.push(...readPracticeHistory(supportHistoryKey).filter((item) => !activeQuestionIds.includes(item.parentId)));
@@ -557,8 +618,11 @@ async function installPracticeReview(examElement, examHost, historyKey, level, {
       renderHistory(olderList, older);
     }
     if (explore) {
-      const supportHistory = readPracticeHistory(supportHistoryKey)
-        .filter((item) => set ? item.parentId === questionId : !questionId || item.questionId === questionId);
+      const supportHistory = (set || fixedIdPattern.test(questionId))
+        ? normalizedRecords(readPracticeHistory(supportHistoryKey), true)
+            .filter((item) => item.parentId === questionId)
+        : readPracticeHistory(supportHistoryKey)
+            .filter((item) => !questionId || item.questionId === questionId);
       supportDetails.hidden = supportHistory.length === 0;
       supportSummary.textContent = "補助問題の学習履歴：" + supportHistory.length + "件";
       renderHistory(supportList, supportHistory);
@@ -1115,7 +1179,7 @@ export async function bootExam(examHost, examStatus, level, lessonLayout, author
   let examData = authored?.examData;
   let exploreNavigation, choiceRetryAttempt;
   if (authored) {
-    ({ exploreNavigation, choiceRetryAttempt } = await import("./explore-navigation.js?v=questions-path-1"));
+    ({ exploreNavigation, choiceRetryAttempt } = await import("./explore-navigation.js?v=history-unification-1"));
     await prepareRuntime();
   } else {
     const response = await fetch(new URL(examHost.dataset.examSource, location.href));
@@ -1123,12 +1187,28 @@ export async function bootExam(examHost, examStatus, level, lessonLayout, author
     const raw = await response.text();
     examData = JSON.parse(raw.replace(/^\s*\/\/[^\n]*\r?\n/, ""));
   }
+  // One-question lessons (science, remaining grade-3 math) now author a
+  // fixed ID like every other lesson; derive the unified identity from the
+  // exam so new records are v2 and URL-era records read as M1.
+  let singleHistoryContext = null;
   if (!authored && lessonLayout && !examHost.dataset.sequenceSource && examHost === host) {
     const questions = examQuestions(examData);
     if (questions.length === 1) {
       const { question, group, groupIndex } = questions[0];
       const label = questionTypeLabel(question, 0, false, { examName: examData.name, groupName: group.questionNames?.[groupIndex] });
-      createSingleQuestionTab(host, status, () => isRecognizedCorrect(readPracticeHistory(practiceHistoryKey()), null, recognitionStartedAt), label);
+      let singleSet = null;
+      try { singleSet = mainQuestionSet(examData); } catch { /* cached pre-unification exam */ }
+      if (singleSet && singleSet.ids.length === 1) {
+        singleHistoryContext = await lessonHistoryContext(examData, singleSet);
+        examHost.dataset.historyQuestionId = singleSet.ids[0];
+        examHost.dataset.historyQuestionNumber = "1";
+        examHost.dataset.historyQuestionIds = JSON.stringify(singleSet.ids);
+        examHost.dataset.historyLessonId = singleSet.lessonId;
+      }
+      createSingleQuestionTab(host, status, () => singleHistoryContext
+        ? isRecognizedCorrect(normalizeHistory(readPracticeHistory(practiceHistoryKey()),
+            { ...singleHistoryContext, level: "basic" }), singleSet.ids[0], recognitionStartedAt)
+        : isRecognizedCorrect(readPracticeHistory(practiceHistoryKey()), null, recognitionStartedAt), label);
     }
   }
   applyExerciseSettings(examData);
@@ -1168,6 +1248,7 @@ export async function bootExam(examHost, examStatus, level, lessonLayout, author
       footer.after(reviewSlot);
     }
     if (authored) {
+      void lessonHistoryContext(examData, authored.set).then((historyContext) => {
       const retryIds = new Set(lessonLayout && examHost.dataset.exerciseMode !== "continuous" ?
         examData.question_groups.flatMap((group) => group.questions)
           .filter((q) => q.tags?.includes("classroom:retry-by-choice") && q.partsMode === "explore" &&
@@ -1181,19 +1262,22 @@ export async function bootExam(examHost, examStatus, level, lessonLayout, author
         }
         const historyKey = practiceHistoryKey(level);
         const retry = retryIds.has(main.id) ? choiceRetryAttempt(question, main.parts,
-          () => isRecognizedCorrect(mainSetHistory(readPracticeHistory(historyKey), authored.set), main.id, recognitionStartedAt),
-          () => canRecordRepeatedCorrect(mainSetHistory(readPracticeHistory(historyKey), authored.set), main.id, recognitionStartedAt)) : null;
-        void installPracticeReview(exam, examHost, historyKey, level, { set: authored.set, main, question, retry })
+          () => isRecognizedCorrect(normalizeHistory(mainSetHistory(readPracticeHistory(historyKey), authored.set),
+              { ...historyContext, level }), main.id, recognitionStartedAt),
+          () => canRecordRepeatedCorrect(normalizeHistory(mainSetHistory(readPracticeHistory(historyKey), authored.set),
+              { ...historyContext, level }), main.id, recognitionStartedAt)) : null;
+        void installPracticeReview(exam, examHost, historyKey, level, { set: authored.set, main, question, retry, historyContext })
           .catch((error) => { console.error(error); examStatus.textContent = "学習履歴を準備できませんでした。"; });
         void installNumericAutoSubmit(exam, question).catch((error) => console.error("数値入力の準備に失敗しました。", error));
         void installLessonHints(exam, question, main.parts[0].nextParts?.length ? exploreNavigation(exam, question, main.parts, retry) : null, retry)
           .catch((error) => console.error("ヒントの準備に失敗しました。", error));
         retry?.connect();
       }
+      }).catch((error) => { console.error(error); examStatus.textContent = "学習履歴を準備できませんでした。"; });
       return;
     }
     // Keep Numbas marking unchanged. Only replace the irreversible reveal action.
-    const review = installPracticeReview(exam, examHost, practiceHistoryKey(level), level);
+    const review = installPracticeReview(exam, examHost, practiceHistoryKey(level), level, { historyContext: singleHistoryContext });
     if (lessonLayout) {
       void installLessonHints(exam).catch((error) => console.error("ヒントの準備に失敗しました。", error));
       void installNumericAutoSubmit(exam).catch((error) => console.error("数値入力の準備に失敗しました。", error));
