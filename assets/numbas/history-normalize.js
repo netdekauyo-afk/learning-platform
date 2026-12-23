@@ -81,9 +81,21 @@ export function examQuestionsOf(exam) {
 }
 
 // Same content identity questionIds() in question-progress.js computes,
-// without the legacy remap: the raw hash of the question object.
+// without the legacy remap: the raw hash of the question object. The
+// authored fixed ID added by the history unification is not content: hash-era
+// records were written before parts[0].customName carried it, so strip it
+// (back to the pre-unification "" / false) or old Japanese records would
+// stop matching the questions they belong to.
+export function questionContentForHash(question) {
+  const part = question?.parts?.[0];
+  if (!part || typeof part.customName !== "string" ||
+      !FIXED_ID_PATTERN.test(part.customName)) return question;
+  return { ...question, parts: [{ ...part, customName: "", useCustomName: false },
+    ...question.parts.slice(1)] };
+}
+
 export async function contentQuestionId(question) {
-  const bytes = new TextEncoder().encode(JSON.stringify(question));
+  const bytes = new TextEncoder().encode(JSON.stringify(questionContentForHash(question)));
   const digest = await crypto.subtle.digest("SHA-256", bytes);
   return "sha256:" + Array.from(new Uint8Array(digest), (byte) =>
     byte.toString(16).padStart(2, "0")).join("");
@@ -104,6 +116,31 @@ export async function buildHashToFixedMap(questions, fixedIds,
     if (recorded) map.set(recorded, fixedIds[index]);
   }));
   return map;
+}
+
+// Everything a reader needs to normalize one lesson's records: its fixed
+// main IDs, the hash-era spelling of each question, and moved-question IDs.
+// `set` is a mainQuestionSet() result when the caller already has one.
+export async function lessonHistoryContext(exam, set = null) {
+  const questions = examQuestionsOf(exam);
+  const lessonId = set?.lessonId ||
+    String(exam?.name || "").trim().split(/\s+/)[0] || null;
+  const mainIds = set?.ids || fixedIdsForQuestions(questions, lessonId);
+  const historyFrom = {};
+  for (const [index, question] of questions.entries()) {
+    const tag = (question.tags || []).find((value) =>
+      typeof value === "string" && value.startsWith("classroom:history-from:"));
+    const former = tag?.slice("classroom:history-from:".length);
+    if (former && former !== "legacy-basic" && mainIds[index]) {
+      historyFrom[former] = mainIds[index];
+    }
+  }
+  return {
+    lessonId,
+    mainIds,
+    hashToFixed: await buildHashToFixedMap(questions, mainIds),
+    historyFrom,
+  };
 }
 
 function resolveHash(hash, hashToFixed, legacyQuestionIds) {

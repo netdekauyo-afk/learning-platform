@@ -3,9 +3,11 @@
 //   2. the questions page host (data-sequence-source / data-exam-source)
 //   3. the .exam itself (authored fixed IDs in parts[0].customName)
 //
+// Since the history unification every published lesson authors fixed IDs
+// and its list item declares data-main-question-set. Japanese rows also keep
+// data-progress-exam for the ◯/◎ display; it must point at the same exam.
 // A disagreement means some reader judges history in a format the records
-// were never written in (e.g. elementary grade-3 math: fixed-ID exams whose
-// list items carry no attribute, so daily judgement hash-matches them).
+// were never written in.
 //
 // Usage: node scripts/check-history-formats.mjs [--json] [--list]
 // Exit code is 1 while any inconsistency remains, 0 when all agree.
@@ -165,12 +167,16 @@ export async function scanHistoryFormats(root) {
         add(lesson, "list-main-attribute-without-fixed-exam",
           "list item declares data-main-question-set but the exam has no fixed IDs");
       }
-      if (lesson.listProgress && info.allFixed) {
-        add(lesson, "progress-attribute-on-fixed-exam",
-          "list item declares data-progress-exam (hash format) for a fixed-ID exam");
+      if (!info.allFixed) {
+        add(lesson, "non-fixed-exam",
+          "published lesson does not author fixed IDs for every question");
       }
-      const declared = lesson.listMain || lesson.listProgress;
-      if (declared) {
+      if (lesson.listProgress && !lesson.listMain) {
+        add(lesson, "progress-attribute-without-main-attribute",
+          "list item declares data-progress-exam but no data-main-question-set");
+      }
+      for (const declared of [lesson.listMain, lesson.listProgress]) {
+        if (!declared) continue;
         const declaredFile = path.resolve(listDir, declared.split("?")[0]);
         if (declaredFile !== examFile) {
           add(lesson, "list-exam-mismatch",

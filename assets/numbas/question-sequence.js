@@ -2,7 +2,8 @@ import {
   examQuestions, questionIds, questionTypeLabel, subjectQuestionTypes, mainQuestionSet, readExamSource,
   definitionId, isRecognizedCorrect, initializeRecognitionRule, mainSetHistory,
   lessonHistoryKey, readQuestionHistory, matchesHistoryKey
-} from "./question-progress.js?v=questions-path-1";
+} from "./question-progress.js?v=history-unification-1";
+import { normalizeHistory, lessonHistoryContext } from "./history-normalize.js?v=history-unification-1";
 
 // Load the lesson's own HTML once and let the page scroll as its content changes.
 function createActivityFrame(src, title) {
@@ -25,13 +26,20 @@ try {
   const source = host?.dataset.sequenceSource;
   if (!source) throw new Error("問題データの参照先が設定されていません。");
   const examData = await readExamSource(source);
-  const set = host.hasAttribute("data-main-question-set") ? mainQuestionSet(examData) : null;
+  // Explore lessons run as one authored exam; single-part lessons (Japanese)
+  // keep the per-question card display but now author fixed IDs too, so
+  // identity and history reading are unified either way.
+  let fixedSet = null;
+  try { fixedSet = mainQuestionSet(examData); } catch { /* cached pre-unification exam */ }
+  const set = host.hasAttribute("data-main-question-set") ? fixedSet : null;
+  if (host.hasAttribute("data-main-question-set") && !set) throw new Error("教材の主問題IDを確認できませんでした。");
   const questions = examQuestions(examData);
   if (!questions.length) throw new Error("問題が見つかりません。");
   const recognitionStartedAt = initializeRecognitionRule();
+  const historyContext = fixedSet ? await lessonHistoryContext(examData, fixedSet) : null;
   let ids = [];
   try {
-    ids = set ? set.ids : await questionIds(questions);
+    ids = fixedSet ? fixedSet.ids : await questionIds(questions);
     if (new Set(ids).size !== ids.length) throw new Error("設問を識別できません。");
   } catch (error) {
     console.error(error);
@@ -49,7 +57,7 @@ try {
     }] })
   ], { type: "application/json" })));
   const requested = new URLSearchParams(location.search).get("question");
-  const fixedIndex = set ? ids.indexOf(requested) : -1;
+  const fixedIndex = fixedSet ? ids.indexOf(requested) : -1;
   const ordinal = Number(requested || 1);
   let current = Number.isInteger(ordinal) && ordinal >= 1 && ordinal <= questions.length ? ordinal - 1 : 0;
   if (fixedIndex >= 0) current = fixedIndex;
@@ -141,10 +149,19 @@ try {
     target.dataset.historyQuestionId = ids[current] || "";
     target.dataset.historyQuestionNumber = String(current + 1);
     target.dataset.historyQuestionIds = JSON.stringify(ids);
+    if (historyContext) {
+      target.dataset.historyLessonId = historyContext.lessonId;
+      target.dataset.historyHashMap = JSON.stringify(Object.fromEntries(historyContext.hashToFixed));
+      target.dataset.historyFromMap = JSON.stringify(historyContext.historyFrom);
+    }
   }
   function refreshMarks() {
     let records = readQuestionHistory(historyKey) ?? [];
     if (set) records = mainSetHistory(records, set);
+    if (historyContext) {
+      records = normalizeHistory(records, { ...historyContext, level: "basic" })
+        .filter((record) => record.identified && record.role === "main" && record.level === "basic");
+    }
     labels.forEach((label, index) => {
       const button = buttons[index];
       const recognized = !!ids[index] && isRecognizedCorrect(records, ids[index], recognitionStartedAt);
@@ -253,7 +270,7 @@ try {
 
   setQuestionSource();
   updateControls();
-  const loader = await import("./loader.js?v=questions-path-1");
+  const loader = await import("./loader.js?v=history-unification-1");
   bootExam = loader.bootExam;
   const basicPanel = host.parentElement;
   basicPanel.insertBefore(tabs, status);

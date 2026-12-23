@@ -117,7 +117,7 @@
     if (!response.ok) throw new Error("問題データを読み込めませんでした。");
     const raw = await response.text();
     const exam = JSON.parse(raw.replace(/^\s*\/\/[^\n]*\r?\n/, ""));
-    const { examQuestions, questionIds } = await import(new URL("assets/numbas/question-progress.js?v=20261123-shared", root).href);
+    const { examQuestions, questionIds } = await import(new URL("assets/numbas/question-progress.js?v=history-unification-1", root).href);
     const questions = examQuestions(exam);
     if (questions.length !== 2 || questions.some(({ question }) =>
       !Array.isArray(question.parts) || question.parts.length !== 1 || Number(question.parts[0].marks) <= 0)) return false;
@@ -126,23 +126,39 @@
   }
 
   async function mainSetEligibility(pending, row, course, root) {
-    if (pending.mode !== "main-set" || !Array.isArray(pending.ids) || !row.dataset.mainQuestionSet) return null;
+    // A pre-unification one-question lesson queued no IDs at all; that is
+    // attributable only if the exam really holds one main question (below).
+    const legacyUnidentified = pending.mode !== "main-set" && pending.ids === undefined;
+    if ((!legacyUnidentified && pending.mode !== "main-set") ||
+        (!legacyUnidentified && !Array.isArray(pending.ids)) || !row.dataset.mainQuestionSet) return null;
     const source = new URL(row.dataset.mainQuestionSet, course);
-    const requested = new URL(pending.source, course);
+    const requested = new URL(pending.source || row.dataset.mainQuestionSet, course);
     const folder = new URL("lessons/" + row.dataset.lessonId + "/", course);
     if (source.origin !== root.origin || !source.pathname.startsWith(folder.pathname) ||
         requested.origin !== source.origin || requested.pathname !== source.pathname) return null;
     const { mainQuestionSet, readExamSource, allMainAnswersCorrect, mainSetHistory, lessonHistoryKey, readQuestionHistory } =
-      await import(new URL("assets/numbas/question-progress.js?v=questions-path-1", root).href);
-    const set = mainQuestionSet(await readExamSource(source.href));
-    if (set.lessonId !== row.dataset.lessonId || set.ids.length !== pending.ids.length ||
-        !set.ids.every((id) => pending.ids.includes(id))) return null;
+      await import(new URL("assets/numbas/question-progress.js?v=history-unification-1", root).href);
+    const { normalizeHistory, lessonHistoryContext } =
+      await import(new URL("assets/numbas/history-normalize.js?v=history-unification-1", root).href);
+    const exam = await readExamSource(source.href);
+    const set = mainQuestionSet(exam);
+    if (set.lessonId !== row.dataset.lessonId ||
+        (legacyUnidentified ? set.ids.length !== 1
+          : set.ids.length !== pending.ids.length ||
+            !set.ids.every((id) => pending.ids.includes(id)))) return null;
+    const historyContext = await lessonHistoryContext(exam, set);
     const pathname = new URL("questions.html", folder).pathname;
     const key = lessonHistoryKey(pathname);
     // Called after the final asynchronous fetch, immediately before updating the resume position.
+    // Old hash/URL-era records count through the normalization layer.
     return () => {
-      try { return allMainAnswersCorrect(mainSetHistory(readQuestionHistory(key, localStorage) ?? [], set, pathname, localStorage), set.ids); }
-      catch (_) { return false; }
+      try {
+        const records = normalizeHistory(
+          mainSetHistory(readQuestionHistory(key, localStorage) ?? [], set, pathname, localStorage),
+          { ...historyContext, level: "basic" })
+          .filter((record) => record.identified && record.role === "main" && record.level === "basic");
+        return allMainAnswersCorrect(records, set.ids);
+      } catch (_) { return false; }
     };
   }
 
@@ -159,7 +175,10 @@
     if (!list.length || list.some((id) => !id) || new Set(list).size !== list.length || !list.includes(lessonId)) return { ambiguous: true };
     const row = rows[list.indexOf(lessonId)];
     let stillReady;
-    if (row.dataset.mainQuestionSet || pending.mode === "main-set") {
+    // A pending item queued before the unification (hash IDs, or no IDs for
+    // one-question lessons) still validates the legacy way; only main-set
+    // pendings take the fixed-ID path.
+    if (pending.mode === "main-set" || (!pending.ids && row.dataset.mainQuestionSet)) {
       stillReady = await mainSetEligibility(pending, row, course, root);
       if (!stillReady) return { stale: true };
     } else if (!await validateSequence(pending, root, grade, subject, lessonId)) {

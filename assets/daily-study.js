@@ -148,8 +148,8 @@ function assertCurrentDateKey(dateKey, now) {
   }
 }
 
-// Lessons without data-main-question-set / data-progress-exam (science,
-// grade-3 Japanese, ...) still keep their exam beside the questions page:
+// Lessons whose list row declares no exam (unpublished subjects, ...) still
+// keep their exam beside the questions page:
 // lessons/<lessonId>/questions.html -> lessons/<lessonId>/<lessonId>.exam.
 // Returns null when the questions URL does not have that shape.
 export function lessonExamUrl(questionsHref, lessonId) {
@@ -284,12 +284,11 @@ function isMainRecord(record) {
 // result today. Reveals never replace a graded result, while a later wrong
 // answer does replace an earlier correct answer.
 //
-// One-question lessons (junior-high science, the remaining grade-3 math
-// lessons, ...) are served as a single question on the page, so their
-// history records carry no questionId at all: the lesson URL itself is the
-// identifier. Callers pass allowUnidentified only when the lesson has
-// exactly one main question, so an unidentified record is never spread
-// across several questions.
+// Callers normally pass normalized records, where URL-era one-question
+// records already carry their M1 fixed ID. allowUnidentified remains for
+// raw URL-era records: it counts them only when the lesson has exactly one
+// main question, so an unidentified record is never spread across several
+// questions.
 export function latestTodayGradedKind(records, questionId, now = new Date(),
   { allowUnidentified = false } = {}) {
   if (!Array.isArray(records)) return null;

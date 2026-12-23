@@ -1,5 +1,5 @@
 import { exerciseSettings } from "./exercise-settings.js?v=shared-design-1";
-import { normalizeQuestionPath, extensionlessKey, lessonHistoryKey, matchesHistoryKey } from "./question-progress.js?v=questions-path-1";
+import { normalizeQuestionPath, extensionlessKey, lessonHistoryKey, matchesHistoryKey } from "./question-progress.js?v=history-unification-1";
 
 const compareIds = new Intl.Collator("en", { numeric: true }).compare;
 

@@ -1,5 +1,5 @@
 import { chapterQuestionExam, examQuestions, questionIds, readExamSource, mainQuestionSet,
-  calculationId, initializeRecognitionRule, normalizeQuestionPath } from "./question-progress.js?v=questions-path-1";
+  calculationId, initializeRecognitionRule, normalizeQuestionPath } from "./question-progress.js?v=history-unification-1";
 import { exerciseSettings } from "./exercise-settings.js?v=continuous-1";
 
 const host = document.getElementById("numbas-host");
@@ -572,11 +572,11 @@ try {
   // A training set can contain hundreds of items. Only make the cards that
   // are actually opened, including when the review pool is empty.
   const urls = calculation ? [] : questions.map(questionUrl);
-  const { prepareRuntime, bootExam } = await import("./loader.js?v=questions-path-1");
+  const { prepareRuntime, bootExam } = await import("./loader.js?v=history-unification-1");
   let store;
   if (calculation) {
     try {
-      const { openCalculation } = await import("./calculation-store.js?v=questions-path-1");
+      const { openCalculation } = await import("./calculation-store.js?v=history-unification-1");
       store = await openCalculation(pathname, ids, initializeRecognitionRule());
     } catch (error) {
       status.textContent = error.name === "QuotaExceededError" ?
@@ -688,6 +688,7 @@ try {
     host.dataset.historyQuestionId = ids[index];
     host.dataset.historyQuestionNumber = String(index + 1);
     host.dataset.historyQuestionIds = JSON.stringify(ids);
+    if (fixedSet) host.dataset.historyLessonId = fixedSet.lessonId;
     // Only legacy-history classification needs the IDs from both chapter modes.
     if (view.split) host.dataset.legacyKnownQuestionIds = JSON.stringify(fixedSet.ids);
     let focusQuestion;

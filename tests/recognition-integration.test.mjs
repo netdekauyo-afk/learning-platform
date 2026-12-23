@@ -54,7 +54,7 @@ async function withList({ href, rows, difficulty, records, examRaw }, run) {
   try {
     const moduleFile = new URL("../assets/numbas/lesson-progress.js", import.meta.url);
     const source = (await readFile(moduleFile, "utf8")).replace(
-      /from "(\.\/question-progress\.js[^"]*)"/, (_, dependency) => 'from "' + new URL(dependency, moduleFile).href + '"'
+      /from "(\.\/[^"]+)"/g, (_, dependency) => 'from "' + new URL(dependency, moduleFile).href + '"'
     );
     await import("data:text/javascript;base64," + Buffer.from(source).toString("base64") + "#" + Math.random());
     const settle = async (ready = () => true) => {

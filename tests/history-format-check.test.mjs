@@ -23,10 +23,13 @@ async function fixture() {
     // Fixed-ID exam without the list attribute (the grade-3 math defect).
     "em3-l002": { list: "",
       page: 'data-sequence-source="./em3-l002.exam"', exam: exam("em3-l002 題", ["em3-l002-M1", "em3-l002-M2"]) },
-    // Hash format declared with data-progress-exam: consistent.
-    "em3-l003": { list: 'data-progress-exam="lessons/em3-l003/em3-l003.exam"',
-      page: 'data-sequence-source="./em3-l003.exam"', exam: exam("em3-l003 題", ["", ""]) },
-    // URL-identified one-question page: consistent.
+    // Japanese style: fixed IDs, main attribute plus progress attribute
+    // for the ◯/◎ display, both pointing at the same exam: consistent.
+    "em3-l003": { list: 'data-main-question-set="lessons/em3-l003/em3-l003.exam" ' +
+        'data-progress-exam="lessons/em3-l003/em3-l003.exam"',
+      page: 'data-sequence-source="./em3-l003.exam"',
+      exam: exam("em3-l003 題", ["em3-l003-M1", "em3-l003-M2"]) },
+    // Pre-unification hash/URL exam: no longer consistent.
     "em3-l004": { list: "",
       page: 'data-exam-source="./em3-l004.exam"', exam: exam("em3-l004 題", [""]) },
   };
@@ -45,14 +48,15 @@ async function fixture() {
   return root;
 }
 
-test("検査スクリプトは3形式を数え、一覧属性の欠落を検出する", async () => {
+test("検査スクリプトは固定ID形式を数え、一覧属性の欠落と非固定教材を検出する", async () => {
   const { summary, inconsistencies } = await scanHistoryFormats(await fixture());
   assert.equal(summary.total, 4);
-  assert.deepEqual(summary.byFormat, { fixed: 2, hash: 1, url: 1, unknown: 0 });
-  assert.deepEqual(summary.questionsByFormat, { fixed: 3, hash: 2, url: 1, unknown: 0 });
-  assert.equal(inconsistencies.length, 1);
-  assert.equal(inconsistencies[0].kind, "fixed-exam-without-list-attribute");
-  assert.equal(inconsistencies[0].lessonId, "em3-l002");
+  assert.deepEqual(summary.byFormat, { fixed: 3, hash: 0, url: 1, unknown: 0 });
+  assert.deepEqual(summary.questionsByFormat, { fixed: 5, hash: 0, url: 1, unknown: 0 });
+  assert.deepEqual(inconsistencies.map((item) => [item.lessonId, item.kind]), [
+    ["em3-l002", "fixed-exam-without-list-attribute"],
+    ["em3-l004", "non-fixed-exam"],
+  ]);
 });
 
 test("classifyExamは部分的な固定IDを検出する", () => {

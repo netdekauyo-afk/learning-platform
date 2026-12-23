@@ -1,5 +1,5 @@
 import { isRecognizedCorrect, mainSetHistory, lessonHistoryKey, normalizeQuestionPath,
-  readQuestionHistory, readHistoryArray } from "./question-progress.js?v=questions-path-1";
+  readQuestionHistory, readHistoryArray } from "./question-progress.js?v=history-unification-1";
 export { lessonHistoryKey };
 
 const LEVELS = ["basic", "standard", "advanced"];
