@@ -52,6 +52,7 @@
     #transfer-status { white-space: pre-line; }
     .transfer-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .transfer-actions .home-button { flex: 1 1 210px; }
+    #transfer-drive { flex-basis: 100%; }
     #transfer-confirm { border-color: var(--color-accent); font-weight: bold; }
     #transfer-held { margin-top: 12px; }
     #transfer-held summary { cursor: pointer; }
@@ -365,8 +366,10 @@
         <div class="transfer-actions">
           <button class="home-button" id="transfer-export" type="button">学習記録を書き出す</button>
           <button class="home-button" id="transfer-import" type="button">学習記録を読み込む</button>
+          <button class="home-button" id="transfer-drive" type="button" aria-describedby="transfer-drive-help">Google Driveに保存</button>
           <input type="file" id="transfer-file" accept=".json,application/json" hidden>
         </div>
+        <p class="settings-help" id="transfer-drive-help">保存先または共有先に自分のGoogle Driveを選んでください。表示されない場合は、書き出したファイルをドライブにアップロードできます。</p>
         <p class="settings-help" id="transfer-status" role="status" aria-live="polite"></p>
         <div id="transfer-preview" hidden>
           <p class="settings-help">自分の記録であることを確認し、ほかのClassroomのタブを閉じてください。取り込み後は画面を再読み込みします。設定の未保存の変更は引き継がれません。</p>
@@ -2090,6 +2093,6 @@
       document.getElementById('open-settings').addEventListener('click', () => { if (settings.open) render(); });
     })();
   </script>
-  <script type="module" src="../assets/study-transfer-ui.js"></script>
+  <script type="module" src="../assets/study-transfer-ui.js?v=drive-1"></script>
 </body>
 </html>
