@@ -5,44 +5,73 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>第43回 何倍かになるもとの大きさを求める｜小学5年算数 要約</title>
   <link rel="stylesheet" href="../../../../../assets/style.css">
+  <style>
+    .math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+    .math-line > math[display="block"] { margin: 0; }
+    math { font-size: 1.08em; }
+    .fig { display: block; width: 100%; max-width: 520px; height: auto; margin: 12px auto; }
+    table.data-table { border-collapse: collapse; margin: 12px auto; }
+    table.data-table th, table.data-table td { border: 1px solid #466A8C; padding: 6px 10px; text-align: center; }
+    table.data-table th { background: #22374F; }
+    .table-scroll { display: contents; }
+    @media (max-width: 480px) {
+      .fig { width: calc(100% + 22px); margin-inline: -11px; }
+      li:has(> .fig:only-child) { margin-left: -1.2em; list-style: none; }
+      li:has(> :is(table.compact, .table-scroll):only-child) { margin-left: -1.2em; list-style: none; }
+      .table-scroll { display: block; overflow-x: auto; margin-inline: -10px; }
+      table.compact { font-size: 14.5px; line-height: 1.65; }
+      table.data-table.compact :is(th, td) { padding: 6px 3px; }
+      .lesson-summary table.data-table.compact td:has(> math) { max-width: none; }
+      table.compact tr > :nth-child(2) { min-width: 13em; }
+      table.compact math { font-size: 1.02em; }
+      .lesson-summary table.compact td > math { max-width: none; }
+      table.compact tr > :nth-child(1) { min-width: 5em; }
+    }
+  </style>
 </head>
 <body class="lesson-summary">
   <main>
-    <nav class="summary-nav" aria-label="ページ移動">
-    <a class="summary-previous" href="../em5-l042/summary.html">← 前の授業へ</a>
-    <a id="summary-back" href="../../">学習一覧に戻る</a>
-    <a class="summary-next" href="../em5-l044/summary.html">次の授業へ →</a>
+    <nav class="summary-nav">
+      <a class="summary-previous" href="../em5-l042/summary.html"><ruby>前<rt>まえ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>へ</a>
+      <a id="summary-back" href="../../">← <ruby>一覧<rt>いちらん</rt></ruby>にもどる</a>
+      <a class="summary-next" href="../em5-l044/summary.html"><ruby>次<rt>つぎ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>へ</a>
     </nav>
     <h1>第43回 何倍かになるもとの大きさを求める</h1>
 
     <section class="goal">
       <h2>学習のねらい</h2>
-      <p>くらべる量と小数倍（<ruby>割合<rt>わりあい</rt></ruby>）から、もとにする量を求める計算（第3用法）を理解し、3つの用法を整理する。</p>
+      <p>くらべる量と小数倍（<ruby>割合<rt>わりあい</rt></ruby>）から、もとにする量を求める計算を理解し、3つの求め方を整理する。</p>
     </section>
 
     <section class="points">
       <h2>重要ポイント</h2>
       <ul>
-      <li>もとにする量を□とすると「□×<ruby>割合<rt>わりあい</rt></ruby>＝くらべる量」なので、もとにする量＝くらべる量÷<ruby>割合<rt>わりあい</rt></ruby>（第3用法）。</li>
-      <li>第1用法（<ruby>割合<rt>わりあい</rt></ruby>＝くらべる÷もと）、第2用法（くらべる＝もと×<ruby>割合<rt>わりあい</rt></ruby>）、第3用法（もと＝くらべる÷<ruby>割合<rt>わりあい</rt></ruby>）の3つを、文・図・式で対応づけて整理する。</li>
-      <li>迷ったときは、まず「□×<ruby>割合<rt>わりあい</rt></ruby>＝くらべる量」のかけ算の式を書いてから逆算するとまちがえない。</li>
+      <li>もとにする量を□とすると<math><mo>□</mo><mo>×</mo><mtext><ruby>割合<rt>わりあい</rt></ruby></mtext><mo>=</mo><mtext>くらべる量</mtext></math>となる。<ruby>割合<rt>わりあい</rt></ruby>が0でなければ、逆向きにたどって、<math><mtext>もとにする量</mtext><mo>=</mo><mtext>くらべる量</mtext><mo>÷</mo><mtext><ruby>割合<rt>わりあい</rt></ruby></mtext></math>で求められる。</li>
+      <li><svg class="fig" viewBox="26 0 506 170" role="img" aria-label="テープ図" style="max-width: 506px"><text x="72" y="75" font-size="23" fill="#FFFFFF" text-anchor="end">弟</text><rect x="80" y="45" width="300" height="42" fill="#466A8C" stroke="#FFFFFF" stroke-width="2"/><line x1="380" y1="45" x2="380" y2="87" stroke="#FFFFFF" stroke-width="2"/><text x="380" y="37" font-size="23" fill="#FFFFFF" text-anchor="middle">1</text><text x="390" y="75" font-size="23" fill="#FFFFFF" text-anchor="start">□cm</text><text x="72" y="150" font-size="23" fill="#FFFFFF" text-anchor="end">兄</text><rect x="80" y="120" width="360" height="42" fill="#5E97C8" stroke="#FFFFFF" stroke-width="2"/><line x1="380" y1="120" x2="380" y2="162" stroke="#FFFFFF" stroke-width="2"/><line x1="440" y1="120" x2="440" y2="162" stroke="#FFFFFF" stroke-width="2"/><text x="440" y="112" font-size="23" fill="#FFFFFF" text-anchor="middle">1.2</text><text x="450" y="150" font-size="23" fill="#FFFFFF" text-anchor="start">156cm</text></svg></li>
+      <li><div class="table-scroll" tabindex="0"><table class="data-table compact">
+        <tr><th>求めるもの</th><th>式</th></tr>
+        <tr><td><ruby>割合<rt>わりあい</rt></ruby>（何倍か）</td><td><math><mtext>くらべる量</mtext><mo>÷</mo><mtext>もとにする量</mtext></math>（もとにする量が0でないとき）</td></tr>
+        <tr><td>くらべる量</td><td><math><mtext>もとにする量</mtext><mo>×</mo><mtext><ruby>割合<rt>わりあい</rt></ruby></mtext></math></td></tr>
+        <tr><td>もとにする量</td><td><math><mtext>くらべる量</mtext><mo>÷</mo><mtext><ruby>割合<rt>わりあい</rt></ruby></mtext></math>（<ruby>割合<rt>わりあい</rt></ruby>が0でないとき）</td></tr>
+      </table></div></li>
+      <li>迷ったときは、まず<math><mo>□</mo><mo>×</mo><mtext><ruby>割合<rt>わりあい</rt></ruby></mtext><mo>=</mo><mtext>くらべる量</mtext></math>のかけ算の式を書いてから、逆の計算をするとまちがえない。</li>
       </ul>
     </section>
 
     <section class="example">
       <h2>例題・<ruby>確認<rt>かくにん</rt></ruby>ワーク</h2>
-      <p>【問題】兄の身長は156cmで、弟の身長の1.2倍です。弟の身長は何cmですか。</p>
+      <p>【問題】兄の身長は<math><mn>156</mn><mi>cm</mi></math>で、弟の身長の<math><mn>1.2</mn><mtext>倍</mtext></math>です。弟の身長は何cmですか。</p>
+      <div class="math-line"><math display="block"><mo>□</mo><mo>×</mo><mn>1.2</mn><mo>=</mo><mn>156</mn></math><math display="block"><mn>156</mn><mo>÷</mo><mn>1.2</mn><mo>=</mo><mn>130</mn></math></div>
       <div class="answer">
-        <p>【答え】□×1.2＝156 より 156÷1.2＝130　答え：130cm。</p>
+        <p>【答え】<math><mn>130</mn><mi>cm</mi></math>。確かめ算<math><mn>130</mn><mo>×</mo><mn>1.2</mn><mo>=</mo><mn>156</mn></math>で合っている。</p>
       </div>
     </section>
 
     <section class="caution">
       <h2><ruby>間違<rt>まちが</rt></ruby>いやすいポイント</h2>
-      <p>「〜の1.2倍」の「〜（弟）」がわからないときは第3用法のわり算！答えの130×1.2＝156と確かめよう。</p>
+      <p>「〜の<math><mn>1.2</mn><mtext>倍</mtext></math>」の「〜（弟）」がわからないときは、わり算で求める。答えに<math><mn>1.2</mn></math>をかけて<math><mn>156</mn></math>になるか確かめよう。</p>
     </section>
   </main>
-
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
 </html>

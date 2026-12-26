@@ -5,35 +5,55 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>第47回 四角形を対角線で分けて合同を調べよう｜小学5年算数 要約</title>
   <link rel="stylesheet" href="../../../../../assets/style.css">
+  <style>
+    .math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+    .math-line > math[display="block"] { margin: 0; }
+    math { font-size: 1.08em; }
+    .fig { display: block; width: 100%; max-width: 520px; height: auto; margin: 12px auto; }
+    table.data-table { border-collapse: collapse; margin: 12px auto; }
+    table.data-table th, table.data-table td { border: 1px solid #466A8C; padding: 6px 10px; text-align: center; }
+    table.data-table th { background: #22374F; }
+    @media (max-width: 480px) {
+      .fig { width: calc(100% + 22px); margin-inline: -11px; }
+      li:has(> .fig:only-child) { margin-left: -1.2em; list-style: none; }
+    }
+  </style>
 </head>
 <body class="lesson-summary">
   <main>
-    <nav class="summary-nav" aria-label="ページ移動">
-    <a class="summary-previous" href="../em5-l046/summary.html">← 前の授業へ</a>
-    <a id="summary-back" href="../../">学習一覧に戻る</a>
-    <a class="summary-next" href="../em5-l048/summary.html">次の授業へ →</a>
+    <nav class="summary-nav">
+      <a class="summary-previous" href="../em5-l046/summary.html"><ruby>前<rt>まえ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>へ</a>
+      <a id="summary-back" href="../../">← <ruby>一覧<rt>いちらん</rt></ruby>にもどる</a>
+      <a class="summary-next" href="../em5-l048/summary.html"><ruby>次<rt>つぎ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>へ</a>
     </nav>
     <h1>第47回 四角形を対角線で分けて合同を調べよう</h1>
 
     <section class="goal">
       <h2>学習のねらい</h2>
-      <p>いろいろな四角形を対角線で2つに切ったときにできる三角形が合同になるかどうかを調べて、四角形の性質を深める。</p>
+      <p>いろいろな四角形を対角線で2つに切ったときにできる三角形が<ruby>合同<rt>ごうどう</rt></ruby>になるかどうかを調べて、四角形の決まりを深める。</p>
     </section>
 
     <section class="points">
       <h2>重要ポイント</h2>
       <ul>
-      <li>長方形・正方形・平行四辺形・ひし形は、1本の対角線で切ると必ず合同な2つの三角形に分かれる。</li>
-      <li>とくに正方形やひし形では、対角線で切ると合同な二等辺三角形（正方形は直角二等辺三角形）ができる。</li>
-      <li><ruby>一般<rt>いっぱん</rt></ruby>の台形やただの四角形では、対角線で切っても合同な三角形になるとは限らない。</li>
+      <li>長方形・正方形・平行四辺形・ひし形は、1本の対角線で切ると、必ず<ruby>合同<rt>ごうどう</rt></ruby>な2つの三角形に分かれる。向かい合う辺の長さがそれぞれ等しく、対角線はどちらの三角形にも共通だね。対角線の真ん中を中心に、一方の三角形を半回転させると、もう一方にぴったり重なる。</li>
+      <li><svg class="fig" viewBox="32 0 432 310" role="img" aria-label="平行四辺形を対角線で分けた図" style="max-width: 432px"><polygon points="105,80 325,80 170,225" fill="#5E97C8" fill-opacity="0.5" stroke="#FFFFFF" stroke-width="3"/><polygon points="325,80 390,225 170,225" fill="#3E9C87" fill-opacity="0.5" stroke="#FFFFFF" stroke-width="3"/><line x1="325" y1="80" x2="170" y2="225" stroke="#F48B82" stroke-width="4"/><line x1="215" y1="71" x2="215" y2="89" stroke="#FFFFFF" stroke-width="3"/><line x1="280" y1="216" x2="280" y2="234" stroke="#FFFFFF" stroke-width="3"/><line x1="143" y1="144" x2="127" y2="151" stroke="#FFFFFF" stroke-width="3"/><line x1="148" y1="154" x2="132" y2="161" stroke="#FFFFFF" stroke-width="3"/><line x1="363" y1="144" x2="347" y2="151" stroke="#FFFFFF" stroke-width="3"/><line x1="368" y1="154" x2="352" y2="161" stroke="#FFFFFF" stroke-width="3"/><text x="185" y="140" font-size="20" fill="#FFFFFF" text-anchor="middle">三角形1</text><text x="320" y="180" font-size="20" fill="#FFFFFF" text-anchor="middle">三角形2</text><text x="250" y="55" font-size="20" fill="#FFFFFF" text-anchor="middle">平行四辺形を対角線で切る</text><path d="M 215 255 A 55 55 0 0 1 300 255" fill="none" stroke="#F48B82" stroke-width="3"/><polygon points="300,255 282,246 286,266" fill="#F48B82"/><text x="258" y="292" font-size="20" fill="#FFFFFF" text-anchor="middle">180°回すと重なる</text></svg></li>
+      <li>とくに正方形やひし形では、対角線で切ると<ruby>合同<rt>ごうどう</rt></ruby>な二等辺三角形ができる。正方形の場合は直角二等辺三角形になる。</li>
+      <li><table class="data-table">
+        <tr><th>四角形</th><th>対角線で切った2つの三角形</th></tr>
+        <tr><td>長方形・正方形</td><td>合同になる</td></tr>
+        <tr><td>平行四辺形・ひし形</td><td>合同になる</td></tr>
+        <tr><td>台形・ただの四角形</td><td>合同になるとは限らない</td></tr>
+      </table></li>
+      <li>台形やただの四角形では、対角線で切っても<ruby>合同<rt>ごうどう</rt></ruby>な三角形になるとは限らない。</li>
       </ul>
     </section>
 
     <section class="example">
       <h2>例題・<ruby>確認<rt>かくにん</rt></ruby>ワーク</h2>
-      <p>【問題】平行四辺形を1本の対角線で2つの三角形に切りました。できた2つの三角形は合同ですか。</p>
+      <p>【問題】平行四辺形を1本の対角線で2つの三角形に切りました。できた2つの三角形は<ruby>合同<rt>ごうどう</rt></ruby>ですか。</p>
       <div class="answer">
-        <p>【答え】はい、180°回転させるとぴったり重なるので合同になる。</p>
+        <p>【答え】はい、対角線の真ん中を中心に一方を<math><mn>180</mn><mo>°</mo></math>回転させるとぴったり重なるので<ruby>合同<rt>ごうどう</rt></ruby>になる。</p>
       </div>
     </section>
 
@@ -42,7 +62,6 @@
       <p>平行四辺形を切った2つの三角形は、<ruby>裏返<rt>うらがえ</rt></ruby>さずに「回転（くるっと回す）」だけでぴったり重なるよ。</p>
     </section>
   </main>
-
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
 </html>

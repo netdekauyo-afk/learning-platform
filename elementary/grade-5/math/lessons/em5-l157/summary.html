@@ -1,48 +1,79 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>第157回 プログラミングで正多角形をかこう｜小学5年算数 要約</title>
-  <link rel="stylesheet" href="../../../../../assets/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第157回 プログラミングで正多角形をかこう｜小学5年算数 要約</title>
+<link rel="stylesheet" href="../../../../../assets/style.css">
+ <style>
+.math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px;}
+.math-line > math[display="block"] { margin: 0;}
+math { font-size: 1.08em;}
+.fig { display: block; width: 100%; max-width: 520px; height: auto; margin: 12px auto;}
+table.data-table { border-collapse: collapse; margin: 12px auto;}
+table.data-table th, table.data-table td { border: 1px solid #466A8C; padding: 6px 10px; text-align: center;}
+table.data-table th { background: #22374F;}
+    .table-scroll { display: contents; }
+    @media (max-width: 480px) {
+      .fig { width: calc(100% + 22px); margin-inline: -11px; }
+      .table-scroll { display: block; overflow-x: auto; margin-inline: -10px; }
+      table.compact { font-size: 15px; line-height: 1.65; }
+      table.data-table.compact :is(th, td) { padding: 6px 5px; }
+      .lesson-summary table.data-table.compact td:has(> math) { max-width: none; }
+      table.compact math { font-size: 1.02em; }
+      .lesson-summary table.compact td > math { max-width: none; }
+      table.compact tr > :nth-child(1) { min-width: 5em; }
+      table.compact tr > :nth-child(3) { min-width: 4em; }
+    }
+  </style>
 </head>
 <body class="lesson-summary">
-  <main>
-    <nav class="summary-nav" aria-label="ページ移動">
-    <a class="summary-previous" href="../em5-l156/summary.html">← 前の授業へ</a>
-    <a id="summary-back" href="../../">学習一覧に戻る</a>
-    <a class="summary-next" href="../em5-l158/summary.html">次の授業へ →</a>
-    </nav>
-    <h1>第157回 プログラミングで正多角形をかこう</h1>
+<main>
+ <nav class="summary-nav">
+ <a class="summary-previous" href="../em5-l156/summary.html"><ruby>前<rt>まえ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>へ</a>
+ <a id="summary-back" href="../../">← <ruby>一覧<rt>いちらん</rt></ruby>にもどる</a>
+ <a class="summary-next" href="../em5-l158/summary.html"><ruby>次<rt>つぎ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>へ</a>
+</nav>
+<h1>第157回 プログラミングで正多角形をかこう</h1>
 
-    <section class="goal">
-      <h2>学習のねらい</h2>
-      <p>「前に進む」「外側の角だけ回る」「くり返す」の命令を組み合わせて、正多角形を作図するプログラミングの考え方を学ぶ。</p>
-    </section>
+<section class="goal">
+<h2>学習のねらい</h2>
+<p>「前に進む」「向きを変える」「くり返す」の命令を組み合わせて、正多角形をかくプログラミングの考え方を学びます。</p>
+</section>
+<section class="points">
+<h2>重要ポイント</h2>
+<ul>
+<li>正多角形をプログラミングでかくには、「同じ長さだけ進む」「毎回同じ向きに同じ角度だけ回る」を辺の数だけくり返します。</li>
+<li>向きを変える角度は、内側の角ではなく外側の角で、<math><mn>360</mn><mo>°</mo><mo>÷</mo><mtext>辺の数</mtext></math> です。1周（<math><mn>360</mn><mo>°</mo></math>）を辺の数で等しく分けた大きさです。</li>
+</ul>
+<div class="table-scroll" tabindex="0"><table class="data-table compact">
+<tr><th>正多角形</th><th>回る角度</th><th>くり返す回数</th></tr>
+<tr><td>正三角形</td><td><math><mn>360</mn><mo>°</mo><mo>÷</mo><mn>3</mn><mo>=</mo><mn>120</mn><mo>°</mo></math></td><td>3回</td></tr>
+<tr><td>正方形</td><td><math><mn>360</mn><mo>°</mo><mo>÷</mo><mn>4</mn><mo>=</mo><mn>90</mn><mo>°</mo></math></td><td>4回</td></tr>
+<tr><td>正五角形</td><td><math><mn>360</mn><mo>°</mo><mo>÷</mo><mn>5</mn><mo>=</mo><mn>72</mn><mo>°</mo></math></td><td>5回</td></tr>
+<tr><td>正六角形</td><td><math><mn>360</mn><mo>°</mo><mo>÷</mo><mn>6</mn><mo>=</mo><mn>60</mn><mo>°</mo></math></td><td>6回</td></tr>
+</table></div>
+<svg class="fig" viewBox="10 0 504 310" role="img" aria-label="正五角形は72度ずつ5回、正六角形は60度ずつ6回回ってかく図" style="max-width: 504px">
+<polygon points="135.0,55.0 225.4,120.6 190.8,226.9 79.2,226.9 44.6,120.6" fill="#5E97C8" fill-opacity="0.25" stroke="#5E97C8" stroke-width="4" stroke-linejoin="round"/><circle cx="135.0" cy="55.0" r="5" fill="#FFFFFF"/><circle cx="225.4" cy="120.6" r="5" fill="#FFFFFF"/><circle cx="190.8" cy="226.9" r="5" fill="#FFFFFF"/><circle cx="79.2" cy="226.9" r="5" fill="#FFFFFF"/><circle cx="44.6" cy="120.6" r="5" fill="#FFFFFF"/>
+<polygon points="390.0,55.0 472.3,102.5 472.3,197.5 390.0,245.0 307.7,197.5 307.7,102.5" fill="#3E9C87" fill-opacity="0.25" stroke="#3E9C87" stroke-width="4" stroke-linejoin="round"/><circle cx="390.0" cy="55.0" r="5" fill="#FFFFFF"/><circle cx="472.3" cy="102.5" r="5" fill="#FFFFFF"/><circle cx="472.3" cy="197.5" r="5" fill="#FFFFFF"/><circle cx="390.0" cy="245.0" r="5" fill="#FFFFFF"/><circle cx="307.7" cy="197.5" r="5" fill="#FFFFFF"/><circle cx="307.7" cy="102.5" r="5" fill="#FFFFFF"/>
+<text x="135" y="285" fill="#FFFFFF" font-size="23" text-anchor="middle">正五角形：72°ずつ5回</text>
+<text x="390" y="285" fill="#FFFFFF" font-size="23" text-anchor="middle">正六角形：60°ずつ6回</text>
+</svg>
+</section>
+<section class="example">
+<h2>例題・<ruby>確認<rt>かくにん</rt></ruby>ワーク</h2>
+<p>正五角形をプログラミングでかくとき、「進む→○°回る」を5回くり返します。回る角度は何度ですか。</p>
+<div class="answer">
+<p></p>
+<div class="math-line"><math display="block"><mn>360</mn><mo>°</mo><mo>÷</mo><mn>5</mn><mo>=</mo><mn>72</mn><mo>°</mo></math></div>
+</div>
+</section>
+<section class="caution">
+<h2><ruby>間違<rt>まちが</rt></ruby>いやすいポイント</h2>
+<p>正三角形の内側の角は<math><mn>60</mn><mo>°</mo></math>です。「同じ長さだけ進む、<math><mn>60</mn><mo>°</mo></math>回る」を3回くり返しても、出発点にもどれません。同じ長さだけ進んで同じ向きに<math><mn>60</mn><mo>°</mo></math>回ることを6回くり返すと、正六角形になります。正三角形なら <math><mn>180</mn><mo>°</mo><mo>−</mo><mn>60</mn><mo>°</mo><mo>=</mo><mn>120</mn><mo>°</mo></math> ずつ回って3回くり返します。</p>
+</section>
 
-    <section class="points">
-      <h2>重要ポイント</h2>
-      <ul>
-      <li>正多角形をプログラミングでかくには、「辺の長さだけ進む」「向きを変える」を辺の数だけくり返す。</li>
-      <li>向きを変える角度は、内角ではなく外側の角（外角＝360°÷辺の数）になる！</li>
-      <li>たとえば正三角形は「120°回る」を3回、正方形は「90°回る」を4回、正六角形は「60°回る」を6回くり返す。</li>
-      </ul>
-    </section>
-
-    <section class="example">
-      <h2>例題・<ruby>確認<rt>かくにん</rt></ruby>ワーク</h2>
-      <p>【問題】正五角形をプログラミングでかくとき、「進む→○°回る」を5回くり返します。回る角度は何度ですか。</p>
-      <div class="answer">
-        <p>【答え】360°÷5＝72°。</p>
-      </div>
-    </section>
-
-    <section class="caution">
-      <h2><ruby>間違<rt>まちが</rt></ruby>いやすいポイント</h2>
-      <p>正三角形をかくときに内角の60°回すと正六角形になってしまうよ！「180°−内角（＝360°÷辺の数）」を回るのがポイント。</p>
-    </section>
-  </main>
-
+</main>
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
 </html>
