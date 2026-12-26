@@ -27,7 +27,7 @@ test("国語・理科・中3数学の教材から固定IDの主問題セット�
   assert.deepEqual(science.ids, ["s1-l001-M1"]);
   const math3 = mainQuestionSet(await readExam(
     "junior-high/grade-3/math/lessons/m3-l060/m3-l060.exam"));
-  assert.deepEqual(math3.ids, ["m3-l060-M1"]);
+  assert.deepEqual(math3.ids, ["m3-l060-M1", "m3-l060-M2", "m3-l060-M3"]);
   const advance = mainQuestionSet(await readExam(
     "elementary/grade-4/math/lessons/em4-a007/em4-a007.exam"));
   assert.deepEqual(advance.ids, ["em4-a007-M1", "em4-a007-M2", "em4-a007-M3"]);
