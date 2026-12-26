@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小2 さんすう・だい118じげん</title>
+  <style>
+    :root {
+      --bg: #0D1622;
+      --card: #1A2A3D;
+      --surface: #132030;
+      --border: #466A8C;
+      --text: #FFFFFF;
+      --correct: #3E9C87;
+      --correct-bg: rgba(62, 156, 135, 0.22);
+      --wrong: #F48B82;
+      --wrong-bg: rgba(244, 139, 130, 0.18);
+      --block: #5CC8FF;
+      --accent: #67B7FF;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Hiragino Maru Gothic ProN", "BIZ UDPGothic", "Yu Gothic", "Meiryo", system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 14px 12px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .badge {
+      align-self: flex-start;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .question {
+      margin: 0;
+      font-size: clamp(1.08rem, 3.6vw, 1.42rem);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .guide {
+      margin: 0;
+      color: var(--text);
+      font-size: clamp(0.9rem, 2.8vw, 1rem);
+    }
+
+    .stage {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .controls:empty {
+      display: none;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(0.92rem, 2.8vw, 1.02rem);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    button {
+      font-family: inherit;
+      color: var(--text);
+      touch-action: manipulation;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #FFFFFF;
+      outline-offset: 2px;
+    }
+
+    /* 共通：数字選択ボタン */
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(var(--num-cols, 5), minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .num-grid.is-warn-box,
+    .warn-box {
+      padding: 6px;
+      border-radius: 12px;
+      border: 2.5px dashed var(--wrong);
+      background: var(--wrong-bg);
+    }
+
+    .num-btn {
+      min-height: 62px;
+      padding: 6px 2px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .num-btn:hover { background: #20344C; }
+    .num-btn:active { transform: scale(0.96); }
+    .num-btn.is-selected {
+      background: #27486B;
+      border-color: var(--block);
+      box-shadow: 0 0 0 2px rgba(92, 200, 255, 0.35);
+    }
+    .num-btn.is-correct-choice {
+      background: var(--correct);
+      border-color: #FFFFFF;
+    }
+
+    .num-digit {
+      font-size: clamp(1.35rem, 4.8vw, 1.8rem);
+      font-weight: 900;
+      line-height: 1.05;
+    }
+
+    .num-kana {
+      font-size: clamp(0.68rem, 2.3vw, 0.88rem);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    /* 共通：数列カード */
+    .seq-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      max-width: 420px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .seq-box {
+      min-height: 58px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(1.4rem, 5vw, 1.9rem);
+      font-weight: 900;
+    }
+
+    .seq-box.is-blank {
+      border-style: dashed;
+      border-color: var(--block);
+      background: rgba(92, 200, 255, 0.14);
+    }
+
+    .seq-box.is-warn {
+      border: 2.5px dashed var(--wrong);
+      background: var(--wrong-bg);
+    }
+
+    .seq-box.is-ok {
+      border-style: solid;
+      border-color: var(--correct);
+      background: var(--correct-bg);
+    }
+
+    /* 共通：かきかたキャンバス */
+    .trace-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .trace-canvas {
+      width: 220px;
+      height: 220px;
+      max-width: 100%;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: #0F1B2A;
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+    }
+
+    .trace-canvas.is-warn {
+      border: 2.5px dashed var(--wrong);
+    }
+
+    .trace-canvas.is-ok {
+      border: 2.5px solid var(--correct);
+    }
+
+    .trace-tools {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .mini-btn {
+      min-height: 44px;
+      padding: 6px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover { background: #223852; }
+    .mini-btn:active { transform: scale(0.96); }
+
+    /* 共通：ブロック枠・印 */
+    .ten-frame {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .ten-row-label {
+      grid-column: 1 / -1;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .block-cell {
+      height: 46px;
+      border-radius: 10px;
+      border: 2px dashed var(--border);
+      background: rgba(13, 22, 34, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px;
+    }
+
+    .block-cell.has-block {
+      border-style: solid;
+      border-color: rgba(92, 200, 255, 0.7);
+      background: rgba(92, 200, 255, 0.14);
+    }
+
+    .block-cell.is-clickable {
+      cursor: pointer;
+    }
+
+    .block-cell.is-warn {
+      border: 2.5px dashed var(--wrong);
+      background: var(--wrong-bg);
+    }
+
+    .block-cell.is-five-ok {
+      border-color: var(--correct);
+      background: rgba(62, 156, 135, 0.2);
+    }
+
+    .block-svg {
+      width: 42px;
+      max-width: 92%;
+      height: auto;
+      display: block;
+      pointer-events: none;
+    }
+
+    .check-stamp {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--correct);
+      border: 2px solid #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .compare-row {
+      display: grid;
+      grid-template-columns: repeat(var(--cmp-cols, 5), minmax(0, 1fr));
+      gap: 6px;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .compare-chip {
+      min-height: 28px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    .compare-chip.is-match {
+      background: rgba(103, 183, 255, 0.22);
+      border: 2px solid var(--accent);
+    }
+
+    .compare-chip.is-extra {
+      background: var(--wrong-bg);
+      border: 2px solid var(--wrong);
+      color: var(--wrong);
+    }
+
+    .compare-chip.is-missing {
+      border: 2.5px dashed var(--wrong);
+      color: var(--wrong);
+    }
+
+    .dot-token {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: currentColor;
+      display: inline-block;
+    }
+
+    /* フィードバック・操作・再挑戦 */
+    .feedback {
+      border-radius: 12px;
+      padding: 12px 14px;
+      border: 2px solid transparent;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      font-size: clamp(0.95rem, 2.9vw, 1.06rem);
+      font-weight: 700;
+    }
+
+    .feedback.is-visible { display: flex; }
+    .feedback.is-correct { background: var(--correct-bg); border-color: var(--correct); }
+    .feedback.is-wrong { background: var(--wrong-bg); border-color: var(--wrong); }
+
+    .feedback-pill {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      background: var(--correct);
+      color: #FFFFFF;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .action-btn {
+      flex: 1 1 140px;
+      min-height: 50px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      font-size: clamp(0.98rem, 3.2vw, 1.1rem);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .action-btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--correct); border-color: var(--correct); }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-secondary { background: var(--surface); }
+    .btn-secondary:hover { background: #20344C; }
+
+    .replay-box {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      background: rgba(62, 156, 135, 0.12);
+      border: 2px solid var(--correct);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .replay-box.is-visible { display: flex; }
+
+    .dir-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .dir-tag.is-warn {
+      border: 2px dashed var(--wrong);
+      background: var(--wrong-bg);
+    }
+
+    @keyframes pulse-warn {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(244, 139, 130, 0.45); }
+      50% { box-shadow: 0 0 0 5px rgba(244, 139, 130, 0); }
+    }
+
+    .pulse-warn {
+      animation: pulse-warn 1.1s ease-in-out infinite;
+    }
+
+    @media (max-width: 420px) {
+      .app { padding: 8px; }
+      .card { padding: 14px 10px; border-radius: 14px; gap: 12px; }
+      .stage { padding: 10px 6px; gap: 10px; }
+      .num-grid { gap: 4px; }
+      .num-btn { min-height: 56px; border-radius: 10px; }
+      .block-cell { height: 40px; }
+      .trace-canvas { width: 200px; height: 200px; }
+    }
+    .replay-box .action-btn {
+      flex: 0 0 auto;
+      width: 100%;
+    }
+
+    @media (max-width: 420px) {
+      .num-kana {
+        white-space: normal;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+        text-align: center;
+        font-size: 0.64rem;
+        line-height: 1.15;
+      }
+
+    }
+
+    .header, .feedback, #stage, #controls { min-width: 0; }
+    .guide, .question, .feedback {
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+    }
+    .stage, .controls { overflow-wrap: anywhere; }
+    button { padding-inline: 6px; }
+    button:enabled { cursor: pointer; }
+    .action-btn { flex-basis: 120px; }
+    @media(max-width:360px) { .action-btn { padding-inline: 6px; } }
+    .actions .action-btn:disabled, button:disabled:not(.is-selected) {
+      cursor: default;
+    }
+    #stage button.btn-primary:disabled, #stage button.btn-secondary:disabled {
+      border-color: #354E64;
+      background: #23384A;
+      color: #FFFFFF;
+      border-style: dashed;
+    }
+    .num-btn.is-selected, .num-btn.is-correct-choice { position: relative; }
+    .feedback-pill { max-width: 100%; }
+    .feedback { align-items: center; text-align: center; }
+    .question, .guide { text-align: left; text-wrap: pretty; }
+    #stage button, #controls button { touch-action: manipulation; }
+    #stage button:enabled:active, #controls button:enabled:active { transform: scale(.97); }
+    @media (max-width: 420px) {
+      .card { gap: 10px; }
+      .app { padding: 6px; }
+      .num-grid { gap: 6px; }
+      .num-btn { min-height: 49px; }
+    }
+
+    #stage .check-stamp, #controls .check-stamp { right: 0; }
+    .feedback > .feedback-pill { align-self: center; justify-content:center; }
+    .feedback-pill span { max-width:100%; }
+
+
+    .feedback.is-visible { display: block; text-wrap: pretty; }
+    .feedback b { white-space: nowrap; color: #FACC15; }
+    #stage [data-slot] .check-stamp { width: 16px !important; height: 16px !important; top: -7px !important; }
+
+
+    #stage > div,#controls > div {width:100%;max-width:560px;margin:auto;}
+    #stage button:focus-visible,#controls button:focus-visible {outline-offset:0}
+    #stage button:enabled:hover,#controls button:enabled:hover {filter:brightness(1.18)}
+    #stage button:disabled,#controls button:disabled{cursor:default}
+    #controls button,#stage button{line-height:1.35}
+    #stage,#controls,#feedback{line-height:1.55;text-wrap:pretty}
+    #stage svg{max-width:100%;height:auto;display:block;margin-inline:auto}
+    #stage button, #controls button {font-family:inherit;}
+    #stage button:disabled,#controls button:disabled{cursor:default;}
+    #stage input[type=range],#controls input[type=range]{max-width:100%;}
+    .feedback strong{color:#ffe08a}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;}}
+
+
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="card" aria-label="小2 さんすう">
+      <header class="header">
+        <span id="badge" class="badge">小2 さんすう・だい118じげん</span>
+        <h1 id="question" class="question"></h1>
+        <p id="guide" class="guide"></p>
+      </header>
+
+      <div id="stage" class="stage"></div>
+      <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+      <div id="controls" class="controls"></div>
+
+      <div class="actions">
+        <button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+        <button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+      </div>
+
+      <div id="replayBox" class="replay-box">
+        <button id="replayBtn" type="button" class="action-btn btn-primary">もういちど あそぶ</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const LESSON_ID = "118";
+      const el = {
+        badge: document.getElementById("badge"),
+        question: document.getElementById("question"),
+        guide: document.getElementById("guide"),
+        stage: document.getElementById("stage"),
+        feedback: document.getElementById("feedback"),
+        controls: document.getElementById("controls"),
+        checkBtn: document.getElementById("checkBtn"),
+        resetBtn: document.getElementById("resetBtn"),
+        replayBox: document.getElementById("replayBox"),
+        replayBtn: document.getElementById("replayBtn")
+      };
+
+      const READINGS = {
+        1: "いち", 2: "に", 3: "さん", 4: "よん・し", 5: "ご",
+        6: "ろく", 7: "なな・しち", 8: "はち", 9: "きゅう・く", 10: "じゅう"
+      };
+
+      function blockSvg() {
+        return `<svg class="block-svg" viewBox="0 0 56 40" aria-hidden="true">
+          <rect x="3" y="5" width="50" height="30" rx="7" fill="#5CC8FF" stroke="#E0F7FF" stroke-width="2"/>
+          <rect x="7" y="9" width="42" height="9" rx="4" fill="rgba(255,255,255,0.38)"/>
+          <rect x="7" y="26" width="42" height="5" rx="2.5" fill="#1C8EC7" opacity="0.55"/>
+        </svg>`;
+      }
+
+      function checkSvg() {
+        return `<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M3 8.5 L6.5 12 L13 4.5" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`;
+      }
+
+      function setHeader(cfg) {
+        const num = Number(LESSON_ID);
+        el.badge.textContent = cfg.badge || `小2 さんすう・だい${isNaN(num) ? LESSON_ID : num}じげん`;
+        el.question.textContent = cfg.question || "";
+        el.guide.textContent = cfg.guide || "";
+      }
+
+      function setFeedback(type, html) {
+        el.feedback.className = "feedback";
+        el.feedback.innerHTML = "";
+        if (type === "correct") {
+          el.feedback.classList.add("is-visible", "is-correct");
+          el.feedback.innerHTML = html;
+        } else if (type === "wrong") {
+          el.feedback.classList.add("is-visible", "is-wrong");
+          el.feedback.innerHTML = html;
+        }
+        el.replayBox.classList.toggle("is-visible", type === "correct");
+      }
+
+      function dist(a, b) {
+        return Math.hypot(a.x - b.x, a.y - b.y);
+      }
+
+      function pointToSegDist(p, a, b) {
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const len2 = dx * dx + dy * dy;
+        if (len2 === 0) return dist(p, a);
+        const t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / len2));
+        return Math.hypot(p.x - (a.x + t * dx), p.y - (a.y + t * dy));
+      }
+
+      function createTracer(canvas, drawGuideFn, onChange) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const size = 220;
+        canvas.width = size * dpr;
+        canvas.height = size * dpr;
+        const ctx = canvas.getContext("2d");
+        ctx.scale(dpr, dpr);
+
+        let strokes = [];
+        let current = null;
+        let highlightError = null;
+
+        function getNorm(e) {
+          const r = canvas.getBoundingClientRect();
+          return {
+            x: (e.clientX - r.left) / r.width,
+            y: (e.clientY - r.top) / r.height
+          };
+        }
+
+        function redraw() {
+          ctx.clearRect(0, 0, size, size);
+          // 十字の補助点線
+          ctx.save();
+          ctx.strokeStyle = "rgba(70, 106, 140, 0.55)";
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([5, 5]);
+          ctx.beginPath();
+          ctx.moveTo(size / 2, 10); ctx.lineTo(size / 2, size - 10);
+          ctx.moveTo(10, size / 2); ctx.lineTo(size - 10, size / 2);
+          ctx.stroke();
+          ctx.restore();
+
+          // お手本・ヒント線
+          drawGuideFn(ctx, size, highlightError);
+
+          // 子どもが描いた線
+          ctx.save();
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          ctx.lineWidth = 10;
+          strokes.forEach((st) => {
+            if (st.length < 2) return;
+            ctx.strokeStyle = highlightError ? "#F48B82" : "#5CC8FF";
+            ctx.beginPath();
+            ctx.moveTo(st[0].x * size, st[0].y * size);
+            for (let i = 1; i < st.length; i++) {
+              ctx.lineTo(st[i].x * size, st[i].y * size);
+            }
+            ctx.stroke();
+          });
+          ctx.restore();
+        }
+
+        canvas.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          canvas.setPointerCapture(e.pointerId);
+          highlightError = null;
+          current = [getNorm(e)];
+          strokes.push(current);
+          if (onChange) onChange();
+          redraw();
+        });
+
+        canvas.addEventListener("pointermove", (e) => {
+          if (!current) return;
+          e.preventDefault();
+          const pt = getNorm(e);
+          const prev = current[current.length - 1];
+          if (dist(pt, prev) > 0.012) {
+            current.push(pt);
+            redraw();
+          }
+        });
+
+        function finish(e) {
+          if (!current) return;
+          if (current.length < 2) strokes.pop();
+          current = null;
+          redraw();
+        }
+        canvas.addEventListener("pointerup", finish);
+        canvas.addEventListener("pointercancel", finish);
+
+        redraw();
+        return {
+          getStrokes: () => strokes,
+          clear: () => { strokes = []; highlightError = null; redraw(); },
+          setError: (err) => { highlightError = err; redraw(); },
+          redraw
+        };
+      }
+
+      function init(lesson) {
+        el.checkBtn.addEventListener("click", () => {
+          if(!el.feedback.classList.contains("is-correct")) lesson.check();
+        });
+        for(const panel of [el.stage, el.controls]){
+          panel.addEventListener("click", event=>{
+            if(el.feedback.classList.contains("is-correct")){event.preventDefault();event.stopImmediatePropagation();}
+          },true);
+        }
+        el.resetBtn.addEventListener("click", () => lesson.reset());
+        el.replayBtn.addEventListener("click", () => (lesson.replay ? lesson.replay() : lesson.reset()));
+        lesson.start();
+      }
+
+      const App = {
+        LESSON_ID, el, READINGS, blockSvg, checkSvg,
+        setHeader, setFeedback, dist, pointToSegDist, createTracer, init
+      };
+
+(() => {
+  const FRONT = 6;
+  const BACK = 4;
+  const ANSWER = FRONT + BACK - 1; // 9
+
+  // shift: 0 = 6人目のすぐ右隣（合計10人に見えるが赤い帽子が2人）
+  // shift: -1 = 赤い帽子がぴったり重なって1列（9人）
+  let shift = 0;
+  let ansStr = "";
+  let showErrorHighlight = false;
+  let inited = false;
+
+  function injectStyle() {
+    if (document.getElementById("p118-style")) return;
+    const s = document.createElement("style");
+    s.id = "p118-style";
+    s.textContent = `
+      .p118-wrap { width: 100%;max-width:540px;margin-inline:auto; box-sizing: border-box; color: #fff; user-select: none; }
+      .p118-svg { width: 100%; height: auto; display: block; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.18); border-radius: 12px; }
+      .p118-panel { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+      .p118-row { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+      .p118-btn { min-height: 44px; min-width:112px; padding: 6px 8px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.12); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+      .p118-btn:active { transform: scale(0.96); }
+      .p118-btn.accent { background: #2563eb; border-color: #60a5fa; }
+      .p118-status { font-size: 13.5px; font-weight: 700; color: #fde047; text-align: center; }
+      .p118-ansbox { min-width: 60px; height: 42px; padding: 0 12px; border-radius: 10px; border: 2px solid #fbbf24; background: rgba(15,23,42,0.7); color: #fde047; font-size: 22px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+      .p118-pad { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; max-width: 340px; width: 100%; margin: 0 auto; }
+      .p118-key { height: 42px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.12); color: #fff; font-size: 17px; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+      .p118-key:active { background: rgba(255,255,255,0.28); }
+      .p118-key.del { grid-column: span 2; background: rgba(248,113,113,0.25); border-color: rgba(248,113,113,0.55); font-size: 14px; }
+    `;
+    document.head.appendChild(s);
+  }
+
+  function personSvg(cx, cy, isTarget, numLabel) {
+    const faceFill = isTarget ? "#fde047" : "#e2e8f0";
+    const bodyFill = isTarget ? "#ef4444" : "#38bdf8";
+    const hat = isTarget
+      ? `<path d="M ${cx - 9} ${cy - 8} Q ${cx} ${cy - 20} ${cx + 9} ${cy - 8} Z" fill="#ef4444" stroke="#fecaca" stroke-width="1" />`
+      : "";
+    const num = numLabel
+      ? `<text x="${cx}" y="${cy + 35}" text-anchor="middle" fill="#cbd5e1" font-size="16" font-weight="700">${numLabel}</text>`
+      : "";
+    return `
+      <g>
+        <path d="M ${cx - 8} ${cy + 16} Q ${cx} ${cy + 4} ${cx + 8} ${cy + 16} Z" fill="${bodyFill}" />
+        <circle cx="${cx}" cy="${cy - 2}" r="7.5" fill="${faceFill}" />
+        <circle cx="${cx - 2.5}" cy="${cy - 2.5}" r="1.1" fill="#0f172a" />
+        <circle cx="${cx + 2.5}" cy="${cy - 2.5}" r="1.1" fill="#0f172a" />
+        ${hat}
+        ${num}
+      </g>
+    `;
+  }
+
+  function renderStage() {
+    const step = 30;
+    const baseX = 24;
+    const topY = 78;
+    const merged = shift === -1;
+    const botY = merged ? topY : 146;
+
+    // 前の列（6人）
+    let frontSvg = "";
+    for (let i = 0; i < FRONT; i++) {
+      const cx = baseX + i * step;
+      frontSvg += personSvg(cx, topY, i === FRONT - 1, i + 1);
+    }
+
+    // 後ろの列（4人）
+    const backStartIdx = FRONT + shift; // shift=0 -> 6, shift=-1 -> 5
+    let backSvg = "";
+    for (let j = 0; j < BACK; j++) {
+      if (merged && j === 0) continue; // 重なった赤い帽子の子は1人にまとめる
+      const cx = baseX + (backStartIdx + j) * step;
+      const label = merged ? "" : BACK - j;
+      backSvg += personSvg(cx, botY, j === 0, label);
+    }
+
+    // 矢印ガイド（前から6番目、後ろから4番目）
+    const fStart = baseX - 10;
+    const fEnd = baseX + (FRONT - 1) * step + 10;
+    const bStart = baseX + backStartIdx * step - 10;
+    const bEnd = baseX + (backStartIdx + BACK - 1) * step + 10;
+
+    // 間違い時の2人ハイライト
+    let errSvg = "";
+    if (showErrorHighlight && !merged) {
+      const x1 = baseX + (FRONT - 1) * step;
+      const x2 = baseX + backStartIdx * step;
+      errSvg = `
+        <circle cx="${x1}" cy="${topY}" r="15" fill="none" stroke="#f87171" stroke-width="2.5" stroke-dasharray="4,2" />
+        <circle cx="${x2}" cy="${botY}" r="15" fill="none" stroke="#f87171" stroke-width="2.5" stroke-dasharray="4,2" />
+        
+      `;
+    }
+
+    // 重なったときの強調リング
+    const mergeRing = merged
+      ? `<circle cx="${baseX + (FRONT - 1) * step}" cy="${topY}" r="16" fill="none" stroke="#4ade80" stroke-width="2.5" />`
+      : "";
+
+    App.el.stage.innerHTML = `
+      <div class="p118-wrap">
+        <svg class="p118-svg" viewBox="0 0 360 ${merged ? 173 : 226}" role="img" aria-label="まえから 6ばんめと うしろから 4ばんめの れつ">
+          <text x="14" y="20" fill="#93c5fd" font-size="16" font-weight="700">◀ まえ</text>
+          <text x="346" y="20" text-anchor="end" fill="#93c5fd" font-size="16" font-weight="700">うしろ ▶</text>
+
+          <path d="M ${fStart} 51 L ${fEnd} 51" stroke="#38bdf8" stroke-width="2" />
+          <text x="${(fStart + fEnd) / 2}" y="44" text-anchor="middle" fill="#bae6fd" font-size="16" font-weight="700">まえから 6ばんめ</text>
+
+          ${frontSvg}
+          ${backSvg}
+          ${mergeRing}
+          ${errSvg}
+
+          <path d="M ${bStart} ${merged ? 125 : 191} L ${bEnd} ${merged ? 125 : 191}" stroke="#fbbf24" stroke-width="2" />
+          <text x="${Math.min((bStart + bEnd) / 2, 274)}" y="${merged ? 147 : 214}" text-anchor="middle" fill="#fde047" font-size="16" font-weight="700">うしろから 4ばんめ</text>
+        </svg>
+      </div>
+    `;
+  }
+
+  function renderControls() {
+    const keys = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+    let msg = "あかい ぼうしは おなじ こ だよ。";
+    if (shift === -1) msg = "ぴったり！ あかい ぼうしの こは ひとりだね。";
+    else if (shift < -1) msg = "ひだりへ うごかしすぎたよ。みぎへ もどそう";
+
+    App.el.controls.innerHTML = `
+      <div class="p118-wrap p118-panel">
+        <div class="p118-status">${msg}</div>
+        <div class="p118-row">
+          <button type="button" class="p118-btn accent" data-act="left">◀ ひだりへ</button>
+          <button type="button" class="p118-btn" data-act="right">みぎへ ▶</button>
+        </div>
+        <div class="p118-row">
+          <span style="font-size:15px;font-weight:700;">ぜんいんで</span>
+          <div class="p118-ansbox">${ansStr || "？"}</div>
+          <span style="font-size:15px;font-weight:700;">にん</span>
+        </div>
+        <div class="p118-pad">
+          ${keys.map(k => `<button type="button" class="p118-key" data-key="${k}">${k}</button>`).join("")}
+          <button type="button" class="p118-key del" data-act="del">けす</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function render() {
+    renderStage();
+    renderControls();
+  }
+
+  function bindEvents() {
+    if (inited) return;
+    inited = true;
+
+    App.el.controls.addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      const act = btn.dataset.act;
+      const key = btn.dataset.key;
+
+      if (act === "left" && shift > -2) {
+        shift--;
+        showErrorHighlight = false;
+        App.setFeedback(null, "");
+        render();
+      } else if (act === "right" && shift < 1) {
+        shift++;
+        showErrorHighlight = false;
+        App.setFeedback(null, "");
+        render();
+      } else if (act === "del") {
+        ansStr = ansStr.slice(0, -1);
+        App.setFeedback(null, "");
+        renderControls();
+      } else if (key !== undefined && ansStr.length < 2) {
+        ansStr = ansStr === "0" ? key : ansStr + key;
+        App.setFeedback(null, "");
+        renderControls();
+      }
+    });
+  }
+
+  function start() {
+    injectStyle();
+    App.setHeader({
+      question: "ある こは まえから 6ばんめ、うしろから 4ばんめ です。ぜんいんで なんにん でしょう？",
+      guide: "うしろの れつを うごかして、あかい ぼうしの こが かさなるように つなごう。"
+    });
+    bindEvents();
+    reset();
+  }
+
+  function reset() {
+    shift = 0;
+    ansStr = "";
+    showErrorHighlight = false;
+    App.setFeedback(null, "");
+    render();
+  }
+
+  function check() {
+    if (shift !== -1) {
+      showErrorHighlight = true;
+      render();
+      App.setFeedback("wrong", "あかい ぼうしの こが 2かしょに いるよ。うしろの れつを <b>" + (shift < -1 ? "みぎ" : "ひだり") + "</b>へ うごかそう。");
+      return;
+    }
+    if (ansStr === "") {
+      App.setFeedback("wrong", "ぜんいんの にんずうを いれてから たしかめよう。");
+      return;
+    }
+    const val = Number(ansStr);
+    if (val === ANSWER) {
+      showErrorHighlight = false;
+      render();
+      App.setFeedback("correct", "せいかい！あかい ぼうしの こは 1かいだけ かぞえるから、<b>6 ＋ 4 − 1 ＝ 9にん</b> になるね。");
+    } else if (val === FRONT + BACK) {
+      showErrorHighlight = true;
+      render();
+      App.setFeedback("wrong", "6 ＋ 4 ＝ 10 だと、あかい ぼうしの こを <b>2かい</b> かぞえているよ。みどりの まるの こは 1かいだけ かぞえよう。");
+    } else {
+      showErrorHighlight = shift !== -1;
+      render();
+      App.setFeedback("wrong", "おしい！まえから 6ばんめの こ と うしろから 4ばんめの こ は おなじ こ だよ。その うしろに あと なんにん いるかな？");
+    }
+  }
+
+  App.init({ start, check, reset, replay: reset });
+})();
+
+    })();
+  </script>
+</body>
+</html>
