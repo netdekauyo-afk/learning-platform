@@ -346,3 +346,18 @@ export async function openCalculation(path, ids, startedAt) {
     close,
   };
 }
+
+// The transfer module uses the same schema, transaction boundaries and counts.
+// A read on a fresh device must not create the database just to show a preview.
+export async function calculationTransfer(mode, callback) {
+  if (mode === "readonly" && indexedDB.databases &&
+      !(await indexedDB.databases()).some(db => db.name === database)) return callback([], []);
+  const db = await connect();
+  try {
+    return await transact(db, mode, async (books, events, summaries) => {
+      const [catalog, rows] = await Promise.all([request(books.getAll()), request(events.getAll())]);
+      return callback(catalog, rows, { books, events, summaries, request, summarize });
+    });
+  } finally { db.close(); }
+}
+export { fingerprint as calculationFingerprint };
