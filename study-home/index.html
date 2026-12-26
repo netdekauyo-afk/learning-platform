@@ -48,6 +48,14 @@
     .candidate-more { display: inline-block; margin-top: 18px; color: var(--color-heading); text-underline-offset: 3px; }
     .settings-help { margin: 6px 0 0; font-size: 0.92rem; }
     .settings-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    #study-transfer { margin-top: 22px; min-width: 0; overflow-wrap: anywhere; }
+    #transfer-status { white-space: pre-line; }
+    .transfer-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .transfer-actions .home-button { flex: 1 1 210px; }
+    #transfer-confirm { border-color: var(--color-accent); font-weight: bold; }
+    #transfer-held { margin-top: 12px; }
+    #transfer-held summary { cursor: pointer; }
+    #transfer-held ul { padding-inline-start: 1.3em; }
     .settings-actions .save { border-color: var(--color-accent); }
     .today-subject { margin: 0 0 8px; color: var(--color-heading); font-weight: 650; }
     .today-lesson { margin: 0 0 22px; color: var(--color-heading); font-size: 1.2rem; font-weight: 650; line-height: 1.55; }
@@ -351,6 +359,24 @@
         <button class="home-button" id="school-break-add" type="button">休みを登録</button>
         <p class="school-break-status" id="school-break-status" role="status" aria-live="polite"></p>
       </details>
+      <fieldset id="study-transfer">
+        <legend>学習記録の引き継ぎ</legend>
+        <p class="settings-help">このブラウザーの全学年の記録が対象です。解答を含むので、ファイルは自分だけが開ける場所に保存してください。</p>
+        <div class="transfer-actions">
+          <button class="home-button" id="transfer-export" type="button">学習記録を書き出す</button>
+          <button class="home-button" id="transfer-import" type="button">学習記録を読み込む</button>
+          <input type="file" id="transfer-file" accept=".json,application/json" hidden>
+        </div>
+        <p class="settings-help" id="transfer-status" role="status" aria-live="polite"></p>
+        <div id="transfer-preview" hidden>
+          <p class="settings-help">自分の記録であることを確認し、ほかのClassroomのタブを閉じてください。取り込み後は画面を再読み込みします。設定の未保存の変更は引き継がれません。</p>
+          <div class="transfer-actions">
+            <button class="home-button" id="transfer-cancel" type="button">やめる</button>
+            <button class="home-button" id="transfer-confirm" type="button">この記録を取り込む</button>
+          </div>
+        </div>
+        <details id="transfer-held" hidden><summary>保留中の記録</summary><ul></ul></details>
+      </fieldset>
       <div class="settings-actions">
         <button class="home-button" id="close-settings" type="button">戻る</button>
         <button class="home-button save" id="save-settings" type="submit" formnovalidate>保存</button>
@@ -2064,5 +2090,6 @@
       document.getElementById('open-settings').addEventListener('click', () => { if (settings.open) render(); });
     })();
   </script>
+  <script type="module" src="../assets/study-transfer-ui.js"></script>
 </body>
 </html>

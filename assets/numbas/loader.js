@@ -337,6 +337,9 @@ async function installPracticeReview(examElement, examHost, historyKey, level, {
         parentId: supplement ? questionId : null,
         role: supplement ? "supplement" : "main", level };
     } else if (questionId) entry = { ...entry, questionId };
+    // One identity per submitted attempt, shared by JSON transfers and both stores.
+    // Preserve the existing save path on older browsers without Web Crypto.
+    if (globalThis.crypto?.randomUUID) entry = { ...entry, attemptId: crypto.randomUUID() };
     if (training && !support) {
       training.record({ ...entry, at: new Date().toISOString() });
       return true;
