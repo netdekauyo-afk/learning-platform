@@ -4,50 +4,68 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第27時限 根号のついた数の変形と近似値の求め方｜中学3年数学 要約</title>
-<link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<link rel="stylesheet" href="../../../../../assets/style.css">
+<style>
+.math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+.math-line > math[display="block"] { margin: 0; }
+.lesson-summary p { margin: .7em 0; }
+.lesson-summary h3 { margin: 1.1em 0 .4em; }
+.lesson-summary a { text-underline-offset: 3px; }
+table.data-table { border-collapse: collapse; max-width: 100%; margin: 14px auto; }
+table.data-table :is(th,td) { border: 1px solid #527491; padding: 5px 9px; text-align: center; text-wrap: balance; }
+table.data-table th { background: #22374F; }
+@media (max-width: 480px) { table.data-table :is(th,td) { padding: 4px 3px; } }
+@media (max-width: 420px) { .lesson-summary section { padding-inline: 10px; } }
+</style>
 </head>
 <body class="lesson-summary">
 <main>
 <nav class="summary-nav" aria-label="ページ移動">
-  <a class="summary-previous" href="../m3-l026/summary.html">前の授業へ</a>
-  <a id="summary-back" href="../../">← 学習一覧に戻る</a>
-  <a class="summary-next" href="../m3-l028/summary.html">次の授業へ</a>
-  <a class="summary-question" href="./questions.html">この時間の問題</a>
+<a class="summary-previous" href="../m3-l026/summary.html">前の授業へ</a>
+<a id="summary-back" href="../../">← 学習一覧に戻る</a>
+<a class="summary-next" href="../m3-l028/summary.html">次の授業へ</a>
+<a class="summary-question" href="./questions.html">この時間の問題</a>
 </nav>
 <h1>第27時限「根号のついた数の変形と近似値の求め方」</h1>
-
 <section class="goal">
 <h2>この時間の目標</h2>
-<p>a√b と √(a²b) の相互変形を自在に行い、その変形を利用して √2 や √3 の値からさまざまな数の近似値を求められるようになることが目標です。</p>
+<p>根号の内と外で数を移し、分かっている値から近似値を求めましょう。</p>
 </section>
-
 <section class="points">
 <h2>大事なポイント</h2>
-<ul>
-<li>根号の外の正の数 a を中に入れるときは2乗してかけます：a√b＝√(a²b)（例：3√2＝√(9×2)＝√18）。</li>
-<li>根号の中を簡単にするには、素因数分解をして「同じ素数のペア」を1つ外に出します（例：√72＝√(6²×2)＝6√2）。</li>
-<li>近似値の計算では、√200＝10√2、√0.02＝√2/10 のように「100倍（外で10倍）」や「1/100倍（外で1/10倍）」を作ると小数点をずらすだけで求められます。</li>
-</ul>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mo>≥</mo><mn>0</mn></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>b</mi><mo>≥</mo><mn>0</mn></mrow></math> なら <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mo>=</mo><msqrt><msup><mi>a</mi><mn>2</mn></msup></msqrt></mrow></math> なので、</p>
+<div class="math-line">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><msqrt><mi>b</mi></msqrt><mo>=</mo><msqrt><mrow><msup><mi>a</mi><mn>2</mn></msup><mi>b</mi></mrow></msqrt></mrow></math>
+</div>
+<p>逆に、根号の中に同じ因数が二つあれば、1組を外に出せます。</p>
+<div class="math-line">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mn>72</mn></msqrt><mo>=</mo><msqrt><mrow><msup><mn>2</mn><mn>2</mn></msup><mo>×</mo><msup><mn>3</mn><mn>2</mn></msup><mo>×</mo><mn>2</mn></mrow></msqrt></mrow></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>=</mo><mn>2</mn><mo>×</mo><mn>3</mn><msqrt><mn>2</mn></msqrt><mo>=</mo><mn>6</mn><msqrt><mn>2</mn></msqrt></mrow></math>
+</div>
+<table class="data-table">
+<tr><th>外の数</th><th>中でかける数</th></tr>
+<tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>4</mn></math></td></tr>
+<tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>9</mn></math></td></tr>
+<tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>10</mn></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>100</mn></math></td></tr>
+</table>
 </section>
-
 <section class="example">
 <h2>例題</h2>
-<p>√2＝1.414、√20＝4.472 として、√2000 の近似値を求めましょう。</p>
-<p>考え方：2000＝100×20 なので、√2000＝√(10²×20)＝10√20 となります。したがって 10×4.472＝44.72 です。</p>
-<p class="answer">答え：44.72</p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mn>20</mn></msqrt><mo>≈</mo><mn>4.472</mn></mrow></math> を使って、<math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mn>2000</mn></msqrt></math> の近似値を求めましょう。</p>
+<h3>考え方</h3>
+<p>中に <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>20</mn></math> を残すように分けます。</p>
+<div class="math-line">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mn>2000</mn></msqrt><mo>=</mo><msqrt><mrow><mn>100</mn><mo>×</mo><mn>20</mn></mrow></msqrt></mrow></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>=</mo><mn>10</mn><msqrt><mn>20</mn></msqrt></mrow></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>≈</mo><mn>10</mn><mo>×</mo><mn>4.472</mn><mo>=</mo><mn>44.72</mn></mrow></math>
+</div>
+<p class="answer"><strong>答え</strong>　約 <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>44.72</mn></math>。</p>
 </section>
-
 <section class="caution">
 <h2>つまずきやすいところ</h2>
-<ul>
-<li>√2000 を 1000×2 と分けても √1000 は整数になりません。必ず「100（10²）や10000（100²）」の倍数で分けましょう。</li>
-<li>√72 を 2√18 で止めないよう、中身にまだ 2² や 3² が残っていないか確認しましょう。</li>
-</ul>
+<p>根号の中が100倍なら、外では10倍です。外の負号は中に入れず、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mn>3</mn><msqrt><mn>2</mn></msqrt><mo>=</mo><mo>−</mo><msqrt><mn>18</mn></msqrt></mrow></math> とします。</p>
 </section>
-
-<footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
-</footer>
+<footer><p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p></footer>
 </main>
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>

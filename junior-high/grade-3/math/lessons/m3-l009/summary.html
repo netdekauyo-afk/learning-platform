@@ -4,50 +4,63 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第9時限 長方形の面積と多項式の積への表し方｜中学3年数学 要約</title>
-<link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<link rel="stylesheet" href="../../../../../assets/style.css">
+<style>
+.math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+.math-line > math[display="block"] { margin: 0; }
+.lesson-summary p { margin: .7em 0; }
+.lesson-summary h3 { margin: 1.1em 0 .4em; }
+.lesson-summary a { text-underline-offset: 3px; }
+.lesson-summary .fig { display: block; width: 100%; max-width: 360px; height: auto; margin: 14px auto; color: #fff; }
+@media (max-width: 420px) { .lesson-summary section { padding-inline: 10px; } }
+</style>
 </head>
 <body class="lesson-summary">
 <main>
 <nav class="summary-nav" aria-label="ページ移動">
-  <a class="summary-previous" href="../m3-l008/summary.html">前の授業へ</a>
-  <a id="summary-back" href="../../">← 学習一覧に戻る</a>
-  <a class="summary-next" href="../m3-l010/summary.html">次の授業へ</a>
-  <a class="summary-question" href="./questions.html">この時間の問題</a>
+<a class="summary-previous" href="../m3-l008/summary.html">前の授業へ</a>
+<a id="summary-back" href="../../">← 学習一覧に戻る</a>
+<a class="summary-next" href="../m3-l010/summary.html">次の授業へ</a>
+<a class="summary-question" href="./questions.html">この時間の問題</a>
 </nav>
 <h1>第9時限「長方形の面積と多項式の積への表し方」</h1>
-
 <section class="goal">
 <h2>この時間の目標</h2>
-<p>長方形の面積を表す活動を通して、式の展開とは逆に、多項式をいくつかの式の積の形に表せることを理解することが目標です。</p>
+<p>同じ長方形の面積を、部分の和と辺の長さの積で表しましょう。</p>
 </section>
-
 <section class="points">
 <h2>大事なポイント</h2>
-<ul>
-<li>1辺xの正方形1枚、縦x・横1の長方形5枚、1辺1の正方形6枚を合わせると、面積は x²＋5x＋6 になります。</li>
-<li>これらを並べ替えて1つの大きな長方形にすると、縦が x＋2、横が x＋3 になり、面積は (x＋2)(x＋3) と積の形で表せます。</li>
-<li>このように、多項式を積の形に直す操作が「展開の逆」であり、次の時間から学ぶ因数分解の考え方です。</li>
-</ul>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow></math> とします。青は一辺 <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math> の正方形、緑は縦か横が <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math> で、もう一辺が <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math> の長方形です。</p>
+<svg class="fig" viewBox="0 0 288 210" role="img" aria-label="青い正方形の右に短冊を3枚、下に2枚置き、右下を小さい正方形で埋めた長方形" xmlns="http://www.w3.org/2000/svg">
+<polygon points="68,38 170,38 170,140 68,140" stroke="#77C5FF" stroke-width="1.5" fill="#20496A"/><text x="119" y="27" text-anchor="middle" fill="#FFFFFF">x</text><text x="50" y="94" text-anchor="middle" fill="#FFFFFF">x</text><polygon points="68,140 170,140 170,170 68,170" stroke="#50D7BE" stroke-width="1.5" fill="#235450"/><text x="50" y="160" text-anchor="middle" fill="#FFFFFF">1</text><polygon points="68,170 170,170 170,200 68,200" stroke="#50D7BE" stroke-width="1.5" fill="#235450"/><text x="50" y="190" text-anchor="middle" fill="#FFFFFF">1</text><polygon points="170,38 200,38 200,140 170,140" stroke="#50D7BE" stroke-width="1.5" fill="#235450"/><text x="185" y="27" text-anchor="middle" fill="#FFFFFF">1</text><polygon points="170,140 200,140 200,170 170,170" stroke="#FFCC80" stroke-width="1.5" fill="#644A30"/><polygon points="170,170 200,170 200,200 170,200" stroke="#FFCC80" stroke-width="1.5" fill="#644A30"/><polygon points="200,38 230,38 230,140 200,140" stroke="#50D7BE" stroke-width="1.5" fill="#235450"/><text x="215" y="27" text-anchor="middle" fill="#FFFFFF">1</text><polygon points="200,140 230,140 230,170 200,170" stroke="#FFCC80" stroke-width="1.5" fill="#644A30"/><polygon points="200,170 230,170 230,200 200,200" stroke="#FFCC80" stroke-width="1.5" fill="#644A30"/><polygon points="230,38 260,38 260,140 230,140" stroke="#50D7BE" stroke-width="1.5" fill="#235450"/><text x="245" y="27" text-anchor="middle" fill="#FFFFFF">1</text><polygon points="230,140 260,140 260,170 230,170" stroke="#FFCC80" stroke-width="1.5" fill="#644A30"/><polygon points="230,170 260,170 260,200 230,200" stroke="#FFCC80" stroke-width="1.5" fill="#644A30"/>
+</svg>
+<p>緑は右に3枚、下に2枚。右下には一辺1の正方形が2行3列並びます。</p>
+<div class="math-line">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>2</mn><mo>×</mo><mn>3</mn></mrow></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>5</mn><mi>x</mi><mo>+</mo><mn>6</mn></mrow></math>
+</div>
+<p>縦は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow></math>、横は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>+</mo><mn>3</mn></mrow></math> なので、</p>
+<div class="math-line">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>5</mn><mi>x</mi><mo>+</mo><mn>6</mn><mo>=</mo><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow></math>
+</div>
+<p>和から積に戻すのが、次に学ぶ因数分解の考え方です。</p>
 </section>
-
 <section class="example">
 <h2>例題</h2>
-<p>面積が x²＋4x＋3 になる長方形の縦と横の長さを、xを使った式で表しましょう。</p>
-<p>考え方：かけて3、足して4になる2つの数は1と3なので、x²＋4x＋3＝(x＋1)(x＋3) となります。</p>
-<p class="answer">答え：縦 x＋1、横 x＋3（逆でもよい）</p>
+<p>面積が <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>3</mn></mrow></math> で、両辺が <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math> より正の整数だけ長い長方形を作ります。辺の長さを求めましょう。</p>
+<h3>考え方</h3>
+<p>小さい正方形3枚を1行3列に置くと、必要な短冊は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>4</mn></mrow></math> 枚です。</p>
+<div class="math-line">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>3</mn><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi><mo>+</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>3</mn></mrow></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>=</mo><mi>x</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><mo>+</mo><mn>3</mn><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow></math>
+</div>
+<p class="answer"><strong>答え</strong>　縦 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></math>、横 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>+</mo><mn>3</mn></mrow></math>（逆でもよい）。</p>
 </section>
-
 <section class="caution">
 <h2>つまずきやすいところ</h2>
-<ul>
-<li>展開は「積→和」、因数分解は「和→積」というちょうど逆向きの操作であることを押さえましょう。</li>
-<li>面積図をイメージすると、なぜ和と積で2つの数が決まるのかが納得しやすくなります。</li>
-</ul>
+<p>短冊の枚数は増やした長さの和、小さい正方形の枚数は積です。完成した積を展開すると元の面積に戻ります。</p>
 </section>
-
-<footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
-</footer>
+<footer><p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p></footer>
 </main>
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>

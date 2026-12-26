@@ -4,59 +4,66 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第64時限 放物線と直線の交点の座標と直線の式｜中学3年数学 要約</title>
-<link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<link rel="stylesheet" href="../../../../../assets/style.css">
+<style>
+.math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+.math-line > math[display="block"] { margin: 0; }
+.lesson-summary p { margin: .7em 0; }
+.lesson-summary h3 { margin: 1.1em 0 .4em; }
+.lesson-summary a { text-underline-offset: 3px; }
+.lesson-summary .fig { display: block; width: 100%; max-width: 360px; height: auto; margin: 14px auto; color: #fff; }
+@media (max-width: 420px) { .lesson-summary section { padding-inline: 10px; } }
+</style>
 </head>
 <body class="lesson-summary">
 <main>
 <nav class="summary-nav" aria-label="ページ移動">
-  <a class="summary-previous" href="../m3-l063/summary.html">前の授業へ</a>
-  <a id="summary-back" href="../../">← 学習一覧に戻る</a>
-  <a class="summary-next" href="../m3-l065/summary.html">次の授業へ</a>
-  <a class="summary-question" href="./questions.html">この時間の問題</a>
+<a class="summary-previous" href="../m3-l063/summary.html">前の授業へ</a>
+<a id="summary-back" href="../../">← 学習一覧に戻る</a>
+<a class="summary-next" href="../m3-l065/summary.html">次の授業へ</a>
+<a class="summary-question" href="./questions.html">この時間の問題</a>
 </nav>
 <h1>第64時限「放物線と直線の交点の座標と直線の式」</h1>
-
 <section class="goal">
 <h2>この時間の目標</h2>
-<p>放物線 y＝ax² と直線 y＝mx＋n の2つの交点の座標や、放物線上の2点を通る直線の式を求められるようになることが目標です。</p>
+<p>放物線上の2点から直線の式を求め、逆に二つの式から交点を求めましょう。</p>
 </section>
-
 <section class="points">
 <h2>大事なポイント</h2>
-<ul>
-<li>放物線 y＝ax² 上の2点 A、B のx座標が p、q のとき、それぞれ y＝ax² に代入して座標 (p, ap²)、(q, aq²) を求めます。</li>
-<li>この2点を通る直線の式は、2点の座標から1次関数の式を求める手順（傾きは変化の割合 a(p＋q) と一致）で求められます。</li>
-<li>逆に、放物線 y＝ax² と直線 y＝mx＋n の交点の座標は、2つの式を連立させて ax²＝mx＋n の2次方程式を解くことで求められます。</li>
-</ul>
+<p>放物線 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi><mo>=</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></math> と直線 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi><mo>=</mo><mi>m</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow></math> の交点では、同じ <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math> に対して <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi></math> も等しくなります。<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mi>m</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow></math> を解き、各解を元の式に戻すと座標が分かります。</p>
 </section>
-
 <section class="points">
-  <h2>放物線上の2点を通る直線の公式</h2>
-  <p>放物線y＝ax<sup>2</sup>上の、x座標がp、q（p≠q）である2点を通る直線の傾きは、第58時限で学んだa(p＋q)です。</p>
-  <p>直線をy＝a(p＋q)x＋bとおき、点(p, ap<sup>2</sup>)を代入すると、ap<sup>2</sup>＝a(p＋q)p＋b。したがってb＝−apqです。</p>
-  <p><strong>y＝a(p＋q)x−apq</strong></p>
-  <p>傾きはa(p＋q)、y切片は−apqと、2点のx座標からすぐに求められます。</p>
-  <p>確認：y＝2x<sup>2</sup>上の、x座標が−1と3の2点を通る直線の式を求めましょう。答え：y＝4x＋6。</p>
+<h2>入試で使える、2点を通る直線の式</h2>
+<p>放物線上の2点の <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math> 座標を <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi><mo>,</mo><mi>q</mi></mrow></math> とします。<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi><mo>≠</mo><mi>q</mi></mrow></math> のとき、第58時限の変化の割合から傾きは <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>+</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo></mrow></mrow></math> です。点 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>a</mi><msup><mi>p</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow></math> を通るので、</p>
+<div class="math-line">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><msup><mi>p</mi><mn>2</mn></msup><mo>=</mo><mi>a</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>+</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>p</mi><mo>+</mo><mi>b</mi></mrow></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>b</mi><mo>=</mo><mi>a</mi><msup><mi>p</mi><mn>2</mn></msup><mo>−</mo><mi>a</mi><msup><mi>p</mi><mn>2</mn></msup><mo>−</mo><mi>a</mi><mi>p</mi><mi>q</mi><mo>=</mo><mo>−</mo><mi>a</mi><mi>p</mi><mi>q</mi></mrow></math>
+</div>
+<p>したがって、</p>
+<div class="math-line">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi><mo>=</mo><mi>a</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>+</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>x</mi><mo>−</mo><mi>a</mi><mi>p</mi><mi>q</mi></mrow></math>
+</div>
+<p>例えば <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mo>=</mo><mn>2</mn><mo>,</mo><mspace width="0.222em"></mspace><mi>p</mi><mo>=</mo><mo>−</mo><mn>1</mn><mo>,</mo><mspace width="0.222em"></mspace><mi>q</mi><mo>=</mo><mn>3</mn></mrow></math> なら、傾きは <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mrow><mo stretchy="false" form="prefix">(</mo><mo>−</mo><mn>1</mn><mo>+</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><mo>=</mo><mn>4</mn></mrow></math>、切片は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mn>2</mn><mo>×</mo><mrow><mo stretchy="false" form="prefix">(</mo><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><mo>×</mo><mn>3</mn><mo>=</mo><mn>6</mn></mrow></math> で、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi><mo>=</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>6</mn></mrow></math> です。</p>
 </section>
-
 <section class="example">
 <h2>例題</h2>
-<p>放物線 y＝(1/2)x² 上の2点 A（x座標が−2）、B（x座標が4）を通る直線の式を求めましょう。</p>
-<p>考え方：Aのy座標は 1/2×(−2)²＝2 なので A(−2, 2)、Bのy座標は 1/2×4²＝8 なので B(4, 8) です。傾きは (8−2)/(4−(−2))＝6/6＝1。y＝x＋b に (4, 8) を代入すると b＝4 となります。</p>
-<p class="answer">答え：y＝x＋4</p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>x</mi><mn>2</mn></msup></mrow></math> 上で <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math> 座標が <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mn>2</mn><mo>,</mo><mn>4</mn></mrow></math> の2点を通る直線を求めましょう。</p>
+<svg class="fig" viewBox="0 0 288 264" role="img" aria-label="放物線と直線の交点A、B。直線はy軸の4の位置を通る" xmlns="http://www.w3.org/2000/svg">
+<line x1="46" y1="232" x2="46" y2="32" stroke="#527491" stroke-width="1"/><text x="46" y="255" text-anchor="middle" fill="#FFFFFF">−4</text><line x1="71.5" y1="232" x2="71.5" y2="32" stroke="#527491" stroke-width="1"/><text x="71.5" y="255" text-anchor="middle" fill="#FFFFFF">−3</text><line x1="97" y1="232" x2="97" y2="32" stroke="#527491" stroke-width="1"/><text x="97" y="255" text-anchor="middle" fill="#FFFFFF">−2</text><line x1="122.5" y1="232" x2="122.5" y2="32" stroke="#527491" stroke-width="1"/><text x="122.5" y="255" text-anchor="middle" fill="#FFFFFF">−1</text><line x1="148" y1="232" x2="148" y2="32" stroke="#527491" stroke-width="1"/><text x="148" y="255" text-anchor="middle" fill="#FFFFFF">0</text><line x1="173.5" y1="232" x2="173.5" y2="32" stroke="#527491" stroke-width="1"/><text x="173.5" y="255" text-anchor="middle" fill="#FFFFFF">1</text><line x1="199" y1="232" x2="199" y2="32" stroke="#527491" stroke-width="1"/><text x="199" y="255" text-anchor="middle" fill="#FFFFFF">2</text><line x1="224.5" y1="232" x2="224.5" y2="32" stroke="#527491" stroke-width="1"/><text x="224.5" y="255" text-anchor="middle" fill="#FFFFFF">3</text><line x1="250" y1="232" x2="250" y2="32" stroke="#527491" stroke-width="1"/><text x="250" y="255" text-anchor="middle" fill="#FFFFFF">4</text><line x1="46" y1="232" x2="250" y2="232" stroke="#527491" stroke-width="1"/><text x="37" y="237" text-anchor="end" fill="#FFFFFF">0</text><line x1="46" y1="207" x2="250" y2="207" stroke="#527491" stroke-width="1"/><text x="37" y="212" text-anchor="end" fill="#FFFFFF">1</text><line x1="46" y1="182" x2="250" y2="182" stroke="#527491" stroke-width="1"/><text x="37" y="187" text-anchor="end" fill="#FFFFFF">2</text><line x1="46" y1="157" x2="250" y2="157" stroke="#527491" stroke-width="1"/><text x="37" y="162" text-anchor="end" fill="#FFFFFF">3</text><line x1="46" y1="132" x2="250" y2="132" stroke="#527491" stroke-width="1"/><text x="37" y="137" text-anchor="end" fill="#FFFFFF">4</text><line x1="46" y1="107" x2="250" y2="107" stroke="#527491" stroke-width="1"/><text x="37" y="112" text-anchor="end" fill="#FFFFFF">5</text><line x1="46" y1="82" x2="250" y2="82" stroke="#527491" stroke-width="1"/><text x="37" y="87" text-anchor="end" fill="#FFFFFF">6</text><line x1="46" y1="57" x2="250" y2="57" stroke="#527491" stroke-width="1"/><text x="37" y="62" text-anchor="end" fill="#FFFFFF">7</text><line x1="46" y1="32" x2="250" y2="32" stroke="#527491" stroke-width="1"/><text x="37" y="37" text-anchor="end" fill="#FFFFFF">8</text><line x1="44" y1="232" x2="268" y2="232" stroke="#FFFFFF" stroke-width="1.5"/><polygon points="268,232 261,229 261,235" stroke="#FFFFFF" stroke-width="1" fill="#FFFFFF"/><line x1="148" y1="235" x2="148" y2="18" stroke="#FFFFFF" stroke-width="1.5"/><polygon points="148,16 145,22 151,22" stroke="#FFFFFF" stroke-width="2" fill="#FFFFFF"/><text x="278" y="238" text-anchor="middle" fill="#FFFFFF">x</text><text x="163" y="17" text-anchor="middle" fill="#FFFFFF">y</text><path d="M46,32 Q148,432 250,32" stroke="#77C5FF" stroke-width="2.8" fill="none"/><line x1="46" y1="232" x2="250" y2="32" stroke="#FFCC80" stroke-width="2.5"/><circle cx="97" cy="182" r="3.5" stroke="#FFFFFF" fill="#FFFFFF" stroke-width="1"/><text x="82" y="175" text-anchor="middle" fill="#FFFFFF">A</text><circle cx="250" cy="32" r="3.5" stroke="#FFFFFF" fill="#FFFFFF" stroke-width="1"/><text x="265" y="37" text-anchor="middle" fill="#FFFFFF">B</text><circle cx="148" cy="132" r="3.5" stroke="#FFFFFF" fill="#FFFFFF" stroke-width="1"/>
+</svg>
+<h3>考え方</h3>
+<p>座標は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mrow><mo stretchy="false" form="prefix">(</mo><mo>−</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>B</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow></math>。まず傾きを求めます。</p>
+<div class="math-line">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>m</mi><mo>=</mo><mfrac><mrow><mn>8</mn><mo>−</mo><mn>2</mn></mrow><mrow><mn>4</mn><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>=</mo><mn>1</mn></mrow></math>
+</div>
+<p>点 <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi></math> を <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi><mo>=</mo><mi>x</mi><mo>+</mo><mi>b</mi></mrow></math> に代入すると、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>8</mn><mo>=</mo><mn>4</mn><mo>+</mo><mi>b</mi></mrow></math> より <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>b</mi><mo>=</mo><mn>4</mn></mrow></math> です。</p>
+<p class="answer"><strong>答え</strong>　<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi><mo>=</mo><mi>x</mi><mo>+</mo><mn>4</mn></mrow></math></p>
 </section>
-
 <section class="caution">
 <h2>つまずきやすいところ</h2>
-<ul>
-<li>放物線上の2点を通る直線の傾きは、変化の割合 a(p＋q)＝1/2×(−2＋4)＝1 と一致します。検算にも使えます。</li>
-<li>放物線と直線で囲まれた三角形の面積を求めるときは、直線のy切片で左右2つの三角形に分けて計算すると簡単です。</li>
-</ul>
+<p>交点を求めるなら <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mi>x</mi><mo>+</mo><mn>4</mn></mrow></math> より <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>。<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math> だけで終わらず <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi></math> も求めます。図の <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>△</mo><mi>O</mi><mi>A</mi><mi>B</mi></mrow></math> は、原点 <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>O</mi></math> と直線の <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi></math> 切片の点を結ぶと、底辺を共有する二つの三角形に分けられます。</p>
 </section>
-
-<footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
-</footer>
+<footer><p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p></footer>
 </main>
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
