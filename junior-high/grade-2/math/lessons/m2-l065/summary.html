@@ -4,16 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第65時限 二等辺三角形になるための条件の証明と利用｜中学2年数学 要約</title>
-<link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<link rel="stylesheet" href="../../../../../assets/style.css">
+  <style>
+    .math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+    .math-line > math[display="block"] { margin: 0; }
+    math { font-size: 1.08em; }
+    .fig { display: block; width: 100%; max-width: 414px; height: auto; margin: 12px auto; }
+    table.data-table { border-collapse: collapse; margin: 12px auto; }
+    table.data-table th, table.data-table td { border: 1px solid #466A8C; padding: 6px 10px; text-align: center; }
+    table.data-table th { background: #22374F; }
+  </style>
 </head>
 <body class="lesson-summary">
 <main>
 <nav class="summary-nav" aria-label="ページ移動">
-  <a class="summary-previous" href="../m2-l064/summary.html">前の授業へ</a>
-  <a id="summary-back" href="../../">← 学習一覧に戻る</a>
-  <a class="summary-next" href="../m2-l066/summary.html">次の授業へ</a>
-  <a class="summary-question" href="./questions.html">この時間の問題</a>
-</nav>
+      <a class="summary-previous" href="../m2-l064/summary.html">前の授業へ</a>
+      <a id="summary-back" href="../../">← 一覧にもどる</a>
+      <a class="summary-next" href="../m2-l066/summary.html">次の授業へ</a>
+      <a class="summary-question" href="./questions.html">この時間の問題</a>
+    </nav>
 <h1>第65時限「二等辺三角形になるための条件の証明と利用」</h1>
 
 <section class="goal">
@@ -25,28 +34,31 @@
 <h2>大事なポイント</h2>
 <ul>
 <li>二等辺三角形になるための条件（定理）：2つの角が等しい三角形は、二等辺三角形である。</li>
-<li>証明では、等しくない残りの角（頂角にあたる角）の二等分線をひき、三角形の内角の和を使って残りの角も等しいことを示し、「1組の辺とその両端の角がそれぞれ等しい」で合同を導きます。</li>
-<li>平行線の錯角や折り返しの図形などで2つの角が等しいことを示せれば、その三角形が二等辺三角形である（2辺が等しい）と結論づけられます。</li>
+<li>証明では、等しいとわかっている2つの角以外の、もう1つの角の二等分線をひき、三角形の内角の和を使って残りの角も等しいことを示し、「1組の辺とその両端の角がそれぞれ等しい」で合同を導きます。</li>
+<li>平行線の<ruby>錯角<rt>さっかく</rt></ruby>や折り返しの図形などで2つの角が等しいことを示せれば、その三角形が二等辺三角形である（2辺が等しい）と結論づけられます。</li>
+<li>等しい2辺がすでにわかっているときは、<ruby>底角<rt>ていかく</rt></ruby>が等しいことを使います。<ruby>頂角<rt>ちょうかく</rt></ruby>が<math><mn>104</mn><mo>°</mo></math>なら、残りの角は1つにつき<math><mo>(</mo><mn>180</mn><mo>°</mo><mo>−</mo><mn>104</mn><mo>°</mo><mo>)</mo><mo>÷</mo><mn>2</mn><mo>=</mo><mn>38</mn><mo>°</mo></math>です。</li>
 </ul>
+<svg class="fig" viewBox="54 0 414 344" role="img" aria-label="2つの角が等しい三角形。頂角の二等分線ADで合同を示し、2辺が等しい"><polygon points="260.0,60.0 110.0,250.0 410.0,250.0" fill="none" stroke="#5E97C8" stroke-width="3"/><line x1="260.0" y1="60.0" x2="260.0" y2="250.0" stroke="#3E9C87" stroke-width="3" stroke-dasharray="8 6"/><polyline points="126.1,229.6 127.0,230.3 127.9,231.1 128.7,232.0 129.5,232.8 130.3,233.7 131.0,234.6 131.7,235.6 132.3,236.6 132.9,237.6 133.4,238.7 133.9,239.7 134.3,240.8 134.7,241.9 135.1,243.0 135.3,244.2 135.6,245.3 135.8,246.5 135.9,247.7 136.0,248.8 136.0,250.0" fill="none" stroke="#F48B82" stroke-width="3"/><polyline points="384.0,250.0 384.0,248.8 384.1,247.7 384.2,246.5 384.4,245.3 384.7,244.2 384.9,243.0 385.3,241.9 385.7,240.8 386.1,239.7 386.6,238.7 387.1,237.6 387.7,236.6 388.3,235.6 389.0,234.6 389.7,233.7 390.5,232.8 391.3,232.0 392.1,231.1 393.0,230.3 393.9,229.6" fill="none" stroke="#F48B82" stroke-width="3"/><polyline points="241.4,83.5 242.2,84.2 243.0,84.7 243.9,85.3 244.7,85.8 245.6,86.3 246.5,86.8 247.4,87.2 248.3,87.6 249.2,88.0 250.2,88.3 251.1,88.7 252.1,88.9 253.0,89.2 254.0,89.4 255.0,89.6 256.0,89.7 257.0,89.8 258.0,89.9 259.0,90.0 260.0,90.0" fill="none" stroke="#F48B82" stroke-width="3"/><polyline points="260.0,90.0 261.0,90.0 262.0,89.9 263.0,89.8 264.0,89.7 265.0,89.6 266.0,89.4 267.0,89.2 267.9,88.9 268.9,88.7 269.8,88.3 270.8,88.0 271.7,87.6 272.6,87.2 273.5,86.8 274.4,86.3 275.3,85.8 276.1,85.3 277.0,84.7 277.8,84.2 278.6,83.5" fill="none" stroke="#F48B82" stroke-width="3"/><path d="M235.834,90.61 A39,39 0 0 0 284.166,90.61" fill="none" stroke="#F48B82" stroke-width="3"/><text x="260.0" y="44.0" font-size="22" fill="#FFFFFF" text-anchor="middle">A</text><text x="94.0" y="258.0" font-size="22" fill="#FFFFFF" text-anchor="middle">B</text><text x="426.0" y="258.0" font-size="22" fill="#FFFFFF" text-anchor="middle">C</text><text x="260.0" y="284.0" font-size="22" fill="#FFFFFF" text-anchor="middle">D</text><text x="260.0" y="323" font-size="20" fill="#FFFFFF" text-anchor="middle">∠B＝∠C ならば AB＝AC</text></svg>
+<p>証明の流れ：<math><mo>∠</mo><mi>B</mi><mo>=</mo><mo>∠</mo><mi>C</mi></math> の<math><mo>△</mo><mi>A</mi><mi>B</mi><mi>C</mi></math>で<math><mo>∠</mo><mi>A</mi></math>の二等分線と辺<math><mi>B</mi><mi>C</mi></math>の交点を<math><mi>D</mi></math>とします。<math><mi>A</mi><mi>D</mi></math>は二等分線なので <math><mo>∠</mo><mi>B</mi><mi>A</mi><mi>D</mi><mo>=</mo><mo>∠</mo><mi>C</mi><mi>A</mi><mi>D</mi></math>。内角の和より <math><mo>∠</mo><mi>A</mi><mi>D</mi><mi>B</mi><mo>=</mo><mo>∠</mo><mi>A</mi><mi>D</mi><mi>C</mi></math> もいえるので、<math><mi>A</mi><mi>D</mi><mo>=</mo><mi>A</mi><mi>D</mi></math>（共通）と合わせて <math><mo>△</mo><mi>A</mi><mi>B</mi><mi>D</mi><mo>≡</mo><mo>△</mo><mi>A</mi><mi>C</mi><mi>D</mi></math>。対応する辺より <math><mi>A</mi><mi>B</mi><mo>=</mo><mi>A</mi><mi>C</mi></math> です。</p>
 </section>
 
 <section class="example">
 <h2>例題</h2>
-<p>長方形の紙を対角線や斜めの線で折り返したとき、重なった部分の三角形が二等辺三角形になる理由を説明しましょう。</p>
-<p>考え方：折り返した角は等しく、また長方形の向かい合う辺は平行なので錯角も等しくなります。すると重なった三角形の2つの角が等しくなるので、2つの角が等しい三角形は二等辺三角形であることから、二等辺三角形になります。</p>
-<p class="answer">答え：折り返しの角と平行線の錯角が等しいことから2つの角が等しくなり、二等辺三角形になる</p>
+<p>横に長い紙テープの上の辺に点<math><mi>A</mi></math>、下の辺に点<math><mi>B</mi></math>をとり、<ruby>斜<rt>なな</rt></ruby>めの折り目<math><mi>A</mi><mi>B</mi></math>で折ります。上の辺の<math><mi>A</mi></math>より右にある点を<math><mi>X</mi></math>とし、折り返した線分<math><mi>A</mi><mi>X</mi></math>が下の辺と<math><mi>B</mi></math>の左側で交わる点を<math><mi>C</mi></math>とします。<math><mo>△</mo><mi>A</mi><mi>B</mi><mi>C</mi></math>が二等辺三角形になる理由を説明しましょう。</p>
+<p>考え方：折り目をはさんで重なる角は等しいので、<math><mo>∠</mo><mi>B</mi><mi>A</mi><mi>C</mi><mo>=</mo><mo>∠</mo><mi>X</mi><mi>A</mi><mi>B</mi></math>です。また、テープの上下の辺は平行なので、錯角が等しく、<math><mo>∠</mo><mi>X</mi><mi>A</mi><mi>B</mi><mo>=</mo><mo>∠</mo><mi>A</mi><mi>B</mi><mi>C</mi></math>です。したがって<math><mo>∠</mo><mi>B</mi><mi>A</mi><mi>C</mi><mo>=</mo><mo>∠</mo><mi>A</mi><mi>B</mi><mi>C</mi></math>です。</p>
+<p class="answer">答え：<math><mo>△</mo><mi>A</mi><mi>B</mi><mi>C</mi></math>の2つの角が等しいので、向かい合う辺の長さも<math><mi>B</mi><mi>C</mi><mo>=</mo><mi>A</mi><mi>C</mi></math>となり、二等辺三角形です。</p>
 </section>
 
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <ul>
 <li>「2辺が等しいから2底角が等しい（性質）」と「2角が等しいから2辺が等しい（条件）」の向きを混同しないようにしましょう。</li>
-<li>折り返しの問題では「折る前と折った後で重なる角や辺は等しい」ことを根拠に使います。</li>
+<li>折り返しの問題では「折る前と折った後で重なる角や辺は等しい」ことを<ruby>根拠<rt>こんきょ</rt></ruby>に使います。</li>
 </ul>
 </section>
 
 <footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
+<p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p>
 </footer>
 </main>
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>

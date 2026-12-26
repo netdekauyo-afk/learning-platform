@@ -4,49 +4,67 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第19時限 加減法による連立方程式の解き方｜中学2年数学 要約</title>
-<link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<link rel="stylesheet" href="../../../../../assets/style.css">
+<style>
+    .math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+    .math-line > math[display="block"] { margin: 0; }
+    math { font-size: 1.08em; }
+    .fig { display: block; width: 100%; max-width: 520px; height: auto; margin: 12px auto; }
+    table.data-table { border-collapse: collapse; margin: 12px auto; }
+    table.data-table th, table.data-table td { border: 1px solid #466A8C; padding: 6px 10px; text-align: center; }
+    table.data-table th { background: #22374F; }
+    @media (max-width: 380px) {
+      .fig { width: calc(100% + 28px); margin-inline: -14px; }
+    }
+  </style>
 </head>
 <body class="lesson-summary">
 <main>
 <nav class="summary-nav" aria-label="ページ移動">
-  <a class="summary-previous" href="../m2-l018/summary.html">前の授業へ</a>
-  <a id="summary-back" href="../../">← 学習一覧に戻る</a>
-  <a class="summary-next" href="../m2-l020/summary.html">次の授業へ</a>
-  <a class="summary-question" href="./questions.html">この時間の問題</a>
-</nav>
+      <a class="summary-previous" href="../m2-l018/summary.html">前の授業へ</a>
+      <a id="summary-back" href="../../">← 一覧にもどる</a>
+      <a class="summary-next" href="../m2-l020/summary.html">次の授業へ</a>
+      <a class="summary-question" href="./questions.html">この時間の問題</a>
+    </nav>
 <h1>第19時限「加減法による連立方程式の解き方」</h1>
 
 <section class="goal">
 <h2>この時間の目標</h2>
-<p>どちらかの式または両方の式を何倍かして係数の絶対値をそろえる「加減法」で、連立方程式を解けるようになることが目標です。</p>
+<p>どちらかの式または両方の式を何倍かして<ruby>係数<rt>けいすう</rt></ruby>の絶対値をそろえる「加減法」で、連立方程式を解けるようになることが目標です。</p>
 </section>
 
 <section class="points">
 <h2>大事なポイント</h2>
 <ul>
-<li>係数の絶対値がそろっていないときは、式全体（両辺のすべての項）を何倍かして係数をそろえます。</li>
-<li>最小公倍数にそろえると計算する数が小さくて済みます。</li>
+<li>係数の絶対値がそろっていないときは、式全体（両辺のすべての項）に0でない数をかけ、一方の文字の係数の絶対値をそろえます。</li>
+<li>係数がどちらも0でない整数なら、その絶対値の最小公倍数にそろえると、小さい数で計算できます。</li>
 <li>このように2つの式の左辺どうし・右辺どうしを加えたり引いたりして文字を消去する解き方を「加減法」といいます。</li>
+<li>単価を求めるときは、個数を文字の前に置きます。1個<math><mi>x</mi></math>円のおにぎり4個と1本<math><mi>y</mi></math>円のお茶1本が合計650円なら<math><mn>4</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo>=</mo><mn>650</mn></math>です。別の買い方も同じ単価で式にします。</li>
 </ul>
+<svg class="fig" viewBox="0 0 520 230" role="img" aria-label="②を2倍し、①から②′を引くと、xの項が消え、−y＝−3になる。" xmlns="http://www.w3.org/2000/svg"><rect x="275" y="14" width="225" height="50" stroke="#5E97C8" stroke-width="3" fill="none" rx="9"/><text x="387" y="48" font-size="22" fill="#FFFFFF" text-anchor="middle">① 2x＋3y＝13</text><rect x="10" y="85" width="185" height="50" stroke="#3E9C87" stroke-width="3" fill="none" rx="9"/><text x="102" y="119" font-size="22" fill="#FFFFFF" text-anchor="middle">② x＋2y＝8</text><line x1="202" y1="110" x2="266" y2="110" stroke="#3E9C87" stroke-width="3"/><polygon points="266,110 255,104.5 255,115.5" stroke="#3E9C87" stroke-width="1" fill="#3E9C87"/><text x="234" y="98" font-size="22" fill="#FFFFFF" text-anchor="middle">×2</text><rect x="275" y="85" width="225" height="50" stroke="#3E9C87" stroke-width="3" fill="none" rx="9"/><text x="387" y="119" font-size="22" fill="#FFFFFF" text-anchor="middle">②′ 2x＋4y＝16</text><line x1="266" y1="154" x2="501" y2="154" stroke="#FFFFFF" stroke-width="3"/><text x="141" y="194" font-size="21" fill="#FFFFFF" text-anchor="middle">①−②′ で x を消去</text><rect x="275" y="163" width="225" height="50" stroke="#F48B82" stroke-width="3" fill="none" rx="9"/><text x="387" y="197" font-size="24" fill="#FFFFFF" text-anchor="middle">−y＝−3</text></svg>
 </section>
 
 <section class="example">
 <h2>例題</h2>
-<p>連立方程式 { 2x＋3y＝13 …①、x＋2y＝8 …② } を解きましょう。</p>
-<p>考え方：②の両辺を2倍すると 2x＋4y＝16 …②&#x27; となります。①−②&#x27; より −y＝−3、つまり y＝3。これを②に代入すると x＋6＝8 より x＝2 です。</p>
-<p class="answer">答え：x＝2、y＝3</p>
+<p>連立方程式</p>
+<div class="math-line"><math display="block"><mn>2</mn><mi>x</mi><mo>+</mo><mn>3</mn><mi>y</mi><mo>=</mo><mn>13</mn><mtext>　…①</mtext></math><math display="block"><mi>x</mi><mo>+</mo><mn>2</mn><mi>y</mi><mo>=</mo><mn>8</mn><mtext>　…②</mtext></math></div>
+<p>を解きましょう。</p>
+<p>考え方：<math><mi>x</mi></math> の係数をそろえるため、②の両辺を2倍します。右辺も2倍することに注意します。次に①から②'を引いて <math><mi>x</mi></math> を消去します。</p>
+<div class="math-line"><math display="block"><mn>2</mn><mi>x</mi><mo>+</mo><mn>4</mn><mi>y</mi><mo>=</mo><mn>16</mn><mtext>　…②′</mtext></math><math display="block"><mo>−</mo><mi>y</mi><mo>=</mo><mo>−</mo><mn>3</mn></math><math display="block"><mi>y</mi><mo>=</mo><mn>3</mn></math></div>
+<p>これを②に代入すると <math><mi>x</mi><mo>+</mo><mn>6</mn><mo>=</mo><mn>8</mn></math> より <math><mi>x</mi><mo>=</mo><mn>2</mn></math> です。</p>
+<p class="answer">答え：<math><mi>x</mi><mo>=</mo><mn>2</mn></math>、<math><mi>y</mi><mo>=</mo><mn>3</mn></math></p>
 </section>
 
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <ul>
-<li>式を何倍かするとき、右辺の定数項にかけ忘れるミスがとても多いので注意しましょう。</li>
-<li>引き算で負の数を引くとき（例：3y−(−2y)＝5y）の符号処理に気をつけましょう。</li>
+<li>式を何倍かするとき、右辺の<ruby>定数項<rt>ていすうこう</rt></ruby>にかけ忘れるまちがいがとても多いので注意しましょう。</li>
+<li>引き算で負の数を引くとき（例：<math><mn>3</mn><mi>y</mi><mo>−</mo><mo>(</mo><mo>−</mo><mn>2</mn><mi>y</mi><mo>)</mo><mo>=</mo><mn>5</mn><mi>y</mi></math>）の符号に気をつけましょう。</li>
 </ul>
 </section>
 
 <footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
+<p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p>
 </footer>
 </main>
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>

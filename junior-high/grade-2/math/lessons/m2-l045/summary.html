@@ -4,49 +4,112 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第45時限 図形の辺上を動く点と面積の1次関数｜中学2年数学 要約</title>
-<link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<link rel="stylesheet" href="../../../../../assets/style.css">
+<style>
+    .math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+    .math-line > math[display="block"] { margin: 0; }
+    math { font-size: 1.08em; }
+    .fig { display: block; width: 100%; max-width: 520px; height: auto; margin: 12px auto; }
+    table.data-table { border-collapse: collapse; margin: 12px auto; }
+    table.data-table th, table.data-table td { border: 1px solid #466A8C; padding: 6px 10px; text-align: center; }
+    table.data-table th { background: #22374F; }
+    @media (max-width: 380px) {
+      .fig { width: calc(100% + 28px); margin-inline: -14px; }
+    }
+  </style>
 </head>
 <body class="lesson-summary">
 <main>
 <nav class="summary-nav" aria-label="ページ移動">
-  <a class="summary-previous" href="../m2-l044/summary.html">前の授業へ</a>
-  <a id="summary-back" href="../../">← 学習一覧に戻る</a>
-  <a class="summary-next" href="../m2-l046/summary.html">次の授業へ</a>
-  <a class="summary-question" href="./questions.html">この時間の問題</a>
-</nav>
-<h1>第45時限「図形の辺上を動く点と面積の1次関数」</h1>
+      <a class="summary-previous" href="../m2-l044/summary.html">前の授業へ</a>
+      <a id="summary-back" href="../../">← 一覧にもどる</a>
+      <a class="summary-next" href="../m2-l046/summary.html">次の授業へ</a>
+      <a class="summary-question" href="./questions.html">この時間の問題</a>
+    </nav>
+<h1>第45時限「図形の<ruby>辺上<rt>へんじょう</rt></ruby>を動く点と面積の1次関数」</h1>
 
 <section class="goal">
 <h2>この時間の目標</h2>
-<p>図形の辺上を動く点によってできる三角形などの面積の変化を、辺ごとの変域に分けて1次関数の式とグラフで表せるようになることが目標です。</p>
+<p>図形の辺上を動く点によってできる三角形の面積の変化を、辺ごとの<ruby>変域<rt>へんいき</rt></ruby>に分けて1次関数の式や面積が一定の式と、それぞれのグラフで表せるようにします。</p>
 </section>
 
 <section class="points">
 <h2>大事なポイント</h2>
 <ul>
-<li>点Pが長方形の辺上を動くとき、Pがどの辺の上にあるかによって、三角形の底辺や高さの表し方が変わります。</li>
-<li>そのため、動く距離 x の変域を辺ごとに区切って（例：辺AB上、辺BC上、辺CD上）、それぞれの区間で面積 y を x の式に表します。</li>
-<li>底辺が一定の辺で高さが一定になる区間（例：辺BC上）では、面積は一定（y＝定数）になり、グラフはx軸に平行な線分になります。</li>
+<li>点<math><mi>P</mi></math>が長方形の辺上を動くとき、<math><mi>P</mi></math>がどの辺の上にあるかによって、三角形の底辺や高さの表し方が変わります。</li>
+<li>そのため、出発してからの時間 <math><mi>x</mi></math> の変域を辺ごとに区切って、それぞれの区間で面積 <math><mi>y</mi></math> を <math><mi>x</mi></math> の式に表します。</li>
+<li>底辺の長さと高さがどちらも一定になる区間では、面積は一定（<math><mi>y</mi><mo>=</mo><mtext>定数</mtext></math>）になり、グラフは <math><mi>x</mi></math> <ruby>軸<rt>じく</rt></ruby>に平行な線分になります。この区間では、面積は時間の1次関数ではありません。</li>
+<li>速さが毎秒3cmなら、出発から<math><mi>t</mi></math>秒間に進む道のりは<math><mn>3</mn><mi>t</mi><mspace width="0.167em"/><mtext>cm</mtext></math>です。道のりを<ruby>横軸<rt>よこじく</rt></ruby>にするときは、通った辺の長さを順に足して区間を分けます。底辺に垂直な辺を底辺に向かって進むときは、底辺までの残りの<ruby>距離<rt>きょり</rt></ruby>が高さです。</li>
 </ul>
 </section>
 
 <section class="example">
 <h2>例題</h2>
-<p>縦4cm、横6cmの長方形ABCDで、点PはAを出発して辺AB、BC上を毎秒1cmでCまで動きます。x秒後の△APDの面積y cm²を、Pが辺AB上（0≦x≦4）にあるときと辺BC上（4≦x≦10）にあるときに分けて表しましょう。</p>
-<p>考え方：底辺をAD＝6cmと見ます。辺AB上のとき高さはAP＝x cmなので y＝1/2×6×x＝3x。辺BC上のときはPがどこにあっても高さはAB＝4cmで一定なので y＝1/2×6×4＝12 です。</p>
-<p class="answer">答え：0≦x≦4 のとき y＝3x ／ 4≦x≦10 のとき y＝12</p>
+<p>辺<math><mi>A</mi><mi>B</mi></math>が4cm、辺<math><mi>A</mi><mi>D</mi></math>が6cmの長方形<math><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math>で、点<math><mi>P</mi></math>は<math><mi>A</mi></math>を出発して辺<math><mi>A</mi><mi>B</mi></math>、<math><mi>B</mi><mi>C</mi></math>上を毎秒1cmで<math><mi>C</mi></math>まで動きます。<math><mi>P</mi></math>が<math><mi>A</mi></math>に重なるときの面積は0とします。<math><mi>x</mi></math> 秒後の <math><mo>△</mo><mi>A</mi><mi>P</mi><mi>D</mi></math> の面積 <math><mi>y</mi><mspace width="0.167em"/><msup><mtext>cm</mtext><mn>2</mn></msup></math> を、<math><mi>P</mi></math>が辺<math><mi>A</mi><mi>B</mi></math>上（<math><mn>0</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>4</mn></math>）にあるときと辺<math><mi>B</mi><mi>C</mi></math>上（<math><mn>4</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>10</mn></math>）にあるときに分けて表しましょう。</p>
+<p>考え方：底辺を <math><mi>A</mi><mi>D</mi><mo>=</mo><mn>6</mn><mspace width="0.167em"/><mtext>cm</mtext></math> と見ます。辺<math><mi>A</mi><mi>B</mi></math>上のとき高さは <math><mi>A</mi><mi>P</mi><mo>=</mo><mi>x</mi><mspace width="0.167em"/><mtext>cm</mtext></math> なので <math><mi>y</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>×</mo><mn>6</mn><mo>×</mo><mi>x</mi><mo>=</mo><mn>3</mn><mi>x</mi></math>。辺<math><mi>B</mi><mi>C</mi></math>上のときは<math><mi>P</mi></math>がどこにあっても高さは <math><mi>A</mi><mi>B</mi><mo>=</mo><mn>4</mn><mspace width="0.167em"/><mtext>cm</mtext></math> で一定なので <math><mi>y</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>×</mo><mn>6</mn><mo>×</mo><mn>4</mn><mo>=</mo><mn>12</mn></math> です。</p>
+<svg class="fig" viewBox="0 0 520 360" role="img" aria-label="縦4cm横6cmの長方形ABCD。点Pが辺AB上にあるときの三角形APDと、辺BC上にあるときの三角形APD">
+<polygon points="90,50 90,166 438,50" fill="#3E9C87" opacity="0.45"/>
+<polygon points="90,50 264,282 438,50" fill="none" stroke="#F48B82" stroke-width="3" stroke-dasharray="7 6"/>
+<rect x="90" y="50" width="348" height="232" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+<text x="76" y="40" fill="#FFFFFF" font-size="22" text-anchor="end">A</text>
+<text x="76" y="308" fill="#FFFFFF" font-size="22" text-anchor="end">B</text>
+<text x="452" y="308" fill="#FFFFFF" font-size="22" text-anchor="start">C</text>
+<text x="452" y="40" fill="#FFFFFF" font-size="22" text-anchor="start">D</text>
+<circle cx="90" cy="166" r="7" fill="#F48B82"/>
+<text x="74" y="173" fill="#FFFFFF" font-size="22" text-anchor="end">P</text><text x="76" y="205" font-size="19" fill="#FFFFFF" text-anchor="end">2秒後</text>
+<circle cx="264" cy="282" r="7" fill="#F48B82"/>
+<text x="264" y="314" fill="#FFFFFF" font-size="22" text-anchor="middle">P</text>
+<text x="264" y="34" fill="#FFFFFF" font-size="20" text-anchor="middle">AD = 6cm</text>
+<g transform="translate(28 107) rotate(-90)"><text x="0" y="0" font-size="20" fill="#FFFFFF" text-anchor="middle">AB = 4cm</text></g>
+</svg>
+<svg class="fig" viewBox="0 0 520 400" role="img" aria-label="面積yのグラフ。0から4秒まではy=3xで増え、4秒から10秒まではy=12で一定">
+<line x1="64.0" y1="34" x2="64.0" y2="346" stroke="#466A8C" stroke-width="1" opacity="0.45"/>
+<line x1="138.0" y1="34" x2="138.0" y2="346" stroke="#466A8C" stroke-width="1" opacity="0.45"/>
+<line x1="212.1" y1="34" x2="212.1" y2="346" stroke="#466A8C" stroke-width="1" opacity="0.45"/>
+<line x1="286.1" y1="34" x2="286.1" y2="346" stroke="#466A8C" stroke-width="1" opacity="0.45"/>
+<line x1="360.1" y1="34" x2="360.1" y2="346" stroke="#466A8C" stroke-width="1" opacity="0.45"/>
+<line x1="434.2" y1="34" x2="434.2" y2="346" stroke="#466A8C" stroke-width="1" opacity="0.45"/>
+<line x1="64" y1="346.0" x2="486" y2="346.0" stroke="#466A8C" stroke-width="1" opacity="0.45"/>
+<line x1="64" y1="285.2" x2="486" y2="285.2" stroke="#466A8C" stroke-width="1" opacity="0.45"/>
+<line x1="64" y1="224.4" x2="486" y2="224.4" stroke="#466A8C" stroke-width="1" opacity="0.45"/>
+<line x1="64" y1="163.7" x2="486" y2="163.7" stroke="#466A8C" stroke-width="1" opacity="0.45"/>
+<line x1="64" y1="102.9" x2="486" y2="102.9" stroke="#466A8C" stroke-width="1" opacity="0.45"/>
+<line x1="64" y1="42.1" x2="486" y2="42.1" stroke="#466A8C" stroke-width="1" opacity="0.45"/>
+<line x1="64" y1="346.0" x2="494" y2="346.0" stroke="#FFFFFF" stroke-width="2"/>
+<line x1="64.0" y1="346" x2="64.0" y2="26" stroke="#FFFFFF" stroke-width="2"/>
+<text x="64.0" y="372.0" fill="#FFFFFF" font-size="20" text-anchor="middle">0</text>
+<text x="138.0" y="372.0" fill="#FFFFFF" font-size="20" text-anchor="middle">2</text>
+<text x="212.1" y="372.0" fill="#FFFFFF" font-size="20" text-anchor="middle">4</text>
+<text x="286.1" y="372.0" fill="#FFFFFF" font-size="20" text-anchor="middle">6</text>
+<text x="360.1" y="372.0" fill="#FFFFFF" font-size="20" text-anchor="middle">8</text>
+<text x="434.2" y="372.0" fill="#FFFFFF" font-size="20" text-anchor="middle">10</text>
+<text x="54.0" y="292.2" fill="#FFFFFF" font-size="20" text-anchor="end">3</text>
+<text x="54.0" y="231.4" fill="#FFFFFF" font-size="20" text-anchor="end">6</text>
+<text x="54.0" y="170.7" fill="#FFFFFF" font-size="20" text-anchor="end">9</text>
+<text x="54.0" y="109.9" fill="#FFFFFF" font-size="20" text-anchor="end">12</text>
+<text x="54.0" y="49.1" fill="#FFFFFF" font-size="20" text-anchor="end">15</text>
+<text x="490" y="336.0" fill="#FFFFFF" font-size="20" text-anchor="end">x（秒）</text>
+<text x="78.0" y="22" fill="#FFFFFF" font-size="20" text-anchor="start">y（cm²）</text>
+<line x1="64.0" y1="346.0" x2="212.1" y2="102.9" stroke="#5E97C8" stroke-width="4"/>
+<line x1="212.1" y1="102.9" x2="434.2" y2="102.9" stroke="#3E9C87" stroke-width="4"/>
+<circle cx="212.1" cy="102.9" r="7" fill="#F48B82"/>
+<text x="226.1" y="90.9" fill="#FFFFFF" font-size="20" text-anchor="start" font-weight="bold">(4, 12)</text>
+<text x="122.0" y="212.4" fill="#FFFFFF" font-size="20" text-anchor="end">y = 3x</text>
+<text x="323.1" y="86.9" fill="#FFFFFF" font-size="20" text-anchor="middle">y = 12</text>
+</svg>
+<p class="answer">答え：<math><mn>0</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>4</mn></math> のとき <math><mi>y</mi><mo>=</mo><mn>3</mn><mi>x</mi></math> ／ <math><mn>4</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>10</mn></math> のとき <math><mi>y</mi><mo>=</mo><mn>12</mn></math></p>
 </section>
 
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <ul>
-<li>点Pが辺BCやCDに移ったとき、xは「出発点Aからの総移動距離」であることに注意しましょう（辺CD上の長さは全体の距離からxを引くなどして表します）。</li>
-<li>変域のつなぎ目（例題のx＝4）で、前後の式のyの値が一致するか確認するとミスに気づけます。</li>
+<li><math><mi>x</mi></math> は<math><mi>A</mi></math>を出発してからの時間（秒）です。<math><mi>P</mi></math>が<math><mi>B</mi></math>を通過しても、時計を0には戻しません。辺<math><mi>B</mi><mi>C</mi></math>上では、<math><mi>B</mi></math>を通過してからの時間は<math><mi>x</mi><mo>−</mo><mn>4</mn></math>秒です。</li>
+<li>変域のつなぎ目（例題の <math><mi>x</mi><mo>=</mo><mn>4</mn></math>）で、前後の式の <math><mi>y</mi></math> の値が一致するか確認するとまちがいに気づけます。ここではどちらも12です。</li>
 </ul>
 </section>
 
 <footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
+<p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p>
 </footer>
 </main>
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>

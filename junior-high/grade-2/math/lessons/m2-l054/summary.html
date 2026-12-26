@@ -4,49 +4,82 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第54時限 平行線と角の基本演習｜中学2年数学 要約</title>
-<link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<link rel="stylesheet" href="../../../../../assets/style.css">
+<style>
+    .math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+    .math-line > math[display="block"] { margin: 0; }
+    math { font-size: 1.08em; }
+    .fig { display: block; width: 100%; max-width: 520px; height: auto; margin: 12px auto; }
+    table.data-table { border-collapse: collapse; margin: 12px auto; }
+    table.data-table th, table.data-table td { border: 1px solid #466A8C; padding: 6px 10px; text-align: center; }
+    table.data-table th { background: #22374F; }
+    table.data-table :is(th, td) { text-wrap: balance; }
+    @media (min-width: 700px) {
+      table.data-table :is(th, td):first-child { white-space: nowrap; }
+    }
+    @media (max-width: 480px) {
+      table.data-table .phrase { display: inline-block; }
+      table.data-table { width: calc(100% + 24px); margin-inline: -12px; }
+      table.data-table :is(th, td) { padding: 5px 4px; text-wrap: balance; }
+      table.data-table :is(th,td):first-child { width: 4.8em; }
+    }
+    @media (max-width: 380px) {
+      .fig { width: calc(100% + 28px); margin-inline: -14px; }
+    }
+  </style>
 </head>
 <body class="lesson-summary">
 <main>
 <nav class="summary-nav" aria-label="ページ移動">
-  <a class="summary-previous" href="../m2-l053/summary.html">前の授業へ</a>
-  <a id="summary-back" href="../../">← 学習一覧に戻る</a>
-  <a class="summary-next" href="../m2-l055/summary.html">次の授業へ</a>
-  <a class="summary-question" href="./questions.html">この時間の問題</a>
-</nav>
+      <a class="summary-previous" href="../m2-l053/summary.html">前の授業へ</a>
+      <a id="summary-back" href="../../">← 一覧にもどる</a>
+      <a class="summary-next" href="../m2-l055/summary.html">次の授業へ</a>
+      <a class="summary-question" href="./questions.html">この時間の問題</a>
+    </nav>
 <h1>第54時限「平行線と角の基本演習」</h1>
 
 <section class="goal">
 <h2>この時間の目標</h2>
-<p>多角形の角・対頂角・同位角・錯角・三角形の外角に関する基本問題に取り組み、角の求め方を確実に定着させることが目標です。</p>
+<p>多角形の角・<ruby>対頂角<rt>たいちょうかく</rt></ruby>・<ruby>同位角<rt>どういかく</rt></ruby>・<ruby>錯角<rt>さっかく</rt></ruby>・三角形の外角に関する基本問題に取り組み、角の求め方を確実に使えるようにすることが目標です。</p>
 </section>
 
 <section class="points">
 <h2>大事なポイント</h2>
 <ul>
-<li>多角形の内角の和 180°×(n−2) と外角の和 360° を素早く使い分けられるようにします。</li>
+<li>へこみのない<math><mi>n</mi></math>角形の内角の和は<math><mn>180</mn><mo>°</mo><mo>×</mo><mo>(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo>)</mo></math>です。各頂点で1つずつとった外角の和は、辺の数にかかわらず<math><mn>360</mn><mo>°</mo></math>です。</li>
 <li>平行線がある図では、対頂角・同位角・錯角・三角形の外角のどれが使えるかを順に探します。</li>
-<li>複雑な図形でも、補助線を1本ひいたり、星形やブーメラン型に三角形の外角の性質を適用したりするとすっきり解けます。</li>
+<li>同位角や錯角を使って1つの角がわかったら、その角と一直線を作る隣の角は、<math><mn>180</mn><mo>°</mo></math>からわかった角の大きさを引いて求めます。</li>
+</ul>
+<table class="data-table">
+<tr><th>使う性質</th><th><span class="phrase">成り立つ</span><span class="phrase">関係</span></th><th>条件</th></tr>
+<tr><td>対頂角</td><td>向かい合う角が等しい</td><td>2直線が交わる</td></tr>
+<tr><td><span class="phrase">同位角・</span><span class="phrase">錯角</span></td><td><span class="phrase">同位角</span><span class="phrase">どうし</span>、<span class="phrase">錯角</span><span class="phrase">どうし</span>が等しい</td><td>2直線が平行</td></tr>
+<tr><td>三角形の外角</td><td>となりにない2つの内角の和に等しい</td><td>いつでも</td></tr>
+<tr><td><span class="phrase">多角形の</span><span class="phrase">外角の和</span></td><td><math><mn>360</mn><mo>°</mo></math></td><td><span class="phrase">へこみのない</span>多角形で<span class="phrase">各頂点から</span><span class="phrase">1つずつ取る</span></td></tr>
+</table>
+<ul>
+<li>複雑な図形でも、補助線を1本ひいたり、星形やブーメラン型に三角形の外角の性質を使ったりするとすっきり解けます。</li>
 </ul>
 </section>
 
 <section class="example">
 <h2>例題</h2>
 <p>正十角形の1つの内角の大きさを求めましょう。</p>
-<p>考え方：まず1つの外角を求めると 360°÷10＝36° です。内角と外角の和は180°なので、1つの内角は 180°−36°＝144° になります。</p>
-<p class="answer">答え：144°</p>
+<svg class="fig" viewBox="0 0 520 348" role="img" aria-label="正十角形の1つの外角が36度であることを示した図"><polygon points="260.0,40.0 327.6,62.0 369.4,119.5 369.4,190.5 327.6,248.0 260.0,270.0 192.4,248.0 150.6,190.5 150.6,119.5 192.4,62.0" fill="#466A8C" fill-opacity="0.3" stroke="#5E97C8" stroke-width="3" stroke-linejoin="round"/><line x1="327.6" y1="62.0" x2="403.7" y2="86.7" stroke="#F48B82" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 5"/><path d="M 351.1 94.3 A 40 40 0 0 0 365.6 74.3" fill="none" stroke="#F48B82" stroke-width="3"/><text x="385.6" y="64.0" font-size="22" fill="#FFFFFF" text-anchor="start" font-weight="bold">外角36°</text><text x="260.0" y="322.0" font-size="22" fill="#FFFFFF" text-anchor="middle">正十角形：1つの外角は360°÷10</text></svg>
+<p>考え方：まず1つの外角を求めると<math><mn>360</mn><mo>°</mo><mo>÷</mo><mn>10</mn><mo>=</mo><mn>36</mn><mo>°</mo></math>です。内角と外角の和は<math><mn>180</mn><mo>°</mo></math>なので、1つの内角は<math><mn>180</mn><mo>°</mo><mo>−</mo><mn>36</mn><mo>°</mo><mo>=</mo><mn>144</mn><mo>°</mo></math>になります。</p>
+<p class="answer">答え：<math><mn>144</mn><mo>°</mo></math></p>
 </section>
 
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <ul>
-<li>正多角形の問題は「外角の和360°」から攻めると計算が圧倒的に簡単になります。</li>
-<li>問題図に平行マーク（＞など）がない2直線には、同位角や錯角が等しい性質は使えないので注意しましょう。</li>
+<li>正多角形の問題は「外角の和<math><mn>360</mn><mo>°</mo></math>」から考えると計算が簡単になります。</li>
+<li>同位角や錯角が等しいといえるのは、2直線が平行なときです。平行の印や問題文の条件、すでにわかったことを確かめましょう。</li>
 </ul>
 </section>
 
 <footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
+<p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p>
 </footer>
 </main>
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>

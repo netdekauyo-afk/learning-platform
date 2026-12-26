@@ -4,49 +4,74 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第88時限 確率の求め方の基本演習｜中学2年数学 要約</title>
-<link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<link rel="stylesheet" href="../../../../../assets/style.css">
+<style>
+    .math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+    .math-line > math[display="block"] { margin: 0; }
+    math { font-size: 1.08em; }
+    .fig { display: block; width: 100%; max-width: 414px; height: auto; margin: 12px auto; }
+    table.data-table { border-collapse: collapse; margin: 12px auto; }
+    table.data-table th, table.data-table td { border: 1px solid #466A8C; padding: 6px 10px; text-align: center; }
+    table.data-table th { background: #22374F; }
+    @media (max-width: 480px) {
+      table.data-table .phrase { display: inline-block; }
+      table.data-table { width: calc(100% + 24px); margin-inline: -12px; }
+      table.data-table :is(th, td) { padding: 5px 4px; text-wrap: balance; }
+      .lesson-summary table.data-table td:has(> math) { max-width: none; }
+      table.data-table :is(th,td):nth-child(2) { width: 5.65em; }
+    }
+  </style>
 </head>
 <body class="lesson-summary">
 <main>
 <nav class="summary-nav" aria-label="ページ移動">
-  <a class="summary-previous" href="../m2-l087/summary.html">前の授業へ</a>
-  <a id="summary-back" href="../../">← 学習一覧に戻る</a>
-  <a class="summary-next" href="../m2-l089/summary.html">次の授業へ</a>
-  <a class="summary-question" href="./questions.html">この時間の問題</a>
-</nav>
+      <a class="summary-previous" href="../m2-l087/summary.html">前の授業へ</a>
+      <a id="summary-back" href="../../">← 一覧にもどる</a>
+      <a class="summary-next" href="../m2-l089/summary.html">次の授業へ</a>
+      <a class="summary-question" href="./questions.html">この時間の問題</a>
+    </nav>
 <h1>第88時限「確率の求め方の基本演習」</h1>
 
 <section class="goal">
 <h2>この時間の目標</h2>
-<p>同様に確からしい確率・樹形図・2次元の表・起こらない確率の基本問題に取り組み、状況に応じた数え上げの方法を定着させることが目標です。</p>
+<p>同様に確からしい場合の数え方・<ruby>樹形図<rt>じゅけいず</rt></ruby>・2次元の表・起こらない確率の基本問題に取り組み、場面に合った数え方を使えるようになることが目標です。</p>
 </section>
 
 <section class="points">
 <h2>大事なポイント</h2>
 <ul>
-<li>さいころ2個は「36通りの表」、硬貨3枚やカード並べ・組み合わせは「樹形図」、同じ色の玉は「番号を付けて区別」が基本です。</li>
-<li>「少なくとも〜」「〜でない」を見たら「1−反対の確率」が使えないか検討します。</li>
-<li>最後に必ず約分できるかを確認して答えます。</li>
+<li>さいころ2個は「36通りの表」、<ruby>硬貨<rt>こうか</rt></ruby>3枚やカード並べ・組み合わせは「樹形図」、同じ色の玉は「番号を付けて区別」が基本です。</li>
+<li>「少なくとも〜」「〜でない」を見たら、<math><mn>1</mn><mo>−</mo><mtext>反対の確率</mtext></math> が使えないか考えます。</li>
+<li>最後に約分できるかを確認して答えます。</li>
+<li>別々のグループから1つずつ選ぶときは、最初の選び方ごとに何通りの枝が出るか考えます。シャツ2種類のどちらにも帽子を5種類から選べるなら、<math><mn>2</mn><mo>×</mo><mn>5</mn><mo>=</mo><mn>10</mn></math>通りです。</li>
 </ul>
+<table class="data-table">
+<tr><th>場面</th><th>数え方</th><th><span class="phrase">全体の</span><span class="phrase">場合の数</span></th></tr>
+<tr><td><span class="phrase">さいころ</span><span class="phrase">2個</span></td><td>2次元<span class="phrase">の表</span></td><td><math><mn>6</mn><mo>×</mo><mn>6</mn><mo>=</mo><mn>36</mn></math></td></tr>
+<tr><td>硬貨3枚</td><td>樹形図</td><td><math><mn>2</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>8</mn></math></td></tr>
+<tr><td>5個から<span class="phrase">2個</span>選ぶ</td><td><span class="phrase">組み合わせ</span><span class="phrase">の表</span></td><td>10</td></tr>
+</table>
 </section>
 
 <section class="example">
 <h2>例題</h2>
-<p>赤玉2個、白玉3個が入った袋から同時に2個の玉を取り出すとき、2個とも白玉である確率を求めましょう。</p>
-<p>考え方：玉を赤1、赤2、白1、白2、白3の5個に区別します。2個を選ぶ組み合わせは全部で10通り。そのうち2個とも白玉になるのは (白1,白2)、(白1,白3)、(白2,白3) の3通りなので、確率は 3/10 です。</p>
-<p class="answer">答え：3/10</p>
+<p>赤玉2個、白玉3個が入った袋から同時に2個の玉を取り出します。5個の玉を区別したとき、どの2個の組も同じように選ばれるとします。2個とも白玉である確率を求めましょう。</p>
+<svg class="fig" viewBox="53 0 414 422" role="img" aria-label="組み合わせの表"><text x="260" y="30" font-size="20" fill="#FFFFFF" text-anchor="middle">2個の組み合わせ（○が白どうし）</text><g transform="translate(0 26)"><text x="152.0" y="44" font-size="20" fill="#FFFFFF" text-anchor="middle">赤1</text><text x="216.0" y="44" font-size="20" fill="#FFFFFF" text-anchor="middle">赤2</text><text x="280.0" y="44" font-size="20" fill="#FFFFFF" text-anchor="middle">白1</text><text x="344.0" y="44" font-size="20" fill="#FFFFFF" text-anchor="middle">白2</text><text x="408.0" y="44" font-size="20" fill="#FFFFFF" text-anchor="middle">白3</text><text x="106" y="95.0" font-size="20" fill="#FFFFFF" text-anchor="end">赤1</text><rect x="120" y="56" width="64" height="64" fill="#122B25" stroke="#466A8C"/><text x="152.0" y="95.0" font-size="20" fill="#FFFFFF" text-anchor="middle">―</text><rect x="184" y="56" width="64" height="64" fill="#22374F" stroke="#466A8C"/><text x="216.0" y="95.0" font-size="20" fill="#FFFFFF" text-anchor="middle">・</text><rect x="248" y="56" width="64" height="64" fill="#22374F" stroke="#466A8C"/><text x="280.0" y="95.0" font-size="20" fill="#FFFFFF" text-anchor="middle">・</text><rect x="312" y="56" width="64" height="64" fill="#22374F" stroke="#466A8C"/><text x="344.0" y="95.0" font-size="20" fill="#FFFFFF" text-anchor="middle">・</text><rect x="376" y="56" width="64" height="64" fill="#22374F" stroke="#466A8C"/><text x="408.0" y="95.0" font-size="20" fill="#FFFFFF" text-anchor="middle">・</text><text x="106" y="159.0" font-size="20" fill="#FFFFFF" text-anchor="end">赤2</text><rect x="120" y="120" width="64" height="64" fill="#1A2A3D" stroke="#466A8C"/><rect x="184" y="120" width="64" height="64" fill="#122B25" stroke="#466A8C"/><text x="216.0" y="159.0" font-size="20" fill="#FFFFFF" text-anchor="middle">―</text><rect x="248" y="120" width="64" height="64" fill="#22374F" stroke="#466A8C"/><text x="280.0" y="159.0" font-size="20" fill="#FFFFFF" text-anchor="middle">・</text><rect x="312" y="120" width="64" height="64" fill="#22374F" stroke="#466A8C"/><text x="344.0" y="159.0" font-size="20" fill="#FFFFFF" text-anchor="middle">・</text><rect x="376" y="120" width="64" height="64" fill="#22374F" stroke="#466A8C"/><text x="408.0" y="159.0" font-size="20" fill="#FFFFFF" text-anchor="middle">・</text><text x="106" y="223.0" font-size="20" fill="#FFFFFF" text-anchor="end">白1</text><rect x="120" y="184" width="64" height="64" fill="#1A2A3D" stroke="#466A8C"/><rect x="184" y="184" width="64" height="64" fill="#1A2A3D" stroke="#466A8C"/><rect x="248" y="184" width="64" height="64" fill="#122B25" stroke="#466A8C"/><text x="280.0" y="223.0" font-size="20" fill="#FFFFFF" text-anchor="middle">―</text><rect x="312" y="184" width="64" height="64" fill="#236855" stroke="#466A8C"/><text x="344.0" y="223.0" font-size="20" fill="#FFFFFF" text-anchor="middle">○</text><rect x="376" y="184" width="64" height="64" fill="#236855" stroke="#466A8C"/><text x="408.0" y="223.0" font-size="20" fill="#FFFFFF" text-anchor="middle">○</text><text x="106" y="287.0" font-size="20" fill="#FFFFFF" text-anchor="end">白2</text><rect x="120" y="248" width="64" height="64" fill="#1A2A3D" stroke="#466A8C"/><rect x="184" y="248" width="64" height="64" fill="#1A2A3D" stroke="#466A8C"/><rect x="248" y="248" width="64" height="64" fill="#1A2A3D" stroke="#466A8C"/><rect x="312" y="248" width="64" height="64" fill="#122B25" stroke="#466A8C"/><text x="344.0" y="287.0" font-size="20" fill="#FFFFFF" text-anchor="middle">―</text><rect x="376" y="248" width="64" height="64" fill="#236855" stroke="#466A8C"/><text x="408.0" y="287.0" font-size="20" fill="#FFFFFF" text-anchor="middle">○</text><text x="106" y="351.0" font-size="20" fill="#FFFFFF" text-anchor="end">白3</text><rect x="120" y="312" width="64" height="64" fill="#1A2A3D" stroke="#466A8C"/><rect x="184" y="312" width="64" height="64" fill="#1A2A3D" stroke="#466A8C"/><rect x="248" y="312" width="64" height="64" fill="#1A2A3D" stroke="#466A8C"/><rect x="312" y="312" width="64" height="64" fill="#1A2A3D" stroke="#466A8C"/><rect x="376" y="312" width="64" height="64" fill="#122B25" stroke="#466A8C"/><text x="408.0" y="351.0" font-size="20" fill="#FFFFFF" text-anchor="middle">―</text></g></svg>
+<p>考え方：玉を赤1、赤2、白1、白2、白3の5個に区別します。2個を選ぶ組み合わせは、表で同じ組を1回だけ数えると、<math><mn>4</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>10</mn></math>通りです。そのうち2個とも白玉になるのは <math><mo>(</mo><mtext>白1</mtext><mo>,</mo> <mtext>白2</mtext><mo>)</mo></math>、<math><mo>(</mo><mtext>白1</mtext><mo>,</mo> <mtext>白3</mtext><mo>)</mo></math>、<math><mo>(</mo><mtext>白2</mtext><mo>,</mo> <mtext>白3</mtext><mo>)</mo></math> の3通りです。</p>
+<div class="math-line"><math display="block"><mfrac><mn>3</mn><mn>10</mn></mfrac></math></div>
+<p class="answer">答え：<math><mfrac><mn>3</mn><mn>10</mn></mfrac></math></p>
 </section>
 
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <ul>
-<li>同じ色の玉を区別せずに「(赤,赤)、(赤,白)、(白,白)の3通りだから1/3」と誤らないようにしましょう。</li>
-<li>組み合わせを数えるときは、辞書順（1-2、1-3、…）に書くと重複や抜けを防げます。</li>
+<li>同じ色の玉を区別せずに「<math><mo>(</mo><mtext>赤</mtext><mo>,</mo> <mtext>赤</mtext><mo>)</mo></math>、<math><mo>(</mo><mtext>赤</mtext><mo>,</mo> <mtext>白</mtext><mo>)</mo></math>、<math><mo>(</mo><mtext>白</mtext><mo>,</mo> <mtext>白</mtext><mo>)</mo></math> の3通りだから <math><mfrac><mn>1</mn><mn>3</mn></mfrac></math>」と誤らないようにしましょう。3つの組は同様に確からしくありません。</li>
+<li>組み合わせを数えるときは、番号の小さい順（1-2、1-3、…）に書くと重なりや抜けを防げます。</li>
 </ul>
 </section>
 
 <footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
+<p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p>
 </footer>
 </main>
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>

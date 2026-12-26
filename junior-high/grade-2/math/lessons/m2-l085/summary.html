@@ -4,49 +4,61 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第85時限 樹形図や表を使った確率の求め方｜中学2年数学 要約</title>
-<link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<link rel="stylesheet" href="../../../../../assets/style.css">
+<style>
+    .math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+    .math-line > math[display="block"] { margin: 0; }
+    math { font-size: 1.08em; }
+    .fig { display: block; width: 100%; max-width: 410px; height: auto; margin: 12px auto; }
+    table.data-table { border-collapse: collapse; margin: 12px auto; }
+    table.data-table th, table.data-table td { border: 1px solid #466A8C; padding: 6px 10px; text-align: center; }
+    table.data-table th { background: #22374F; }
+  </style>
 </head>
 <body class="lesson-summary">
 <main>
 <nav class="summary-nav" aria-label="ページ移動">
-  <a class="summary-previous" href="../m2-l084/summary.html">前の授業へ</a>
-  <a id="summary-back" href="../../">← 学習一覧に戻る</a>
-  <a class="summary-next" href="../m2-l086/summary.html">次の授業へ</a>
-  <a class="summary-question" href="./questions.html">この時間の問題</a>
-</nav>
-<h1>第85時限「樹形図や表を使った確率の求め方」</h1>
+      <a class="summary-previous" href="../m2-l084/summary.html">前の授業へ</a>
+      <a id="summary-back" href="../../">← 一覧にもどる</a>
+      <a class="summary-next" href="../m2-l086/summary.html">次の授業へ</a>
+      <a class="summary-question" href="./questions.html">この時間の問題</a>
+    </nav>
+<h1>第85時限「<ruby>樹形図<rt>じゅけいず</rt></ruby>や表を使った確率の求め方」</h1>
 
 <section class="goal">
 <h2>この時間の目標</h2>
-<p>硬貨投げなどの問題で、起こりうるすべての場合を樹形図や表を使って漏れなく・重複なく数え上げて確率を求められるようになることが目標です。</p>
+<p><ruby>硬貨<rt>こうか</rt></ruby>投げなどの問題で、起こりうるすべての場合を樹形図や表を使って、もれなく・重なりなく数えて確率を求められるようになることが目標です。</p>
 </section>
 
 <section class="points">
 <h2>大事なポイント</h2>
 <ul>
-<li>2枚以上の硬貨を投げるときは、同じ硬貨でも「1枚目・2枚目（またはA・B）」のように区別して数えないと、同様に確からしくなりません。</li>
-<li>起こりうるすべての場合を整理するには、枝分かれさせて書く「樹形図」や「表」を使うと、数え漏れや重複を防げます。</li>
-<li>たとえば2枚の硬貨を投げると、(表, 表)、(表, 裏)、(裏, 表)、(裏, 裏) の4通りが同様に確からしくなります。</li>
+<li>2枚の硬貨を投げるときは、1枚目と2枚目を区別して数えます。どちらの硬貨も表と裏が同じように出やすく、一方の結果が他方に影響しないとします。</li>
+<li>起こりうるすべての場合を整理するには、枝分かれさせて書く「樹形図」や「表」を使うと、数えもれや重なりを防げます。</li>
+<li>たとえば2枚の硬貨を投げると、<math><mo>(</mo><mtext>表</mtext><mo>,</mo> <mtext>表</mtext><mo>)</mo></math>、<math><mo>(</mo><mtext>表</mtext><mo>,</mo> <mtext>裏</mtext><mo>)</mo></math>、<math><mo>(</mo><mtext>裏</mtext><mo>,</mo> <mtext>表</mtext><mo>)</mo></math>、<math><mo>(</mo><mtext>裏</mtext><mo>,</mo> <mtext>裏</mtext><mo>)</mo></math> の<math><mn>4</mn><mtext>通り</mtext></math>が同様に確からしくなります。「表と裏が1枚ずつ」は <math><mo>(</mo><mtext>表</mtext><mo>,</mo> <mtext>裏</mtext><mo>)</mo></math> と <math><mo>(</mo><mtext>裏</mtext><mo>,</mo> <mtext>表</mtext><mo>)</mo></math> の<math><mn>2</mn><mtext>通り</mtext></math>分あるので、確率は <math><mfrac><mn>2</mn><mn>4</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></math> です。</li>
+<li>硬貨が1枚増えるたびに、枝の先を表と裏の2つに分けます。「少なくとも1枚が表」なら、全部が裏の枝だけを除きます。玉を戻さずに引くときは、2回目の枝から、すでに引いた玉を1個だけ除きます。</li>
 </ul>
 </section>
 
 <section class="example">
 <h2>例題</h2>
-<p>袋の中に赤玉2個、白玉2個が入っています（同じ色の玉も、赤1、赤2のように区別します）。玉を1個取り出し、戻さずにもう1個取り出すとき、赤玉が1個だけ出る確率を求めましょう。</p>
-<p>考え方：玉を区別して樹形図で数えると、取り出し方は 4×3＝12 通りです。赤玉が1個だけ出るのは、「赤→白」が 2×2＝4 通り、「白→赤」が 2×2＝4 通りの、合わせて8通りです。よって確率は 8/12＝2/3 です。</p>
-<p class="answer">答え：2/3</p>
+<p>袋の中に赤玉2個、白玉2個が入っています（同じ色の玉も、赤1、赤2のように区別します）。毎回、袋にあるどの玉も同じように取り出されるとします。玉を1個取り出し、戻さずにもう1個取り出すとき、赤玉が1個だけ出る確率を求めましょう。</p>
+<svg class="fig" viewBox="53 0 410 704" role="img" aria-label="樹形図"><text x="90" y="28" font-size="20" fill="#FFFFFF" text-anchor="middle">1回目</text><text x="230" y="28" font-size="20" fill="#FFFFFF" text-anchor="middle">2回目</text><text x="390" y="28" font-size="20" fill="#FFFFFF" text-anchor="middle">組</text><circle cx="90" cy="120" r="24" fill="#22374F" stroke="#5E97C8" stroke-width="2"/><text x="90" y="127" font-size="20" fill="#FFFFFF" text-anchor="middle">赤1</text><line x1="114" y1="120" x2="206" y2="66" stroke="#466A8C" stroke-width="2"/><circle cx="230" cy="66" r="24" fill="#22374F" stroke="#466A8C" stroke-width="2"/><text x="230" y="73" font-size="20" fill="#FFFFFF" text-anchor="middle">赤2</text><text x="390" y="73" font-size="20" fill="#FFFFFF" text-anchor="middle">(赤1, 赤2)</text><line x1="114" y1="120" x2="206" y2="120" stroke="#3E9C87" stroke-width="2"/><circle cx="230" cy="120" r="24" fill="#22374F" stroke="#3E9C87" stroke-width="2"/><text x="230" y="127" font-size="20" fill="#FFFFFF" text-anchor="middle">白1</text><text x="390" y="127" font-size="20" fill="#FFFFFF" text-anchor="middle" font-weight="bold">(赤1, 白1)</text><rect x="320" y="106" width="140" height="28" fill="none" stroke="#3E9C87" stroke-width="2"/><line x1="114" y1="120" x2="206" y2="174" stroke="#3E9C87" stroke-width="2"/><circle cx="230" cy="174" r="24" fill="#22374F" stroke="#3E9C87" stroke-width="2"/><text x="230" y="181" font-size="20" fill="#FFFFFF" text-anchor="middle">白2</text><text x="390" y="181" font-size="20" fill="#FFFFFF" text-anchor="middle" font-weight="bold">(赤1, 白2)</text><rect x="320" y="160" width="140" height="28" fill="none" stroke="#3E9C87" stroke-width="2"/><circle cx="90" cy="282" r="24" fill="#22374F" stroke="#5E97C8" stroke-width="2"/><text x="90" y="289" font-size="20" fill="#FFFFFF" text-anchor="middle">赤2</text><line x1="114" y1="282" x2="206" y2="228" stroke="#466A8C" stroke-width="2"/><circle cx="230" cy="228" r="24" fill="#22374F" stroke="#466A8C" stroke-width="2"/><text x="230" y="235" font-size="20" fill="#FFFFFF" text-anchor="middle">赤1</text><text x="390" y="235" font-size="20" fill="#FFFFFF" text-anchor="middle">(赤2, 赤1)</text><line x1="114" y1="282" x2="206" y2="282" stroke="#3E9C87" stroke-width="2"/><circle cx="230" cy="282" r="24" fill="#22374F" stroke="#3E9C87" stroke-width="2"/><text x="230" y="289" font-size="20" fill="#FFFFFF" text-anchor="middle">白1</text><text x="390" y="289" font-size="20" fill="#FFFFFF" text-anchor="middle" font-weight="bold">(赤2, 白1)</text><rect x="320" y="268" width="140" height="28" fill="none" stroke="#3E9C87" stroke-width="2"/><line x1="114" y1="282" x2="206" y2="336" stroke="#3E9C87" stroke-width="2"/><circle cx="230" cy="336" r="24" fill="#22374F" stroke="#3E9C87" stroke-width="2"/><text x="230" y="343" font-size="20" fill="#FFFFFF" text-anchor="middle">白2</text><text x="390" y="343" font-size="20" fill="#FFFFFF" text-anchor="middle" font-weight="bold">(赤2, 白2)</text><rect x="320" y="322" width="140" height="28" fill="none" stroke="#3E9C87" stroke-width="2"/><circle cx="90" cy="444" r="24" fill="#22374F" stroke="#5E97C8" stroke-width="2"/><text x="90" y="451" font-size="20" fill="#FFFFFF" text-anchor="middle">白1</text><line x1="114" y1="444" x2="206" y2="390" stroke="#3E9C87" stroke-width="2"/><circle cx="230" cy="390" r="24" fill="#22374F" stroke="#3E9C87" stroke-width="2"/><text x="230" y="397" font-size="20" fill="#FFFFFF" text-anchor="middle">赤1</text><text x="390" y="397" font-size="20" fill="#FFFFFF" text-anchor="middle" font-weight="bold">(白1, 赤1)</text><rect x="320" y="376" width="140" height="28" fill="none" stroke="#3E9C87" stroke-width="2"/><line x1="114" y1="444" x2="206" y2="444" stroke="#3E9C87" stroke-width="2"/><circle cx="230" cy="444" r="24" fill="#22374F" stroke="#3E9C87" stroke-width="2"/><text x="230" y="451" font-size="20" fill="#FFFFFF" text-anchor="middle">赤2</text><text x="390" y="451" font-size="20" fill="#FFFFFF" text-anchor="middle" font-weight="bold">(白1, 赤2)</text><rect x="320" y="430" width="140" height="28" fill="none" stroke="#3E9C87" stroke-width="2"/><line x1="114" y1="444" x2="206" y2="498" stroke="#466A8C" stroke-width="2"/><circle cx="230" cy="498" r="24" fill="#22374F" stroke="#466A8C" stroke-width="2"/><text x="230" y="505" font-size="20" fill="#FFFFFF" text-anchor="middle">白2</text><text x="390" y="505" font-size="20" fill="#FFFFFF" text-anchor="middle">(白1, 白2)</text><circle cx="90" cy="606" r="24" fill="#22374F" stroke="#5E97C8" stroke-width="2"/><text x="90" y="613" font-size="20" fill="#FFFFFF" text-anchor="middle">白2</text><line x1="114" y1="606" x2="206" y2="552" stroke="#3E9C87" stroke-width="2"/><circle cx="230" cy="552" r="24" fill="#22374F" stroke="#3E9C87" stroke-width="2"/><text x="230" y="559" font-size="20" fill="#FFFFFF" text-anchor="middle">赤1</text><text x="390" y="559" font-size="20" fill="#FFFFFF" text-anchor="middle" font-weight="bold">(白2, 赤1)</text><rect x="320" y="538" width="140" height="28" fill="none" stroke="#3E9C87" stroke-width="2"/><line x1="114" y1="606" x2="206" y2="606" stroke="#3E9C87" stroke-width="2"/><circle cx="230" cy="606" r="24" fill="#22374F" stroke="#3E9C87" stroke-width="2"/><text x="230" y="613" font-size="20" fill="#FFFFFF" text-anchor="middle">赤2</text><text x="390" y="613" font-size="20" fill="#FFFFFF" text-anchor="middle" font-weight="bold">(白2, 赤2)</text><rect x="320" y="592" width="140" height="28" fill="none" stroke="#3E9C87" stroke-width="2"/><line x1="114" y1="606" x2="206" y2="660" stroke="#466A8C" stroke-width="2"/><circle cx="230" cy="660" r="24" fill="#22374F" stroke="#466A8C" stroke-width="2"/><text x="230" y="667" font-size="20" fill="#FFFFFF" text-anchor="middle">白1</text><text x="390" y="667" font-size="20" fill="#FFFFFF" text-anchor="middle">(白2, 白1)</text></svg>
+<p>考え方：玉を区別して樹形図で数えると、1回目は4通り、2回目は残り3通りなので、取り出し方は<math><mn>4</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>12</mn><mtext>通り</mtext></math>です。赤玉が1個だけ出るのは、図で囲んだ「赤→白」が <math><mn>2</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>4</mn><mtext>通り</mtext></math>、「白→赤」が <math><mn>2</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>4</mn><mtext>通り</mtext></math> の、合わせて8通りです。</p>
+<div class="math-line"><math display="block"><mfrac><mn>8</mn><mn>12</mn></mfrac><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac></math></div>
+<p class="answer">答え：<math><mfrac><mn>2</mn><mn>3</mn></mfrac></math></p>
 </section>
 
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <ul>
-<li>2枚の硬貨で「表2枚・表裏1枚ずつ・裏2枚の3通りだから1/3」とするのはよくある誤りです。(表,裏)と(裏,表)を区別して4通りで数えます。</li>
-<li>玉を取り出す問題でも、同じ色の玉には「赤1、赤2」のように番号を付けて区別すると正確に解けます。</li>
+<li>2枚の硬貨で「表2枚・表裏1枚ずつ・裏2枚の3通りだから <math><mfrac><mn>1</mn><mn>3</mn></mfrac></math>」とするのはよくある誤りです。<math><mo>(</mo><mtext>表</mtext><mo>,</mo> <mtext>裏</mtext><mo>)</mo></math> と <math><mo>(</mo><mtext>裏</mtext><mo>,</mo> <mtext>表</mtext><mo>)</mo></math> を区別して4通りで数えます。</li>
+<li>玉を取り出す問題でも、同じ色の玉には「赤1、赤2」のように番号を付けて区別すると、同様に確からしい場合で数えられます。</li>
 </ul>
 </section>
 
 <footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
+<p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p>
 </footer>
 </main>
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>

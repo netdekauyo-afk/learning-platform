@@ -4,38 +4,51 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第90時限 くじびきの順番とあたりやすさの確率による説明｜中学2年数学 要約</title>
-<link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<link rel="stylesheet" href="../../../../../assets/style.css">
+<style>
+    .math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+    .math-line > math[display="block"] { margin: 0; }
+    math { font-size: 1.08em; }
+    .fig { display: block; width: 100%; max-width: 520px; height: auto; margin: 12px auto; }
+    table.data-table { border-collapse: collapse; margin: 12px auto; }
+    table.data-table th, table.data-table td { border: 1px solid #466A8C; padding: 6px 10px; text-align: center; }
+    table.data-table th { background: #22374F; }
+    @media (max-width: 380px) {
+      .fig { width: calc(100% + 28px); margin-inline: -14px; }
+    }
+  </style>
 </head>
 <body class="lesson-summary">
 <main>
 <nav class="summary-nav" aria-label="ページ移動">
-  <a class="summary-previous" href="../m2-l089/summary.html">前の授業へ</a>
-  <a id="summary-back" href="../../">← 学習一覧に戻る</a>
-  <a class="summary-next" href="../m2-l091/summary.html">次の授業へ</a>
-  <a class="summary-question" href="./questions.html">この時間の問題</a>
-</nav>
+      <a class="summary-previous" href="../m2-l089/summary.html">前の授業へ</a>
+      <a id="summary-back" href="../../">← 一覧にもどる</a>
+      <a class="summary-next" href="../m2-l091/summary.html">次の授業へ</a>
+      <a class="summary-question" href="./questions.html">この時間の問題</a>
+    </nav>
 <h1>第90時限「くじびきの順番とあたりやすさの確率による説明」</h1>
 
 <section class="goal">
 <h2>この時間の目標</h2>
-<p>くじびきで1番目に引くときと2番目に引くときであたりやすさが変わらないことを、確率をもとに論理的に説明できるようになることが目標です。</p>
+<p>くじびきで1番目に引くときと2番目に引くときであたりやすさが変わらないことを、確率をもとに説明できるようになることが目標です。</p>
 </section>
 
 <section class="points">
 <h2>大事なポイント</h2>
 <ul>
-<li>あたり2本、はずれ3本の計5本のくじをAさん、Bさんの順に（戻さずに）引くとき、5本を「あ1、あ2、は1、は2、は3」と区別して樹形図や表で調べます。</li>
-<li>2人の引き方の組み合わせは全部で 5×4＝20 通りです。</li>
-<li>Aさんがあたる場合は 2×4＝8 通りで確率は 8/20＝2/5。Bさんがあたる場合も「Aあたり・Bあたり（2通り）」と「Aはずれ・Bあたり（6通り）」の計8通りで確率は 8/20＝2/5 になります。</li>
-<li>したがって、くじびきは先に引いても後に引いても、あたりやすさ（確率）はまったく同じです。</li>
+<li>あたり2本、はずれ3本の計5本のくじをよく混ぜ、Aさん、Bさんの順に1本ずつ、戻さずに引きます。毎回、残ったどのくじも同じように選ばれるとします。5本を「あ1、あ2、は1、は2、は3」と区別して<ruby>樹形図<rt>じゅけいず</rt></ruby>や表で調べます。</li>
+<li>誰がどのくじを引いたかを区別すると、Aさんは5通り、Bさんは残り4通りなので、全部で<math><mn>5</mn><mo>×</mo><mn>4</mn><mo>=</mo><mn>20</mn><mtext>通り</mtext></math>です。</li>
+<li>Aさんがあたる場合は <math><mn>2</mn><mo>×</mo><mn>4</mn><mo>=</mo><mn>8</mn><mtext>通り</mtext></math> で確率は <math><mfrac><mn>8</mn><mn>20</mn></mfrac><mo>=</mo><mfrac><mn>2</mn><mn>5</mn></mfrac></math>。Bさんがあたる場合も「Aあたり・Bあたり（2通り）」と「Aはずれ・Bあたり（6通り）」の計8通りで確率は <math><mfrac><mn>8</mn><mn>20</mn></mfrac><mo>=</mo><mfrac><mn>2</mn><mn>5</mn></mfrac></math> になります。</li>
+<li>したがって、くじびきは先に引いても後に引いても、あたりやすさ（確率）は同じです。</li>
 </ul>
 </section>
 
 <section class="example">
 <h2>例題</h2>
-<p>あたり1本、はずれ2本の計3本のくじをAさん、Bさんの順に1本ずつ（戻さずに）引くとき、Aさんがあたる確率とBさんがあたる確率をそれぞれ求めましょう。</p>
-<p>考え方：くじを「あ、は1、は2」と区別すると、2人の引き方は 3×2＝6 通りです。Aさんがあたるのは (あ,は1)、(あ,は2) の2通りで 2/6＝1/3。Bさんがあたるのは (は1,あ)、(は2,あ) の2通りで 2/6＝1/3 となります。</p>
-<p class="answer">答え：Aさん：1/3、Bさん：1/3（どちらも等しい）</p>
+<p>あたり1本、はずれ2本の計3本のくじをよく混ぜ、Aさん、Bさんの順に1本ずつ（戻さずに）引くとき、Aさんがあたる確率とBさんがあたる確率をそれぞれ求めましょう。</p>
+<svg class="fig" viewBox="0 -22 520 364" role="img" aria-label="くじの表"><text x="260" y="12" font-size="20" fill="#FFFFFF" text-anchor="middle">Aさんが引くくじ（たて）とBさんが引くくじ（よこ）</text><text x="193.0" y="52" font-size="20" fill="#FFFFFF" text-anchor="middle">あ</text><text x="279.0" y="52" font-size="20" fill="#FFFFFF" text-anchor="middle">は1</text><text x="365.0" y="52" font-size="20" fill="#FFFFFF" text-anchor="middle">は2</text><text x="136" y="114.0" font-size="20" fill="#FFFFFF" text-anchor="end">あ</text><rect x="150" y="64" width="86" height="86" fill="#1A2A3D" stroke="#466A8C"/><text x="193.0" y="114.0" font-size="20" fill="#FFFFFF" text-anchor="middle">―</text><rect x="236" y="64" width="86" height="86" fill="#A54140" stroke="#466A8C"/><text x="279.0" y="114.0" font-size="20" fill="#FFFFFF" text-anchor="middle">A</text><rect x="322" y="64" width="86" height="86" fill="#A54140" stroke="#466A8C"/><text x="365.0" y="114.0" font-size="20" fill="#FFFFFF" text-anchor="middle">A</text><text x="136" y="200.0" font-size="20" fill="#FFFFFF" text-anchor="end">は1</text><rect x="150" y="150" width="86" height="86" fill="#236855" stroke="#466A8C"/><text x="193.0" y="200.0" font-size="20" fill="#FFFFFF" text-anchor="middle">B</text><rect x="236" y="150" width="86" height="86" fill="#1A2A3D" stroke="#466A8C"/><text x="279.0" y="200.0" font-size="20" fill="#FFFFFF" text-anchor="middle">―</text><rect x="322" y="150" width="86" height="86" fill="#22374F" stroke="#466A8C"/><text x="365.0" y="200.0" font-size="20" fill="#FFFFFF" text-anchor="middle">・</text><text x="136" y="286.0" font-size="20" fill="#FFFFFF" text-anchor="end">は2</text><rect x="150" y="236" width="86" height="86" fill="#236855" stroke="#466A8C"/><text x="193.0" y="286.0" font-size="20" fill="#FFFFFF" text-anchor="middle">B</text><rect x="236" y="236" width="86" height="86" fill="#22374F" stroke="#466A8C"/><text x="279.0" y="286.0" font-size="20" fill="#FFFFFF" text-anchor="middle">・</text><rect x="322" y="236" width="86" height="86" fill="#1A2A3D" stroke="#466A8C"/><text x="365.0" y="286.0" font-size="20" fill="#FFFFFF" text-anchor="middle">―</text></svg>
+<p>考え方：くじを「あ、は1、は2」と区別すると、2人の引き方は <math><mn>3</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>6</mn><mtext>通り</mtext></math> です。表のAのマスがAさんのあたり、BのマスがBさんのあたりで、どちらも2マスあります。Aさんがあたるのは <math><mo>(</mo><mtext>あ</mtext><mo>,</mo> <mtext>は1</mtext><mo>)</mo></math>、<math><mo>(</mo><mtext>あ</mtext><mo>,</mo> <mtext>は2</mtext><mo>)</mo></math> の2通りで <math><mfrac><mn>2</mn><mn>6</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac></math>。Bさんがあたるのは <math><mo>(</mo><mtext>は1</mtext><mo>,</mo> <mtext>あ</mtext><mo>)</mo></math>、<math><mo>(</mo><mtext>は2</mtext><mo>,</mo> <mtext>あ</mtext><mo>)</mo></math> の2通りで <math><mfrac><mn>2</mn><mn>6</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac></math> となります。</p>
+<p class="answer">答え：Aさん：<math><mfrac><mn>1</mn><mn>3</mn></mfrac></math>、Bさん：<math><mfrac><mn>1</mn><mn>3</mn></mfrac></math>（どちらも等しい）</p>
 </section>
 
 <section class="caution">
@@ -47,7 +60,7 @@
 </section>
 
 <footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
+<p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p>
 </footer>
 </main>
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>

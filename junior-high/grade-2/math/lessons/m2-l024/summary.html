@@ -4,16 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第24時限 個数と代金に関する連立方程式の利用｜中学2年数学 要約</title>
-<link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<link rel="stylesheet" href="../../../../../assets/style.css">
+<style>
+    .math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+    .math-line > math[display="block"] { margin: 0; }
+    math { font-size: 1.08em; }
+    .fig { display: block; width: 100%; max-width: 520px; height: auto; margin: 12px auto; }
+    table.data-table { border-collapse: collapse; margin: 12px auto; }
+    table.data-table th, table.data-table td { border: 1px solid #466A8C; padding: 6px 10px; text-align: center; }
+    table.data-table th { background: #22374F; }
+    @media (max-width: 360px) {
+      table.data-table { width: calc(100% + 24px); margin-inline: -12px; }
+      table.data-table :is(th, td) { padding: 5px 4px; text-wrap: balance; }
+      table.data-table th { white-space: nowrap; }
+    }
+  </style>
 </head>
 <body class="lesson-summary">
 <main>
 <nav class="summary-nav" aria-label="ページ移動">
-  <a class="summary-previous" href="../m2-l023/summary.html">前の授業へ</a>
-  <a id="summary-back" href="../../">← 学習一覧に戻る</a>
-  <a class="summary-next" href="../m2-l025/summary.html">次の授業へ</a>
-  <a class="summary-question" href="./questions.html">この時間の問題</a>
-</nav>
+      <a class="summary-previous" href="../m2-l023/summary.html">前の授業へ</a>
+      <a id="summary-back" href="../../">← 一覧にもどる</a>
+      <a class="summary-next" href="../m2-l025/summary.html">次の授業へ</a>
+      <a class="summary-question" href="./questions.html">この時間の問題</a>
+    </nav>
 <h1>第24時限「個数と代金に関する連立方程式の利用」</h1>
 
 <section class="goal">
@@ -25,28 +39,38 @@
 <h2>大事なポイント</h2>
 <ul>
 <li>個数と代金の問題では「合計の個数（人数）」「合計の代金」「個数の差や倍」などが等しい関係になります。</li>
-<li>問題文の情報を表に整理すると、2つの式が自然と浮かび上がります。</li>
-<li>代金の式は係数が大きくなりやすいので、両辺を10や100でわってから計算するとミスが減ります。</li>
+<li>問題文の情報を表に整理すると、2つの式が自然と浮かび上がります。1人あたりの料金を <math><mi>x</mi></math> 円、<math><mi>y</mi></math> 円とおけば、人数をかけて代金の式がつくれます。</li>
+<li>代金の式で、<ruby>係数<rt>けいすう</rt></ruby>と<ruby>定数項<rt>ていすうこう</rt></ruby>がどれも10や100でわり切れるときは、その数で両辺をわると計算が楽になります。</li>
+<li>個数を<math><mi>x</mi></math>、<math><mi>y</mi></math>とする場合は、単価をそれぞれにかけます。1個50円と75円で合計500円なら<math><mn>50</mn><mi>x</mi><mo>+</mo><mn>75</mn><mi>y</mi><mo>=</mo><mn>500</mn></math>です。両辺を25でわると<math><mn>2</mn><mi>x</mi><mo>+</mo><mn>3</mn><mi>y</mi><mo>=</mo><mn>20</mn></math>になり、個数の和や差の式と組み合わせて解けます。</li>
 </ul>
 </section>
 
 <section class="example">
 <h2>例題</h2>
 <p>大人2人と子ども3人の入館料は1900円、大人1人と子ども2人の入館料は1100円です。大人1人と子ども1人の入館料を求めましょう。</p>
-<p>考え方：大人1人をx円、子ども1人をy円とすると、2x＋3y＝1900 …①、x＋2y＝1100 …②。②×2−①より y＝300。②に代入して x＋600＝1100、x＝500 です。</p>
+<p>考え方：大人1人を <math><mi>x</mi></math> 円、子ども1人を <math><mi>y</mi></math> 円として表に整理します。</p>
+<table class="data-table">
+<tr><th></th><th>大人</th><th>子ども</th><th>合計</th></tr>
+<tr><td>1回目</td><td>2人</td><td>3人</td><td>1900円</td></tr>
+<tr><td>2回目</td><td>1人</td><td>2人</td><td>1100円</td></tr>
+</table>
+<div class="math-line"><math display="block"><mn>2</mn><mi>x</mi><mo>+</mo><mn>3</mn><mi>y</mi><mo>=</mo><mn>1900</mn><mtext>　…①</mtext></math><math display="block"><mi>x</mi><mo>+</mo><mn>2</mn><mi>y</mi><mo>=</mo><mn>1100</mn><mtext>　…②</mtext></math></div>
+<p>②を2倍して①を引くと <math><mi>x</mi></math> が消去できます。</p>
+<div class="math-line"><math display="block"><mi>y</mi><mo>=</mo><mn>300</mn></math></div>
+<p>②に代入して <math><mi>x</mi><mo>+</mo><mn>600</mn><mo>=</mo><mn>1100</mn></math> より <math><mi>x</mi><mo>=</mo><mn>500</mn></math> です。</p>
 <p class="answer">答え：大人 500円、子ども 300円</p>
 </section>
 
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <ul>
-<li>「AはBより3個多い」を x＝y＋3 と正しく式に表せるか確認しましょう（逆にしやすい点に注意）。</li>
+<li>Aの個数を<math><mi>x</mi></math>、Bの個数を<math><mi>y</mi></math>とすると、「AはBより3個多い」は<math><mi>x</mi><mo>=</mo><mi>y</mi><mo>+</mo><mn>3</mn></math>と表せます。</li>
 <li>答えには必ず「円」「個」などの単位を付けて書きます。</li>
 </ul>
 </section>
 
 <footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
+<p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p>
 </footer>
 </main>
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>

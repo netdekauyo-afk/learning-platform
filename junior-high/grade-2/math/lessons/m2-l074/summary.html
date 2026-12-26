@@ -4,49 +4,60 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第74時限 平行四辺形になるための条件（対角・対角線）の証明｜中学2年数学 要約</title>
-<link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<link rel="stylesheet" href="../../../../../assets/style.css">
+<style>
+    .math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+    .math-line > math[display="block"] { margin: 0; }
+    math { font-size: 1.08em; }
+    .fig { display: block; width: 100%; max-width: 520px; height: auto; margin: 12px auto; }
+    table.data-table { border-collapse: collapse; margin: 12px auto; }
+    table.data-table th, table.data-table td { border: 1px solid #466A8C; padding: 6px 10px; text-align: center; }
+    table.data-table th { background: #22374F; }
+  </style>
 </head>
 <body class="lesson-summary">
 <main>
 <nav class="summary-nav" aria-label="ページ移動">
-  <a class="summary-previous" href="../m2-l073/summary.html">前の授業へ</a>
-  <a id="summary-back" href="../../">← 学習一覧に戻る</a>
-  <a class="summary-next" href="../m2-l075/summary.html">次の授業へ</a>
-  <a class="summary-question" href="./questions.html">この時間の問題</a>
-</nav>
+      <a class="summary-previous" href="../m2-l073/summary.html">前の授業へ</a>
+      <a id="summary-back" href="../../">← 一覧にもどる</a>
+      <a class="summary-next" href="../m2-l075/summary.html">次の授業へ</a>
+      <a class="summary-question" href="./questions.html">この時間の問題</a>
+    </nav>
 <h1>第74時限「平行四辺形になるための条件（対角・対角線）の証明」</h1>
 
 <section class="goal">
 <h2>この時間の目標</h2>
-<p>平行四辺形の性質の逆として、「2組の対角がそれぞれ等しい」「対角線がそれぞれの中点で交わる」四角形が平行四辺形であることを証明できるようになることが目標です。</p>
+<p>「2組の対角がそれぞれ等しい四角形」と「対角線がそれぞれの中点で交わる四角形」が、どちらも平行四辺形であることを証明できるようになることが目標です。</p>
 </section>
 
 <section class="points">
 <h2>大事なポイント</h2>
 <ul>
-<li>2組の対角がそれぞれ等しい四角形（∠A＝∠C、∠B＝∠D）では、内角の和360°より ∠A＋∠B＝180° となるため、辺の延長上の外角と内角（同位角・錯角）が等しくなり、2組の対辺が平行になります。</li>
-<li>対角線がそれぞれの中点で交わる四角形（OA＝OC、OB＝OD）では、対頂角と合わせて △OAB≡△OCD、△OAD≡△OCB となり、錯角が等しいことから2組の対辺が平行になります。</li>
-<li>これらはいずれも「平行四辺形になるための条件」として今後の証明で使えます。</li>
+<li>2組の対角がそれぞれ等しい四角形（<math><mo>∠</mo><mi>A</mi><mo>=</mo><mo>∠</mo><mi>C</mi></math>、<math><mo>∠</mo><mi>B</mi><mo>=</mo><mo>∠</mo><mi>D</mi></math>）では、四角形の内角の和が <math><mn>360</mn><mo>°</mo></math> なので <math><mo>∠</mo><mi>A</mi><mo>+</mo><mo>∠</mo><mi>B</mi><mo>=</mo><mn>180</mn><mo>°</mo></math> となります。<math><mo>∠</mo><mi>B</mi></math>の外角は<math><mn>180</mn><mo>°</mo></math>から<math><mo>∠</mo><mi>B</mi></math>を引いた角で、<math><mo>∠</mo><mi>A</mi></math>と等しいので、<ruby>同位角<rt>どういかく</rt></ruby>が等しく<math><mi>A</mi><mi>D</mi><mo>∥</mo><mi>B</mi><mi>C</mi></math>です。同様に<math><mo>∠</mo><mi>B</mi><mo>+</mo><mo>∠</mo><mi>C</mi><mo>=</mo><mn>180</mn><mo>°</mo></math>より、<math><mo>∠</mo><mi>B</mi></math>と<math><mo>∠</mo><mi>C</mi></math>の外角が等しく、<math><mi>A</mi><mi>B</mi><mo>∥</mo><mi>D</mi><mi>C</mi></math>です。</li>
+<li>対角線がそれぞれの中点で交わる四角形（<math><mi>O</mi><mi>A</mi><mo>=</mo><mi>O</mi><mi>C</mi></math>、<math><mi>O</mi><mi>B</mi><mo>=</mo><mi>O</mi><mi>D</mi></math>）では、等しい2組の辺とその間の角（<ruby>対頂角<rt>たいちょうかく</rt></ruby>）から <math><mo>△</mo><mi>O</mi><mi>A</mi><mi>B</mi><mo>≡</mo><mo>△</mo><mi>O</mi><mi>C</mi><mi>D</mi></math>、<math><mo>△</mo><mi>O</mi><mi>A</mi><mi>D</mi><mo>≡</mo><mo>△</mo><mi>O</mi><mi>C</mi><mi>B</mi></math> となり、対応する角は等しいので<math><mo>∠</mo><mi>O</mi><mi>A</mi><mi>B</mi><mo>=</mo><mo>∠</mo><mi>O</mi><mi>C</mi><mi>D</mi></math>、<math><mo>∠</mo><mi>O</mi><mi>A</mi><mi>D</mi><mo>=</mo><mo>∠</mo><mi>O</mi><mi>C</mi><mi>B</mi></math>です。それぞれ<ruby>錯角<rt>さっかく</rt></ruby>が等しいので、<math><mi>A</mi><mi>B</mi><mo>∥</mo><mi>C</mi><mi>D</mi></math>、<math><mi>A</mi><mi>D</mi><mo>∥</mo><mi>B</mi><mi>C</mi></math>です。</li>
+<li>これらは平行四辺形の性質の逆の形をしていますが、証明できたので「平行四辺形になるための条件」として今後の証明で使えます。</li>
+<li>2直線を横切る直線の同じ側にあり、2直線の内側にできる角の組を「<ruby>同側内角<rt>どうそくないかく</rt></ruby>」といいます。その和が<math><mn>180</mn><mo>°</mo></math>なら、もとの2直線は平行です。</li>
 </ul>
+<svg class="fig" viewBox="0 0 520 310" role="img" aria-label="対角線がそれぞれの中点Oで交わる四角形ABCD。OAとOC、OBとODに等しい印"><polygon points="90,70 330,70 430,250 190,250" fill="none" stroke="#5E97C8" stroke-width="3"/><line x1="90" y1="70" x2="430" y2="250" stroke="#3E9C87" stroke-width="3"/><line x1="330" y1="70" x2="190" y2="250" stroke="#F48B82" stroke-width="3"/><line x1="179" y1="108" x2="171" y2="122" stroke="#3E9C87" stroke-width="3"/><line x1="349" y1="198" x2="341" y2="212" stroke="#3E9C87" stroke-width="3"/><line x1="304" y1="116" x2="291" y2="107" stroke="#F48B82" stroke-width="3"/><line x1="299" y1="123" x2="286" y2="114" stroke="#F48B82" stroke-width="3"/><line x1="234" y1="206" x2="221" y2="197" stroke="#F48B82" stroke-width="3"/><line x1="229" y1="213" x2="216" y2="204" stroke="#F48B82" stroke-width="3"/><text x="68" y="62" font-size="24" fill="#FFFFFF" text-anchor="middle">A</text><text x="330" y="54" font-size="24" fill="#FFFFFF" text-anchor="middle">B</text><text x="454" y="260" font-size="24" fill="#FFFFFF" text-anchor="middle">C</text><text x="190" y="284" font-size="24" fill="#FFFFFF" text-anchor="middle">D</text><text x="260" y="146" font-size="24" fill="#FFFFFF" text-anchor="middle">O</text></svg>
 </section>
 
 <section class="example">
 <h2>例題</h2>
-<p>四角形ABCDの対角線AC、BDの交点Oについて、OA＝OC、OB＝OD のとき、△OAB≡△OCD となる合同条件を答えましょう。</p>
-<p>考え方：仮定より OA＝OC、OB＝OD、さらに対頂角より ∠AOB＝∠COD なので、2組の辺とその間の角がそれぞれ等しくなります。</p>
+<p>四角形<math><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math>の対角線<math><mi>A</mi><mi>C</mi></math>、<math><mi>B</mi><mi>D</mi></math>の交点<math><mi>O</mi></math>について、<math><mi>O</mi><mi>A</mi><mo>=</mo><mi>O</mi><mi>C</mi></math>、<math><mi>O</mi><mi>B</mi><mo>=</mo><mi>O</mi><mi>D</mi></math> のとき、<math><mo>△</mo><mi>O</mi><mi>A</mi><mi>B</mi><mo>≡</mo><mo>△</mo><mi>O</mi><mi>C</mi><mi>D</mi></math> となる合同条件を答えましょう。</p>
+<p>考え方：仮定より <math><mi>O</mi><mi>A</mi><mo>=</mo><mi>O</mi><mi>C</mi></math>、<math><mi>O</mi><mi>B</mi><mo>=</mo><mi>O</mi><mi>D</mi></math>、さらに対頂角より <math><mo>∠</mo><mi>A</mi><mi>O</mi><mi>B</mi><mo>=</mo><mo>∠</mo><mi>C</mi><mi>O</mi><mi>D</mi></math> なので、2組の辺とその間の角がそれぞれ等しくなります。</p>
 <p class="answer">答え：2組の辺とその間の角がそれぞれ等しい</p>
 </section>
 
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <ul>
-<li>「対角線がそれぞれの中点で交わる」から2組の対辺が平行を導くとき、AB // DC だけでなく AD // BC も示す（または対辺が等しいことを導く）必要があります。</li>
-<li>5つの「平行四辺形になるための条件」を一覧で整理しておくと見通しがよくなります。</li>
+<li>「対角線がそれぞれの中点で交わる」から平行を導くとき、<math><mi>A</mi><mi>B</mi><mo>∥</mo><mi>D</mi><mi>C</mi></math> だけでなく <math><mi>A</mi><mi>D</mi><mo>∥</mo><mi>B</mi><mi>C</mi></math> も示す必要があります（対辺が等しいことを導いて別の条件を使ってもかまいません）。</li>
+<li>ここまでに学んだ「平行四辺形になるための条件」を一覧で整理しておくと、証明の方針が見通しやすくなります。</li>
 </ul>
 </section>
 
 <footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
+<p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p>
 </footer>
 </main>
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>

@@ -4,37 +4,51 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第92時限 複数データの比較とヒストグラムの課題｜中学2年数学 要約</title>
-<link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<link rel="stylesheet" href="../../../../../assets/style.css">
+<style>
+    .math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+    .math-line > math[display="block"] { margin: 0; }
+    math { font-size: 1.08em; }
+    .fig { display: block; width: 100%; max-width: 520px; height: auto; margin: 12px auto; }
+    table.data-table { border-collapse: collapse; margin: 12px auto; }
+    table.data-table th, table.data-table td { border: 1px solid #466A8C; padding: 6px 10px; text-align: center; }
+    table.data-table th { background: #22374F; }
+    @media (max-width: 380px) {
+      .fig { width: calc(100% + 28px); margin-inline: -14px; }
+    }
+  </style>
 </head>
 <body class="lesson-summary">
 <main>
 <nav class="summary-nav" aria-label="ページ移動">
-  <a class="summary-previous" href="../m2-l091/summary.html">前の授業へ</a>
-  <a id="summary-back" href="../../">← 学習一覧に戻る</a>
-  <a class="summary-next" href="../m2-l093/summary.html">次の授業へ</a>
-  <a class="summary-question" href="./questions.html">この時間の問題</a>
-</nav>
+      <a class="summary-previous" href="../m2-l091/summary.html">前の授業へ</a>
+      <a id="summary-back" href="../../">← 一覧にもどる</a>
+      <a class="summary-next" href="../m2-l093/summary.html">次の授業へ</a>
+      <a class="summary-question" href="./questions.html">この時間の問題</a>
+    </nav>
 <h1>第92時限「複数データの比較とヒストグラムの課題」</h1>
 
 <section class="goal">
 <h2>この時間の目標</h2>
-<p>牛乳の販売数データなど複数の分布を比較する場面を通して、ヒストグラムだけで多数のデータを並べて比べる難しさに気づくことが目標です。</p>
+<p>牛乳の販売数データなど複数の分布を比べる場面を通して、ヒストグラムだけで多数のデータを並べて比べる難しさに気づくことが目標です。</p>
 </section>
 
 <section class="points">
 <h2>大事なポイント</h2>
 <ul>
-<li>中1で学んだヒストグラムや代表値（平均値・中央値・最頻値）は、1つのデータの分布を詳しく見るのに役立ちます。</li>
-<li>しかし、曜日別や季節別など「5つや6つのデータ群」を同時に比較したいとき、ヒストグラムを何枚も並べるとスペースをとり、全体の散らばりや中心のずれを一目で見比べにくくなります。</li>
-<li>そこで、データの最小値・最大値と散らばりの区切りをコンパクトに1本の図に表す新しいグラフ（箱ひげ図）が必要になります。</li>
+<li>中1で学んだヒストグラムや代表値（平均値・中央値・<ruby>最頻値<rt>さいひんち</rt></ruby>）は、1つのデータの分布を詳しく見るのに役立ちます。</li>
+<li>しかし、曜日別や季節別など「5つや6つのデータ群」を同時に比べたいとき、ヒストグラムを何枚も並べると場所をとり、全体の散らばりや中心のずれを一目で見比べにくくなります。</li>
+<li>そこで、データの最小値・最大値と散らばりの区切りをコンパクトに1本の図に表す新しいグラフが必要になります。</li>
+<li>範囲は最大値から最小値を引いた値です。たとえば記録が最短11秒、最長19秒なら、範囲は<math><mn>19</mn><mo>−</mo><mn>11</mn><mo>=</mo><mn>8</mn></math>秒です。多くの組の中央値や散らばりを比べるには、次の時間に学ぶ「箱ひげ図」を同じ目盛りで並べると便利です。</li>
 </ul>
 </section>
 
 <section class="example">
 <h2>例題</h2>
-<p>あるクラスの男子と女子のテスト結果で、平均点がどちらも70点でした。平均点だけで「2つのグループの分布は同じ」と言ってよいですか。</p>
-<p>考え方：平均点が同じでも、全員が70点付近に集まっている場合と、30点から100点まで大きく散らばっている場合では分布がまったく異なります。散らばり具合も比べる必要があります。</p>
-<p class="answer">答え：言ってはいけない（データの散らばり具合や最小値・最大値なども比べる必要がある）</p>
+<p>A組とB組はそれぞれ16人で、テストの得点は50点、60点、70点、80点、90点のいずれかです。平均点はどちらも70点でした。平均点だけで「2つのグループの分布は同じ」と言ってよいですか。</p>
+<svg class="fig" viewBox="0 0 520 470" role="img" aria-label="A組とB組のヒストグラム。階級の幅は10点、各組16人" xmlns="http://www.w3.org/2000/svg"><text x="70" y="32" font-size="21" fill="#FFFFFF" text-anchor="start">A組（70点付近に集まる）</text><text x="51" y="54" font-size="20" fill="#FFFFFF" text-anchor="end">人数</text><line x1="64" y1="189" x2="70" y2="189" stroke="#FFFFFF" stroke-width="2"/><text x="59" y="195" font-size="19" fill="#FFFFFF" text-anchor="end">0</text><line x1="64" y1="161" x2="70" y2="161" stroke="#FFFFFF" stroke-width="2"/><text x="59" y="167" font-size="19" fill="#FFFFFF" text-anchor="end">2</text><line x1="64" y1="133" x2="70" y2="133" stroke="#FFFFFF" stroke-width="2"/><text x="59" y="139" font-size="19" fill="#FFFFFF" text-anchor="end">4</text><line x1="64" y1="105" x2="70" y2="105" stroke="#FFFFFF" stroke-width="2"/><text x="59" y="111" font-size="19" fill="#FFFFFF" text-anchor="end">6</text><line x1="64" y1="77" x2="70" y2="77" stroke="#FFFFFF" stroke-width="2"/><text x="59" y="83" font-size="19" fill="#FFFFFF" text-anchor="end">8</text><rect x="70" y="175" width="76" height="14" stroke="#FFFFFF" stroke-width="1.5" fill="#5E97C8"/><text x="108" y="168" font-size="21" fill="#FFFFFF" text-anchor="middle">1</text><rect x="146" y="147" width="76" height="42" stroke="#FFFFFF" stroke-width="1.5" fill="#5E97C8"/><text x="184" y="140" font-size="21" fill="#FFFFFF" text-anchor="middle">3</text><rect x="222" y="77" width="76" height="112" stroke="#FFFFFF" stroke-width="1.5" fill="#5E97C8"/><text x="260" y="70" font-size="21" fill="#FFFFFF" text-anchor="middle">8</text><rect x="298" y="147" width="76" height="42" stroke="#FFFFFF" stroke-width="1.5" fill="#5E97C8"/><text x="336" y="140" font-size="21" fill="#FFFFFF" text-anchor="middle">3</text><rect x="374" y="175" width="76" height="14" stroke="#FFFFFF" stroke-width="1.5" fill="#5E97C8"/><text x="412" y="168" font-size="21" fill="#FFFFFF" text-anchor="middle">1</text><line x1="70" y1="70" x2="70" y2="189" stroke="#FFFFFF" stroke-width="2"/><line x1="70" y1="189" x2="450" y2="189" stroke="#FFFFFF" stroke-width="2"/><line x1="70" y1="189" x2="70" y2="196" stroke="#FFFFFF" stroke-width="2"/><text x="70" y="218" font-size="20" fill="#FFFFFF" text-anchor="middle">50</text><line x1="146" y1="189" x2="146" y2="196" stroke="#FFFFFF" stroke-width="2"/><text x="146" y="218" font-size="20" fill="#FFFFFF" text-anchor="middle">60</text><line x1="222" y1="189" x2="222" y2="196" stroke="#FFFFFF" stroke-width="2"/><text x="222" y="218" font-size="20" fill="#FFFFFF" text-anchor="middle">70</text><line x1="298" y1="189" x2="298" y2="196" stroke="#FFFFFF" stroke-width="2"/><text x="298" y="218" font-size="20" fill="#FFFFFF" text-anchor="middle">80</text><line x1="374" y1="189" x2="374" y2="196" stroke="#FFFFFF" stroke-width="2"/><text x="374" y="218" font-size="20" fill="#FFFFFF" text-anchor="middle">90</text><line x1="450" y1="189" x2="450" y2="196" stroke="#FFFFFF" stroke-width="2"/><text x="450" y="218" font-size="20" fill="#FFFFFF" text-anchor="middle">100</text><text x="474" y="218" font-size="19" fill="#FFFFFF" text-anchor="start">点</text><text x="70" y="266" font-size="21" fill="#FFFFFF" text-anchor="start">B組（大きく散らばる）</text><text x="51" y="288" font-size="20" fill="#FFFFFF" text-anchor="end">人数</text><line x1="64" y1="423" x2="70" y2="423" stroke="#FFFFFF" stroke-width="2"/><text x="59" y="429" font-size="19" fill="#FFFFFF" text-anchor="end">0</text><line x1="64" y1="395" x2="70" y2="395" stroke="#FFFFFF" stroke-width="2"/><text x="59" y="401" font-size="19" fill="#FFFFFF" text-anchor="end">2</text><line x1="64" y1="367" x2="70" y2="367" stroke="#FFFFFF" stroke-width="2"/><text x="59" y="373" font-size="19" fill="#FFFFFF" text-anchor="end">4</text><rect x="70" y="367" width="76" height="56" stroke="#FFFFFF" stroke-width="1.5" fill="#3E9C87"/><text x="108" y="360" font-size="21" fill="#FFFFFF" text-anchor="middle">4</text><rect x="146" y="381" width="76" height="42" stroke="#FFFFFF" stroke-width="1.5" fill="#3E9C87"/><text x="184" y="374" font-size="21" fill="#FFFFFF" text-anchor="middle">3</text><rect x="222" y="395" width="76" height="28" stroke="#FFFFFF" stroke-width="1.5" fill="#3E9C87"/><text x="260" y="388" font-size="21" fill="#FFFFFF" text-anchor="middle">2</text><rect x="298" y="381" width="76" height="42" stroke="#FFFFFF" stroke-width="1.5" fill="#3E9C87"/><text x="336" y="374" font-size="21" fill="#FFFFFF" text-anchor="middle">3</text><rect x="374" y="367" width="76" height="56" stroke="#FFFFFF" stroke-width="1.5" fill="#3E9C87"/><text x="412" y="360" font-size="21" fill="#FFFFFF" text-anchor="middle">4</text><line x1="70" y1="304" x2="70" y2="423" stroke="#FFFFFF" stroke-width="2"/><line x1="64" y1="339" x2="70" y2="339" stroke="#FFFFFF" stroke-width="2"/><text x="59" y="345" font-size="19" fill="#FFFFFF" text-anchor="end">6</text><line x1="64" y1="311" x2="70" y2="311" stroke="#FFFFFF" stroke-width="2"/><text x="59" y="317" font-size="19" fill="#FFFFFF" text-anchor="end">8</text><line x1="70" y1="423" x2="450" y2="423" stroke="#FFFFFF" stroke-width="2"/><line x1="70" y1="423" x2="70" y2="430" stroke="#FFFFFF" stroke-width="2"/><text x="70" y="452" font-size="20" fill="#FFFFFF" text-anchor="middle">50</text><line x1="146" y1="423" x2="146" y2="430" stroke="#FFFFFF" stroke-width="2"/><text x="146" y="452" font-size="20" fill="#FFFFFF" text-anchor="middle">60</text><line x1="222" y1="423" x2="222" y2="430" stroke="#FFFFFF" stroke-width="2"/><text x="222" y="452" font-size="20" fill="#FFFFFF" text-anchor="middle">70</text><line x1="298" y1="423" x2="298" y2="430" stroke="#FFFFFF" stroke-width="2"/><text x="298" y="452" font-size="20" fill="#FFFFFF" text-anchor="middle">80</text><line x1="374" y1="423" x2="374" y2="430" stroke="#FFFFFF" stroke-width="2"/><text x="374" y="452" font-size="20" fill="#FFFFFF" text-anchor="middle">90</text><line x1="450" y1="423" x2="450" y2="430" stroke="#FFFFFF" stroke-width="2"/><text x="450" y="452" font-size="20" fill="#FFFFFF" text-anchor="middle">100</text><text x="474" y="452" font-size="19" fill="#FFFFFF" text-anchor="start">点</text></svg>
+<p>考え方：図の<ruby>横軸<rt>よこじく</rt></ruby>は点数で、柱の下の数は各階級の始まりを、柱の上の数は人数を表します。たとえば70点以上80点未満の人は、A組が8人、B組が2人です。一方、50点と90点の人は、A組が各1人、B組が各4人です。平均点は同じでも、A組は70点付近に集まり、B組は両端にも多くの人がいます。</p>
+<p class="answer">答え：同じとはいえない。2組の平均点は同じでも、得点の集まり方が違う。</p>
 </section>
 
 <section class="caution">
@@ -46,7 +60,7 @@
 </section>
 
 <footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
+<p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p>
 </footer>
 </main>
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>

@@ -4,49 +4,79 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第69時限 二等辺三角形と直角三角形の基本演習｜中学2年数学 要約</title>
-<link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<link rel="stylesheet" href="../../../../../assets/style.css">
+  <style>
+    .math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+    .math-line > math[display="block"] { margin: 0; }
+    math { font-size: 1.08em; }
+    .fig { display: block; width: 100%; max-width: 520px; height: auto; margin: 12px auto; }
+    table.data-table { border-collapse: collapse; margin: 12px auto; }
+    table.data-table th, table.data-table td { border: 1px solid #466A8C; padding: 6px 10px; text-align: center; }
+    table.data-table th { background: #22374F; }
+    table.data-table :is(th, td) { text-wrap: balance; }
+    @media (min-width: 700px) {
+      table.data-table :is(th, td):first-child { white-space: nowrap; }
+    }
+    @media (max-width: 480px) {
+      table.data-table .phrase { display: inline-block; }
+      table.data-table { width: calc(100% + 24px); margin-inline: -12px; }
+      table.data-table :is(th, td) { padding: 5px 4px; text-wrap: balance; }
+      table.data-table :is(th,td):first-child { width: 4.75em; }
+    }
+    @media (max-width: 380px) {
+      .fig { width: calc(100% + 28px); margin-inline: -14px; }
+    }
+  </style>
 </head>
 <body class="lesson-summary">
 <main>
 <nav class="summary-nav" aria-label="ページ移動">
-  <a class="summary-previous" href="../m2-l068/summary.html">前の授業へ</a>
-  <a id="summary-back" href="../../">← 学習一覧に戻る</a>
-  <a class="summary-next" href="../m2-l070/summary.html">次の授業へ</a>
-  <a class="summary-question" href="./questions.html">この時間の問題</a>
-</nav>
+      <a class="summary-previous" href="../m2-l068/summary.html">前の授業へ</a>
+      <a id="summary-back" href="../../">← 一覧にもどる</a>
+      <a class="summary-next" href="../m2-l070/summary.html">次の授業へ</a>
+      <a class="summary-question" href="./questions.html">この時間の問題</a>
+    </nav>
 <h1>第69時限「二等辺三角形と直角三角形の基本演習」</h1>
 
 <section class="goal">
 <h2>この時間の目標</h2>
-<p>二等辺三角形・正三角形・直角三角形の性質と合同条件に関する基本問題に取り組み、角の計算や証明を確実に定着させることが目標です。</p>
+<p>二等辺三角形・正三角形・直角三角形の性質と合同条件に関する基本問題に取り組み、角の計算や証明を確実に使えるようにすることが目標です。</p>
 </section>
 
 <section class="points">
 <h2>大事なポイント</h2>
 <ul>
-<li>二等辺三角形の「底角が等しい」「頂角の二等分線が底辺を垂直に2等分する」「2角が等しければ二等辺三角形」を使い分けます。</li>
-<li>正三角形の「3辺が等しい」「3角がすべて60°」を角の計算や合同証明の根拠として活用します。</li>
-<li>直角三角形では斜辺が等しいかを確認し、2つの直角三角形の合同条件と通常の合同条件を適切に選びます。</li>
+<li>二等辺三角形の「<ruby>底角<rt>ていかく</rt></ruby>が等しい」「<ruby>頂角<rt>ちょうかく</rt></ruby>の二等分線が底辺を垂直に2等分する」「2角が等しければ二等辺三角形」を使い分けます。</li>
+<li>正三角形の「3辺が等しい」「3角がすべて<math><mn>60</mn><mo>°</mo></math>」を角の計算や合同証明の<ruby>根拠<rt>こんきょ</rt></ruby>として活用します。</li>
+<li>直角三角形では<ruby>斜辺<rt>しゃへん</rt></ruby>が等しいかを確認し、2つの直角三角形の合同条件と通常の合同条件を適切に選びます。</li>
+<li>頂角を二等分しただけの段階では、まず左右の三角形で、二等分した角をはさむ辺を見ます。片方は二等辺三角形の等しい辺、もう片方は共通な辺なので、底辺を二等分する性質を使わずに合同を示せます。</li>
 </ul>
+<svg class="fig" viewBox="0 0 520 310" role="img" aria-label="二等辺三角形ABCの辺BC上の点DとE。三角形ABDとACE"><polygon points="260.0,60.0 80.0,250.0 170.0,250.0" fill="#5E97C8" fill-opacity="0.3" stroke="#5E97C8" stroke-width="3"/><polygon points="260.0,60.0 350.0,250.0 440.0,250.0" fill="#3E9C87" fill-opacity="0.3" stroke="#3E9C87" stroke-width="3"/><polygon points="260.0,60.0 80.0,250.0 440.0,250.0" fill="none" stroke="#5E97C8" stroke-width="3"/><line x1="176.5" y1="161.2" x2="163.5" y2="148.8" stroke="#F48B82" stroke-width="3"/><line x1="356.5" y1="148.8" x2="343.5" y2="161.2" stroke="#F48B82" stroke-width="3"/><line x1="121.0" y1="241.0" x2="121.0" y2="259.0" stroke="#3E9C87" stroke-width="3"/><line x1="129.0" y1="241.0" x2="129.0" y2="259.0" stroke="#3E9C87" stroke-width="3"/><line x1="391.0" y1="241.0" x2="391.0" y2="259.0" stroke="#3E9C87" stroke-width="3"/><line x1="399.0" y1="241.0" x2="399.0" y2="259.0" stroke="#3E9C87" stroke-width="3"/><polyline points="97.9,231.1 98.6,231.9 99.4,232.6 100.0,233.4 100.7,234.3 101.3,235.1 101.9,236.0 102.5,236.9 103.0,237.8 103.4,238.8 103.9,239.7 104.3,240.7 104.6,241.7 105.0,242.7 105.2,243.7 105.5,244.8 105.7,245.8 105.8,246.8 105.9,247.9 106.0,248.9 106.0,250.0" fill="none" stroke="#F48B82" stroke-width="3"/><polyline points="414.0,250.0 414.0,248.9 414.1,247.9 414.2,246.8 414.3,245.8 414.5,244.8 414.8,243.7 415.0,242.7 415.4,241.7 415.7,240.7 416.1,239.7 416.6,238.8 417.0,237.8 417.5,236.9 418.1,236.0 418.7,235.1 419.3,234.3 420.0,233.4 420.6,232.6 421.4,231.9 422.1,231.1" fill="none" stroke="#F48B82" stroke-width="3"/><text x="260.0" y="44.0" font-size="22" fill="#FFFFFF" text-anchor="middle">A</text><text x="64.0" y="258.0" font-size="22" fill="#FFFFFF" text-anchor="middle">B</text><text x="456.0" y="258.0" font-size="22" fill="#FFFFFF" text-anchor="middle">C</text><text x="170.0" y="284.0" font-size="22" fill="#FFFFFF" text-anchor="middle">D</text><text x="350.0" y="284.0" font-size="22" fill="#FFFFFF" text-anchor="middle">E</text></svg>
+<table class="data-table">
+<tr><th>図形</th><th>使える性質・条件</th></tr>
+<tr><td><span class="phrase">二等辺</span><span class="phrase">三角形</span></td><td><span class="phrase">底角が等しい／</span><span class="phrase">頂角の二等分線は</span><span class="phrase">底辺を垂直に2等分／</span><span class="phrase">2角が等しければ</span><span class="phrase">二等辺</span><span class="phrase">三角形</span></td></tr>
+<tr><td>正三角形</td><td>3辺が等しい／3角がすべて<math><mn>60</mn><mo>°</mo></math></td></tr>
+<tr><td><span class="phrase">直角</span><span class="phrase">三角形</span></td><td>斜辺と1つの<ruby>鋭角<rt>えいかく</rt></ruby>／斜辺と他の1辺</td></tr>
+</table>
 </section>
 
 <section class="example">
 <h2>例題</h2>
-<p>AB＝AC の二等辺三角形ABCで、辺BC上に BD＝CE となる点D、Eをとるとき、△ABD≡△ACE となる合同条件を答えましょう。</p>
-<p>考え方：仮定より AB＝AC、BD＝CE。さらに二等辺三角形の底角は等しいので ∠B＝∠C です。よって2組の辺とその間の角がそれぞれ等しくなります。</p>
+<p><math><mi>A</mi><mi>B</mi><mo>=</mo><mi>A</mi><mi>C</mi></math> の二等辺三角形<math><mi>A</mi><mi>B</mi><mi>C</mi></math>の辺<math><mi>B</mi><mi>C</mi></math>上に、両端を避けて <math><mi>B</mi><mi>D</mi><mo>=</mo><mi>C</mi><mi>E</mi></math> となる点<math><mi>D</mi></math>、<math><mi>E</mi></math>をとるとき、<math><mo>△</mo><mi>A</mi><mi>B</mi><mi>D</mi><mo>≡</mo><mo>△</mo><mi>A</mi><mi>C</mi><mi>E</mi></math> となる合同条件を答えましょう。</p>
+<p>考え方：仮定より <math><mi>A</mi><mi>B</mi><mo>=</mo><mi>A</mi><mi>C</mi></math>、<math><mi>B</mi><mi>D</mi><mo>=</mo><mi>C</mi><mi>E</mi></math>。さらに二等辺三角形の底角は等しいので <math><mo>∠</mo><mi>B</mi><mo>=</mo><mo>∠</mo><mi>C</mi></math> です。<math><mi>D</mi></math>と<math><mi>E</mi></math>は辺<math><mi>B</mi><mi>C</mi></math>上にあるので、<math><mo>∠</mo><mi>A</mi><mi>B</mi><mi>D</mi><mo>=</mo><mo>∠</mo><mi>A</mi><mi>C</mi><mi>E</mi></math>となります。よって2組の辺とその間の角がそれぞれ等しくなります。</p>
 <p class="answer">答え：2組の辺とその間の角がそれぞれ等しい</p>
 </section>
 
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <ul>
-<li>「二等辺三角形の底角は等しいから ∠B＝∠C」のように、仮定だけでなく既習の定理を根拠に使う場面に慣れておきましょう。</li>
+<li>「二等辺三角形の底角は等しいから <math><mo>∠</mo><mi>B</mi><mo>=</mo><mo>∠</mo><mi>C</mi></math>」のように、仮定だけでなく<ruby>既習<rt>きしゅう</rt></ruby>の定理を根拠に使う場面に慣れておきましょう。</li>
 <li>図に等しい辺や角のマークを書き込む習慣をつけると、使うべき合同条件が見えやすくなります。</li>
 </ul>
 </section>
 
 <footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
+<p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p>
 </footer>
 </main>
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>

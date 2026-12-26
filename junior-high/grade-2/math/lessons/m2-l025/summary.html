@@ -4,16 +4,34 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第25時限 速さ・時間・道のりに関する連立方程式の利用｜中学2年数学 要約</title>
-<link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<link rel="stylesheet" href="../../../../../assets/style.css">
+<style>
+    .math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+    .math-line > math[display="block"] { margin: 0; }
+    math { font-size: 1.08em; }
+    .fig { display: block; width: 100%; max-width: 482px; height: auto; margin: 12px auto; }
+    table.data-table { border-collapse: collapse; margin: 12px auto; }
+    table.data-table th, table.data-table td { border: 1px solid #466A8C; padding: 6px 10px; text-align: center; }
+    table.data-table th { background: #22374F; }
+    @media (max-width: 480px) {
+      table.data-table .phrase { display: inline-block; }
+      table.data-table { width: calc(100% + 24px); margin-inline: -12px; }
+      table.data-table :is(th, td) { padding: 5px 4px; text-wrap: balance; }
+      table.data-table :is(th,td):first-child { white-space: nowrap; }
+    }
+    @media (max-width: 380px) {
+      .fig { width: calc(100% + 28px); margin-inline: -14px; }
+    }
+  </style>
 </head>
 <body class="lesson-summary">
 <main>
 <nav class="summary-nav" aria-label="ページ移動">
-  <a class="summary-previous" href="../m2-l024/summary.html">前の授業へ</a>
-  <a id="summary-back" href="../../">← 学習一覧に戻る</a>
-  <a class="summary-next" href="../m2-l026/summary.html">次の授業へ</a>
-  <a class="summary-question" href="./questions.html">この時間の問題</a>
-</nav>
+      <a class="summary-previous" href="../m2-l024/summary.html">前の授業へ</a>
+      <a id="summary-back" href="../../">← 一覧にもどる</a>
+      <a class="summary-next" href="../m2-l026/summary.html">次の授業へ</a>
+      <a class="summary-question" href="./questions.html">この時間の問題</a>
+    </nav>
 <h1>第25時限「速さ・時間・道のりに関する連立方程式の利用」</h1>
 
 <section class="goal">
@@ -24,29 +42,46 @@
 <section class="points">
 <h2>大事なポイント</h2>
 <ul>
-<li>「道のり＝速さ×時間」「時間＝道のり÷速さ」「速さ＝道のり÷時間」の関係を使います。</li>
-<li>速さの単位（時速・分速・秒速）に合わせて、道のりと時間の単位を必ずそろえます（例：20分＝20/60時間＝1/3時間）。</li>
-<li>線分図をかいて、道のりの合計と時間の合計の2つの式を立てるのが基本です。</li>
+<li><math><mtext>道のり</mtext><mo>=</mo><mtext>速さ</mtext><mo>×</mo><mtext>時間</mtext></math>、<math><mtext>時間</mtext><mo>=</mo><mtext>道のり</mtext><mo>÷</mo><mtext>速さ</mtext></math>、<math><mtext>速さ</mtext><mo>=</mo><mtext>道のり</mtext><mo>÷</mo><mtext>時間</mtext></math>の関係を使います。速さが変わるときは、速さが一定の区間に分けます。わり算で使う速さや時間は0でないことを確かめます。</li>
+<li>速さの単位（時速・分速・秒速）に合わせて、道のりと時間の単位をそろえます。たとえば20分は<math><mn>20</mn><mo>÷</mo><mn>60</mn><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac></math>時間です。</li>
+<li>線分図をかいて、道のりの合計と時間の合計という2つの等しい関係から式を立てるのが基本です。表に整理すると、どの量を文字にしたかが見やすくなります。</li>
 </ul>
 </section>
 
 <section class="example">
 <h2>例題</h2>
 <p>家から駅まで1200mの道のりを、はじめは分速60mで歩き、途中から分速150mで走ったところ、合わせて14分かかりました。歩いた道のりと走った道のりを求めましょう。</p>
-<p>考え方：歩いた道のりをx m、走った道のりをy mとすると、x＋y＝1200 …①、x/60＋y/150＝14 …②。②の両辺に300をかけると 5x＋2y＝4200 …②&#x27;。②&#x27;−①×2より 3x＝1800、x＝600、y＝600 です。</p>
+<svg class="fig" viewBox="19 0 482 190" role="img">
+<text x="30" y="40" fill="#FFFFFF" font-size="20">家</text>
+<text x="470" y="40" fill="#FFFFFF" font-size="20">駅</text>
+<rect x="30" y="60" width="230" height="46" fill="#236855"/>
+<rect x="260" y="60" width="230" height="46" fill="#365F8A"/>
+<text x="145" y="90" fill="#FFFFFF" font-size="20" text-anchor="middle">歩く 600m</text>
+<text x="375" y="90" fill="#FFFFFF" font-size="20" text-anchor="middle">走る 600m</text>
+<text x="145" y="140" fill="#FFFFFF" font-size="20" text-anchor="middle">分速60mで10分</text>
+<text x="375" y="140" fill="#FFFFFF" font-size="20" text-anchor="middle">分速150mで4分</text>
+<text x="260" y="178" fill="#FFFFFF" font-size="20" text-anchor="middle">合わせて1200m、14分</text>
+</svg>
+<table class="data-table"><tr><th></th><th><span class="phrase">道のり</span><span class="phrase">(m)</span></th><th><span class="phrase">速さ</span><span class="phrase">(分速m)</span></th><th><span class="phrase">時間</span><span class="phrase">(分)</span></th></tr>
+<tr><th>歩く</th><td><math><mi>x</mi></math></td><td>60</td><td><math><mfrac><mi>x</mi><mn>60</mn></mfrac></math></td></tr>
+<tr><th>走る</th><td><math><mi>y</mi></math></td><td>150</td><td><math><mfrac><mi>y</mi><mn>150</mn></mfrac></math></td></tr>
+<tr><th>合計</th><td>1200</td><td></td><td>14</td></tr></table>
+<p>考え方：歩いた道のりを<math><mi>x</mi><mspace width="0.167em"/><mtext>m</mtext></math>、走った道のりを<math><mi>y</mi><mspace width="0.167em"/><mtext>m</mtext></math>とすると、道のりの合計と時間の合計から次の2つの式ができます。</p>
+<div class="math-line"><math display="block"><mi>x</mi><mo>+</mo><mi>y</mi><mo>=</mo><mn>1200</mn><mtext>　…①</mtext></math><math display="block"><mfrac><mi>x</mi><mn>60</mn></mfrac><mo>+</mo><mfrac><mi>y</mi><mn>150</mn></mfrac><mo>=</mo><mn>14</mn><mtext>　…②</mtext></math></div>
+<p>②の両辺に300をかけると<math><mn>5</mn><mi>x</mi><mo>+</mo><mn>2</mn><mi>y</mi><mo>=</mo><mn>4200</mn></math>となります。これから①の2倍を引くと<math><mn>3</mn><mi>x</mi><mo>=</mo><mn>1800</mn></math>となり、<math><mi>x</mi><mo>=</mo><mn>600</mn></math>、<math><mi>y</mi><mo>=</mo><mn>600</mn></math>です。確かめると、歩く時間は10分、走る時間は4分で、合計14分になります。</p>
 <p class="answer">答え：歩いた道のり 600m、走った道のり 600m</p>
 </section>
 
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <ul>
-<li>道のりをx、yとおくか、時間をx、yとおくかで式の形が変わります。何を文字にしたか明確にしましょう。</li>
-<li>「分速」なのに時間を「時間」のままにしたり、「km」と「m」が混ざったりしないよう単位を必ずそろえましょう。</li>
+<li>道のりを文字にするか、時間を文字にするかで式の形が変わります。何を文字にしたか明確にしましょう。</li>
+<li>「分速」なのに時間を「時間」のままにしたり、「km」と「m」が混ざったりしないよう単位をそろえましょう。</li>
 </ul>
 </section>
 
 <footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
+<p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p>
 </footer>
 </main>
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>

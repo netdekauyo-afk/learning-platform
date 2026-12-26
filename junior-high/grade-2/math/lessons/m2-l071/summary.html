@@ -4,16 +4,28 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第71時限 平行四辺形の性質の証明｜中学2年数学 要約</title>
-<link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<link rel="stylesheet" href="../../../../../assets/style.css">
+  <style>
+    .math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+    .math-line > math[display="block"] { margin: 0; }
+    math { font-size: 1.08em; }
+    .fig { display: block; width: 100%; max-width: 520px; height: auto; margin: 12px auto; }
+    table.data-table { border-collapse: collapse; margin: 12px auto; }
+    table.data-table th, table.data-table td { border: 1px solid #466A8C; padding: 6px 10px; text-align: center; }
+    table.data-table th { background: #22374F; }
+    @media (max-width: 380px) {
+      .fig { width: calc(100% + 28px); margin-inline: -14px; }
+    }
+  </style>
 </head>
 <body class="lesson-summary">
 <main>
 <nav class="summary-nav" aria-label="ページ移動">
-  <a class="summary-previous" href="../m2-l070/summary.html">前の授業へ</a>
-  <a id="summary-back" href="../../">← 学習一覧に戻る</a>
-  <a class="summary-next" href="../m2-l072/summary.html">次の授業へ</a>
-  <a class="summary-question" href="./questions.html">この時間の問題</a>
-</nav>
+      <a class="summary-previous" href="../m2-l070/summary.html">前の授業へ</a>
+      <a id="summary-back" href="../../">← 一覧にもどる</a>
+      <a class="summary-next" href="../m2-l072/summary.html">次の授業へ</a>
+      <a class="summary-question" href="./questions.html">この時間の問題</a>
+    </nav>
 <h1>第71時限「平行四辺形の性質の証明」</h1>
 
 <section class="goal">
@@ -24,29 +36,31 @@
 <section class="points">
 <h2>大事なポイント</h2>
 <ul>
-<li>対角線ACを1本ひくと、AB // DC、AD // BC の錯角が等しく、ACが共通なので「1組の辺とその両端の角」より △ABC≡△CDA が証明できます。</li>
-<li>この合同から「AB＝CD、BC＝DA（2組の対辺が等しい）」と「∠B＝∠D（対角が等しい）」が導けます（∠A＝∠Cも錯角の和または別の対角線で示せます）。</li>
-<li>さらに対角線ACとBDの交点をOとすると、△AOB≡△COD（AB＝CDと平行線の錯角2組）より AO＝CO、BO＝DO（対角線はそれぞれの中点で交わる）が証明できます。</li>
+<li>対角線<math><mi>A</mi><mi>C</mi></math>を1本ひくと、<math><mi>A</mi><mi>B</mi><mo>∥</mo><mi>D</mi><mi>C</mi></math>、<math><mi>A</mi><mi>D</mi><mo>∥</mo><mi>B</mi><mi>C</mi></math> の<ruby>錯角<rt>さっかく</rt></ruby>が等しく、<math><mi>A</mi><mi>C</mi></math>が共通なので「1組の辺とその両端の角」より <math><mo>△</mo><mi>A</mi><mi>B</mi><mi>C</mi><mo>≡</mo><mo>△</mo><mi>C</mi><mi>D</mi><mi>A</mi></math> が証明できます。</li>
+<li>この合同から「<math><mi>A</mi><mi>B</mi><mo>=</mo><mi>C</mi><mi>D</mi></math>、<math><mi>B</mi><mi>C</mi><mo>=</mo><mi>D</mi><mi>A</mi></math>（2組の対辺が等しい）」と「<math><mo>∠</mo><mi>B</mi><mo>=</mo><mo>∠</mo><mi>D</mi></math>（対角が等しい）」が導けます（<math><mo>∠</mo><mi>A</mi><mo>=</mo><mo>∠</mo><mi>C</mi></math>も錯角の和または別の対角線で示せます）。</li>
+<li>さらに対角線<math><mi>A</mi><mi>C</mi></math>と<math><mi>B</mi><mi>D</mi></math>の交点を<math><mi>O</mi></math>とすると、<math><mo>△</mo><mi>A</mi><mi>O</mi><mi>B</mi><mo>≡</mo><mo>△</mo><mi>C</mi><mi>O</mi><mi>D</mi></math>（<math><mi>A</mi><mi>B</mi><mo>=</mo><mi>C</mi><mi>D</mi></math>と平行線の錯角2組）より <math><mi>A</mi><mi>O</mi><mo>=</mo><mi>C</mi><mi>O</mi></math>、<math><mi>B</mi><mi>O</mi><mo>=</mo><mi>D</mi><mi>O</mi></math>（対角線はそれぞれの中点で交わる）が証明できます。</li>
+<li>交点から頂点までの長さを2倍すると、対角線1本の長さになります。2本の合計からその長さを引くと、もう1本の長さがわかります。それを半分にすれば、交点からその端までの長さです。</li>
 </ul>
+<svg class="fig" viewBox="0 0 520 310" role="img" aria-label="平行四辺形ABCDに対角線ACをひき、2つの三角形に分けた図"><polygon points="150.0,80.0 90.0,250.0 370.0,250.0" fill="#5E97C8" fill-opacity="0.25" stroke="#5E97C8" stroke-width="3"/><polygon points="370.0,250.0 430.0,80.0 150.0,80.0" fill="#3E9C87" fill-opacity="0.25" stroke="#3E9C87" stroke-width="3"/><polygon points="150.0,80.0 90.0,250.0 370.0,250.0 430.0,80.0" fill="none" stroke="#5E97C8" stroke-width="3"/><line x1="150.0" y1="80.0" x2="370.0" y2="250.0" stroke="#F48B82" stroke-width="3"/><polyline points="138.7,112.1 140.7,112.7 142.8,113.2 144.9,113.6 147.0,113.9 149.1,114.0 151.2,114.0 153.4,113.8 155.5,113.6 157.6,113.1 159.6,112.6 161.6,111.9 163.6,111.2 165.5,110.2 167.4,109.2 169.2,108.1 170.9,106.8 172.5,105.4 174.1,104.0 175.6,102.4 176.9,100.8" fill="none" stroke="#F48B82" stroke-width="3"/><polyline points="381.3,217.9 379.3,217.3 377.2,216.8 375.1,216.4 373.0,216.1 370.9,216.0 368.8,216.0 366.6,216.2 364.5,216.4 362.4,216.9 360.4,217.4 358.4,218.1 356.4,218.8 354.5,219.8 352.6,220.8 350.8,221.9 349.1,223.2 347.5,224.6 345.9,226.0 344.4,227.6 343.1,229.2" fill="none" stroke="#F48B82" stroke-width="3"/><polyline points="336.0,250.0 336.0,248.9 336.1,247.8 336.2,246.7 336.3,245.5 336.5,244.4 336.7,243.3 336.9,242.2 337.2,241.2 337.5,240.1 337.8,239.0 338.2,238.0 338.6,236.9 339.1,235.9 339.5,234.9 340.1,233.9 340.6,232.9 341.2,232.0 341.8,231.0 342.4,230.1 343.1,229.2" fill="none" stroke="#3E9C87" stroke-width="3"/><polyline points="176.9,100.8 177.6,99.9 178.2,99.0 178.8,98.0 179.4,97.1 179.9,96.1 180.5,95.1 180.9,94.1 181.4,93.1 181.8,92.0 182.2,91.0 182.5,89.9 182.8,88.8 183.1,87.8 183.3,86.7 183.5,85.6 183.7,84.5 183.8,83.3 183.9,82.2 184.0,81.1 184.0,80.0" fill="none" stroke="#3E9C87" stroke-width="3"/><text x="142.0" y="66.0" font-size="22" fill="#FFFFFF" text-anchor="middle">A</text><text x="72.0" y="258.0" font-size="22" fill="#FFFFFF" text-anchor="middle">B</text><text x="378.0" y="280.0" font-size="22" fill="#FFFFFF" text-anchor="middle">C</text><text x="444.0" y="74.0" font-size="22" fill="#FFFFFF" text-anchor="middle">D</text></svg>
 </section>
 
 <section class="example">
 <h2>例題</h2>
-<p>平行四辺形ABCDで対角線ACをひいたとき、△ABC≡△CDA を証明するための3つの等しい要素を挙げましょう。</p>
-<p>考え方：平行四辺形の定義より AB // DC なので錯角 ∠BAC＝∠DCA、AD // BC なので錯角 ∠BCA＝∠DAC、さらに共通な辺より AC＝CA です。</p>
-<p class="answer">答え：∠BAC＝∠DCA、∠BCA＝∠DAC、AC＝CA（1組の辺とその両端の角がそれぞれ等しい）</p>
+<p>平行四辺形<math><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math>で対角線<math><mi>A</mi><mi>C</mi></math>をひいたとき、<math><mo>△</mo><mi>A</mi><mi>B</mi><mi>C</mi><mo>≡</mo><mo>△</mo><mi>C</mi><mi>D</mi><mi>A</mi></math> を証明するための3つの等しい要素を挙げましょう。</p>
+<p>考え方：平行四辺形の定義より <math><mi>A</mi><mi>B</mi><mo>∥</mo><mi>D</mi><mi>C</mi></math> なので錯角 <math><mo>∠</mo><mi>B</mi><mi>A</mi><mi>C</mi><mo>=</mo><mo>∠</mo><mi>D</mi><mi>C</mi><mi>A</mi></math>、<math><mi>A</mi><mi>D</mi><mo>∥</mo><mi>B</mi><mi>C</mi></math> なので錯角 <math><mo>∠</mo><mi>B</mi><mi>C</mi><mi>A</mi><mo>=</mo><mo>∠</mo><mi>D</mi><mi>A</mi><mi>C</mi></math>、さらに共通な辺より <math><mi>A</mi><mi>C</mi><mo>=</mo><mi>C</mi><mi>A</mi></math> です。</p>
+<p class="answer">答え：<math><mo>∠</mo><mi>B</mi><mi>A</mi><mi>C</mi><mo>=</mo><mo>∠</mo><mi>D</mi><mi>C</mi><mi>A</mi></math>、<math><mo>∠</mo><mi>B</mi><mi>C</mi><mi>A</mi><mo>=</mo><mo>∠</mo><mi>D</mi><mi>A</mi><mi>C</mi></math>、<math><mi>A</mi><mi>C</mi><mo>=</mo><mi>C</mi><mi>A</mi></math>（1組の辺とその両端の角がそれぞれ等しい）</p>
 </section>
 
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <ul>
-<li>性質を証明するときは、まだ証明していない性質（AB＝CDなど）を根拠に使わず、定義（平行）から出発する点に注意しましょう。</li>
-<li>対角線の性質を証明するときは、すでに証明した「対辺が等しい（AB＝CD）」を使って構いません。</li>
+<li>性質を証明するときは、まだ証明していない性質（<math><mi>A</mi><mi>B</mi><mo>=</mo><mi>C</mi><mi>D</mi></math>など）を<ruby>根拠<rt>こんきょ</rt></ruby>に使わず、定義（平行）から出発する点に注意しましょう。</li>
+<li>対角線の性質を証明するときは、すでに証明した「対辺が等しい（<math><mi>A</mi><mi>B</mi><mo>=</mo><mi>C</mi><mi>D</mi></math>）」を使って構いません。</li>
 </ul>
 </section>
 
 <footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
+<p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p>
 </footer>
 </main>
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>

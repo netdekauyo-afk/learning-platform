@@ -4,16 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第86時限 組み合わせと2次元の表を使った確率｜中学2年数学 要約</title>
-<link rel="stylesheet" href="../../../../../assets/style.css?v=20261121-lesson-navigation">
+<link rel="stylesheet" href="../../../../../assets/style.css">
+<style>
+    .math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+    .math-line > math[display="block"] { margin: 0; }
+    math { font-size: 1.08em; }
+    .fig { display: block; width: 100%; max-width: 414px; height: auto; margin: 12px auto; }
+    table.data-table { border-collapse: collapse; margin: 12px auto; }
+    table.data-table th, table.data-table td { border: 1px solid #466A8C; padding: 6px 10px; text-align: center; }
+    table.data-table th { background: #22374F; }
+  </style>
 </head>
 <body class="lesson-summary">
 <main>
 <nav class="summary-nav" aria-label="ページ移動">
-  <a class="summary-previous" href="../m2-l085/summary.html">前の授業へ</a>
-  <a id="summary-back" href="../../">← 学習一覧に戻る</a>
-  <a class="summary-next" href="../m2-l087/summary.html">次の授業へ</a>
-  <a class="summary-question" href="./questions.html">この時間の問題</a>
-</nav>
+      <a class="summary-previous" href="../m2-l085/summary.html">前の授業へ</a>
+      <a id="summary-back" href="../../">← 一覧にもどる</a>
+      <a class="summary-next" href="../m2-l087/summary.html">次の授業へ</a>
+      <a class="summary-question" href="./questions.html">この時間の問題</a>
+    </nav>
 <h1>第86時限「組み合わせと2次元の表を使った確率」</h1>
 
 <section class="goal">
@@ -24,29 +33,32 @@
 <section class="points">
 <h2>大事なポイント</h2>
 <ul>
-<li>2つのさいころ（大・小など）を同時に投げるときは、たて6マス×よこ6マスの「2次元の表」をかくと、全部で36通りを一目で漏れなく調べられます。</li>
-<li>袋から2個の玉を同時に取り出すなど、取り出す順番が関係ないときは「組み合わせ」として (A, B) と (B, A) を同じ1通りとみなす樹形図（または表の半分）で数えます。</li>
-<li>順番を区別して全部並べて数えても、分子と分母がどちらも2倍になるため確率の値は同じになります。</li>
+<li>2つのさいころ（大・小など）を同時に投げるときは、一方の目をたて、もう一方の目をよこに並べた6行6列の表をかくと、全部で <math><mn>6</mn><mo>×</mo><mn>6</mn><mo>=</mo><mn>36</mn><mtext>通り</mtext></math> を一目でもれなく調べられます。どちらも各目が同じように出やすく、互いの結果に影響しないとき、この36通りは同様に確からしくなります。</li>
+<li>袋から2個の玉を同時に取り出すなど、取り出す順番が関係ないときは「組み合わせ」として <math><mo>(</mo><mi>A</mi><mo>,</mo> <mi>B</mi><mo>)</mo></math> と <math><mo>(</mo><mi>B</mi><mo>,</mo> <mi>A</mi><mo>)</mo></math> を同じ1通りとみなして数えます。玉を1個ずつ区別して、たてとよこに同じ順に並べます。同じ玉を2個取ることはできないので、左上から右下を結ぶ対角線上のマスを除き、その上側だけを数えます。</li>
+<li>別々の玉2個の組には、どれも2通りの取り出し順があります。順番を区別して数えても、分子と分母がどちらも2倍になるため確率の値は同じになります。どちらで数えても、分子と分母で数え方をそろえることが大切です。</li>
+<li>目の積を調べるときは、表の各マスにたてとよこの目をかけた数を書きます。たとえば積が10になるのは<math><mo>(</mo><mn>2</mn><mo>,</mo><mn>5</mn><mo>)</mo></math>と<math><mo>(</mo><mn>5</mn><mo>,</mo><mn>2</mn><mo>)</mo></math>です。大小のさいころを区別して、両方のマスを数えます。</li>
 </ul>
 </section>
 
 <section class="example">
 <h2>例題</h2>
-<p>赤玉3個、白玉2個が入った袋から、玉を区別して（赤1、赤2、赤3、白1、白2）2個を同時に取り出すとき、2個とも赤玉である確率を求めましょう。</p>
-<p>考え方：順番を区別しない組み合わせで数えると、2個の取り出し方は全部で10通りです。そのうち赤玉どうしの組み合わせは (赤1,赤2)、(赤1,赤3)、(赤2,赤3) の3通りなので、確率は 3/10 です。</p>
-<p class="answer">答え：3/10</p>
+<p>赤玉3個、白玉2個が入った袋から、2個を同時に取り出します。玉を赤1、赤2、赤3、白1、白2と区別し、どの2個の組も同じように選ばれるとき、2個とも赤玉である確率を求めましょう。</p>
+<svg class="fig" viewBox="53 0 414 422" role="img" aria-label="組み合わせの表"><text x="260" y="30" font-size="20" fill="#FFFFFF" text-anchor="middle">2個の組み合わせ（○が赤どうし）</text><g transform="translate(0 26)"><text x="152.0" y="44" font-size="20" fill="#FFFFFF" text-anchor="middle">赤1</text><text x="216.0" y="44" font-size="20" fill="#FFFFFF" text-anchor="middle">赤2</text><text x="280.0" y="44" font-size="20" fill="#FFFFFF" text-anchor="middle">赤3</text><text x="344.0" y="44" font-size="20" fill="#FFFFFF" text-anchor="middle">白1</text><text x="408.0" y="44" font-size="20" fill="#FFFFFF" text-anchor="middle">白2</text><text x="106" y="95.0" font-size="20" fill="#FFFFFF" text-anchor="end">赤1</text><rect x="120" y="56" width="64" height="64" fill="#122B25" stroke="#466A8C"/><text x="152.0" y="95.0" font-size="20" fill="#FFFFFF" text-anchor="middle">―</text><rect x="184" y="56" width="64" height="64" fill="#236855" stroke="#466A8C"/><text x="216.0" y="95.0" font-size="20" fill="#FFFFFF" text-anchor="middle">○</text><rect x="248" y="56" width="64" height="64" fill="#236855" stroke="#466A8C"/><text x="280.0" y="95.0" font-size="20" fill="#FFFFFF" text-anchor="middle">○</text><rect x="312" y="56" width="64" height="64" fill="#22374F" stroke="#466A8C"/><text x="344.0" y="95.0" font-size="20" fill="#FFFFFF" text-anchor="middle">・</text><rect x="376" y="56" width="64" height="64" fill="#22374F" stroke="#466A8C"/><text x="408.0" y="95.0" font-size="20" fill="#FFFFFF" text-anchor="middle">・</text><text x="106" y="159.0" font-size="20" fill="#FFFFFF" text-anchor="end">赤2</text><rect x="120" y="120" width="64" height="64" fill="#1A2A3D" stroke="#466A8C"/><rect x="184" y="120" width="64" height="64" fill="#122B25" stroke="#466A8C"/><text x="216.0" y="159.0" font-size="20" fill="#FFFFFF" text-anchor="middle">―</text><rect x="248" y="120" width="64" height="64" fill="#236855" stroke="#466A8C"/><text x="280.0" y="159.0" font-size="20" fill="#FFFFFF" text-anchor="middle">○</text><rect x="312" y="120" width="64" height="64" fill="#22374F" stroke="#466A8C"/><text x="344.0" y="159.0" font-size="20" fill="#FFFFFF" text-anchor="middle">・</text><rect x="376" y="120" width="64" height="64" fill="#22374F" stroke="#466A8C"/><text x="408.0" y="159.0" font-size="20" fill="#FFFFFF" text-anchor="middle">・</text><text x="106" y="223.0" font-size="20" fill="#FFFFFF" text-anchor="end">赤3</text><rect x="120" y="184" width="64" height="64" fill="#1A2A3D" stroke="#466A8C"/><rect x="184" y="184" width="64" height="64" fill="#1A2A3D" stroke="#466A8C"/><rect x="248" y="184" width="64" height="64" fill="#122B25" stroke="#466A8C"/><text x="280.0" y="223.0" font-size="20" fill="#FFFFFF" text-anchor="middle">―</text><rect x="312" y="184" width="64" height="64" fill="#22374F" stroke="#466A8C"/><text x="344.0" y="223.0" font-size="20" fill="#FFFFFF" text-anchor="middle">・</text><rect x="376" y="184" width="64" height="64" fill="#22374F" stroke="#466A8C"/><text x="408.0" y="223.0" font-size="20" fill="#FFFFFF" text-anchor="middle">・</text><text x="106" y="287.0" font-size="20" fill="#FFFFFF" text-anchor="end">白1</text><rect x="120" y="248" width="64" height="64" fill="#1A2A3D" stroke="#466A8C"/><rect x="184" y="248" width="64" height="64" fill="#1A2A3D" stroke="#466A8C"/><rect x="248" y="248" width="64" height="64" fill="#1A2A3D" stroke="#466A8C"/><rect x="312" y="248" width="64" height="64" fill="#122B25" stroke="#466A8C"/><text x="344.0" y="287.0" font-size="20" fill="#FFFFFF" text-anchor="middle">―</text><rect x="376" y="248" width="64" height="64" fill="#22374F" stroke="#466A8C"/><text x="408.0" y="287.0" font-size="20" fill="#FFFFFF" text-anchor="middle">・</text><text x="106" y="351.0" font-size="20" fill="#FFFFFF" text-anchor="end">白2</text><rect x="120" y="312" width="64" height="64" fill="#1A2A3D" stroke="#466A8C"/><rect x="184" y="312" width="64" height="64" fill="#1A2A3D" stroke="#466A8C"/><rect x="248" y="312" width="64" height="64" fill="#1A2A3D" stroke="#466A8C"/><rect x="312" y="312" width="64" height="64" fill="#1A2A3D" stroke="#466A8C"/><rect x="376" y="312" width="64" height="64" fill="#122B25" stroke="#466A8C"/><text x="408.0" y="351.0" font-size="20" fill="#FFFFFF" text-anchor="middle">―</text></g></svg>
+<p>考え方：順番を区別しない組み合わせで数えると、2個の取り出し方は表の上から順に<math><mn>4</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>10</mn></math>通りです。そのうち赤玉どうしの組み合わせは <math><mo>(</mo><mtext>赤1</mtext><mo>,</mo> <mtext>赤2</mtext><mo>)</mo></math>、<math><mo>(</mo><mtext>赤1</mtext><mo>,</mo> <mtext>赤3</mtext><mo>)</mo></math>、<math><mo>(</mo><mtext>赤2</mtext><mo>,</mo> <mtext>赤3</mtext><mo>)</mo></math> の3通りです。</p>
+<div class="math-line"><math display="block"><mfrac><mn>3</mn><mn>10</mn></mfrac></math></div>
+<p class="answer">答え：<math><mfrac><mn>3</mn><mn>10</mn></mfrac></math></p>
 </section>
 
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <ul>
-<li>「取り出した玉を戻してもう1回引く」ときは同じ玉を2回引く場合（(1,1)など）も含まれますが、「同時に2個取り出す（戻さない）」ときは同じ玉の組は含まれません。</li>
-<li>2つのさいころは6×6＝36通りの表をかく習慣をつけると圧倒的にミスが減ります。</li>
+<li>「取り出した玉を戻してもう1回引く」ときは同じ玉を2回引く場合も含まれますが、「同時に2個取り出す（戻さない）」ときは同じ玉の組は含まれません。</li>
+<li>2つのさいころは <math><mn>6</mn><mo>×</mo><mn>6</mn><mo>=</mo><mn>36</mn><mtext>通り</mtext></math> の表をかく習慣をつけると、数えもれが減ります。</li>
 </ul>
 </section>
 
 <footer>
-<p>この要約の内容が分かれば、この時間の確認問題（基礎）に取り組めます。</p>
+<p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p>
 </footer>
 </main>
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
