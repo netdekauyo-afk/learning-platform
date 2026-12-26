@@ -5,44 +5,93 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>第133回 割合と比の復習｜小学6年算数 要約</title>
   <link rel="stylesheet" href="../../../../../assets/style.css">
+  <style>
+    .math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+    .math-line > math[display="block"] { margin: 0; }
+    math { font-size: 1.08em; }
+    .fig { display: block; width: 100%; max-width: 520px; height: auto; margin: 12px auto; }
+    table.data-table { border-collapse: collapse; margin: 12px auto; }
+    table.data-table th, table.data-table td { border: 1px solid #466A8C; padding: 6px 10px; text-align: center; }
+    table.data-table th { background: #22374F; }
+
+    @media (max-width: 394px) {
+      .fig-scroll { margin: 12px -14px 12px -14px; overflow-x: auto; }
+      .fig-scroll > div { min-width: 289px; overflow: clip; }
+      .fig-scroll .fig { min-width: 329px; margin: 0 0 0 min(0px, calc((100% - 329px) * 0.5000)); }
+    }
+    @media (max-width: 464px) {
+      .table-scroll { margin: 12px -10px; overflow-x: auto; }
+      .table-scroll table { margin: 0 auto; }
+      .table-scroll table.data-table :is(th, td) { padding-inline: 5px; text-wrap: balance; }
+      .table-scroll td:last-child { min-width: min(204px, calc(100vw - 180px)); }
+    }
+  </style>
 </head>
 <body class="lesson-summary">
   <main>
-    <nav class="summary-nav" aria-label="ページ移動">
-    <a class="summary-previous" href="../em6-l132/summary.html">← 前の授業へ</a>
-    <a id="summary-back" href="../../">学習一覧に戻る</a>
-    <a class="summary-next" href="../em6-l134/summary.html">次の授業へ →</a>
+    <nav class="summary-nav">
+      <a class="summary-previous" href="../em6-l132/summary.html"><ruby>前<rt>まえ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>へ</a>
+      <a id="summary-back" href="../../">← <ruby>一覧<rt>いちらん</rt></ruby>にもどる</a>
+      <a class="summary-next" href="../em6-l134/summary.html"><ruby>次<rt>つぎ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>へ</a>
     </nav>
     <h1>第133回 割合と比の復習</h1>
 
     <section class="goal">
       <h2>学習のねらい</h2>
-      <p>6年間で学んだ「割合（小数倍・分数倍・％・歩合）と比（等しい比・比例配分）」を総復習する。</p>
+      <p>割合（小数や分数で表す倍、％、歩合）と比（等しい比、比で分けること）をふりかえる。</p>
     </section>
 
     <section class="points">
       <h2>重要ポイント</h2>
       <ul>
-      <li>割合の3用法（く＝も×割、割＝く÷も、も＝く÷割）と、割引き・増量（1±割合）の解き方を確認する。</li>
-      <li>小数⇔％⇔歩合の<ruby>変換<rt>へんかん</rt></ruby>と、比を簡単にする計算・一方を求める問題・比例配分を仕上げる。</li>
-      <li>迷ったときは必ず数直線図・関係図をかいて「1（もと）」の位置を確認しよう。</li>
+      <li>割合は、もとにする量を1とみたときの、くらべる量の大きさ。求めるものによって式が変わる。割合を求めるときは「もとにする量」でわる。もとにする量を求めるときは「割合」でわる。どちらも、わる数が0でないことを確かめよう。</li>
+      </ul>
+      <div class="table-scroll"><table class="data-table">
+        <tr><th>求めるもの</th><th>式</th></tr>
+        <tr><td>くらべる量</td><td><math><mtext>くらべる量</mtext><mo>=</mo><mtext>もとにする量</mtext><mo>×</mo><mtext>割合</mtext></math></td></tr>
+        <tr><td>割合（もとにする量が0でないとき）</td><td><math><mtext>割合</mtext><mo>=</mo><mtext>くらべる量</mtext><mo>÷</mo><mtext>もとにする量</mtext></math></td></tr>
+        <tr><td>もとにする量（割合が0でないとき）</td><td><math><mtext>もとにする量</mtext><mo>=</mo><mtext>くらべる量</mtext><mo>÷</mo><mtext>割合</mtext></math></td></tr>
+      </table></div>
+      <ul>
+      <li>何％引きでは、<ruby>払<rt>はら</rt></ruby>う割合は <math><mn>1</mn><mo>−</mo><mtext>引く割合</mtext></math>。何％増しでは、増えた後の割合は <math><mn>1</mn><mo>+</mo><mtext>増える割合</mtext></math> になる。</li>
+      <li>小数・％・歩合は、同じ割合の言いかえ。<math><mn>0.25</mn><mo>=</mo><mn>25</mn><mo>%</mo></math> で、歩合では2割5分という。</li>
+      <li>比の前と後ろの数に、0以外の同じ数をかけても、0以外の同じ数でわっても、もとの比と等しい比になる。全体を比で分けるときは、まず1つ分を求める。</li>
+      <li>迷ったときは、テープ図や数直線図をかいて、どれが「1（もとにする量）」か確かめよう。</li>
       </ul>
     </section>
 
     <section class="example">
       <h2>例題・確認ワーク</h2>
-      <p>【問題】定価3000円の商品を25％引きで買うと何円ですか。また、600円を3：5に分けるとそれぞれ何円ですか。</p>
+      <p>【問題】定価<math><mn>3000</mn><mi>円</mi></math>の商品を<math><mn>25</mn><mo>%</mo></math>引きで買うと何円ですか。また、<math><mn>600</mn><mi>円</mi></math>を<math><mn>3</mn><mo>:</mo><mn>5</mn></math>に分けると、それぞれ何円ですか。</p>
+<div class="fig-scroll"><div><svg class="fig" viewBox="0 0 520 299" role="img" aria-label="定価3000円を1とすると、払う割合は0.75で2250円、値引きの割合は0.25で750円。600円を3対5に分けると225円と375円。">
+<text x="260" y="32" font-size="21" fill="#FFFFFF" text-anchor="middle">定価 3000円を 1 とみる</text>
+<rect x="40" y="41" width="330" height="64" fill="#245348" stroke="#FFFFFF" stroke-width="2"/>
+<rect x="370" y="41" width="110" height="64" fill="#7C4747" stroke="#FFFFFF" stroke-width="2"/>
+<text x="205" y="81" font-size="21" fill="#FFFFFF" text-anchor="middle">はらう分 2250円</text>
+<text x="425" y="65" font-size="19" fill="#FFFFFF" text-anchor="middle">引く分</text><text x="425" y="94" font-size="19" fill="#FFFFFF" text-anchor="middle">750円</text>
+<text x="205" y="127" font-size="21" fill="#FFFFFF" text-anchor="middle">0.75（75%）</text>
+<text x="425" y="127" font-size="19" fill="#FFFFFF" text-anchor="middle">0.25（25%）</text>
+<text x="260" y="177" font-size="21" fill="#FFFFFF" text-anchor="middle">600円を 3：5 に分ける</text>
+<rect x="40" y="191" width="165" height="64" fill="#245348" stroke="#FFFFFF" stroke-width="2"/>
+<rect x="205" y="191" width="275" height="64" fill="#365A7D" stroke="#FFFFFF" stroke-width="2"/>
+<text x="122.5" y="222" font-size="21" fill="#FFFFFF" text-anchor="middle">225円（3）</text>
+<text x="342.5" y="222" font-size="21" fill="#FFFFFF" text-anchor="middle">375円（5）</text>
+<text x="260" y="278" font-size="21" fill="#FFFFFF" text-anchor="middle">1つ分は 600 ÷ 8 ＝ 75円</text>
+</svg></div></div>
       <div class="answer">
-        <p>【答え】3000×(1−0.25)＝2250円。600÷(3＋5)＝75なので、75×3＝225円と 75×5＝375円。</p>
+        <p>【答え】<ruby>払<rt>はら</rt></ruby>う割合は <math><mn>1</mn><mo>−</mo><mn>0.25</mn><mo>=</mo><mn>0.75</mn></math> なので、</p>
+<div class="math-line"><math display="block"><mn>3000</mn><mo>×</mo><mo>(</mo><mn>1</mn><mo>−</mo><mn>0.25</mn><mo>)</mo><mo>=</mo><mn>2250</mn><mi>円</mi></math></div>
+        <p>比で分ける方は、1つ分が</p>
+<div class="math-line"><math display="block"><mn>600</mn><mo>÷</mo><mo>(</mo><mn>3</mn><mo>+</mo><mn>5</mn><mo>)</mo><mo>=</mo><mn>75</mn><mi>円</mi></math></div>
+        <p>なので、<math><mn>75</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>225</mn><mi>円</mi></math> と <math><mn>75</mn><mo>×</mo><mn>5</mn><mo>=</mo><mn>375</mn><mi>円</mi></math> です。</p>
       </div>
     </section>
 
     <section class="caution">
       <h2><ruby>間違<rt>まちが</rt></ruby>いやすいポイント</h2>
-      <p>割合と比はどちらも「もとに対する大きさの関係」を表すなかま！つながりを意識するとさらに理解が深まるよ。</p>
+      <p>割合も比も、もとにする量に対する大きさの関係を表すなかまだよ。まず「何をもとにするか」を決めることが大切。％引きでは、引く分ではなく<ruby>払<rt>はら</rt></ruby>う分を求めることに気をつけよう。</p>
     </section>
   </main>
-
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
 </html>

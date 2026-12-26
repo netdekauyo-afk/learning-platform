@@ -5,44 +5,69 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>第107回 反比例って何？｜小学6年算数 要約</title>
   <link rel="stylesheet" href="../../../../../assets/style.css">
+  <style>
+    .math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+    .math-line > math[display="block"] { margin: 0; }
+    math { font-size: 1.08em; }
+    .fig { display: block; width: 100%; max-width: 520px; height: auto; margin: 12px auto; }
+    table.data-table { border-collapse: collapse; margin: 12px auto; }
+    table.data-table th, table.data-table td { border: 1px solid #466A8C; padding: 6px 10px; text-align: center; }
+    table.data-table th { background: #22374F; }
+
+    @media (max-width: 397px) {
+      .fig-scroll { margin: 12px -14px 12px calc(-1.2em - 14px); overflow-x: auto; }
+      li.fig-only { list-style: none; }
+      .fig-scroll > div { min-width: 282px; overflow: clip; }
+      .fig-scroll .fig { min-width: 312px; margin: 0 0 0 min(0px, calc((100% - 312px) * 0.4333)); }
+    }
+    @media (max-width: 490px) {
+      .table-scroll { margin: 12px -10px; overflow-x: auto; }
+      li.table-only { list-style: none; }
+      li > .table-scroll { margin-left: calc(-1.2em - 10px); }
+      .table-scroll table { margin: 0 auto; }
+      .table-scroll table.data-table :is(th, td) { padding-inline: 4px; text-wrap: balance; }
+      .table-scroll th:first-child { min-width: 5em; }
+    }
+  </style>
 </head>
 <body class="lesson-summary">
   <main>
-    <nav class="summary-nav" aria-label="ページ移動">
-    <a class="summary-previous" href="../em6-l106/summary.html">← 前の授業へ</a>
-    <a id="summary-back" href="../../">学習一覧に戻る</a>
-    <a class="summary-next" href="../em6-l108/summary.html">次の授業へ →</a>
+    <nav class="summary-nav">
+      <a class="summary-previous" href="../em6-l106/summary.html"><ruby>前<rt>まえ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>へ</a>
+      <a id="summary-back" href="../../">← <ruby>一覧<rt>いちらん</rt></ruby>にもどる</a>
+      <a class="summary-next" href="../em6-l108/summary.html"><ruby>次<rt>つぎ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>へ</a>
     </nav>
     <h1>第107回 反比例って何？</h1>
 
     <section class="goal">
       <h2>学習のねらい</h2>
-      <p>xが2倍・3倍…になるとyが1/2倍・1/3倍…になる関係「反比例（はんぴれい）」の定義と性質（積一定）を理解する。</p>
+      <p><math><mi>x</mi></math>が2倍・3倍…になると<math><mi>y</mi></math>が<math><mfrac><mn>1</mn><mn>2</mn></mfrac></math>倍・<math><mfrac><mn>1</mn><mn>3</mn></mfrac></math>倍…になる関係「反比例」の意味と、積がいつも同じ数になることを理解する。</p>
     </section>
 
     <section class="points">
       <h2>重要ポイント</h2>
       <ul>
-      <li><ruby>伴<rt>ともな</rt></ruby>って変わる2つの量xとyがあり、xの値が2倍、3倍、4倍…になると、それに<ruby>伴<rt>ともな</rt></ruby>ってyの値が 1/2倍、1/3倍、1/4倍…になるとき、「yはxに反比例する」という。</li>
-      <li>たとえば面積が24㎠の長方形のたてxcmと横ycmは、たてが2倍・3倍になると横は1/2倍・1/3倍になるので反比例する。</li>
-      <li>反比例では、対応するxとyの「積（x×y）」がいつも同じ決まった数になる（積一定）。</li>
+      <li><ruby>伴<rt>ともな</rt></ruby>って変わる2つの量<math><mi>x</mi></math>と<math><mi>y</mi></math>があり、<math><mi>x</mi></math>の値が2倍、3倍、4倍…になると、それに<ruby>伴<rt>ともな</rt></ruby>って<math><mi>y</mi></math>の値が<math><mfrac><mn>1</mn><mn>2</mn></mfrac></math>倍、<math><mfrac><mn>1</mn><mn>3</mn></mfrac></math>倍、<math><mfrac><mn>1</mn><mn>4</mn></mfrac></math>倍…になるとき、「<math><mi>y</mi></math>は<math><mi>x</mi></math>に反比例する」という。</li>
+      <li>たとえば面積が<math><mn>24</mn><msup><mi>cm</mi><mn>2</mn></msup></math>の長方形のたて<math><mi>x</mi><mi>cm</mi></math>と横<math><mi>y</mi><mi>cm</mi></math>は、たてが2倍・3倍になると横は<math><mfrac><mn>1</mn><mn>2</mn></mfrac></math>倍・<math><mfrac><mn>1</mn><mn>3</mn></mfrac></math>倍になるので反比例する。</li>
+      <li class="table-only"><div class="table-scroll"><table class="data-table"><tr><th>たて<math><mi>x</mi></math>（cm）</th><th>1</th><th>2</th><th>3</th><th>4</th><th>6</th><th>8</th><th>12</th><th>24</th></tr><tr><td>横<math><mi>y</mi></math>（cm）</td><td>24</td><td>12</td><td>8</td><td>6</td><td>4</td><td>3</td><td>2</td><td>1</td></tr><tr><td><math><mi>x</mi><mo>×</mo><mi>y</mi></math></td><td>24</td><td>24</td><td>24</td><td>24</td><td>24</td><td>24</td><td>24</td><td>24</td></tr></table></div></li>
+      <li class="fig-only"><div class="fig-scroll"><div><svg class="fig" viewBox="0 0 520 240" role="img"><rect x="50" y="142" width="128" height="48" fill="#5E97C8" fill-opacity="0.45" stroke="#5E97C8" stroke-width="2.5"/><text x="114" y="218" fill="#FFFFFF" font-size="20" text-anchor="middle">横8cm</text><text x="42" y="173" fill="#FFFFFF" font-size="20" text-anchor="end">3</text><rect x="220" y="126" width="96" height="64" fill="#3E9C87" fill-opacity="0.45" stroke="#3E9C87" stroke-width="2.5"/><text x="268" y="218" fill="#FFFFFF" font-size="20" text-anchor="middle">横6cm</text><text x="212" y="165" fill="#FFFFFF" font-size="20" text-anchor="end">4</text><rect x="370" y="94" width="64" height="96" fill="#F48B82" fill-opacity="0.45" stroke="#F48B82" stroke-width="2.5"/><text x="402" y="218" fill="#FFFFFF" font-size="20" text-anchor="middle">横4cm</text><text x="362" y="149" fill="#FFFFFF" font-size="20" text-anchor="end">6</text><text x="260" y="34" fill="#FFFFFF" font-size="20" text-anchor="middle">面積はどれも24cm²（左の数字はたてcm）</text></svg></div></div></li>
+      <li>ここでは、どちらも0より大きい量を考える。反比例では、対応する<math><mi>x</mi></math>と<math><mi>y</mi></math>の積<math><mi>x</mi><mo>×</mo><mi>y</mi></math>がいつも同じ決まった数になる。</li>
       </ul>
     </section>
 
     <section class="example">
       <h2>例題・確認ワーク</h2>
-      <p>【問題】面積が36㎠の長方形で、たてxcmと横ycmは反比例しますか。また、x＝4のときのyはいくつですか。</p>
+      <p>【問題】面積が<math><mn>36</mn><msup><mi>cm</mi><mn>2</mn></msup></math>の長方形で、たて<math><mi>x</mi><mi>cm</mi></math>と横<math><mi>y</mi><mi>cm</mi></math>は反比例しますか。また、<math><mi>x</mi><mo>=</mo><mn>4</mn></math>のときの<math><mi>y</mi></math>はいくつですか。</p>
       <div class="answer">
-        <p>【答え】x×y＝36（一定）で、xが2倍・3倍になるとyは1/2倍・1/3倍になるので反比例する。x＝4のとき y＝36÷4＝9cm。</p>
+        <p>【答え】<math><mi>x</mi><mo>×</mo><mi>y</mi><mo>=</mo><mn>36</mn></math>でいつも同じ数になり、<math><mi>x</mi></math>が2倍・3倍になると<math><mi>y</mi></math>は<math><mfrac><mn>1</mn><mn>2</mn></mfrac></math>倍・<math><mfrac><mn>1</mn><mn>3</mn></mfrac></math>倍になるので反比例する。<math><mi>x</mi><mo>=</mo><mn>4</mn></math>のとき<math><mi>y</mi><mo>=</mo><mn>36</mn><mo>÷</mo><mn>4</mn><mo>=</mo><mn>9</mn><mi>cm</mi></math>。</p>
       </div>
     </section>
 
     <section class="caution">
       <h2><ruby>間違<rt>まちが</rt></ruby>いやすいポイント</h2>
-      <p>「xがふえるとyがへる」だけでは反比例ではないよ（例：x＋y＝10は和一定で反比例ではない）。必ず「x×y＝一定」か確かめよう！</p>
+      <p>「<math><mi>x</mi></math>がふえると<math><mi>y</mi></math>がへる」だけでは反比例ではない（例：<math><mi>x</mi><mo>+</mo><mi>y</mi><mo>=</mo><mn>10</mn></math>は和がいつも同じ数で、反比例ではない）。<math><mi>x</mi><mo>×</mo><mi>y</mi></math>がいつも同じ数か確かめよう。</p>
     </section>
   </main>
-
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
 </html>

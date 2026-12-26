@@ -5,35 +5,56 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>第49回 場合の数の練習｜小学6年算数 要約</title>
   <link rel="stylesheet" href="../../../../../assets/style.css">
+  <style>
+    .math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+    .math-line > math[display="block"] { margin: 0; }
+    math { font-size: 1.08em; }
+    .fig { display: block; width: 100%; max-width: 520px; height: auto; margin: 12px auto; }
+    table.data-table { border-collapse: collapse; margin: 12px auto; }
+    table.data-table th, table.data-table td { border: 1px solid #466A8C; padding: 6px 10px; text-align: center; }
+    table.data-table th { background: #22374F; }
+
+    @media (max-width: 409px) {
+      .table-scroll { margin: 12px -10px; overflow-x: auto; }
+      .table-scroll table { margin: 0 auto; }
+      .table-scroll table.data-table :is(th, td) { padding-inline: 3px; }
+      .table-scroll :is(th, td) { text-wrap: balance; }
+      .table-scroll th, .table-scroll td { white-space: nowrap; }
+    }
+  </style>
 </head>
 <body class="lesson-summary">
   <main>
-    <nav class="summary-nav" aria-label="ページ移動">
-    <a class="summary-previous" href="../em6-l048/summary.html">← 前の授業へ</a>
-    <a id="summary-back" href="../../">学習一覧に戻る</a>
-    <a class="summary-next" href="../em6-l050/summary.html">次の授業へ →</a>
+    <nav class="summary-nav">
+      <a class="summary-previous" href="../em6-l048/summary.html"><ruby>前<rt>まえ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>へ</a>
+      <a id="summary-back" href="../../">← <ruby>一覧<rt>いちらん</rt></ruby>にもどる</a>
+      <a class="summary-next" href="../em6-l050/summary.html"><ruby>次<rt>つぎ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>へ</a>
     </nav>
     <h1>第49回 場合の数の練習</h1>
 
     <section class="goal">
       <h2>学習のねらい</h2>
-      <p>組み合わせと並べ方のちがいを意識して、表や樹形図を使っていろいろな場合の数を練習する。</p>
+      <p>組み合わせと並べ方のちがいを見分けて、表や樹形図を使っていろいろな場合の数を練習する。</p>
     </section>
 
     <section class="points">
       <h2>重要ポイント</h2>
       <ul>
-      <li>「選ぶだけ（順番なし）→組み合わせ」「順番がある→並べ方（樹形図）」を見分ける。</li>
-      <li>補集合の考え方や、先頭に0が来ない条件、同じものをくり返し使う条件を確認する。</li>
-      <li>すべての枝をかかなくても、1つの枝のパターンが同じならかけ算で効率よく求めよう。</li>
+      <li>「選ぶだけ（順番なし）」なら組み合わせ、「順番がある」なら並べ方。まず、入れかえたときに別のものになるかどうかを確かめる。</li>
+      <li>全体の数から、条件に合わない場合の数を引く考え方や、先頭に0が来ない条件、同じものをくり返し使う条件にも気をつける。</li>
+      <li>すべての枝をかかなくても、1つの枝の先の数がどれも同じなら、かけ算で速く求められる。</li>
       </ul>
+      <div class="table-scroll"><table class="data-table"><tr><th>上＼下</th><th>赤</th><th>青</th><th>黄</th><th>緑</th><th>下の選び方</th></tr><tr><th>赤</th><td>×</td><td>○</td><td>○</td><td>○</td><td>3通り</td></tr><tr><th>青</th><td>○</td><td>×</td><td>○</td><td>○</td><td>3通り</td></tr><tr><th>黄</th><td>○</td><td>○</td><td>×</td><td>○</td><td>3通り</td></tr><tr><th>緑</th><td>○</td><td>○</td><td>○</td><td>×</td><td>3通り</td></tr></table></div>
+      <p>上の色を1つ決めると、下の色は残りの3通り。上の選び方が4通りあるので、全部で <math><mn>4</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>12</mn></math> 通りになる。</p>
     </section>
 
     <section class="example">
       <h2>例題・確認ワーク</h2>
       <p>【問題】赤・青・黄・緑の4色から2色選んで2色旗（上が1色、下が1色）をつくります。何通りの旗ができますか。</p>
       <div class="answer">
-        <p>【答え】上と下で順番があるので並べ方。上は4通り、下は残り3通りなので 4×3＝12　答え：12通り。</p>
+        <p>【答え】上と下で順番があるので並べ方です。上は4通り、下は残り3通りなので、</p>
+        <div class="math-line"><math display="block"><mn>4</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>12</mn></math></div>
+        <p>答え：12通り。</p>
       </div>
     </section>
 
@@ -42,7 +63,6 @@
       <p>「旗の上下」のように位置に区別があるときは並べ方、「2色の絵の具を混ぜる」のように区別がないときは組み合わせになるよ。</p>
     </section>
   </main>
-
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
 </html>

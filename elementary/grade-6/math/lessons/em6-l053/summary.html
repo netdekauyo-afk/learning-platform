@@ -5,44 +5,70 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>第53回 場合の数と整理のしかたのまとめ｜小学6年算数 要約</title>
   <link rel="stylesheet" href="../../../../../assets/style.css">
+  <style>
+    .math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+    .math-line > math[display="block"] { margin: 0; }
+    math { font-size: 1.08em; }
+    .fig { display: block; width: 100%; max-width: 520px; height: auto; margin: 12px auto; }
+    table.data-table { border-collapse: collapse; margin: 12px auto; }
+    table.data-table th, table.data-table td { border: 1px solid #466A8C; padding: 6px 10px; text-align: center; }
+    table.data-table th { background: #22374F; }
+
+    .lesson-summary table.data-table td:nth-child(3) { min-width: 264px; }
+    @media (max-width: 780px) {
+      .table-scroll { margin: 12px -10px; overflow-x: auto; }
+      .term { white-space: nowrap; }
+      .table-scroll table { margin: 0 auto; min-width: 565px; }
+      .table-scroll table.data-table :is(th, td) { padding-inline: 6px; }
+      .table-scroll :is(th, td) { text-wrap: balance; }
+      .table-scroll th:nth-child(4), .table-scroll td:nth-child(4) { white-space: nowrap; }
+    }
+  </style>
 </head>
 <body class="lesson-summary">
   <main>
-    <nav class="summary-nav" aria-label="ページ移動">
-    <a class="summary-previous" href="../em6-l052/summary.html">← 前の授業へ</a>
-    <a id="summary-back" href="../../">学習一覧に戻る</a>
-    <a class="summary-next" href="../em6-l054/summary.html">次の授業へ →</a>
+    <nav class="summary-nav">
+      <a class="summary-previous" href="../em6-l052/summary.html"><ruby>前<rt>まえ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>へ</a>
+      <a id="summary-back" href="../../">← <ruby>一覧<rt>いちらん</rt></ruby>にもどる</a>
+      <a class="summary-next" href="../em6-l054/summary.html"><ruby>次<rt>つぎ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>へ</a>
     </nav>
     <h1>第53回 場合の数と整理のしかたのまとめ</h1>
 
     <section class="goal">
       <h2>学習のねらい</h2>
-      <p>「場合を順序よく整理して」で学んだ組み合わせ・並べ方・樹形図・条件に合う場合・重なりの分類を総復習する。</p>
+      <p>「場合を順序よく整理して」で学んだ組み合わせ・並べ方・樹形図・条件に合う場合・重なりの分け方をふりかえる。</p>
     </section>
 
     <section class="points">
       <h2>重要ポイント</h2>
       <ul>
       <li>順番の区別がない「組み合わせ」と、順番の区別がある「並べ方」を正しく見分ける。</li>
-      <li>樹形図・表・補集合を使って、落ちや重なりなくすべての場合を整理する。</li>
-      <li>条件付きの問題や重なりのある問題も、順序よく書き出して確認しよう。</li>
+      <li>樹形図・表を使ったり、全体から条件に合わない場合を引いたりして、落ちや重なりなくすべての場合を整理する。</li>
+      <li>条件のついた問題や重なりのある問題も、順序よく書き出して確認しよう。</li>
       </ul>
+      <div class="table-scroll"><table class="data-table">
+<tr><th>4人からの選び方</th><th>順番の区別</th><th>数え方</th><th>通り数</th></tr>
+<tr><td>委員を2人選ぶ</td><td>なし<span class="term">（組み合わせ）</span></td><td>相手を順に数える</td><td>6通り</td></tr>
+<tr><td>委員長と副委員長を1人ずつ選ぶ</td><td>あり<span class="term">（並べ方）</span></td><td><math><mtext>委員長4通り</mtext><mo>×</mo><mtext>副委員長3通り</mtext></math></td><td>12通り</td></tr>
+</table></div>
+      <p>委員を2人選ぶ場合は、Aの相手が3人、Bの相手が残り2人、Cの相手が残り1人で <math><mn>3</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>6</mn></math> 通り。役職に区別があると、入れかえた選び方も別に数えるので2倍になる。</p>
     </section>
 
     <section class="example">
       <h2>例題・確認ワーク</h2>
       <p>【問題】A・B・C・Dの4人から、委員長1人と副委員長1人を選ぶ選び方は何通りですか。</p>
       <div class="answer">
-        <p>【答え】役職の区別があるので並べ方。4×3＝12　答え：12通り。</p>
+        <p>【答え】役職の区別があるので並べ方です。委員長は4通り、副委員長は残り3通りなので、</p>
+        <div class="math-line"><math display="block"><mn>4</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>12</mn></math></div>
+        <p>答え：12通り。</p>
       </div>
     </section>
 
     <section class="caution">
       <h2><ruby>間違<rt>まちが</rt></ruby>いやすいポイント</h2>
-      <p>「委員を2人選ぶ（6通り）」と「委員長と副委員長を1人ずつ選ぶ（12通り）」のちがいが説明できればバッチリだよ！</p>
+      <p>「委員を2人選ぶ（6通り）」と「委員長と副委員長を1人ずつ選ぶ（12通り）」のちがいが説明できれば、見分け方は身についているよ。</p>
     </section>
   </main>
-
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
 </html>

@@ -5,44 +5,56 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>第91回 四角形の拡大図・縮図｜小学6年算数 要約</title>
   <link rel="stylesheet" href="../../../../../assets/style.css">
+  <style>
+    .math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+    .math-line > math[display="block"] { margin: 0; }
+    math { font-size: 1.08em; }
+    .fig { display: block; width: 100%; max-width: 520px; height: auto; margin: 12px auto; }
+    table.data-table { border-collapse: collapse; margin: 12px auto; }
+    table.data-table th, table.data-table td { border: 1px solid #466A8C; padding: 6px 10px; text-align: center; }
+    table.data-table th { background: #22374F; }
+
+    @media (max-width: 377px) {
+      .fig-scroll { margin: 12px -14px 12px -14px; overflow-x: auto; }
+      .fig-scroll > div { min-width: 282px; overflow: clip; }
+      .fig-scroll .fig { min-width: 312px; margin: 0 0 0 min(0px, calc((100% - 312px) * 0.5000)); }
+    }
+  </style>
 </head>
 <body class="lesson-summary">
   <main>
-    <nav class="summary-nav" aria-label="ページ移動">
-    <a class="summary-previous" href="../em6-l090/summary.html">← 前の授業へ</a>
-    <a id="summary-back" href="../../">学習一覧に戻る</a>
-    <a class="summary-next" href="../em6-l092/summary.html">次の授業へ →</a>
+    <nav class="summary-nav">
+      <a class="summary-previous" href="../em6-l090/summary.html"><ruby>前<rt>まえ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>へ</a>
+      <a id="summary-back" href="../../">← <ruby>一覧<rt>いちらん</rt></ruby>にもどる</a>
+      <a class="summary-next" href="../em6-l092/summary.html"><ruby>次<rt>つぎ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>へ</a>
     </nav>
     <h1>第91回 四角形の拡大図・縮図</h1>
 
     <section class="goal">
       <h2>学習のねらい</h2>
-      <p>四角形を対角線で2つの三角形に分ける考え方を使って、四角形の拡大図・縮図を作図できるようになる。</p>
+      <p>四角形を対角線で2つの三角形に分ける考え方を使って、四角形の拡大図・縮図をかけるようになる。</p>
     </section>
-
     <section class="points">
       <h2>重要ポイント</h2>
       <ul>
-      <li>四角形に1本の対角線を引いて2つの三角形に分ける。</li>
-      <li>1つ目の三角形の拡大図（または縮図）をかき、対角線も倍率倍して、2つ目の三角形をつけ足せば四角形の拡大図・縮図が完成する。</li>
-      <li>3つの辺とその間の2つの角を使って順にかく方法でも作図できる。</li>
+      <li>四角形の内側を通る対角線を1本引いて2つの三角形に分ける。</li>
+      <li>1つ目の三角形の辺と対角線の長さに、同じ倍率をかけてかく。かいた対角線をそのまま使い、その反対側に、同じ倍率で2つ目の三角形をかき足す。</li>
+      <li>3つの辺とその間の2つの角を使って順にかく方法でもかくことができる。</li>
       </ul>
+      <div class="fig-scroll"><div><svg class="fig" viewBox="0 0 520 245" role="img" aria-label="対角線で2つの三角形に分けた四角形と、辺と対角線をすべて半分にした2分の1の縮図"><polygon points="50.0,190.0 190.0,190.0 160.0,70.0" fill="#466A8C" stroke="#5E97C8" stroke-width="3" stroke-linejoin="round"/><polygon points="50.0,190.0 160.0,70.0 80.0,50.0" fill="#3E9C87" stroke="#5E97C8" stroke-width="3" stroke-linejoin="round"/><line x1="50.0" y1="190.0" x2="160.0" y2="70.0" stroke="#F48B82" stroke-width="4"/><polygon points="300.0,190.0 370.0,190.0 355.0,130.0" fill="#466A8C" stroke="#5E97C8" stroke-width="3" stroke-linejoin="round"/><polygon points="300.0,190.0 355.0,130.0 315.0,120.0" fill="#3E9C87" stroke="#5E97C8" stroke-width="3" stroke-linejoin="round"/><line x1="300.0" y1="190.0" x2="355.0" y2="130.0" stroke="#F48B82" stroke-width="4"/><text x="120.0" y="228.0" font-size="20" fill="#FFFFFF" text-anchor="middle">もとの四角形</text><text x="360.0" y="228.0" font-size="20" fill="#FFFFFF" text-anchor="middle">1/2の縮図</text><text x="214" y="42" font-size="20" fill="#FFFFFF" text-anchor="middle" font-weight="bold">対角線</text><path d="M185 49 L114 120" fill="none" stroke="#FFFFFF" stroke-width="1.8"/></svg></div></div>
     </section>
-
     <section class="example">
       <h2>例題・確認ワーク</h2>
-      <p>【問題】四角形の1/2の縮図をかくとき、対角線を使って考える手順を説明しよう。</p>
+      <p>【問題】四角形の <math><mfrac><mn>1</mn><mn>2</mn></mfrac></math> の縮図をかくとき、対角線を使って考える手順を説明しよう。</p>
       <div class="answer">
-        <p>【答え】四角形を対角線で2つの三角形に分け、辺と対角線の長さをすべて1/2、角の大きさはそのままで2つの三角形をつなげてかく。</p>
+        <p>【答え】四角形を対角線で2つの三角形に分け、辺と対角線の長さをすべて <math><mfrac><mn>1</mn><mn>2</mn></mfrac></math>、角の大きさはそのままで2つの三角形をつなげてかく。</p>
       </div>
     </section>
-
     <section class="caution">
       <h2><ruby>間違<rt>まちが</rt></ruby>いやすいポイント</h2>
-      <p>対角線も長さなので、忘れずに同じ倍率（2倍や1/2）にすることをチェックしよう。</p>
+      <p>対角線も長さなので、忘れずに同じ倍率（2倍や <math><mfrac><mn>1</mn><mn>2</mn></mfrac></math>）にすることを確かめよう。</p>
     </section>
   </main>
-
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
 </html>

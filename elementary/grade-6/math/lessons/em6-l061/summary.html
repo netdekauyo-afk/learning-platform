@@ -5,44 +5,77 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>第61回 円の面積のまとめ｜小学6年算数 要約</title>
   <link rel="stylesheet" href="../../../../../assets/style.css">
+  <style>
+    .math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+    .math-line > math[display="block"] { margin: 0; }
+    math { font-size: 1.08em; }
+    .fig { display: block; width: 100%; max-width: 520px; height: auto; margin: 12px auto; }
+    table.data-table { border-collapse: collapse; margin: 12px auto; }
+    table.data-table th, table.data-table td { border: 1px solid #466A8C; padding: 6px 10px; text-align: center; }
+    table.data-table th { background: #22374F; }
+
+    @media (max-width: 394px) {
+      .fig-scroll { margin: 12px -14px 12px -14px; overflow-x: auto; }
+      .fig-scroll > div { min-width: 282px; overflow: clip; }
+      .fig-scroll .fig { min-width: 329px; margin: 0 0 0 min(0px, calc((100% - 329px) * 0.5106)); }
+    }
+    @media (max-width: 480px) {
+      .table-scroll { margin: 12px -14px; overflow-x: auto; }
+      li.table-only { list-style: none; }
+      li > .table-scroll { margin-left: calc(-1.2em - 14px); }
+      .table-scroll table { margin: 0 auto; }
+      .table-scroll table.data-table :is(th, td) { padding-inline: 5px; }
+      .table-scroll :is(th, td) { text-wrap: balance; }
+      .table-scroll th:nth-child(3), .table-scroll td:nth-child(3) { white-space: nowrap; }
+      .table-scroll th:first-child { min-width: 5.4em; }
+      .table-scroll td:nth-child(2) { min-width: min(151px, calc(100vw - 171px)); }
+    }
+  </style>
 </head>
 <body class="lesson-summary">
   <main>
-    <nav class="summary-nav" aria-label="ページ移動">
-    <a class="summary-previous" href="../em6-l060/summary.html">← 前の授業へ</a>
-    <a id="summary-back" href="../../">学習一覧に戻る</a>
-    <a class="summary-next" href="../em6-l062/summary.html">次の授業へ →</a>
+    <nav class="summary-nav">
+      <a class="summary-previous" href="../em6-l060/summary.html"><ruby>前<rt>まえ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>へ</a>
+      <a id="summary-back" href="../../">← <ruby>一覧<rt>いちらん</rt></ruby>にもどる</a>
+      <a class="summary-next" href="../em6-l062/summary.html"><ruby>次<rt>つぎ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>へ</a>
     </nav>
     <h1>第61回 円の面積のまとめ</h1>
 
     <section class="goal">
       <h2>学習のねらい</h2>
-      <p>「円の面積」の単元で学んだ公式の導き方（おうぎの形→長方形）、円の面積の計算、複合図形の工夫を総復習する。</p>
+      <p>「円の面積」の単元で学んだ公式の作り方（円を細かいおうぎの形に分けて並べ、長方形に近づける考え方）、円の面積の計算、組み合わさった図形の工夫を、まとめて復習します。</p>
     </section>
 
     <section class="points">
       <h2>重要ポイント</h2>
       <ul>
-      <li>円の面積＝半径×半径×3.14 と、円周＝直径×3.14 の2つの公式を混同しないようはっきり区別する。</li>
-      <li>直径が<ruby>与<rt>あた</rt></ruby>えられたときは、必ず半径（÷2）に直してから公式に当てはめる。</li>
-      <li>複合図形では、分けたり引いたりしたあと「×3.14を最後にまとめる」工夫を活用しよう。</li>
+      <li>円周率を3.14とすると、円の面積は<math><mtext>半径</mtext><mo>×</mo><mtext>半径</mtext><mo>×</mo><mn>3.14</mn></math>、円周は<math><mtext>直径</mtext><mo>×</mo><mn>3.14</mn></math>です。2つの公式を取りちがえないように、表で区別して覚えましょう。</li>
+      <li class="table-only">      <div class="table-scroll"><table class="data-table">
+        <tr><th>求めるもの</th><th>公式</th><th>単位</th></tr>
+        <tr><td>円周（まわりの長さ）</td><td><math><mtext>直径</mtext><mo>×</mo><mn>3.14</mn></math></td><td><math><mi>cm</mi></math></td></tr>
+        <tr><td>円の面積（広さ）</td><td><math><mtext>半径</mtext><mo>×</mo><mtext>半径</mtext><mo>×</mo><mn>3.14</mn></math></td><td><math><msup><mi>cm</mi><mn>2</mn></msup></math></td></tr>
+      </table></div></li>
+      <li>直径が分かっているときは、まず<math><mtext>直径</mtext><mo>÷</mo><mn>2</mn></math>で半径に直してから、面積の公式に当てはめます。</li>
+      <li>いくつかの円の面積をたしたり引いたりするときは、<math><mo>×</mo><mn>3.14</mn></math>を最後にまとめて計算すると、計算が楽になります。</li>
       </ul>
     </section>
 
     <section class="example">
       <h2>例題・確認ワーク</h2>
-      <p>【問題】1辺が10cmの正方形の中にぴったり入る円の面積と、円の外側の残りの部分の面積を求めよう。</p>
+      <p>【問題】1辺が<math><mn>10</mn><mi>cm</mi></math>の正方形の中にぴったり入る円の面積と、円の外側の残りの部分の面積を求めよう。</p>
+<div class="fig-scroll"><div><svg class="fig" viewBox="0 -13 520 303" role="img" aria-label="1辺10cmの正方形にぴったり入る半径5cmの円。角の部分が残りの面積"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#FFFFFF"/></marker></defs><rect x="160.0" y="30.0" width="200.0" height="200.0" fill="#F48B82" fill-opacity="0.35" stroke="#FFFFFF" stroke-width="2"/><circle cx="260.0" cy="130.0" r="100.0" fill="#3E9C87" fill-opacity="0.55" stroke="#FFFFFF" stroke-width="2"/><line x1="260.0" y1="130.0" x2="360.0" y2="130.0" stroke="#FFFFFF" stroke-width="3"/><circle cx="260.0" cy="130.0" r="4.0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2"/><text x="310.0" y="118.0" font-size="20" fill="#FFFFFF" text-anchor="middle">半径 5cm</text><text x="260.0" y="16.0" font-size="20" fill="#FFFFFF" text-anchor="middle">1辺 10cm</text><text x="105.0" y="58.0" font-size="19" fill="#FFFFFF" text-anchor="middle">残り</text><line x1="128.0" y1="52.0" x2="176.0" y2="44.0" stroke="#FFFFFF" stroke-width="2" marker-end="url(#ar)"/><text x="260.0" y="174.0" font-size="20" fill="#FFFFFF" text-anchor="middle" font-weight="bold">円の面積</text></svg></div></div>
       <div class="answer">
-        <p>【答え】円の半径は5cmなので面積は 5×5×3.14＝78.5㎠。残りの部分は 10×10−78.5＝21.5㎠。</p>
+        <p>【答え】円の直径は正方形の1辺と同じ<math><mn>10</mn><mi>cm</mi></math>なので、半径は<math><mn>10</mn><mo>÷</mo><mn>2</mn><mo>=</mo><mn>5</mn><mi>cm</mi></math>です。</p>
+<div class="math-line"><math display="block"><mn>5</mn><mo>×</mo><mn>5</mn><mo>×</mo><mn>3.14</mn><mo>=</mo><mn>78.5</mn><msup><mi>cm</mi><mn>2</mn></msup></math><math display="block"><mn>10</mn><mo>×</mo><mn>10</mn><mo>−</mo><mn>78.5</mn><mo>=</mo><mn>21.5</mn><msup><mi>cm</mi><mn>2</mn></msup></math></div>
+        <p>円の面積は<math><mn>78.5</mn><msup><mi>cm</mi><mn>2</mn></msup></math>、残りの部分の面積は<math><mn>21.5</mn><msup><mi>cm</mi><mn>2</mn></msup></math>です。</p>
       </div>
     </section>
 
     <section class="caution">
       <h2><ruby>間違<rt>まちが</rt></ruby>いやすいポイント</h2>
-      <p>「円周（直径×3.14）」と「円の面積（半径×半径×3.14）」の取りちがえに最後まで気をつけよう！</p>
+      <p>「円周（<math><mtext>直径</mtext><mo>×</mo><mn>3.14</mn></math>）」と「円の面積（<math><mtext>半径</mtext><mo>×</mo><mtext>半径</mtext><mo>×</mo><mn>3.14</mn></math>）」の取りちがえに最後まで気をつけよう。答えの単位が<math><mi>cm</mi></math>か<math><msup><mi>cm</mi><mn>2</mn></msup></math>かでも確かめられます。</p>
     </section>
   </main>
-
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
 </html>

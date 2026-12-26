@@ -5,44 +5,82 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>第131回 平面図形の復習②｜小学6年算数 要約</title>
   <link rel="stylesheet" href="../../../../../assets/style.css">
+  <style>
+    .math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+    .math-line > math[display="block"] { margin: 0; }
+    math { font-size: 1.08em; }
+    .fig { display: block; width: 100%; max-width: 520px; height: auto; margin: 12px auto; }
+    table.data-table { border-collapse: collapse; margin: 12px auto; }
+    table.data-table th, table.data-table td { border: 1px solid #466A8C; padding: 6px 10px; text-align: center; }
+    table.data-table th { background: #22374F; }
+
+    @media (max-width: 377px) {
+      .fig-scroll { margin: 12px -14px 12px -14px; overflow-x: auto; }
+      .fig-scroll > div { min-width: 282px; overflow: clip; }
+      .fig-scroll .fig { min-width: 312px; margin: 0 0 0 min(0px, calc((100% - 312px) * 0.5000)); }
+    }
+    @media (max-width: 480px) {
+      .table-scroll { margin: 12px -10px; overflow-x: auto; }
+      .table-scroll table { margin: 0 auto; }
+      .table-scroll table.data-table :is(th, td) { padding-inline: 4px; }
+      .table-scroll :is(th, td) { text-wrap: balance; }
+      .table-scroll th:nth-child(1), .table-scroll td:nth-child(1) { white-space: nowrap; }
+      .table-scroll td:last-child { min-width: min(218px, calc(100vw - 139px)); }
+    }
+  </style>
 </head>
 <body class="lesson-summary">
   <main>
-    <nav class="summary-nav" aria-label="ページ移動">
-    <a class="summary-previous" href="../em6-l130/summary.html">← 前の授業へ</a>
-    <a id="summary-back" href="../../">学習一覧に戻る</a>
-    <a class="summary-next" href="../em6-l132/summary.html">次の授業へ →</a>
+    <nav class="summary-nav">
+      <a class="summary-previous" href="../em6-l130/summary.html"><ruby>前<rt>まえ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>へ</a>
+      <a id="summary-back" href="../../">← <ruby>一覧<rt>いちらん</rt></ruby>にもどる</a>
+      <a class="summary-next" href="../em6-l132/summary.html"><ruby>次<rt>つぎ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>へ</a>
     </nav>
     <h1>第131回 平面図形の復習②</h1>
 
     <section class="goal">
       <h2>学習のねらい</h2>
-      <p>6年間で学んだ「平面図形②（面積と円周の公式・複合図形の求積）」を総復習する。</p>
+      <p>6年間で学んだ「平面図形②（面積と円周の公式・組み合わせた図形の面積）」を復習する。</p>
     </section>
 
     <section class="points">
       <h2>重要ポイント</h2>
       <ul>
-      <li>長方形・正方形・平行四辺形・三角形・台形・ひし形・円の面積公式と、円周の公式をすべて<ruby>完璧<rt>かんぺき</rt></ruby>に確認する。</li>
-      <li>複合図形では「分ける」「引く」「等積変形」「×3.14を最後にまとめる」の4つの技を使い分ける。</li>
-      <li>半径と直径、面積とまわりの長さの取りちがえに注意しよう。</li>
+      <li>長方形・正方形・平行四辺形・三角形・台形・ひし形・円の面積の公式と、円周の公式を確認する。</li>
       </ul>
+      <div class="table-scroll"><table class="data-table">
+        <tr><th>図形</th><th>面積の公式</th></tr>
+        <tr><td>正方形</td><td><math><mtext>1辺</mtext><mo>×</mo><mtext>1辺</mtext></math></td></tr>
+        <tr><td>長方形</td><td><math><mtext>たて</mtext><mo>×</mo><mtext>横</mtext></math></td></tr>
+        <tr><td>平行四辺形</td><td><math><mtext>底辺</mtext><mo>×</mo><mtext>高さ</mtext></math></td></tr>
+        <tr><td>三角形</td><td><math><mtext>底辺</mtext><mo>×</mo><mtext>高さ</mtext><mo>÷</mo><mn>2</mn></math></td></tr>
+        <tr><td>台形</td><td><math><mo>(</mo><mtext>上底</mtext><mo>+</mo><mtext>下底</mtext><mo>)</mo><mo>×</mo><mtext>高さ</mtext><mo>÷</mo><mn>2</mn></math></td></tr>
+        <tr><td>ひし形</td><td><math><mtext>対角線</mtext><mo>×</mo><mtext>対角線</mtext><mo>÷</mo><mn>2</mn></math></td></tr>
+        <tr><td>円</td><td><math><mtext>半径</mtext><mo>×</mo><mtext>半径</mtext><mo>×</mo><mn>3.14</mn></math></td></tr>
+      </table></div>
+      <ul>
+      <li>組み合わせた図形では「分ける」「引く」「面積を変えずに形を変える」方法を使い分ける。<math><mn>3.14</mn></math> をかける計算は、最後にまとめて行うと計算しやすいことがある。</li>
+      <li>ここでは円周率を3.14として計算する。円周は「<math><mtext>直径</mtext><mo>×</mo><mn>3.14</mn></math>」、円の面積は「<math><mtext>半径</mtext><mo>×</mo><mtext>半径</mtext><mo>×</mo><mn>3.14</mn></math>」。半径と直径、面積とまわりの長さを取りちがえないようにしよう。</li>
+      </ul>
+      <div class="fig-scroll"><div><svg class="fig" viewBox="0 0 520 250" role="img" aria-label="半径6センチメートル、中心角90度のおうぎ形。2本の半径と曲線の部分が示されている"><text x="260.0" y="32.0" fill="#FFFFFF" font-size="20" text-anchor="middle">半径6cm、中心角90°のおうぎ形</text><path d="M 200 190 L 330 190 A 130 130 0 0 0 200 60 Z" fill="#22374F" stroke="#5E97C8" stroke-width="3"/><line x1="200.0" y1="190.0" x2="330.0" y2="190.0" stroke="#F48B82" stroke-width="3"/><line x1="200.0" y1="190.0" x2="200.0" y2="60.0" stroke="#F48B82" stroke-width="3"/><rect x="200.0" y="168.0" width="22.0" height="22.0" fill="none" stroke="#FFFFFF" stroke-width="2"/><text x="265.0" y="224.0" fill="#FFFFFF" font-size="20" text-anchor="middle">6cm</text><text x="156.0" y="125.0" fill="#FFFFFF" font-size="20" text-anchor="middle">6cm</text><line x1="292.0" y1="98.0" x2="340.0" y2="90.0" stroke="#FFFFFF" stroke-width="2"/><text x="395.0" y="98.0" fill="#FFFFFF" font-size="20" text-anchor="middle">曲線の部分</text></svg></div></div>
     </section>
 
     <section class="example">
       <h2>例題・確認ワーク</h2>
-      <p>【問題】半径6cm、中心角90°のおうぎ形（1/4円）の面積と、まわりの長さをそれぞれ求めよう。</p>
+      <p>【問題】半径6cm、中心角 <math><mn>90</mn><mo>°</mo></math> のおうぎ形（<math><mfrac><mn>1</mn><mn>4</mn></mfrac></math> 円）の面積と、まわりの長さをそれぞれ求めよう。</p>
       <div class="answer">
-        <p>【答え】面積：6×6×3.14÷4＝9×3.14＝28.26㎠。まわりの長さ：6×2×3.14÷4＋6＋6＝9.42＋12＝21.42cm。</p>
+        <p>【答え】面積は、円全体の面積の <math><mfrac><mn>1</mn><mn>4</mn></mfrac></math> になる。</p>
+        <div class="math-line"><math display="block"><mn>6</mn><mo>×</mo><mn>6</mn><mo>×</mo><mn>3.14</mn><mo>÷</mo><mn>4</mn><mo>=</mo><mn>9</mn><mo>×</mo><mn>3.14</mn><mo>=</mo><mn>28.26</mn><msup><mi>cm</mi><mn>2</mn></msup></math></div>
+        <p>まわりの長さは、曲線の部分に半径2本分をたす。</p>
+        <div class="math-line"><math display="block"><mn>6</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>3.14</mn><mo>÷</mo><mn>4</mn><mo>+</mo><mn>6</mn><mo>+</mo><mn>6</mn><mo>=</mo><mn>9.42</mn><mo>+</mo><mn>12</mn><mo>=</mo><mn>21.42</mn><mi>cm</mi></math></div>
       </div>
     </section>
 
     <section class="caution">
       <h2><ruby>間違<rt>まちが</rt></ruby>いやすいポイント</h2>
-      <p>おうぎ形の「まわりの長さ」は、曲線の長さに「半径2本分」をたしわすれないようにしよう！</p>
+      <p>おうぎ形の「まわりの長さ」は、曲線の長さに「半径2本分」をたしわすれないようにしよう。面積の単位と長さの単位も区別しよう。</p>
     </section>
   </main>
-
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
 </html>

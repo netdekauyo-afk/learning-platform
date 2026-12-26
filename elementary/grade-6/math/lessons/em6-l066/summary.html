@@ -5,44 +5,79 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>第66回 立体の体積のまとめ｜小学6年算数 要約</title>
   <link rel="stylesheet" href="../../../../../assets/style.css">
+  <style>
+    .math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+    .math-line > math[display="block"] { margin: 0; }
+    math { font-size: 1.08em; }
+    .fig { display: block; width: 100%; max-width: 520px; height: auto; margin: 12px auto; }
+    table.data-table { border-collapse: collapse; margin: 12px auto; }
+    table.data-table th, table.data-table td { border: 1px solid #466A8C; padding: 6px 10px; text-align: center; }
+    table.data-table th { background: #22374F; }
+
+    @media (max-width: 377px) {
+      .fig-scroll { margin: 12px -14px 12px -14px; overflow-x: auto; }
+      .fig-scroll > div { min-width: 282px; overflow: clip; }
+      .fig-scroll .fig { min-width: 312px; margin: 0 0 0 min(0px, calc((100% - 312px) * 0.5000)); }
+    }
+    @media (max-width: 480px) {
+      .table-scroll { margin: 12px -10px; overflow-x: auto; }
+      li.table-only { list-style: none; }
+      li > .table-scroll { margin-left: calc(-1.2em - 10px); }
+      .table-scroll table { margin: 0 auto; }
+      .table-scroll table.data-table :is(th, td) { padding-inline: 4px; }
+      .table-scroll :is(th, td) { text-wrap: balance; }
+      .table-scroll th:nth-child(1), .table-scroll td:nth-child(1) { white-space: nowrap; }
+      .table-scroll td:last-child { min-width: min(218px, calc(100vw - 139px)); }
+    }
+  </style>
 </head>
 <body class="lesson-summary">
   <main>
-    <nav class="summary-nav" aria-label="ページ移動">
-    <a class="summary-previous" href="../em6-l065/summary.html">← 前の授業へ</a>
-    <a id="summary-back" href="../../">学習一覧に戻る</a>
-    <a class="summary-next" href="../em6-l067/summary.html">次の授業へ →</a>
+    <nav class="summary-nav">
+      <a class="summary-previous" href="../em6-l065/summary.html"><ruby>前<rt>まえ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>へ</a>
+      <a id="summary-back" href="../../">← <ruby>一覧<rt>いちらん</rt></ruby>にもどる</a>
+      <a class="summary-next" href="../em6-l067/summary.html"><ruby>次<rt>つぎ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>へ</a>
     </nav>
     <h1>第66回 立体の体積のまとめ</h1>
 
     <section class="goal">
       <h2>学習のねらい</h2>
-      <p>「立体の体積」の単元で学んだ角柱・円柱の公式（底面積×高さ）と複合立体の求積を総復習する。</p>
+      <p>「立体の体積」の単元で学んだ角柱・円柱の公式（<math><mtext>底面積</mtext><mo>×</mo><mtext>高さ</mtext></math>）と、組み合わさった立体の体積の求め方を、まとめて復習します。</p>
     </section>
 
     <section class="points">
       <h2>重要ポイント</h2>
       <ul>
-      <li>どんな角柱も円柱も、体積はすべて「底面積×高さ」の1つの公式で求められる。</li>
-      <li>底面の形（三角形・台形・ひし形・円・半円など）の面積公式を正確に当てはめる。</li>
-      <li>体積と底面積（または高さ）から、残りの高さ（または底面積）を逆算する問題も確認しよう。</li>
+      <li>どんな角柱も円柱も、体積はすべて<math><mtext>底面積</mtext><mo>×</mo><mtext>高さ</mtext></math>の1つの公式で求められます。</li>
+      <li>底面の形（三角形・台形・ひし形・円・半円など）に合わせて、面積の公式を正確に当てはめましょう。</li>
+      <li class="table-only">      <div class="table-scroll"><table class="data-table">
+        <tr><th>底面の形</th><th>底面積の求め方</th></tr>
+        <tr><td>三角形</td><td><math><mtext>底辺</mtext><mo>×</mo><mtext>高さ</mtext><mo>÷</mo><mn>2</mn></math></td></tr>
+        <tr><td>台形</td><td><math><mo>(</mo><mtext>上底</mtext><mo>+</mo><mtext>下底</mtext><mo>)</mo><mo>×</mo><mtext>高さ</mtext><mo>÷</mo><mn>2</mn></math></td></tr>
+        <tr><td>ひし形</td><td><math><mtext>対角線</mtext><mo>×</mo><mtext>対角線</mtext><mo>÷</mo><mn>2</mn></math></td></tr>
+        <tr><td>円</td><td><math><mtext>半径</mtext><mo>×</mo><mtext>半径</mtext><mo>×</mo><mn>3.14</mn></math></td></tr>
+        <tr><td>半円</td><td><math><mtext>半径</mtext><mo>×</mo><mtext>半径</mtext><mo>×</mo><mn>3.14</mn><mo>÷</mo><mn>2</mn></math></td></tr>
+      </table></div></li>
+      <li>体積と底面積が分かれば高さを、体積と高さが分かれば底面積を、わり算で逆に求めることもできます。</li>
       </ul>
     </section>
 
     <section class="example">
       <h2>例題・確認ワーク</h2>
-      <p>【問題】底面積が24㎠、体積が168㎤の三角柱の高さは何cmですか。</p>
+      <p>【問題】底面積が<math><mn>24</mn><msup><mi>cm</mi><mn>2</mn></msup></math>、体積が<math><mn>168</mn><msup><mi>cm</mi><mn>3</mn></msup></math>の三角柱の高さは何<math><mi>cm</mi></math>ですか。</p>
+<div class="fig-scroll"><div><svg class="fig" viewBox="0 0 520 290" role="img" aria-label="横倒しの三角柱。合同で平行な2つの三角形が底面で、その間の長さが高さ"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#FFFFFF"/></marker></defs><polygon points="280.0,35.0 280.0,165.0 400.0,165.0" fill="#3E9C87" fill-opacity="0.55" stroke="#FFFFFF" stroke-width="2"/><line x1="110.0" y1="90.0" x2="280.0" y2="35.0" stroke="#FFFFFF" stroke-width="2"/><line x1="110.0" y1="220.0" x2="280.0" y2="165.0" stroke="#FFFFFF" stroke-width="2"/><line x1="230.0" y1="220.0" x2="400.0" y2="165.0" stroke="#FFFFFF" stroke-width="2"/><polygon points="110.0,90.0 110.0,220.0 230.0,220.0" fill="#3E9C87" fill-opacity="0.55" stroke="#FFFFFF" stroke-width="2"/><text x="148" y="189" font-size="20" fill="#FFFFFF" text-anchor="middle" font-weight="bold">底面</text><text x="311" y="157" font-size="20" fill="#FFFFFF" text-anchor="middle" font-weight="bold">底面</text><line x1="230.0" y1="238.0" x2="400.0" y2="183.0" stroke="#F48B82" stroke-width="3" marker-end="url(#ar)"/><text x="329" y="250" font-size="20" fill="#FFFFFF" text-anchor="middle">高さ</text></svg></div></div>
       <div class="answer">
-        <p>【答え】168÷24＝7　答え：7cm。</p>
+        <p>【答え】<math><mtext>体積</mtext><mo>=</mo><mtext>底面積</mtext><mo>×</mo><mtext>高さ</mtext></math>なので、高さは体積を底面積でわって求めます。</p>
+<div class="math-line"><math display="block"><mn>168</mn><mo>÷</mo><mn>24</mn><mo>=</mo><mn>7</mn><mi>cm</mi></math></div>
+        <p>答えは<math><mn>7</mn><mi>cm</mi></math>です。</p>
       </div>
     </section>
 
     <section class="caution">
       <h2><ruby>間違<rt>まちが</rt></ruby>いやすいポイント</h2>
-      <p><ruby>横倒<rt>よこだお</rt></ruby>しになった角柱・円柱では、<ruby>床<rt>ゆか</rt></ruby>についている面ではなく「合同で平行な2つの面」が底面だよ！</p>
+      <p><ruby>横倒<rt>よこだお</rt></ruby>しになった角柱・円柱では、<ruby>床<rt>ゆか</rt></ruby>についている面が底面とは限りません。底面になる合同で平行な2つの面を見つけ、底面に垂直な向きに測った面と面の間の長さを高さにします。</p>
     </section>
   </main>
-
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
 </html>

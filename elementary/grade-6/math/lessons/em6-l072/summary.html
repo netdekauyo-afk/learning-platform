@@ -5,44 +5,130 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>第72回 調べたデータをまとめよう｜小学6年算数 要約</title>
   <link rel="stylesheet" href="../../../../../assets/style.css">
+  <style>
+    .math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+    .math-line > math[display="block"] { margin: 0; }
+    math { font-size: 1.08em; }
+    .fig { display: block; width: 100%; max-width: 520px; height: auto; margin: 12px auto; }
+    table.data-table { border-collapse: collapse; margin: 12px auto; }
+    table.data-table th, table.data-table td { border: 1px solid #466A8C; padding: 6px 10px; text-align: center; }
+    table.data-table th { background: #22374F; }
+
+    @media (max-width: 394px) {
+      .fig-scroll { margin: 12px -14px 12px -14px; overflow-x: auto; }
+      .fig-scroll > div { min-width: 325px; overflow: clip; }
+      .fig-scroll .fig { min-width: 329px; margin: 0 0 0 min(0px, calc((100% - 329px) * 0.5000)); }
+    }
+    @media (max-width: 463px) {
+      .table-scroll { margin: 12px -10px; overflow-x: auto; }
+      li.table-only { list-style: none; }
+      li > .table-scroll { margin-left: calc(-1.2em - 10px); }
+      .table-scroll table { margin: 0 auto; }
+      .table-scroll table.data-table :is(th, td) { padding-inline: 5px; text-wrap: balance; }
+    }
+  </style>
 </head>
 <body class="lesson-summary">
   <main>
-    <nav class="summary-nav" aria-label="ページ移動">
-    <a class="summary-previous" href="../em6-l071/summary.html">← 前の授業へ</a>
-    <a id="summary-back" href="../../">学習一覧に戻る</a>
-    <a class="summary-next" href="../em6-l073/summary.html">次の授業へ →</a>
+    <nav class="summary-nav">
+      <a class="summary-previous" href="../em6-l071/summary.html"><ruby>前<rt>まえ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>へ</a>
+      <a id="summary-back" href="../../">← <ruby>一覧<rt>いちらん</rt></ruby>にもどる</a>
+      <a class="summary-next" href="../em6-l073/summary.html"><ruby>次<rt>つぎ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>へ</a>
     </nav>
     <h1>第72回 調べたデータをまとめよう</h1>
 
     <section class="goal">
       <h2>学習のねらい</h2>
-      <p>2つの集団のデータについて、ドットプロット・度数分布表・ヒストグラム・代表値を組み合わせて多角的に<ruby>比較<rt>ひかく</rt></ruby>し考察できるようになる。</p>
+      <p>2つの集団のデータについて、ドットプロット・度数分布表・ヒストグラム・代表値を組み合わせて、いろいろな見方で比べ、考えることができるようになります。</p>
     </section>
 
     <section class="points">
       <h2>重要ポイント</h2>
       <ul>
-      <li>平均値・中央値・<ruby>最頻値<rt>さいひんち</rt></ruby>の3つの代表値と、ヒストグラムの山の位置・散らばり具合をあわせて考察する。</li>
-      <li>「どちらのクラスが体力があると言えるか」などの問いに対し、<ruby>根拠<rt>こんきょ</rt></ruby>となるデータや代表値を選んで自分の主張を説明する。</li>
-      <li>見方（平均値で見るか、中央値で見るか、最大値で見るか）によって異なる結論が出ることにも気づこう。</li>
+      <li>平均値・中央値・<ruby>最頻値<rt>さいひんち</rt></ruby>の3つの代表値と、ヒストグラムの山の位置・散らばり具合をあわせて考えます。</li>
+      <li>「どちらのクラスが体力があると言えるか」などの問いには、<ruby>根拠<rt>こんきょ</rt></ruby>となるデータや代表値を選んで、自分の考えを説明します。</li>
+      <li>見方（平均値で見るか、中央値で見るか、最大値で見るか）によって、ちがう結論が出ることにも気づきましょう。</li>
+      <li class="table-only">      <div class="table-scroll"><table class="data-table">
+        <tr><th>見るもの</th><th>分かること</th></tr>
+        <tr><td>平均値・中央値・<ruby>最頻値<rt>さいひんち</rt></ruby></td><td>データの中心の位置</td></tr>
+        <tr><td>最大値・最小値</td><td>いちばん大きい記録と小さい記録</td></tr>
+        <tr><td>ヒストグラムの山の位置</td><td>記録が集まっている階級</td></tr>
+        <tr><td>散らばり具合</td><td>記録のばらつきの大きさ</td></tr>
+      </table></div></li>
       </ul>
     </section>
 
     <section class="example">
       <h2>例題・確認ワーク</h2>
-      <p>【問題】ソフトボール投げの記録をA組とB組で比べるとき、平均値以外にどんな情報を見るとよりくわしく比べられますか。</p>
+      <p>【問題】ソフトボール投げの記録（<math><mi>m</mi></math>）をA組とB組で比べるとき、平均値以外にどんな情報を見ると、よりくわしく比べられますか。下の図は、その記録のヒストグラムの例です。</p>
+<div class="fig-scroll"><div><svg class="fig" viewBox="0 0 520 373" role="img" aria-label="ソフトボール投げの記録のヒストグラムの例。A組の山は20以上25未満、B組の山は15以上25未満">
+<text x="137" y="29" font-size="21" fill="#FFFFFF" text-anchor="middle">A組</text>
+<text x="18" y="62" font-size="20" fill="#FFFFFF" text-anchor="start">人数（人）</text>
+<line x1="43" y1="258" x2="43" y2="75" stroke="#FFFFFF" stroke-width="2"/>
+<text x="33" y="265" font-size="19" fill="#FFFFFF" text-anchor="end">0</text>
+<line x1="37" y1="258" x2="43" y2="258" stroke="#FFFFFF" stroke-width="2"/>
+<text x="33" y="180" font-size="19" fill="#FFFFFF" text-anchor="end">5</text>
+<line x1="37" y1="173" x2="43" y2="173" stroke="#FFFFFF" stroke-width="2"/>
+<line x1="43" y1="173" x2="241" y2="173" stroke="#587692" stroke-width="1.4" stroke-dasharray="5 5"/>
+<text x="33" y="95" font-size="19" fill="#FFFFFF" text-anchor="end">10</text>
+<line x1="37" y1="88" x2="43" y2="88" stroke="#FFFFFF" stroke-width="2"/>
+<line x1="43" y1="88" x2="241" y2="88" stroke="#587692" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="43" y="241" width="39.6" height="17" fill="#466A8C" stroke="#FFFFFF" stroke-width="2"/>
+<text x="62.8" y="233" font-size="20" fill="#FFFFFF" text-anchor="middle">1</text>
+<rect x="82.6" y="190" width="39.6" height="68" fill="#466A8C" stroke="#FFFFFF" stroke-width="2"/>
+<text x="102.4" y="182" font-size="20" fill="#FFFFFF" text-anchor="middle">4</text>
+<rect x="122.2" y="139" width="39.6" height="119" fill="#2E7066" stroke="#FFFFFF" stroke-width="2"/>
+<text x="142" y="131" font-size="20" fill="#FFFFFF" text-anchor="middle">7</text>
+<rect x="161.8" y="173" width="39.6" height="85" fill="#466A8C" stroke="#FFFFFF" stroke-width="2"/>
+<text x="181.6" y="165" font-size="20" fill="#FFFFFF" text-anchor="middle">5</text>
+<rect x="201.4" y="207" width="39.6" height="51" fill="#466A8C" stroke="#FFFFFF" stroke-width="2"/>
+<text x="221.20000000000002" y="199" font-size="20" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="43" y="285" font-size="19" fill="#FFFFFF" text-anchor="middle">10</text>
+<text x="82.6" y="285" font-size="19" fill="#FFFFFF" text-anchor="middle">15</text>
+<text x="122.2" y="285" font-size="19" fill="#FFFFFF" text-anchor="middle">20</text>
+<text x="161.8" y="285" font-size="19" fill="#FFFFFF" text-anchor="middle">25</text>
+<text x="201.4" y="285" font-size="19" fill="#FFFFFF" text-anchor="middle">30</text>
+<text x="241" y="285" font-size="19" fill="#FFFFFF" text-anchor="middle">35</text>
+<text x="394" y="29" font-size="21" fill="#FFFFFF" text-anchor="middle">B組</text>
+<text x="275" y="62" font-size="20" fill="#FFFFFF" text-anchor="start">人数（人）</text>
+<line x1="300" y1="258" x2="300" y2="75" stroke="#FFFFFF" stroke-width="2"/>
+<text x="290" y="265" font-size="19" fill="#FFFFFF" text-anchor="end">0</text>
+<line x1="294" y1="258" x2="300" y2="258" stroke="#FFFFFF" stroke-width="2"/>
+<text x="290" y="180" font-size="19" fill="#FFFFFF" text-anchor="end">5</text>
+<line x1="294" y1="173" x2="300" y2="173" stroke="#FFFFFF" stroke-width="2"/>
+<line x1="300" y1="173" x2="498" y2="173" stroke="#587692" stroke-width="1.4" stroke-dasharray="5 5"/>
+<text x="290" y="95" font-size="19" fill="#FFFFFF" text-anchor="end">10</text>
+<line x1="294" y1="88" x2="300" y2="88" stroke="#FFFFFF" stroke-width="2"/>
+<line x1="300" y1="88" x2="498" y2="88" stroke="#587692" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="300" y="207" width="39.6" height="51" fill="#466A8C" stroke="#FFFFFF" stroke-width="2"/>
+<text x="319.8" y="199" font-size="20" fill="#FFFFFF" text-anchor="middle">3</text>
+<rect x="339.6" y="156" width="39.6" height="102" fill="#2E7066" stroke="#FFFFFF" stroke-width="2"/>
+<text x="359.4" y="148" font-size="20" fill="#FFFFFF" text-anchor="middle">6</text>
+<rect x="379.2" y="156" width="39.6" height="102" fill="#2E7066" stroke="#FFFFFF" stroke-width="2"/>
+<text x="399" y="148" font-size="20" fill="#FFFFFF" text-anchor="middle">6</text>
+<rect x="418.8" y="190" width="39.6" height="68" fill="#466A8C" stroke="#FFFFFF" stroke-width="2"/>
+<text x="438.6" y="182" font-size="20" fill="#FFFFFF" text-anchor="middle">4</text>
+<rect x="458.4" y="241" width="39.6" height="17" fill="#466A8C" stroke="#FFFFFF" stroke-width="2"/>
+<text x="478.20000000000005" y="233" font-size="20" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="300" y="285" font-size="19" fill="#FFFFFF" text-anchor="middle">10</text>
+<text x="339.6" y="285" font-size="19" fill="#FFFFFF" text-anchor="middle">15</text>
+<text x="379.2" y="285" font-size="19" fill="#FFFFFF" text-anchor="middle">20</text>
+<text x="418.8" y="285" font-size="19" fill="#FFFFFF" text-anchor="middle">25</text>
+<text x="458.4" y="285" font-size="19" fill="#FFFFFF" text-anchor="middle">30</text>
+<text x="498" y="285" font-size="19" fill="#FFFFFF" text-anchor="middle">35</text>
+<text x="260" y="325" font-size="20" fill="#FFFFFF" text-anchor="middle">投げたきょり（m）　　　　投げたきょり（m）</text>
+<text x="143" y="358" font-size="20" fill="#FFFFFF" text-anchor="middle">山は20以上25未満</text><text x="400" y="358" font-size="20" fill="#FFFFFF" text-anchor="middle">山は15以上25未満</text></svg></div></div>
       <div class="answer">
-        <p>【答え】中央値・<ruby>最頻値<rt>さいひんち</rt></ruby>・最大値・最小値や、ヒストグラム・ドットプロットの山の位置と散らばり具合。</p>
+        <p>【答え】中央値・<ruby>最頻値<rt>さいひんち</rt></ruby>・最大値・最小値や、ヒストグラム・ドットプロットの山の位置と散らばり具合です。</p>
+        <p>この例では、人数はA組が<math><mn>1</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>7</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>20</mn></math>人、B組が<math><mn>3</mn><mo>+</mo><mn>6</mn><mo>+</mo><mn>6</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>20</mn></math>人で同じです。A組の山は「20以上25未満」にあり、<math><mn>25</mn><mi>m</mi></math>以上の人は<math><mn>5</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>8</mn></math>人です。B組で<math><mn>25</mn><mi>m</mi></math>以上の人は<math><mn>4</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>5</mn></math>人なので、この見方ではA組のほうが記録のよい人が多いと言えます。</p>
       </div>
     </section>
 
     <section class="caution">
       <h2><ruby>間違<rt>まちが</rt></ruby>いやすいポイント</h2>
-      <p>「A組の方がよい」と言うときは、必ず「中央値が○m高く、○m以上の人数が○人多いから」と<ruby>根拠<rt>こんきょ</rt></ruby>の数字をそえよう。</p>
+      <p>「25m以上投げた人は、A組が8人、B組が5人で、A組のほうが3人多い」のように、何を比べたかと、<ruby>根拠<rt>こんきょ</rt></ruby>になる数字をそえましょう。平均値だけでは言えないことも、図と組み合わせると説明できます。</p>
     </section>
   </main>
-
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
 </html>

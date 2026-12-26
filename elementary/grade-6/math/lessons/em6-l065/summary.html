@@ -5,44 +5,85 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>第65回 組み合わせた立体の体積｜小学6年算数 要約</title>
   <link rel="stylesheet" href="../../../../../assets/style.css">
+  <style>
+    .math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+    .math-line > math[display="block"] { margin: 0; }
+    math { font-size: 1.08em; }
+    .fig { display: block; width: 100%; max-width: 520px; height: auto; margin: 12px auto; }
+    table.data-table { border-collapse: collapse; margin: 12px auto; }
+    table.data-table th, table.data-table td { border: 1px solid #466A8C; padding: 6px 10px; text-align: center; }
+    table.data-table th { background: #22374F; }
+
+    @media (max-width: 363px) {
+      .fig-scroll { margin: 12px -14px 12px -14px; overflow-x: auto; }
+      .fig-scroll > div { min-width: 282px; overflow: clip; }
+      .fig-scroll .fig { min-width: 298px; margin: 0 0 0 min(0px, calc((100% - 298px) * 0.5000)); }
+    }
+    @media (max-width: 440px) {
+      .table-scroll { margin: 12px -10px; overflow-x: auto; }
+      li.table-only { list-style: none; }
+      li > .table-scroll { margin-left: calc(-1.2em - 10px); }
+      .table-scroll table { margin: 0 auto; }
+      .table-scroll table.data-table :is(th, td) { padding-inline: 6px; text-wrap: balance; }
+    }
+  </style>
 </head>
 <body class="lesson-summary">
   <main>
-    <nav class="summary-nav" aria-label="ページ移動">
-    <a class="summary-previous" href="../em6-l064/summary.html">← 前の授業へ</a>
-    <a id="summary-back" href="../../">学習一覧に戻る</a>
-    <a class="summary-next" href="../em6-l066/summary.html">次の授業へ →</a>
+    <nav class="summary-nav">
+      <a class="summary-previous" href="../em6-l064/summary.html"><ruby>前<rt>まえ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>へ</a>
+      <a id="summary-back" href="../../">← <ruby>一覧<rt>いちらん</rt></ruby>にもどる</a>
+      <a class="summary-next" href="../em6-l066/summary.html"><ruby>次<rt>つぎ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>へ</a>
     </nav>
     <h1>第65回 組み合わせた立体の体積</h1>
 
     <section class="goal">
       <h2>学習のねらい</h2>
-      <p>L字型の角柱や半円柱、中がくりぬかれた円柱などの複合立体の体積を、「底面積×高さ」や分割で工夫して求められるようになる。</p>
+      <p>L字型の角柱や半円柱、中がくりぬかれた円柱などの組み合わさった立体の体積を、「<math><mtext>底面積</mtext><mo>×</mo><mtext>高さ</mtext></math>」や分ける・引く工夫で求められるようになります。</p>
     </section>
 
     <section class="points">
       <h2>重要ポイント</h2>
       <ul>
-      <li>高さがどこも同じ柱体（L字型柱やドーナツ型円柱など）は、「複雑な底面の面積」を先に求めてから高さをかけると一発で解ける。</li>
-      <li>たとえば底面が半円の半円柱の体積は「半径×半径×3.14÷2×高さ」で求められる。</li>
-      <li>分けたり引いたりする方法と、「全体の底面積×高さ」の方法の両方を使い分けよう。</li>
+      <li>高さがどこも同じ柱（L字型の柱や、ドーナツ型の円柱など）は、底面全体の面積を先に求めてから高さをかけると、一度に求められます。</li>
+      <li>たとえば底面が半円の半円柱の体積は、<math><mtext>半径</mtext><mo>×</mo><mtext>半径</mtext><mo>×</mo><mn>3.14</mn><mo>÷</mo><mn>2</mn><mo>×</mo><mtext>高さ</mtext></math>で求められます。</li>
+      <li>分けてたす方法、全体から引く方法、「<math><mtext>底面積</mtext><mo>×</mo><mtext>高さ</mtext></math>」の方法を、形に合わせて使い分けましょう。</li>
+      <li class="table-only">      <div class="table-scroll"><table class="data-table">
+        <tr><th>立体の形</th><th>考え方</th></tr>
+        <tr><td>高さがどこも同じ柱</td><td>底面全体の面積を求めて高さをかける</td></tr>
+        <tr><td>2つの立体の組み合わせ</td><td>分けて、それぞれの体積をたす</td></tr>
+        <tr><td>中がくりぬかれた立体</td><td>全体の体積から、くりぬいた部分を引く</td></tr>
+      </table></div></li>
       </ul>
     </section>
 
     <section class="example">
       <h2>例題・確認ワーク</h2>
-      <p>【問題】底面が半径4cmの半円で、高さが10cmの半円柱の体積を求めよう。</p>
+      <p>【問題】底面が半径<math><mn>4</mn><mi>cm</mi></math>の半円で、高さが<math><mn>10</mn><mi>cm</mi></math>の半円柱の体積を求めよう。</p>
+<div class="fig-scroll"><div><svg class="fig" viewBox="0 0 520 282" role="img" aria-label="半径4cmの半円が底面で、底面間の長さが10cmの半円柱。">
+<path d="M104.434 129.868L264.434 49.868A84 84 0 0 1 386 125L226 205A84 84 0 0 0 104.434 129.868Z" fill="#365A7D" stroke="#FFFFFF" stroke-width="2.5"/>
+<path d="M58 205A84 84 0 0 1 226 205Z" fill="#2A7468" stroke="#FFFFFF" stroke-width="2.5"/>
+<path d="M58 205L218 125A84 84 0 0 1 264.434 49.868M218 125H386" fill="none" stroke="#B0C7DE" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="142" y="192" font-size="22" fill="#FFFFFF" text-anchor="middle">底面</text>
+<line x1="142" y1="205" x2="226" y2="205" stroke="#F48B82" stroke-width="4"/>
+<circle cx="142" cy="205" r="4" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="182" y="235" font-size="21" fill="#FFFFFF" text-anchor="middle">半径 4cm</text>
+<path d="M241 229L401 149M236 219L246 239M396 139L406 159" fill="none" stroke="#F48B82" stroke-width="3"/>
+<text x="399" y="210" font-size="21" fill="#FFFFFF" text-anchor="middle">高さ 10cm</text>
+<line x1="346" y1="192" x2="328" y2="186" stroke="#F48B82" stroke-width="2"/>
+</svg></div></div>
       <div class="answer">
-        <p>【答え】底面積：4×4×3.14÷2＝8×3.14＝25.12㎠。体積：25.12×10＝251.2　答え：251.2㎤。</p>
+        <p>【答え】底面積は円の面積の半分です。</p>
+<div class="math-line"><math display="block"><mtext>底面積</mtext><mo>=</mo><mn>4</mn><mo>×</mo><mn>4</mn><mo>×</mo><mn>3.14</mn><mo>÷</mo><mn>2</mn><mo>=</mo><mn>8</mn><mo>×</mo><mn>3.14</mn><mo>=</mo><mn>25.12</mn><msup><mi>cm</mi><mn>2</mn></msup></math><math display="block"><mtext>体積</mtext><mo>=</mo><mn>25.12</mn><mo>×</mo><mn>10</mn><mo>=</mo><mn>251.2</mn><msup><mi>cm</mi><mn>3</mn></msup></math></div>
+        <p>答えは<math><mn>251.2</mn><msup><mi>cm</mi><mn>3</mn></msup></math>です。</p>
       </div>
     </section>
 
     <section class="caution">
       <h2><ruby>間違<rt>まちが</rt></ruby>いやすいポイント</h2>
-      <p>柱体の体積では、とにかく「同じ形の切り口（底面）はどこか？」を見つけるのが一番の近道だよ。</p>
+      <p>柱の体積では、底面と平行にどこで切っても、切り口の形と大きさが底面と同じになります。穴があるときは、穴も同じ形と大きさで反対側まで通っているか確かめましょう。底面が見つかれば、あとは底面積と高さをかけるだけです。</p>
     </section>
   </main>
-
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
 </html>

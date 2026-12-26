@@ -5,44 +5,75 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>第52回 重なる場合をなかまに分けて考えよう｜小学6年算数 要約</title>
   <link rel="stylesheet" href="../../../../../assets/style.css">
+  <style>
+    .math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+    .math-line > math[display="block"] { margin: 0; }
+    math { font-size: 1.08em; }
+    .fig { display: block; width: 100%; max-width: 520px; height: auto; margin: 12px auto; }
+    table.data-table { border-collapse: collapse; margin: 12px auto; }
+    table.data-table th, table.data-table td { border: 1px solid #466A8C; padding: 6px 10px; text-align: center; }
+    table.data-table th { background: #22374F; }
+
+    @media (max-width: 377px) {
+      .fig-scroll { margin: 12px -14px 12px -14px; overflow-x: auto; }
+      .fig-scroll > div { min-width: 306px; overflow: clip; }
+      .fig-scroll .fig { min-width: 312px; margin: 0 0 0 min(0px, calc((100% - 312px) * 0.5000)); }
+    }
+  </style>
 </head>
 <body class="lesson-summary">
   <main>
-    <nav class="summary-nav" aria-label="ページ移動">
-    <a class="summary-previous" href="../em6-l051/summary.html">← 前の授業へ</a>
-    <a id="summary-back" href="../../">学習一覧に戻る</a>
-    <a class="summary-next" href="../em6-l053/summary.html">次の授業へ →</a>
+    <nav class="summary-nav">
+      <a class="summary-previous" href="../em6-l051/summary.html"><ruby>前<rt>まえ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>へ</a>
+      <a id="summary-back" href="../../">← <ruby>一覧<rt>いちらん</rt></ruby>にもどる</a>
+      <a class="summary-next" href="../em6-l053/summary.html"><ruby>次<rt>つぎ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>へ</a>
     </nav>
     <h1>第52回 重なる場合をなかまに分けて考えよう</h1>
 
     <section class="goal">
       <h2>学習のねらい</h2>
-      <p>いくつかの条件が重なる場合の数を、なかま分け（分類）して重なりを引いたり整理したりして求められるようになる。</p>
+      <p>2つの条件のうち、少なくとも一方にあてはまるものを数えよう。両方にあてはまるものを2回数えないようにするのが目標だよ。</p>
     </section>
 
     <section class="points">
       <h2>重要ポイント</h2>
       <ul>
       <li>たとえば「1から20までの整数のうち、2の倍数または3の倍数」を数えるとき、2の倍数（10こ）と3の倍数（6こ）をたすと、両方の倍数である「6の倍数（6、12、18の3こ）」を2回数えてしまう。</li>
-      <li>そこで、重なった3こを引いて 10＋6−3＝13こ と正確に求める。</li>
-      <li>ベン図や表を使って、どの部分が重なっているかを目に見える形にするとまちがえない。</li>
+      <li>そこで、重なった3こを引いて <math><mn>10</mn><mo>+</mo><mn>6</mn><mo>−</mo><mn>3</mn><mo>=</mo><mn>13</mn></math> こ と正確に求める。</li>
+      <li>2つの円の図や表を使って、どの部分が重なっているかを見える形にするとまちがえない。</li>
       </ul>
+      <div class="fig-scroll"><div><svg class="fig" viewBox="0 0 520 344" role="img" aria-label="1から20までの整数で、2の倍数だけが7こ、3の倍数だけが3こ、両方の倍数が3こ。">
+<rect x="12" y="10" width="496" height="320" fill="none" stroke="#466A8C" stroke-width="2"/>
+<text x="260" y="42" font-size="21" fill="#FFFFFF" text-anchor="middle">1から20までの整数</text>
+<circle cx="192" cy="191" r="122" fill="#22374F" stroke="#5E97C8" stroke-width="3"/>
+<circle fill-opacity="0.55" cx="328" cy="191" r="122" fill="#122B25" stroke="#3E9C87" stroke-width="3"/>
+<text x="144" y="157" font-size="21" fill="#FFFFFF" text-anchor="middle">2の倍数</text>
+<text x="144" y="188" font-size="21" fill="#FFFFFF" text-anchor="middle">だけ</text>
+<text x="144" y="222" font-size="21" fill="#FFFFFF" text-anchor="middle">7こ</text>
+<text x="376" y="157" font-size="21" fill="#FFFFFF" text-anchor="middle">3の倍数</text>
+<text x="376" y="188" font-size="21" fill="#FFFFFF" text-anchor="middle">だけ</text>
+<text x="376" y="222" font-size="21" fill="#FFFFFF" text-anchor="middle">3こ</text>
+<text x="260" y="161" font-size="21" fill="#FFFFFF" text-anchor="middle">両方</text>
+<text x="260" y="196" font-size="20" fill="#FFFFFF" text-anchor="middle">6、12、18</text>
+<text x="260" y="228" font-size="21" fill="#FFFFFF" text-anchor="middle">3こ</text>
+</svg></div></div>
     </section>
 
     <section class="example">
       <h2>例題・確認ワーク</h2>
       <p>【問題】1から12までの整数の中に、2の倍数または3の倍数は何こありますか。</p>
       <div class="answer">
-        <p>【答え】2の倍数：6こ、3の倍数：4こ、6の倍数（両方）：2こ。6＋4−2＝8　答え：8こ。</p>
+        <p>【答え】2の倍数は6こ、3の倍数は4こ、両方にあてはまる6の倍数は2こです。</p>
+        <div class="math-line"><math display="block"><mn>6</mn><mo>+</mo><mn>4</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>8</mn></math></div>
+        <p>答え：8こ。</p>
       </div>
     </section>
 
     <section class="caution">
       <h2><ruby>間違<rt>まちが</rt></ruby>いやすいポイント</h2>
-      <p>重なっている部分を2回数えたままにしないように、「A＋B−(AとBの両方)」をいつも意識しよう。</p>
+      <p>重なっている部分を2回数えたままにしないように、「<math><mtext>一方の数</mtext><mo>+</mo><mtext>もう一方の数</mtext><mo>−</mo><mtext>両方にあてはまる数</mtext></math>」で求めよう。</p>
     </section>
   </main>
-
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>
 </html>
