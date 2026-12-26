@@ -2,7 +2,7 @@ import { localDateKey } from "./daily-study.js";
 
 const el = id => document.getElementById("transfer-" + id);
 const status = el("status"), file = el("file"), panel = el("preview");
-const controls = ["export", "import", "confirm", "cancel"].map(el);
+const controls = ["export", "import", "drive", "confirm", "cancel"].map(el);
 const load = () => import("./study-transfer.js");
 let preview, busy = false;
 
@@ -52,19 +52,78 @@ async function run(task) {
 document.getElementById("open-settings").addEventListener("click", () => {
   if (!busy) { clear(); void showHeld(); }
 });
-el("export").addEventListener("click", () => run(async () => {
-  clear();
+function filename() {
+  return "Classroom-" + localDateKey() + "-" + Date.now() + ".json";
+}
+async function makeExport(name) {
   status.textContent = "学習記録をまとめています…";
   const data = await (await load()).exportTransfer();
-  const blob = new Blob([JSON.stringify(data)], { type: "application/json" });
+  const file = new File([JSON.stringify(data)], name, { type: "application/json" });
+  const count = Object.values(data.history).reduce((sum, rows) => sum + rows.length, 0);
+  return { file, count };
+}
+function download(file) {
   const link = document.createElement("a");
-  link.href = URL.createObjectURL(blob);
-  link.download = "Classroom-" + localDateKey() + "-" + Date.now() + ".json";
+  link.href = URL.createObjectURL(file);
+  link.download = file.name;
   document.body.append(link);
   try { link.click(); }
   finally { link.remove(); setTimeout(() => URL.revokeObjectURL(link.href), 60000); }
-  const count = Object.values(data.history).reduce((sum, rows) => sum + rows.length, 0);
-  status.textContent = "解答・答え確認 " + count + "件を含むファイルの保存を開始しました。\n" + link.download;
+}
+el("export").addEventListener("click", () => run(async () => {
+  clear();
+  const { file, count } = await makeExport(filename());
+  download(file);
+  status.textContent = "解答・答え確認 " + count + "件を含むファイルの保存を開始しました。\n" + file.name;
+}));
+el("drive").addEventListener("click", () => run(async () => {
+  clear();
+  const name = filename();
+  let handle;
+  if (typeof window.showSaveFilePicker === "function") {
+    // Open before any asynchronous storage reads, while the click is still active.
+    try {
+      handle = await window.showSaveFilePicker({
+        id: "classroom-drive", suggestedName: name,
+        types: [{ description: "Classroom 学習記録", accept: { "application/json": [".json"] } }]
+      });
+    } catch (error) {
+      status.textContent = error.name === "AbortError" ? "保存をキャンセルしました。" :
+        "保存画面を開けませんでした。「学習記録を書き出す」から保存してください。";
+      return;
+    }
+  }
+  const { file, count } = await makeExport(name);
+  if (handle) {
+    status.textContent = "選んだ場所に保存しています…";
+    try {
+      const writer = await handle.createWritable();
+      try {
+        await writer.write(file);
+        await writer.close();
+      } catch (error) {
+        await writer.abort().catch(() => {});
+        throw error;
+      }
+      status.textContent = "解答・答え確認 " + count + "件を含むファイルを選んだ場所に保存しました。\n" + handle.name;
+    } catch {
+      status.textContent = "保存できませんでした。空き容量と書き込み権限を確認するか、「学習記録を書き出す」を使ってください。";
+    }
+    return;
+  }
+  const payload = { files: [file] };
+  if (navigator.share && navigator.canShare?.(payload)) {
+    try {
+      await navigator.share(payload);
+      status.textContent = "共有先で保存結果を確認してください。\n" + file.name;
+    } catch (error) {
+      status.textContent = error.name === "AbortError" ? "共有をキャンセルしました。" :
+        "共有できませんでした。「学習記録を書き出す」から保存してください。";
+    }
+    return;
+  }
+  download(file);
+  status.textContent = "このブラウザーでは保存先を選べないため、ダウンロードを開始しました。次のファイルをGoogle Driveにアップロードしてください。\n" + file.name;
 }));
 el("import").addEventListener("click", () => {
   clear();
