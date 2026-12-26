@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { mainQuestionSet, examQuestions, questionIds, isRecognizedCorrect }
@@ -88,8 +88,23 @@ test("理科のURL時代の記録とv2記録が同じM1として認定・日次�
 
 test("公開授業すべてが固定ID形式で一覧属性と一致する", async () => {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-  const { summary, inconsistencies } = await scanHistoryFormats(root);
-  assert.equal(summary.total, 1718);
-  assert.deepEqual(summary.byFormat, { fixed: 1718, hash: 0, url: 0, unknown: 0 });
+  // Discover the actual lesson pages independently of the published links.
+  // Comparing paths catches skipped pages even if another link is duplicated.
+  const pages = [];
+  for (const school of ["elementary", "junior-high"]) {
+    const files = await readdir(path.join(root, school), { recursive: true });
+    const found = files.filter(file =>
+      /^grade-\d+\/[^/]+\/lessons\/[^/]+\/questions\.html$/.test(file.split(path.sep).join("/")));
+    assert.ok(found.length > 0, `No lesson pages found for ${school}`);
+    pages.push(...found.map(file => path.join(school, file)));
+  }
+
+  const { lessons, summary, inconsistencies } = await scanHistoryFormats(root);
   assert.deepEqual(inconsistencies, []);
+  const published = lessons.map(({ list, questionsTarget }) =>
+    path.join(path.dirname(list), questionsTarget));
+  assert.equal(new Set(published).size, published.length, "Duplicate published lesson links");
+  assert.deepEqual(published.sort(), pages.sort());
+  assert.equal(summary.total, pages.length);
+  assert.deepEqual(summary.byFormat, { fixed: pages.length, hash: 0, url: 0, unknown: 0 });
 });

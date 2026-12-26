@@ -18,6 +18,14 @@
     [data-main-question-set] > .practice-panel[hidden] { display: none; }
     .question-switcher { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 18px; }
     .question-switcher button:disabled { opacity: .5; cursor: default; }
+    /* 旧M3の履歴では、1行に積を2組ずつ表示する。 */
+    @media (max-width: 540px) {
+      .practice-history-list math:has(mrow > :nth-child(17)) { display: block; }
+      .practice-history-list math mrow:has(> :nth-child(17)) {
+        display: grid; grid-template-columns: repeat(12, max-content);
+        gap: .2em .08em; justify-items: center;
+      }
+    }
   </style>
   <script src="../../../../../assets/numbas/math-config.js"></script>
   <script defer src="../../../../../assets/numbas/engine/mathjax/tex-svg.js"></script>
