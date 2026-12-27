@@ -5,66 +5,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>先取り授業 ダイヤグラム①：グラフの読み方・かき方｜小学6年算数 要約</title>
   <link rel="stylesheet" href="../../../../../assets/style.css">
+  <style>
+    .math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+    .math-line > math[display="block"] { margin: 0; }
+    .fig { display: block; width: 100%; height: auto; margin: 1em auto; }
+    table.data-table { width: 100%; border-collapse: collapse; margin: 1em auto; }
+    table.data-table :is(th,td) { border: 1px solid #60809a; text-align: center; padding: .4em .15em; }
+    table.data-table th { background: #224864; }
+    ruby { white-space: nowrap; }
+    @media (max-width: 370px) {
+      .lesson-summary .summary-nav { grid-template-columns: minmax(0, 1fr) auto; }
+    }
+  </style>
 </head>
 <body class="lesson-summary">
   <main>
     <nav class="summary-nav" aria-label="ページ移動">
-      <a class="summary-previous" href="../em6-l103/summary.html">← 誘導元の授業へ</a>
-      <a id="summary-back" href="../../">学習一覧に戻る</a>
+      <a class="summary-previous" href="../em6-l103/summary.html">← <ruby>誘導元<rt>ゆうどうもと</rt></ruby>の授業へ</a>
+      <a id="summary-back" href="../../">学習<ruby>一覧<rt>いちらん</rt></ruby>に<ruby>戻<rt>もど</rt></ruby>る</a>
     </nav>
     <h1>ダイヤグラム①：グラフの読み方・かき方</h1>
-
-    <section class="goal">
-      <h2>学習のねらい</h2>
-      <p>横軸（時間）と縦軸（出発地点からの距離）を使ったグラフを読み書きし、線の向き・<ruby>傾<rt>かたむ</rt></ruby>き・水平線から速さや休んでいる時間を読み取れるようになる。</p>
-    </section>
-
-    <section class="points">
-      <h2>重要ポイント</h2>
-      <ul>
-        <li>横軸は時刻や経過時間、縦軸は出発地点からの距離を表す。</li>
-        <li>同じ道を行き来するとき、<strong>右上がり</strong>は出発地点から遠ざかる動き、<strong>水平な線</strong>は止まっている状態、<strong>右下がり</strong>は出発地点へ戻る動き。</li>
-        <li>同じ目盛りのグラフでは、傾きが急なほど速い。速さ＝その区間で進んだ道のり÷かかった時間。</li>
-      </ul>
-      <p>たとえば、家から1200mはなれた図書館へ行き、休みながら帰ってくる動きをグラフで表すと、次のようになる。</p>
-      <svg width="100%" viewBox="0 0 480 245" role="img" aria-label="家から図書館までの移動。0分0m、10分600m、15分600m、25分1200m、35分1200m、50分0m。">
-        <path d="M64 24V210H446" fill="none" stroke="currentColor" stroke-width="1.8"/>
-        <text x="62" y="19" font-size="17" text-anchor="middle" fill="currentColor">m</text>
-        <text x="449" y="230" font-size="17" fill="currentColor">分</text>
-        <path d="M64 210v5" stroke="currentColor"/><text x="64" y="232" font-size="17" text-anchor="middle" fill="currentColor">0</text>
-        <path d="M138 210v5" stroke="currentColor"/><text x="138" y="232" font-size="17" text-anchor="middle" fill="currentColor">10</text>
-        <path d="M175 210v5" stroke="currentColor"/><text x="175" y="232" font-size="17" text-anchor="middle" fill="currentColor">15</text>
-        <path d="M249 210v5" stroke="currentColor"/><text x="249" y="232" font-size="17" text-anchor="middle" fill="currentColor">25</text>
-        <path d="M323 210v5" stroke="currentColor"/><text x="323" y="232" font-size="17" text-anchor="middle" fill="currentColor">35</text>
-        <path d="M434 210v5" stroke="currentColor"/><text x="434" y="232" font-size="17" text-anchor="middle" fill="currentColor">50</text>
-        <path d="M64 123H434" stroke="currentColor" stroke-dasharray="4 5" opacity="0.4"/><text x="57" y="129" font-size="17" text-anchor="end" fill="currentColor">600</text>
-        <path d="M64 36H434" stroke="currentColor" stroke-dasharray="4 5" opacity="0.4"/><text x="57" y="42" font-size="17" text-anchor="end" fill="currentColor">1200</text>
-        <polyline points="64,210 138,123 175,123 249,36 323,36 434,210" stroke="currentColor" stroke-width="3" fill="none" stroke-linejoin="round"/>
-      </svg>
-      <table>
-        <thead><tr><th scope="col">経過時間（分）</th><th scope="col">動き</th><th scope="col">分速</th></tr></thead>
-        <tbody>
-          <tr><td>0〜10</td><td>600m進む</td><td>60m</td></tr>
-          <tr><td>10〜15</td><td>休む</td><td>0m</td></tr>
-          <tr><td>15〜25</td><td>600m進む</td><td>60m</td></tr>
-          <tr><td>25〜35</td><td>図書館にいる</td><td>0m</td></tr>
-          <tr><td>35〜50</td><td>家へ戻る</td><td>80m</td></tr>
-        </tbody>
-      </table>
-      <p>帰りは1200÷15＝80m/分。行きより速いので、帰りの線の傾きのほうが急になる。</p>
-    </section>
-
-    <section class="example">
-      <h2>例題・<ruby>確認<rt>かくにん</rt></ruby>ワーク</h2>
-      <p>【問題】妹が家から900mはなれた駅に向かいます。分速60mで10分歩き、3分間止まったあと、分速75mで駅まで歩きました。何分後に駅に着きますか。グラフにはどの点をとればよいですか。</p>
-      <div class="answer">
-        <p>【答え】はじめに60×10＝600m進む。残りは900−600＝300m、300÷75＝4分。10＋3＋4＝17分後。横軸を分、縦軸をmとし、(0,0)→(10,600)→(13,600)→(17,900)を順に直線で結ぶ。</p>
-      </div>
-    </section>
-
-    <section class="caution">
-      <h2><ruby>間違<rt>まちが</rt></ruby>いやすいポイント</h2>
-      <p>縦軸の値が家からの距離なら、帰りには値が小さくなる。これまでに進んだ道のりの合計とはちがうことに注意しよう。</p>
+    <section class="goal"><h2>学習のねらい</h2><p>時間と場所の関係を表すグラフをダイヤグラムといいます。線の向きや<ruby>傾<rt>かたむ</rt></ruby>きから、歩いた時間と休んだ時間を読み取ろう。</p></section>
+    <section class="points"><h2>重要ポイント</h2>
+    <p>家から1200m先の図書館まで同じ道を<ruby>往復<rt>おうふく</rt></ruby>します。横の<ruby>軸<rt>じく</rt></ruby>は出発からの時間、たての軸は家からの<ruby>距離<rt>きょり</rt></ruby>です。</p>
+    <svg class="fig" style="max-width:300px" viewBox="0 -5 300 256" role="img" aria-label="図書館までの往復。水平なところで休む"><text x="52" y="16" fill="#fff" text-anchor="start">家からの距離（m）</text><text x="38" y="208" fill="#fff" text-anchor="middle">0</text><line x1="93.6" y1="28" x2="93.6" y2="190" stroke="#49687e" stroke-width="1" /><text x="93.6" y="210" fill="#fff" text-anchor="middle">10</text><line x1="116.4" y1="28" x2="116.4" y2="190" stroke="#49687e" stroke-width="1" /><text x="116.4" y="210" fill="#fff" text-anchor="middle">15</text><line x1="162.0" y1="28" x2="162.0" y2="190" stroke="#49687e" stroke-width="1" /><text x="162.0" y="210" fill="#fff" text-anchor="middle">25</text><line x1="207.6" y1="28" x2="207.6" y2="190" stroke="#49687e" stroke-width="1" /><text x="207.6" y="210" fill="#fff" text-anchor="middle">35</text><line x1="276.0" y1="28" x2="276.0" y2="190" stroke="#49687e" stroke-width="1" /><text x="276.0" y="210" fill="#fff" text-anchor="middle">50</text><line x1="48" y1="109.0" x2="276" y2="109.0" stroke="#49687e" stroke-width="1" /><text x="40" y="114.0" fill="#fff" text-anchor="end">600</text><line x1="48" y1="28.0" x2="276" y2="28.0" stroke="#49687e" stroke-width="1" /><text x="40" y="33.0" fill="#fff" text-anchor="end">1200</text><line x1="48" y1="24" x2="48" y2="190" stroke="white" stroke-width="2" /><line x1="48" y1="190" x2="282" y2="190" stroke="white" stroke-width="2" /><line x1="48.0" y1="190.0" x2="93.6" y2="109.0" stroke="#68e5bd" stroke-width="3" /><line x1="93.6" y1="109.0" x2="116.4" y2="109.0" stroke="#68e5bd" stroke-width="3" /><line x1="116.4" y1="109.0" x2="162.0" y2="28.0" stroke="#68e5bd" stroke-width="3" /><line x1="162.0" y1="28.0" x2="207.6" y2="28.0" stroke="#68e5bd" stroke-width="3" /><line x1="207.6" y1="28.0" x2="276.0" y2="190.0" stroke="#68e5bd" stroke-width="3" /><circle cx="48.0" cy="190.0" r="4" fill="#68e5bd" stroke="none"/><circle cx="93.6" cy="109.0" r="4" fill="#68e5bd" stroke="none"/><circle cx="116.4" cy="109.0" r="4" fill="#68e5bd" stroke="none"/><circle cx="162.0" cy="28.0" r="4" fill="#68e5bd" stroke="none"/><circle cx="207.6" cy="28.0" r="4" fill="#68e5bd" stroke="none"/><circle cx="276.0" cy="190.0" r="4" fill="#68e5bd" stroke="none"/><text x="283" y="240" fill="#fff" text-anchor="end">時間（分）</text></svg>
+    <table class="data-table"><thead><tr><th>時間（分）</th><th>家から（m）</th><th>動き</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>出発</td></tr><tr><td>10</td><td>600</td><td>休み始め</td></tr><tr><td>15</td><td>600</td><td>再出発</td></tr><tr><td>25</td><td>1200</td><td>図書館に<ruby>到着<rt>とうちゃく</rt></ruby></td></tr><tr><td>35</td><td>1200</td><td>帰り始め</td></tr><tr><td>50</td><td>0</td><td>帰宅</td></tr></tbody></table>
+    <p>右上がりは家から遠ざかり、右下がりは家にもどる動きです。横に進んでも高さが変わらないところは休んでいます。</p>
+    <p>同じ目もりなら、線が急なほど速く進みます。速さはその区間の道のりを時間でわって求めます。</p>
+    <div class="math-line"><math display="block"><mn>600</mn><mo>÷</mo><mn>10</mn><mo>=</mo><mn>60</mn></math><math display="block"><mn>50</mn><mo>−</mo><mn>35</mn><mo>=</mo><mn>15</mn></math><math display="block"><mn>1200</mn><mo>÷</mo><mn>15</mn><mo>=</mo><mn>80</mn></math></div>
+    <p>行きに歩いている間は、前半も後半も分速60mです。<ruby>途中<rt>とちゅう</rt></ruby>で休んだ5分をふくめると、出発から図書館に着くまでの平均の速さは <math><mn>1200</mn><mo>÷</mo><mn>25</mn><mo>=</mo><mn>48</mn></math> で分速48mです。帰りは休まず歩いて分速80mです。</p>
+    </section><section class="example"><h2>例題・<ruby>確認<rt>かくにん</rt></ruby>ワーク</h2>
+    <p><strong>【問題】</strong>家から900m先の駅へ、妹が分速60mで10分歩き、3分休み、分速75mで残りを歩きました。何分後に着くかな。グラフの点も考えよう。</p>
+    <div class="answer">
+    <p><strong>【考え方・答え】</strong><ruby>最初<rt>さいしょ</rt></ruby>に進んだ分を引き、残りを歩く時間を求めます。</p>
+    <div class="math-line"><math display="block"><mn>60</mn><mo>×</mo><mn>10</mn><mo>=</mo><mn>600</mn></math><math display="block"><mn>900</mn><mo>−</mo><mn>600</mn><mo>=</mo><mn>300</mn></math><math display="block"><mn>300</mn><mo>÷</mo><mn>75</mn><mo>=</mo><mn>4</mn></math><math display="block"><mn>10</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>17</mn></math></div>
+    <p>17分後に着きます。（分、m）の順に <math><mo>(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>)</mo></math>、<math><mo>(</mo><mn>10</mn><mo>,</mo><mn>600</mn><mo>)</mo></math>、<math><mo>(</mo><mn>13</mn><mo>,</mo><mn>600</mn><mo>)</mo></math>、<math><mo>(</mo><mn>17</mn><mo>,</mo><mn>900</mn><mo>)</mo></math> をとり、順に直線で結びます。</p>
+    </div>
+    </section><section class="caution"><h2><ruby>間違<rt>まちが</rt></ruby>いやすいポイント</h2>
+    <p>帰りにグラフが下がるのは、家との距離が短くなるからです。歩いた道のりの<ruby>合計<rt>ごうけい</rt></ruby>は、帰りもふえ続けます。</p>
     </section>
   </main>
 

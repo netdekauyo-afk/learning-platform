@@ -21,26 +21,33 @@
     .times-key li { display: flex; gap: 8px; align-items: baseline; }
     .times-key span { width: 1em; height: 1em; border-radius: 3px; flex: 0 0 1em; align-self: center; }
     .square-values { line-height: 2; font-variant-numeric: tabular-nums; }
+    @media (max-width: 370px) {
+      .lesson-summary .summary-nav { grid-template-columns: minmax(0, 1fr) auto; }
+      .lesson-summary .summary-question { grid-column: 1 / -1; }
+    }
+  </style>
+  <style>
+    .math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+    .math-line > math[display="block"] { margin: 0; }
+    .fig { display: block; width: 100%; height: auto; margin: 1em auto; }
+    table.data-table { width: 100%; border-collapse: collapse; margin: 1em auto; }
+    table.data-table :is(th,td) { border: 1px solid #60809a; text-align: center; padding: .4em .15em; }
+    table.data-table th { background: #224864; }
+    ruby { white-space: nowrap; }
   </style>
 </head>
 <body class="lesson-summary">
   <main>
     <nav class="summary-nav" aria-label="ページ移動">
-      <a class="summary-previous" href="../em4-l008/summary.html">← 誘導元の授業へ</a>
-      <a id="summary-back" href="../../">学習一覧に戻る</a>
+      <a class="summary-previous" href="../em4-l008/summary.html">← <ruby>誘導元<rt>ゆうどうもと</rt></ruby>の授業へ</a>
+      <a id="summary-back" href="../../">学習<ruby>一覧<rt>いちらん</rt></ruby>に<ruby>戻<rt>もど</rt></ruby>る</a>
       <a class="summary-question" href="./questions.html">この時間の問題</a>
     </nav>
     <h1>20までの九九</h1>
-
-    <section class="goal">
-      <h2>学習のねらい</h2>
-      <p>1から20までのかけ算の表を見ながら、九九を広げて覚えておくと、どんな計算に役立つのかを確かめよう。大きな数のかけ算、正方形の面積、わり算にも役立つよ。</p>
-    </section>
-
-    <section class="points">
-      <h2>20までの九九の表</h2>
-      <p>左の数と上の数をかけた答えが、その行と列の交わるところに書いてあるよ。たとえば12×14は168。かける順番を入れかえても答えは同じなので、同じ計算は1回だけのせている。空いている場所の答えは、数の順番を入れかえて見つけよう。</p>
-      <div class="times-scroll" role="region" aria-label="20までの九九の表（横にスクロールできます）" tabindex="0">
+    <section class="goal"><h2>学習のねらい</h2><p>いつもの九九を20まで広げよう。かけ算だけでなく、正方形の<ruby>面積<rt>めんせき</rt></ruby>やわり算にも使えます。</p></section>
+    <section class="points"><h2>重要ポイント</h2>
+    <p>左の数と上の数が<ruby>交<rt>まじ</rt></ruby>わるところを見よう。<math><mn>12</mn><mo>×</mo><mn>14</mn><mo>=</mo><mn>168</mn></math> なら <math><mn>14</mn><mo>×</mo><mn>12</mn><mo>=</mo><mn>168</mn></math> でもあります。空いたますは<ruby>順番<rt>じゅんばん</rt></ruby>を入れかえて<ruby>探<rt>さが</rt></ruby>せばよいので、表には210通りだけをのせています。</p>
+    <div class="times-scroll" role="region" aria-label="20までの九九の表（横にスクロールできます）" tabindex="0">
         <table class="times-table" aria-label="1から20までのかけ算の表">
           <thead><tr><th scope="col">×</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th><th scope="col">11</th><th scope="col">12</th><th scope="col">13</th><th scope="col">14</th><th scope="col">15</th><th scope="col">16</th><th scope="col">17</th><th scope="col">18</th><th scope="col">19</th><th scope="col">20</th></tr></thead>
           <tbody>
@@ -69,41 +76,37 @@
       </div>
       <ul class="times-key">
         <li><span class="basic" aria-hidden="true"></span>青：いつもの九九（1〜9）</li>
-        <li><span class="easy" aria-hidden="true"></span>灰色：1、10、20をかける、計算しやすいもの</li>
+        <li><span class="easy" aria-hidden="true"></span><ruby>灰色<rt>はいいろ</rt></ruby>：青の九九をのぞき、1、10、20のどれかを使う計算</li>
         <li><span class="practice" aria-hidden="true"></span>青緑：2〜9と11〜19のかけ算（72通り）</li>
         <li><span class="priority" aria-hidden="true"></span>オレンジ：11〜19どうしのかけ算（45通り）</li>
       </ul>
-      <p>まずはオレンジの45通りを少しずつ覚えよう。青緑の計算も、いつもの九九を使って<ruby>練習<rt>れんしゅう</rt></ruby>していこう。</p>
+    <p>オレンジの45通りから少しずつ<ruby>覚<rt>おぼ</rt></ruby>え、青緑の72通りはいつもの九九を使って<ruby>練習<rt>れんしゅう</rt></ruby>しよう。</p>
+    <p>同じ<ruby>整数<rt>せいすう</rt></ruby>どうしをかけた答えを<ruby>平方数<rt>へいほうすう</rt></ruby>といいます。たてにも横にも16こずつ小さなますがある正方形を、たて・横ともに10こと6こに分けてみよう。4つの部分のますの数は、<math><mn>10</mn><mo>×</mo><mn>10</mn><mo>=</mo><mn>100</mn></math>、<math><mn>10</mn><mo>×</mo><mn>6</mn><mo>=</mo><mn>60</mn></math>、<math><mn>6</mn><mo>×</mo><mn>10</mn><mo>=</mo><mn>60</mn></math>、<math><mn>6</mn><mo>×</mo><mn>6</mn><mo>=</mo><mn>36</mn></math> です。</p>
+    <svg class="fig" style="max-width:300px" viewBox="0 0 300 237" role="img" aria-label="一辺16の正方形を10と6のところで分ける"><rect x="58" y="29" width="125" height="125" fill="#224864" stroke="#71cdff"/><text x="120.5" y="97.5" fill="#fff" text-anchor="middle">100</text><rect x="183" y="29" width="75" height="125" fill="#18655f" stroke="#71cdff"/><text x="220.5" y="97.5" fill="#fff" text-anchor="middle">60</text><rect x="58" y="154" width="125" height="75" fill="#18655f" stroke="#71cdff"/><text x="120.5" y="197.5" fill="#fff" text-anchor="middle">60</text><rect x="183" y="154" width="75" height="75" fill="#874922" stroke="#71cdff"/><text x="220.5" y="197.5" fill="#fff" text-anchor="middle">36</text><text x="120" y="21" fill="#fff" text-anchor="middle">10</text><text x="220" y="21" fill="#fff" text-anchor="middle">6</text><text x="38" y="96" fill="#fff" text-anchor="middle">10</text><text x="38" y="196" fill="#fff" text-anchor="middle">6</text></svg>
+    <div class="math-line"><math display="block"><mn>16</mn><mo>×</mo><mn>16</mn><mo>=</mo><mn>100</mn><mo>+</mo><mn>60</mn><mo>+</mo><mn>60</mn><mo>+</mo><mn>36</mn></math><math display="block"><mo>=</mo><mn>220</mn><mo>+</mo><mn>36</mn></math><math display="block"><mo>=</mo><mn>256</mn></math></div>
+    <p>10と一の位に分けたり、20までふやしてから、ふやした分を引いたりしても計算できます。</p>
+    <div class="math-line"><math display="block"><mn>13</mn><mo>×</mo><mn>17</mn><mo>=</mo><mn>13</mn><mo>×</mo><mn>10</mn><mo>+</mo><mn>13</mn><mo>×</mo><mn>7</mn></math><math display="block"><mo>=</mo><mn>130</mn><mo>+</mo><mn>91</mn><mo>=</mo><mn>221</mn></math><math display="block"><mn>18</mn><mo>×</mo><mn>19</mn><mo>=</mo><mn>18</mn><mo>×</mo><mn>20</mn><mo>−</mo><mn>18</mn></math><math display="block"><mo>=</mo><mn>360</mn><mo>−</mo><mn>18</mn><mo>=</mo><mn>342</mn></math></div>
+    <table class="data-table"><thead><tr><th>11から15</th><th>16から20</th></tr></thead><tbody><tr><td><math><mn>11</mn><mo>×</mo><mn>11</mn><mo>=</mo><mn>121</mn></math></td><td><math><mn>16</mn><mo>×</mo><mn>16</mn><mo>=</mo><mn>256</mn></math></td></tr><tr><td><math><mn>12</mn><mo>×</mo><mn>12</mn><mo>=</mo><mn>144</mn></math></td><td><math><mn>17</mn><mo>×</mo><mn>17</mn><mo>=</mo><mn>289</mn></math></td></tr><tr><td><math><mn>13</mn><mo>×</mo><mn>13</mn><mo>=</mo><mn>169</mn></math></td><td><math><mn>18</mn><mo>×</mo><mn>18</mn><mo>=</mo><mn>324</mn></math></td></tr><tr><td><math><mn>14</mn><mo>×</mo><mn>14</mn><mo>=</mo><mn>196</mn></math></td><td><math><mn>19</mn><mo>×</mo><mn>19</mn><mo>=</mo><mn>361</mn></math></td></tr><tr><td><math><mn>15</mn><mo>×</mo><mn>15</mn><mo>=</mo><mn>225</mn></math></td><td><math><mn>20</mn><mo>×</mo><mn>20</mn><mo>=</mo><mn>400</mn></math></td></tr></tbody></table>
+    <p>3年生で学んだ<a href="https://netdekauyo-afk.github.io/learning-platform/elementary/grade-3/math/lessons/em3-l144/summary.html">2つの数をそれぞれ分けるかけ算</a>も使ってみよう。</p>
+    <h3>大きな数のかけ算</h3>
+    <p>表で見つけた <math><mn>12</mn><mo>×</mo><mn>14</mn><mo>=</mo><mn>168</mn></math> を使って、<math><mn>120</mn><mo>×</mo><mn>140</mn></math> を考えよう。まず12だけを10倍にすると、答えも10倍。次に14も10倍にすると、答えはさらに10倍になります。</p>
+    <div class="math-line"><math display="block"><mn>120</mn><mo>×</mo><mn>14</mn><mo>=</mo><mn>168</mn><mo>×</mo><mn>10</mn><mo>=</mo><mn>1680</mn></math><math display="block"><mn>120</mn><mo>×</mo><mn>140</mn><mo>=</mo><mn>1680</mn><mo>×</mo><mn>10</mn><mo>=</mo><mn>16800</mn></math></div>
+    <p>両方を10倍にすると、答えはもとの <math><mn>10</mn><mo>×</mo><mn>10</mn><mo>=</mo><mn>100</mn></math> 倍です。</p>
+    <h3>正方形の面積</h3>
+    <p>上の正方形の図で、小さなますの1辺を1mと考えよう。ます1こ分の広さが <math><mn>1</mn><msup><mtext>m</mtext><mn>2</mn></msup></math>（1平方メートル）です。1辺が16mなら、横に16こずつ、たてに16<ruby>列<rt>れつ</rt></ruby>あるので、<math><mn>16</mn><mo>×</mo><mn>16</mn><mo>=</mo><mn>256</mn></math> で面積は <math><mn>256</mn><msup><mtext>m</mtext><mn>2</mn></msup></math> です。4つの辺の長さをたすと、まわりの長さになります。</p>
+    <h3>わり算は表を<ruby>逆<rt>ぎゃく</rt></ruby>にたどろう</h3>
+    <p><math><mn>224</mn><mo>÷</mo><mn>14</mn></math> は、<math><mn>14</mn><mo>×</mo><mo>□</mo><mo>=</mo><mn>224</mn></math> の□を探す計算です。表の左の14から右へ進み、224を見つけたら、その列の上を見よう。16とあるので <math><mn>224</mn><mo>÷</mo><mn>14</mn><mo>=</mo><mn>16</mn></math>。<math><mn>14</mn><mo>×</mo><mn>16</mn><mo>=</mo><mn>224</mn></math> と、かけ算でも確かめられます。</p>
+    <p>行にわられる数が見つからないときは、かける順番を入れかえます。例えば <math><mn>224</mn><mo>÷</mo><mn>16</mn></math> なら、上の16から列を下にたどり、224と同じ行の左はしにある14を読みます。</p>
+    </section><section class="example"><h2>例題・<ruby>確認<rt>かくにん</rt></ruby>ワーク</h2>
+    <p><strong>【問題】</strong>表を見ながら、<math><mn>14</mn><mo>×</mo><mn>16</mn></math>、<math><mn>17</mn><mo>×</mo><mn>17</mn></math>、<math><mn>19</mn><mo>×</mo><mn>18</mn></math> の答えを探そう。</p>
+    <div class="answer">
+    <p><strong>【考え方・答え】</strong>順に224、289、342です。最後は18の行と19の列を見ます。</p>
+    </div>
+    </section><section class="caution"><h2><ruby>間違<rt>まちが</rt></ruby>いやすいポイント</h2>
+    <p>一度に全部覚えなくても大丈夫。表を見ずに答えたあと、まよったところを表で確かめよう。</p>
+    <p>くり返し練習するための<a href="../../../calculation-training/chapters/em4-ct001/questions.html">計算トレーニング</a>もあるよ。</p>
     </section>
-
-    <section class="points">
-      <h2>同じ数を2回かける計算</h2>
-      <p>11×11や12×12のように、同じ数どうしをかけた答えは特に覚えておくと便利だよ。</p>
-      <p class="square-values">11×11＝121　12×12＝144　13×13＝169　14×14＝196　15×15＝225<br>16×16＝256　17×17＝289　18×18＝324　19×19＝361　20×20＝400</p>
-    </section>
-
-    <section class="points">
-      <h2>計算を<ruby>工夫<rt>くふう</rt></ruby>して覚えよう</h2>
-      <p>答えを忘れたときも、すでに習ったかけ算のきまりを使うと思い出しやすくなる。</p>
-      <ul>
-        <li><strong>10と一の位に分ける：</strong>(13×17)＝(13×10)＋(13×7)＝130＋91＝221。</li>
-        <li><strong>20を使う：</strong>(18×19)＝(18×20)−18＝360−18＝342。</li>
-        <li><strong>同じ数のかけ算：</strong>(16×16)＝(10×10)＋(10×6)＋(6×10)＋(6×6)＝100＋60＋60＋36＝256。</li>
-      </ul>
-      <p>3年生で学んだ<a href="https://netdekauyo-afk.github.io/learning-platform/elementary/grade-3/math/lessons/em3-l144/summary.html">2つの数をそれぞれ分けるかけ算</a>も使ってみよう。</p>
-    </section>
-
-    <section class="example">
-      <h2><ruby>確認<rt>かくにん</rt></ruby>ワーク</h2>
-      <p>表を見ながら、14×16、17×17、19×18の答えを見つけてみよう。</p>
-      <div class="answer"><p>【答え】224、289、342。</p></div>
-    </section>
-
-    <section class="caution">
-      <h2>覚えるときのポイント</h2>
-      <p>一度に全部覚えなくても大丈夫。毎日少しずつ、表を見ないで答えてから、表で確かめよう。すぐに答えられなかった計算をくり返すと、だんだん速く答えられるようになるよ。</p>
-      <p>くり返し練習するための<a href="../../../calculation-training/chapters/em4-ct001/questions.html">計算トレーニング</a>もあるよ。</p>
-    </section>
+    <footer><p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p></footer>
   </main>
 <script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
 </body>

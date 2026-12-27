@@ -5,57 +5,48 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>先取り授業 ニュートン算②：2つの条件から増える速さを求める｜小学6年算数 要約</title>
   <link rel="stylesheet" href="../../../../../assets/style.css">
+  <style>
+    .math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+    .math-line > math[display="block"] { margin: 0; }
+    .fig { display: block; width: 100%; height: auto; margin: 1em auto; }
+    table.data-table { width: 100%; border-collapse: collapse; margin: 1em auto; }
+    table.data-table :is(th,td) { border: 1px solid #60809a; text-align: center; padding: .4em .15em; }
+    table.data-table th { background: #224864; }
+    ruby { white-space: nowrap; }
+    @media (max-width: 370px) {
+      .lesson-summary .summary-nav { grid-template-columns: minmax(0, 1fr) auto; }
+    }
+  </style>
 </head>
 <body class="lesson-summary">
   <main>
     <nav class="summary-nav" aria-label="ページ移動">
-      <a class="summary-previous" href="../em6-l121/summary.html">← 誘導元の授業へ</a>
-      <a id="summary-back" href="../../">学習一覧に戻る</a>
+      <a class="summary-previous" href="../em6-l121/summary.html">← <ruby>誘導元<rt>ゆうどうもと</rt></ruby>の授業へ</a>
+      <a id="summary-back" href="../../">学習<ruby>一覧<rt>いちらん</rt></ruby>に<ruby>戻<rt>もど</rt></ruby>る</a>
     </nav>
-    <h1>ニュートン算②：2つの条件から増える速さを求める</h1>
-
-    <section class="goal">
-      <h2>学習のねらい</h2>
-      <p>最初の量や増える速さがわからないとき、2つの条件の差を使って増える速さを求め、最初の量や必要な時間を計算できるようになる。</p>
-    </section>
-
-    <section class="points">
-      <h2>重要ポイント</h2>
-      <ul>
-        <li>行列がなくなったときや水そうが空になったときは、最初の量＋増えた量＝処理した量。</li>
-        <li>機械1台が1分（または1時間）に処理する量を「1」として、2つの条件の処理量を比べる。</li>
-        <li>最初の量はどちらも同じ。処理した量の差は、時間の差の間に増えた量になる。</li>
-      </ul>
-      <p>駅に開場前から行列があり、開場後も一定の速さで人が増える。改札機1台なら30分で、2台なら10分で行列がなくなるとする。改札機1台が1分で通せる人数を1単位とする。</p>
-      <svg width="100%" viewBox="0 0 450 214" role="img" aria-label="処理量30と20を比較。共通の初期量15、増加量15と5。20分間の増加量の差は10。">
-        <text x="20" y="24" font-size="18" fill="currentColor">1台 × 30分＝30</text>
-        <rect x="20" y="36" width="195" height="36" fill="none" stroke="currentColor" stroke-width="1.8"/>
-        <rect x="215" y="36" width="195" height="36" fill="none" stroke="currentColor" stroke-width="1.8"/>
-        <text x="117.5" y="60" font-size="18" text-anchor="middle" fill="currentColor">はじめの量</text>
-        <text x="312.5" y="60" font-size="18" text-anchor="middle" fill="currentColor">30分で増えた分</text>
-        <text x="20" y="108" font-size="18" fill="currentColor">2台 × 10分＝20</text>
-        <rect x="20" y="120" width="195" height="36" fill="none" stroke="currentColor" stroke-width="1.8"/>
-        <rect x="215" y="120" width="65" height="36" fill="none" stroke="currentColor" stroke-width="1.8"/>
-        <text x="117.5" y="144" font-size="18" text-anchor="middle" fill="currentColor">はじめの量</text>
-        <text x="247.5" y="144" font-size="17" text-anchor="middle" fill="currentColor">10分</text>
-        <path d="M280 165v12H410v-12" stroke="currentColor" stroke-width="1.8" fill="none"/>
-        <text x="345" y="200" font-size="18" text-anchor="middle" fill="currentColor">差＝10</text>
-      </svg>
-      <p>1台×30分＝30、2台×10分＝20。差の10は30−10＝20分の間に増えた量。1分あたりに増える量は10÷20＝0.5単位（改札機1台の処理能力の半分）。</p>
-      <p>はじめの量は30−0.5×30＝15単位。2台の条件でも20−0.5×10＝15単位。3台なら毎分3−0.5＝2.5単位ずつ減るので、15÷2.5＝6分で行列がなくなる。</p>
-    </section>
-
-    <section class="example">
-      <h2>例題・<ruby>確認<rt>かくにん</rt></ruby>ワーク</h2>
-      <p>【問題】水が一定の速さでわき出る池があります。ポンプ4台なら6時間、6台なら3時間で空になります。ポンプ3台なら何時間で空になりますか。</p>
-      <div class="answer">
-        <p>【答え】ポンプ1台が1時間にくみ出す量を1とする。4×6＝24、6×3＝18。差24−18＝6は6−3＝3時間でわいた量。1時間あたり6÷3＝2わく。はじめの量は24−2×6＝12。3台なら1時間に3−2＝1ずつ減るので、12÷1＝12時間。</p>
-      </div>
-    </section>
-
-    <section class="caution">
-      <h2><ruby>間違<rt>まちが</rt></ruby>いやすいポイント</h2>
-      <p>2つの条件で最初の量が同じだから差を利用できる。水や人が増える速さを求めたら、正味の減る量を使って最後の時間を計算しよう。</p>
+    <h1>ニュートン算②：2つの<ruby>条件<rt>じょうけん</rt></ruby>から増える速さを求める</h1>
+    <section class="goal"><h2>学習のねらい</h2><p><ruby>最初<rt>さいしょ</rt></ruby>の量もふえる速さも分からないとき、同じ条件で始まる2通りの記録を比べよう。</p></section>
+    <section class="points"><h2>重要ポイント</h2>
+    <p>駅で2通りの<ruby>改札<rt>かいさつ</rt></ruby>の開け方を比べます。どちらも最初に並んでいる人数は同じで、毎分列に加わる人数も同じで一定です。同じ速さで人を通す<ruby>改札機<rt>かいさつき</rt></ruby>が1台なら30分、2台なら10分で列がなくなります。</p>
+    <p>列がある間、どの台も毎分同じ人数を通せるとします。1台が1分で通せる人数を1<ruby>単位<rt>たんい</rt></ruby>と決めます。列がなくなったとき、通った人数は最初の人数とあとから来た人数の<ruby>合計<rt>ごうけい</rt></ruby>です。</p>
+    <div class="math-line"><math display="block"><mn>1</mn><mo>×</mo><mn>30</mn><mo>=</mo><mn>30</mn></math><math display="block"><mn>2</mn><mo>×</mo><mn>10</mn><mo>=</mo><mn>20</mn></math></div>
+    <svg class="fig" style="max-width:300px" viewBox="0 -5 300 117" role="img" aria-label="はじめの行列は同じ長さ。増えた分だけがちがう"><text x="12" y="16" fill="#fff" text-anchor="start">1台で30分　合計30単位</text><rect x="12" y="22" width="135" height="28" fill="#224864" stroke="#71cdff"/><text x="79.5" y="42" fill="#fff" text-anchor="middle">はじめの量</text><rect x="147" y="22" width="135" height="28" fill="#18655f" stroke="#68e5bd"/><text x="214.5" y="42" fill="#fff" text-anchor="middle">30分間の増加</text><text x="12" y="72" fill="#fff" text-anchor="start">2台で10分　合計20単位</text><rect x="12" y="78" width="135" height="28" fill="#224864" stroke="#71cdff"/><text x="79.5" y="98" fill="#fff" text-anchor="middle">はじめの量</text><rect x="147" y="78" width="45" height="28" fill="#18655f" stroke="#68e5bd"/><text x="199" y="98" fill="#fff" text-anchor="start">10分間の増加</text></svg>
+    <p>青い部分は同じです。通った人数の差は、長くかかった時間に新しく加わった人数です。</p>
+    <div class="math-line"><math display="block"><mn>30</mn><mo>−</mo><mn>20</mn><mo>=</mo><mn>10</mn></math><math display="block"><mn>30</mn><mo>−</mo><mn>10</mn><mo>=</mo><mn>20</mn></math><math display="block"><mn>10</mn><mo>÷</mo><mn>20</mn><mo>=</mo><mn>0.5</mn></math></div>
+    <p>毎分0.5単位ずつ加わります。これは1台が1分で通せる人数の半分です。あとから来た分を引けば、最初の人数が分かります。</p>
+    <div class="math-line"><math display="block"><mn>30</mn><mo>−</mo><mn>0.5</mn><mo>×</mo><mn>30</mn><mo>=</mo><mn>15</mn></math><math display="block"><mn>20</mn><mo>−</mo><mn>0.5</mn><mo>×</mo><mn>10</mn><mo>=</mo><mn>15</mn></math></div>
+    <p>3台なら毎分 <math><mn>3</mn><mo>−</mo><mn>0.5</mn><mo>=</mo><mn>2.5</mn></math> 単位ずつ減るので <math><mn>15</mn><mo>÷</mo><mn>2.5</mn><mo>=</mo><mn>6</mn></math> 分で列がなくなります。</p>
+    </section><section class="example"><h2>例題・<ruby>確認<rt>かくにん</rt></ruby>ワーク</h2>
+    <p><strong>【問題】</strong>一定の速さで水がわく池を、同じ力のポンプ4台なら6時間、6台なら3時間で空にできます。最初の水量が同じなら、3台では何時間かな。</p>
+    <div class="answer">
+    <p><strong>【考え方・答え】</strong>1台が1時間にくみ出す量を1とします。</p>
+    <table class="data-table"><thead><tr><th>台数</th><th>時間</th><th>くみ出した量</th></tr></thead><tbody><tr><td>4台</td><td>6時間</td><td><math><mn>4</mn><mo>×</mo><mn>6</mn><mo>=</mo><mn>24</mn></math></td></tr><tr><td>6台</td><td>3時間</td><td><math><mn>6</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>18</mn></math></td></tr></tbody></table>
+    <p><math><mn>24</mn><mo>−</mo><mn>18</mn><mo>=</mo><mn>6</mn></math> は <math><mn>6</mn><mo>−</mo><mn>3</mn><mo>=</mo><mn>3</mn></math> 時間でわいた量です。1時間にわく量、最初の量の順で求めます。</p>
+    <div class="math-line"><math display="block"><mn>6</mn><mo>÷</mo><mn>3</mn><mo>=</mo><mn>2</mn></math><math display="block"><mn>24</mn><mo>−</mo><mn>2</mn><mo>×</mo><mn>6</mn><mo>=</mo><mn>12</mn></math></div>
+    <p>3台なら1時間に <math><mn>3</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>1</mn></math> ずつ減るので、<math><mn>12</mn><mo>÷</mo><mn>1</mn><mo>=</mo><mn>12</mn></math> 時間で空になります。</p>
+    </div>
+    </section><section class="caution"><h2><ruby>間違<rt>まちが</rt></ruby>いやすいポイント</h2>
+    <p>台数の差だけでは、わいた量は分かりません。くみ出した量の差を、時間の差でわります。最初の量が同じだから、この引き算が使えます。</p>
     </section>
   </main>
 

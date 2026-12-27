@@ -5,73 +5,52 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>先取り授業 差集め算：1人あたりの差から全体の差を考える｜小学4年算数 要約</title>
   <link rel="stylesheet" href="../../../../../assets/style.css">
+  <style>
+    .math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+    .math-line > math[display="block"] { margin: 0; }
+    .fig { display: block; width: 100%; height: auto; margin: 1em auto; }
+    table.data-table { width: 100%; border-collapse: collapse; margin: 1em auto; }
+    table.data-table :is(th,td) { border: 1px solid #60809a; text-align: center; padding: .4em .15em; }
+    table.data-table th { background: #224864; }
+    ruby { white-space: nowrap; }
+    @media (max-width: 370px) {
+      .lesson-summary .summary-nav { grid-template-columns: minmax(0, 1fr) auto; }
+    }
+  </style>
 </head>
 <body class="lesson-summary">
   <main>
     <nav class="summary-nav" aria-label="ページ移動">
-      <a class="summary-previous" href="../em4-l142/summary.html">← 誘導元の授業へ</a>
-      <a id="summary-back" href="../../">学習一覧に戻る</a>
+      <a class="summary-previous" href="../em4-l142/summary.html">← <ruby>誘導元<rt>ゆうどうもと</rt></ruby>の授業へ</a>
+      <a id="summary-back" href="../../">学習<ruby>一覧<rt>いちらん</rt></ruby>に<ruby>戻<rt>もど</rt></ruby>る</a>
     </nav>
     <h1><ruby>差集<rt>さあつ</rt></ruby>め算：1人あたりの差から全体の差を考える</h1>
-
-    <section class="goal">
-      <h2>学習のねらい</h2>
-      <p>同じ人数にものを配るとき、1人あたりの個数を変えたときの「<ruby>余<rt>あま</rt></ruby>り」や「不足」から、人数や全体の個数を求められるようになる。</p>
-    </section>
-
-    <section class="points">
-      <h2>重要ポイント</h2>
-      <p>子どもたちに折り紙を配ります。1人に4まいずつ配ると10まい余り、6まいずつ配ると4まい足りません。子どもは何人で、折り紙は何まいあるでしょう。</p>
-      <ul>
-        <li>1人に4まい配ると10まい<ruby>余<rt>あま</rt></ruby>り、6まい配ると4まい足りないとき、1人あたり <strong>6−4＝2まい</strong> 多く配っている。</li>
-        <li>2つの配り方で必要な合計枚数のちがい（全体の差）は、<ruby>線分図<rt>せんぶんず</rt></ruby>で見ると <strong>10＋4＝14まい</strong> になる。</li>
-        <li>1人なら2まい、2人なら4まい、3人なら6まいと、1人あたりの差が集まる。全体の差が14まいなので、人数は <strong>14÷2＝7人</strong> とわかる。</li>
-        <li>折り紙は4×7＋10＝<strong>38まい</strong>。もう一方の配り方でも6×7−4＝38まいとなる。</li>
-        <li>つるかめ算とは「全体の差÷1つあたりの差」を使う点は同じだが、<ruby>差集<rt>さあつ</rt></ruby>め算では人数（何人分か）がわからない状態からスタートするのがちがいだよ。</li>
-      </ul>
-      <svg width="100%" viewBox="0 0 440 196" role="img" aria-label="差集め算の線分図。4まいずつ配るのに必要な28まい、持っている38まい、6まいずつ配るのに必要な42まいの長さを同じ尺度で示す。全体の差は14まい。">
-        <g fill="currentColor" font-size="18">
-          <text x="336" y="20" text-anchor="middle">持っている数</text>
-          <text x="32" y="40">4まいずつ</text>
-          <text x="296" y="40" text-anchor="middle">10まい余り</text>
-          <text x="32" y="105">6まいずつ</text>
-          <text x="352" y="105" text-anchor="middle">4まい不足</text>
-          <text x="312" y="181" text-anchor="middle">全体の差：14まい</text>
-        </g>
-        <g fill="none" stroke="currentColor" stroke-linecap="round">
-          <line x1="336" y1="28" x2="336" y2="138" stroke-width="1.5" stroke-dasharray="4 4"/>
-          <line x1="32" y1="54" x2="256" y2="54" stroke-width="3"/>
-          <line x1="256" y1="54" x2="336" y2="54" stroke-width="3" stroke-dasharray="5 4"/>
-          <line x1="32" y1="120" x2="336" y2="120" stroke-width="3"/>
-          <line x1="336" y1="120" x2="368" y2="120" stroke-width="3" stroke-dasharray="5 4"/>
-          <path d="M32 47 V61 M256 47 V61 M336 47 V61 M32 113 V127 M336 113 V127 M368 113 V127" stroke-width="2"/>
-          <path d="M256 146 V158 H368 V146" stroke-width="1.5"/>
-        </g>
-      </svg>
-    </section>
-
-    <section class="example">
-      <h2>例題・<ruby>確認<rt>かくにん</rt></ruby>ワーク</h2>
-      <p>【問題1】子どもたちにえんぴつを配ります。1人に5本ずつ配ると8本<ruby>余<rt>あま</rt></ruby>り、1人に7本ずつ配ると2本<ruby>余<rt>あま</rt></ruby>ります。子どもは何人いて、えんぴつは何本ありますか。</p>
+    <section class="goal"><h2>学習のねらい</h2><p><ruby>配<rt>くば</rt></ruby>る人数は同じです。1人分のちがいが何人分集まったかを考えよう。</p></section>
+    <section class="points"><h2>重要ポイント</h2>
+    <p><ruby>折<rt>お</rt></ruby>り紙を1人に4まいずつ配ると10まい<ruby>余<rt>あま</rt></ruby>り、6まいずつ配ると4まい足りません。余った10まいを全部使っても、あと4まい<ruby>必要<rt>ひつよう</rt></ruby>です。</p>
+    <svg class="fig" style="max-width:300px" viewBox="0 -5 300 173" role="img" aria-label="28枚、38枚、42枚を同じ目もりで比べる"><text x="12" y="16" fill="#fff" text-anchor="start">4まいずつなら28まい</text><rect x="12" y="22" width="182" height="28" fill="#224864" stroke="#71cdff"/><text x="103.0" y="42" fill="#fff" text-anchor="middle">配る分</text><rect x="194" y="22" width="65" height="28" fill="#18655f" stroke="#68e5bd"/><text x="226.5" y="42" fill="#fff" text-anchor="middle">余り10</text><text x="12" y="72" fill="#fff" text-anchor="start">持っている38まい</text><rect x="12" y="78" width="247" height="28" fill="#18655f" stroke="#68e5bd"/><text x="135.5" y="98" fill="#fff" text-anchor="middle">38</text><text x="12" y="128" fill="#fff" text-anchor="start">6まいずつなら42まい（不足4）</text><rect x="12" y="134" width="247" height="28" fill="#18655f" stroke="#68e5bd"/><text x="135.5" y="154" fill="#fff" text-anchor="middle">38</text><rect x="259" y="134" width="26" height="28" fill="#874922" stroke="#ffca6a"/><text x="272.0" y="154" fill="#fff" text-anchor="middle">4</text></svg>
+    <p>全体では14まい多く使います。1人につき2まい多いので、2まいが何組あるかを求めます。</p>
+    <div class="math-line"><math display="block"><mn>10</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>14</mn></math><math display="block"><mn>6</mn><mo>−</mo><mn>4</mn><mo>=</mo><mn>2</mn></math><math display="block"><mn>14</mn><mo>÷</mo><mn>2</mn><mo>=</mo><mn>7</mn></math></div>
+    <p>7人に配ります。持っている折り紙はどちらの配り方からも38まいになります。</p>
+    <div class="math-line"><math display="block"><mn>4</mn><mo>×</mo><mn>7</mn><mo>+</mo><mn>10</mn><mo>=</mo><mn>38</mn></math><math display="block"><mn>6</mn><mo>×</mo><mn>7</mn><mo>−</mo><mn>4</mn><mo>=</mo><mn>38</mn></math></div>
+    <p>つるかめ算と同じく、全体の差を1つ分の差でわります。ここで分かるのは、配った人数です。</p>
+    </section><section class="example"><h2>例題・<ruby>確認<rt>かくにん</rt></ruby>ワーク</h2>
+    
+      <p>【問題1】子どもたちにえんぴつを配ります。1人に5本ずつ配ると8本余り、1人に7本ずつ配ると2本余ります。子どもは何人いて、えんぴつは何本ありますか。</p>
       <div class="answer">
-        <p>【答え】どちらも<ruby>余<rt>あま</rt></ruby>っているので、全体の差は 8−2＝6本。1人あたりの差は 7−5＝2本。人数は 6÷2＝3人。えんぴつは 5×3＋8＝23本。（確かめ：7×3＋2＝23本）</p>
+        <p>【答え】どちらも<ruby>余<rt>あま</rt></ruby>っているので、全体の差は <math><mn>8</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>6</mn></math>本。1人あたりの差は <math><mn>7</mn><mo>−</mo><mn>5</mn><mo>=</mo><mn>2</mn></math>本。人数は <math><mn>6</mn><mo>÷</mo><mn>2</mn><mo>=</mo><mn>3</mn></math>人。えんぴつは <math><mn>5</mn><mo>×</mo><mn>3</mn><mo>+</mo><mn>8</mn><mo>=</mo><mn>23</mn></math>本。（確かめ：<math><mn>7</mn><mo>×</mo><mn>3</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>23</mn></math>本）</p>
       </div>
-      <p>【問題2】子どもたちにクッキーを配ります。1人に6個ずつ配ると2個足りず、8個ずつ配ると10個足りません。子どもは何人いて、クッキーは何個ありますか。</p>
+      <p>【問題2】子どもたちにクッキーを配ります。1人に6<ruby>個<rt>こ</rt></ruby>ずつ配ると2個足りず、8個ずつ配ると10個足りません。子どもは何人いて、クッキーは何個ありますか。</p>
       <div class="answer">
-        <p>【答え】どちらも足りないので、必要な全体の差は10−2＝8個。1人あたりの差は8−6＝2個。人数は8÷2＝4人。クッキーは6×4−2＝22個。（確かめ：8×4−10＝22個）</p>
+        <p>【答え】どちらも足りないので、必要な全体の差は<math><mn>10</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>8</mn></math>個。1人あたりの差は<math><mn>8</mn><mo>−</mo><mn>6</mn><mo>=</mo><mn>2</mn></math>個。人数は<math><mn>8</mn><mo>÷</mo><mn>2</mn><mo>=</mo><mn>4</mn></math>人。クッキーは<math><mn>6</mn><mo>×</mo><mn>4</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>22</mn></math>個。（確かめ：<math><mn>8</mn><mo>×</mo><mn>4</mn><mo>−</mo><mn>10</mn><mo>=</mo><mn>22</mn></math>個）</p>
       </div>
-      <p>【問題3】長いすに生徒がすわります。1きゃくに4人ずつすわると9人すわれず、1きゃくに5人ずつすわると、最後の1きゃくに2人だけすわって全員がすわれました。長いすは何きゃくあり、生徒は何人いますか。</p>
+      <p>【問題3】長いすに生徒がすわります。1きゃくに4人ずつすわると9人すわれず、最後の1きゃくをのぞいて5人ずつすわり、最後の1きゃくに2人すわると、全員がすわれました。長いすは何きゃくあり、生徒は何人いますか。</p>
       <div class="answer">
-        <p>【答え】4人ずつだと9人がすわれず、5人ずつだと5−2＝3人分の空席があります。すわれる人数の差は9＋3＝12人、1きゃくあたりの差は5−4＝1人。長いすは12÷1＝12きゃく、生徒は4×12＋9＝57人。（確かめ：5×11＋2＝57人）</p>
+        <p>【答え】4人ずつだと9人がすわれず、5人ずつだと<math><mn>5</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>3</mn></math>人分の<ruby>空席<rt>くうせき</rt></ruby>があります。すわれる人数の差は<math><mn>9</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>12</mn></math>人、1きゃくあたりの差は<math><mn>5</mn><mo>−</mo><mn>4</mn><mo>=</mo><mn>1</mn></math>人。長いすは<math><mn>12</mn><mo>÷</mo><mn>1</mn><mo>=</mo><mn>12</mn></math>きゃく、生徒は<math><mn>4</mn><mo>×</mo><mn>12</mn><mo>+</mo><mn>9</mn><mo>=</mo><mn>57</mn></math>人。（確かめ：<math><mn>5</mn><mo>×</mo><mn>11</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>57</mn></math>人）</p>
       </div>
-    </section>
-
-    <section class="caution">
-      <h2><ruby>間違<rt>まちが</rt></ruby>いやすいポイント</h2>
-      <ul>
-        <li>「<ruby>余<rt>あま</rt></ruby>りと不足」なら全体の差は<strong>たし算</strong>、「<ruby>余<rt>あま</rt></ruby>りと<ruby>余<rt>あま</rt></ruby>り」「不足と不足」なら<strong>ひき算</strong>になるよ。丸暗記せず、<ruby>線分図<rt>せんぶんず</rt></ruby>をかいて確かめよう。</li>
-        <li>人数を求めたあと、2通りの配り方の両方で全体の個数を計算して、同じ数になるか<ruby>検算<rt>けんざん</rt></ruby>しよう。</li>
-      </ul>
+    
+    </section><section class="caution"><h2><ruby>間違<rt>まちが</rt></ruby>いやすいポイント</h2>
+    <p>余りと<ruby>不足<rt>ふそく</rt></ruby>なら、持っている数をはさんでいるのでたします。両方が余るときや、両方が足りないときは、同じ側にあるので差を求めよう。</p>
     </section>
   </main>
 

@@ -5,61 +5,46 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>先取り授業 ダイヤグラム②：2人の動きと交点｜小学6年算数 要約</title>
   <link rel="stylesheet" href="../../../../../assets/style.css">
+  <style>
+    .math-line { padding: 8px 4px; text-align: center; display: grid; justify-items: center; row-gap: 16px; }
+    .math-line > math[display="block"] { margin: 0; }
+    .fig { display: block; width: 100%; height: auto; margin: 1em auto; }
+    table.data-table { width: 100%; border-collapse: collapse; margin: 1em auto; }
+    table.data-table :is(th,td) { border: 1px solid #60809a; text-align: center; padding: .4em .15em; }
+    table.data-table th { background: #224864; }
+    ruby { white-space: nowrap; }
+    @media (max-width: 370px) {
+      .lesson-summary .summary-nav { grid-template-columns: minmax(0, 1fr) auto; }
+      table.data-table span { white-space: nowrap; }
+    }
+  </style>
 </head>
 <body class="lesson-summary">
   <main>
     <nav class="summary-nav" aria-label="ページ移動">
-      <a class="summary-previous" href="../em6-l103/summary.html">← 誘導元の授業へ</a>
-      <a id="summary-back" href="../../">学習一覧に戻る</a>
+      <a class="summary-previous" href="../em6-l103/summary.html">← <ruby>誘導元<rt>ゆうどうもと</rt></ruby>の授業へ</a>
+      <a id="summary-back" href="../../">学習<ruby>一覧<rt>いちらん</rt></ruby>に<ruby>戻<rt>もど</rt></ruby>る</a>
     </nav>
-    <h1>ダイヤグラム②：2人の動きと交点</h1>
-
-    <section class="goal">
-      <h2>学習のねらい</h2>
-      <p>2人の動きを同じダイヤグラムに表し、交点から追いつき・出会いの意味を読み取って、速さの和や差で時刻と場所を求める。</p>
-    </section>
-
-    <section class="points">
-      <h2>重要ポイント</h2>
-      <ul>
-        <li>同じ道を進む2人のグラフの交点は、<strong>同じ時刻に同じ場所にいる</strong>ことを表す。</li>
-        <li>同じ向きで追いつくとき、2人の間の距離は速さの差だけちぢむ。反対向きで近づくときは速さの和だけちぢむ。</li>
-        <li>先にグラフで出発時刻・向き・交点を整理してから計算する。</li>
-      </ul>
-      <p>妹が9時00分に分速60m、兄が9時05分に分速160mで家を出て、同じ1200m先の公園へ向かう場合を考えよう。</p>
-      <svg width="100%" viewBox="0 0 480 258" role="img" aria-label="妹は9時から分速60m、兄は9時5分から分速160m。9時8分、家から480mで2本の線が交わる。">
-        <path d="M64 24V210H440" fill="none" stroke="currentColor" stroke-width="1.8"/>
-        <text x="62" y="19" font-size="17" text-anchor="middle" fill="currentColor">m</text>
-        <text x="440" y="244" font-size="16" text-anchor="end" fill="currentColor">9時からの時間（分）</text>
-        <path d="M64 210v5" stroke="currentColor"/><text x="64" y="229" font-size="17" text-anchor="middle" fill="currentColor">0</text>
-        <path d="M154 210v5" stroke="currentColor"/><text x="154" y="229" font-size="17" text-anchor="middle" fill="currentColor">5</text>
-        <path d="M208 210v5" stroke="currentColor"/><text x="208" y="229" font-size="17" text-anchor="middle" fill="currentColor">8</text>
-        <path d="M424 210v5" stroke="currentColor"/><text x="424" y="229" font-size="17" text-anchor="middle" fill="currentColor">20</text>
-        <text x="57" y="171.5" font-size="16" text-anchor="end" fill="currentColor">300</text>
-        <text x="57" y="145.4" font-size="16" text-anchor="end" fill="currentColor">480</text>
-        <text x="57" y="41" font-size="16" text-anchor="end" fill="currentColor">1200</text>
-        <path d="M64 140.4H208V210" fill="none" stroke="currentColor" stroke-dasharray="4 4"/>
-        <path d="M64 210L424 36" stroke="currentColor" stroke-width="3" fill="none"/>
-        <path d="M154 210L289 36" stroke="currentColor" stroke-width="3" stroke-dasharray="9 5" fill="none"/>
-        <circle cx="208" cy="140.4" r="5" fill="currentColor"/>
-        <text x="222" y="157.4" font-size="18" fill="currentColor">交点</text>
-        <text x="290" y="23" font-size="18" text-anchor="middle" fill="currentColor">兄</text>
-        <text x="420" y="23" font-size="18" text-anchor="middle" fill="currentColor">妹</text>
-      </svg>
-      <p>9時05分の妹と兄の距離の差は60×5＝300m。毎分160−60＝100mずつ差がちぢむから、300÷100＝3分後の9時08分に追いつく。場所は160×3＝480m。</p>
-    </section>
-
-    <section class="example">
-      <h2>例題・<ruby>確認<rt>かくにん</rt></ruby>ワーク</h2>
-      <p>【問題】家と図書館は1800mはなれています。姉は分速90mで図書館へ向かい、着くとすぐ同じ速さで家へ戻ります。弟は姉と同時に家を分速60mで出発します。2人がすれちがうのは出発して何分後で、家から何mの地点ですか。</p>
-      <div class="answer">
-        <p>【答え】姉は1800÷90＝20分で図書館に着く。そのとき弟は60×20＝1200mの地点にいるので、2人の間は1800−1200＝600m。折り返したあとは90＋60＝150mずつ近づく。600÷150＝4分後、つまり出発から24分後、60×24＝1440mの地点で出会う。2人の進んだ道のりの合計が往復分3600mになるので、3600÷(90＋60)＝24分と求めてもよい。</p>
-      </div>
-    </section>
-
-    <section class="caution">
-      <h2><ruby>間違<rt>まちが</rt></ruby>いやすいポイント</h2>
-      <p>出発時刻がずれているときは、先に出発した人がどれだけ進んでいるか確かめよう。往復分で考える方法は、同じ家を同時に出発し、一方が目的地から折り返したあとに出会う、この例のような場合に使える。</p>
+    <h1>ダイヤグラム②：2人の動きと<ruby>交点<rt>こうてん</rt></ruby></h1>
+    <section class="goal"><h2>学習のねらい</h2><p>同じ道を歩く2人のグラフを重ね、<ruby>追<rt>お</rt></ruby>いついた時刻と場所を交点から読み取ろう。</p></section>
+    <section class="points"><h2>重要ポイント</h2>
+    <p>妹は9時に分速60mで、兄は9時5分に分速160mで同じ家を出発し、同じ<ruby>一本道<rt>いっぽんみち</rt></ruby>を同じ方向へ進みます。横は9時からの時間、たては家からの<ruby>距離<rt>きょり</rt></ruby>です。</p>
+    <svg class="fig" style="max-width:300px" viewBox="0 -5 300 256" role="img" aria-label="9時8分に家から480mで兄が妹に追いつく"><text x="52" y="16" fill="#fff" text-anchor="start">家からの距離（m）</text><text x="38" y="208" fill="#fff" text-anchor="middle">0</text><line x1="105.0" y1="28" x2="105.0" y2="190" stroke="#49687e" stroke-width="1" /><text x="105.0" y="210" fill="#fff" text-anchor="middle">5</text><line x1="139.2" y1="28" x2="139.2" y2="190" stroke="#49687e" stroke-width="1" /><text x="139.2" y="210" fill="#fff" text-anchor="middle">8</text><line x1="190.5" y1="28" x2="190.5" y2="190" stroke="#49687e" stroke-width="1" /><text x="190.5" y="210" fill="#fff" text-anchor="middle">12.5</text><line x1="276.0" y1="28" x2="276.0" y2="190" stroke="#49687e" stroke-width="1" /><text x="276.0" y="210" fill="#fff" text-anchor="middle">20</text><line x1="48" y1="149.5" x2="276" y2="149.5" stroke="#49687e" stroke-width="1" /><text x="40" y="154.5" fill="#fff" text-anchor="end">300</text><line x1="48" y1="125.2" x2="276" y2="125.2" stroke="#49687e" stroke-width="1" /><text x="40" y="130.2" fill="#fff" text-anchor="end">480</text><line x1="48" y1="28.0" x2="276" y2="28.0" stroke="#49687e" stroke-width="1" /><text x="40" y="33.0" fill="#fff" text-anchor="end">1200</text><line x1="48" y1="24" x2="48" y2="190" stroke="white" stroke-width="2" /><line x1="48" y1="190" x2="282" y2="190" stroke="white" stroke-width="2" /><line x1="48.0" y1="190.0" x2="105.0" y2="149.5" stroke="#71cdff" stroke-width="3" /><line x1="105.0" y1="149.5" x2="139.2" y2="125.2" stroke="#71cdff" stroke-width="3" /><line x1="139.2" y1="125.2" x2="276.0" y2="28.0" stroke="#71cdff" stroke-width="3" /><circle cx="48.0" cy="190.0" r="4" fill="#71cdff" stroke="none"/><circle cx="105.0" cy="149.5" r="4" fill="#71cdff" stroke="none"/><circle cx="139.2" cy="125.2" r="4" fill="#71cdff" stroke="none"/><circle cx="276.0" cy="28.0" r="4" fill="#71cdff" stroke="none"/><line x1="105.0" y1="190.0" x2="139.2" y2="125.2" stroke="#ffca6a" stroke-width="3" /><line x1="139.2" y1="125.2" x2="190.5" y2="28.0" stroke="#ffca6a" stroke-width="3" /><circle cx="105.0" cy="190.0" r="4" fill="#ffca6a" stroke="none"/><circle cx="139.2" cy="125.2" r="4" fill="#ffca6a" stroke="none"/><circle cx="190.5" cy="28.0" r="4" fill="#ffca6a" stroke="none"/><circle cx="139.2" cy="125.2" r="5" fill="white" stroke="none"/><text x="163" y="44" fill="#fff" text-anchor="middle">兄</text><text x="261" y="84" fill="#fff" text-anchor="middle">妹</text><text x="283" y="240" fill="#fff" text-anchor="end">9時から（分）</text></svg>
+    <p>妹の青い線と兄の黄色い線が交わる白い点では、同じ時刻に家からの距離が等しくなります。2人は家から同じ一本道を同じ方向へ進んでいるので、場所も同じです。別の道なら、家から同じ距離でも出会うとは限りません。9時5分には妹が5分ぶん先にいます。</p>
+    <div class="math-line"><math display="block"><mn>60</mn><mo>×</mo><mn>5</mn><mo>=</mo><mn>300</mn></math><math display="block"><mn>160</mn><mo>−</mo><mn>60</mn><mo>=</mo><mn>100</mn></math><math display="block"><mn>300</mn><mo>÷</mo><mn>100</mn><mo>=</mo><mn>3</mn></math></div>
+    <p>後ろの兄の方が速いので差が<ruby>縮<rt>ちぢ</rt></ruby>まります。兄の出発から3分後、9時8分に追いつきます。<math><mn>160</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>480</mn></math>、<math><mn>60</mn><mo>×</mo><mn>8</mn><mo>=</mo><mn>480</mn></math> で、どちらも家から480mです。</p>
+    <table class="data-table"><thead><tr><th>進む向き</th><th><span>1分で</span><span>近づく距離</span></th></tr></thead><tbody><tr><td><span>同じ向きで</span><span>後ろの人が速い</span></td><td>速さの差</td></tr><tr><td>向かい合う</td><td>速さの和</td></tr></tbody></table>
+    </section><section class="example"><h2>例題・<ruby>確認<rt>かくにん</rt></ruby>ワーク</h2>
+    <p><strong>【問題】</strong>家から1800m先の図書館まで姉は分速90mで進み、すぐ同じ速さで折り返します。弟は同時に家から分速60mで図書館へ向かいます。すれちがうのは何分後、家から何mかな。</p>
+    <div class="answer">
+    <p><strong>【考え方・答え】</strong>姉が着いたときの弟の位置から、間の距離を求めます。</p>
+    <div class="math-line"><math display="block"><mn>1800</mn><mo>÷</mo><mn>90</mn><mo>=</mo><mn>20</mn></math><math display="block"><mn>60</mn><mo>×</mo><mn>20</mn><mo>=</mo><mn>1200</mn></math><math display="block"><mn>1800</mn><mo>−</mo><mn>1200</mn><mo>=</mo><mn>600</mn></math></div>
+    <p>折り返すと向かい合うので、1分ごとに2人が進む分だけ近づきます。</p>
+    <div class="math-line"><math display="block"><mn>90</mn><mo>+</mo><mn>60</mn><mo>=</mo><mn>150</mn></math><math display="block"><mn>600</mn><mo>÷</mo><mn>150</mn><mo>=</mo><mn>4</mn></math><math display="block"><mn>20</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>24</mn></math><math display="block"><mn>60</mn><mo>×</mo><mn>24</mn><mo>=</mo><mn>1440</mn></math></div>
+    <p>24分後、家から1440mです。姉の帰り道と弟の行き道を合わせると片道分になるので、姉の行きも入れた<ruby>往復<rt>おうふく</rt></ruby>分から <math><mn>3600</mn><mo>÷</mo><mo>(</mo><mn>90</mn><mo>+</mo><mn>60</mn><mo>)</mo><mo>=</mo><mn>24</mn></math> と求めても同じです。</p>
+    </div>
+    </section><section class="caution"><h2><ruby>間違<rt>まちが</rt></ruby>いやすいポイント</h2>
+    <p>時刻と歩いた時間を分けよう。往復の道のりを使う別の解き方では、2人が同時に出発し、姉が休まず折り返すことが大切です。</p>
     </section>
   </main>
 
