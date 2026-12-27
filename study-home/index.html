@@ -222,6 +222,7 @@
           </div>
         </section>
         <p class="free-study"><a href="../high-school/">高等学校の教材を選ぶ</a></p>
+        <p class="free-study" id="grade-back" hidden><a href="./">戻る</a></p>
       </section>
       <section id="subject-home" hidden>
         <h1 id="subject-home-title" tabindex="-1">今日は何を勉強する？</h1>
@@ -754,6 +755,7 @@
     homeActions.hidden = screen === 'grade';
     gradeControlRow.hidden = screen === 'grade';
     gradeControl.disabled = screen === 'grade';
+    if (screen === 'grade') document.getElementById('grade-back').hidden = !grades.has(readStorage(gradeKey));
     if (screen === 'candidates') void showCandidates();
     if (screen === 'destination') void showDestination();
     if (screen === 'today') void showToday();
