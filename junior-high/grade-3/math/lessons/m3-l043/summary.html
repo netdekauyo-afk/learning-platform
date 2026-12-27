@@ -12,6 +12,11 @@
 .lesson-summary h3 { margin: 1.1em 0 .4em; }
 .lesson-summary a { text-underline-offset: 3px; }
 @media (max-width: 420px) { .lesson-summary section { padding-inline: 10px; } }
+table.data-table { border-collapse: collapse; max-width: 100%; margin: 14px auto; }
+table.data-table :is(th,td) { border: 1px solid #527491; padding: 5px 9px; text-align: center; text-wrap: balance; }
+table.data-table th { background: #22374F; }
+@media (max-width: 480px) { table.data-table :is(th,td) { padding: 4px 3px; } }
+@media (max-width: 30rem) { .lesson-summary table.data-table td:has(> math) { max-width: none; } }
 </style>
 </head>
 <body class="lesson-summary">
@@ -31,6 +36,7 @@
 <h2>大事なポイント</h2>
 <p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mi>B</mi><mo>=</mo><mn>0</mn></mrow></math> なら、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mo>=</mo><mn>0</mn></mrow></math> または <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>B</mi><mo>=</mo><mn>0</mn></mrow></math> です。両方とも0でなければ、積は0にならないからです。</p>
 <p>右辺を0にして左辺を<a href="../m3-l010/summary.html">因数分解</a>します。例えば <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>6</mn><mi>x</mi><mo>+</mo><mn>9</mn></mrow></math> は <a href="../m3-l012/summary.html"><math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><mn>2</mn></msup></math></a> になり、これが0なら解は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow></math> の一つです。</p>
+<p>奥行き2本と幅1本の3辺を囲む長さが18 mなら、奥行き <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math> mに対して幅は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="true" form="prefix">(</mo><mn>18</mn><mo>−</mo><mn>2</mn><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></math> mです。幅を聞かれたら、条件に合う解を一つずつこの式に戻します。</p>
 </section>
 <section class="example">
 <h2>例題</h2>
@@ -41,6 +47,15 @@
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>−</mo><mn>3</mn><mo>=</mo><mn>0</mn><mspace width="1.0em"></mspace><mtext mathvariant="normal">または</mtext><mspace width="1.0em"></mspace><mi>x</mi><mo>−</mo><mn>4</mn><mo>=</mo><mn>0</mn></mrow></math>
 </div>
+<p>一つ目の式に解を入れると、どの因数が0になるかが分かります。</p>
+<table class="data-table">
+<thead><tr><th><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math></th><th><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>−</mo><mn>3</mn></mrow></math></th><th><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>−</mo><mn>4</mn></mrow></math></th><th>積</th></tr></thead>
+<tbody>
+<tr><td>3</td><td>0</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mn>1</mn></mrow></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0</mn><mo>×</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math></td></tr>
+<tr><td>4</td><td>1</td><td>0</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mo>×</mo><mn>0</mn><mo>=</mo><mn>0</mn></mrow></math></td></tr>
+</tbody>
+</table>
+<p>片方が0なら、もう片方の値にかかわらず積は0です。</p>
 <p>二つ目は共通の <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math> をくくります。</p>
 <div class="math-line">
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>

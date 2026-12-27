@@ -13,6 +13,10 @@
 .lesson-summary a { text-underline-offset: 3px; }
 .lesson-summary .fig { display: block; width: 100%; max-width: 360px; height: auto; margin: 14px auto; color: #fff; }
 @media (max-width: 420px) { .lesson-summary section { padding-inline: 10px; } }
+table.data-table { border-collapse: collapse; max-width: 100%; margin: 14px auto; }
+table.data-table :is(th,td) { border: 1px solid #527491; padding: 5px 9px; text-align: center; text-wrap: balance; }
+table.data-table th { background: #22374F; }
+@media (max-width: 480px) { table.data-table :is(th,td) { padding: 4px 3px; } }
 </style>
 </head>
 <body class="lesson-summary">
@@ -35,11 +39,20 @@
 <polygon points="58,28 58,196 268,196" stroke="#77C5FF" stroke-width="2" fill="#1A2A3D"/><polygon points="58,70 58,196 142,196" stroke="#50D7BE" stroke-width="2" fill="#235450"/><path d="M58,186 L68,186 L68,196" stroke="#FFCC80" stroke-width="1.6" fill="none"/><line x1="58" y1="28" x2="58" y2="70" stroke="#FFCC80" stroke-width="3"/><line x1="58" y1="196" x2="142" y2="196" stroke="#FFCC80" stroke-width="3"/><text x="53" y="19" text-anchor="middle" fill="#FFFFFF">A</text><text x="46" y="219" text-anchor="middle" fill="#FFFFFF">B</text><text x="269" y="219" text-anchor="middle" fill="#FFFFFF">C</text><text x="37" y="75" text-anchor="middle" fill="#FFFFFF">P</text><text x="142" y="219" text-anchor="middle" fill="#FFFFFF">Q</text><text x="31" y="136" text-anchor="middle" fill="#FFFFFF">6</text><text x="101" y="219" text-anchor="middle" fill="#FFFFFF">4</text><text x="37" y="46" text-anchor="middle" fill="#FFFFFF">2</text><circle cx="58" cy="70" r="3" stroke="#FFFFFF" fill="#FFFFFF" stroke-width="1"/><circle cx="142" cy="196" r="3" stroke="#FFFFFF" fill="#FFFFFF" stroke-width="1"/>
 </svg>
 <p>図は2秒後の例です。緑の三角形の底辺と高さには、直角をはさむ2辺を使えます。</p>
+<p>長方形では縦と横の積をそのまま使います。色のない部分が指定されたら、全体から引いて色の部分を求めます。同じ面積になる時刻が3秒後と7秒後なら、最初は3秒後、間隔は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>7</mn><mo>−</mo><mn>3</mn><mo>=</mo><mn>4</mn></mrow></math> 秒です。</p>
 </section>
 <section class="example">
 <h2>例題</h2>
 <p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mi>B</mi><mo>=</mo><mn>8</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>B</mi><mi>C</mi><mo>=</mo><mn>10</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∠</mo><mi>B</mi><mo>=</mo><msup><mn>90</mn><mo>∘</mo></msup></mrow></math>。<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mo>,</mo><mi>Q</mi></mrow></math> がそれぞれ毎秒 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow></mrow></math> で同時に出発し、どちらかが端に着くまでに <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>△</mo><mi>P</mi><mi>B</mi><mi>Q</mi></mrow></math> の面積が <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>12</mn><mspace width="0.167em"></mspace><msup><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow><mn>2</mn></msup></mrow></math> になるのは何秒後ですか。</p>
 <h3>考え方</h3>
+<table class="data-table">
+<thead><tr><th>点</th><th>端までの距離</th><th>到着まで</th></tr></thead>
+<tbody>
+<tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>8</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow></mrow></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>8</mn><mo>÷</mo><mn>1</mn><mo>=</mo><mn>8</mn></mrow></math> 秒</td></tr>
+<tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Q</mi></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>10</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow></mrow></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>10</mn><mo>÷</mo><mn>2</mn><mo>=</mo><mn>5</mn></mrow></math> 秒</td></tr>
+</tbody>
+</table>
+<p>先に着くのは <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Q</mi></math> です。二つの点がともに辺の上にあるのは、出発してから5秒後までです。</p>
 <p><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math> 秒後の長さをセンチメートルで表すと、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mi>B</mi><mo>=</mo><mn>8</mn><mo>−</mo><mi>x</mi></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>B</mi><mi>Q</mi><mo>=</mo><mn>2</mn><mi>x</mi></mrow></math> です。</p>
 <div class="math-line">
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>×</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>8</mn><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>×</mo><mn>2</mn><mi>x</mi><mo>=</mo><mn>12</mn></mrow></math>

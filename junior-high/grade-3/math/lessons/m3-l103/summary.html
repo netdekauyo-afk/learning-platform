@@ -16,6 +16,8 @@ table.data-table :is(th,td) { border: 1px solid #527491; padding: 5px 9px; text-
 table.data-table th { background: #22374F; }
 @media (max-width: 480px) { table.data-table :is(th,td) { padding: 4px 3px; } }
 @media (max-width: 420px) { .lesson-summary section { padding-inline: 10px; } }
+.lesson-summary .fig { display: block; width: 100%; max-width: 360px; height: auto; margin: 14px auto; color: #fff; }
+@media (max-width: 30rem) { .lesson-summary table.data-table td:has(> math) { max-width: none; } }
 </style>
 </head>
 <body class="lesson-summary">
@@ -46,7 +48,7 @@ table.data-table th { background: #22374F; }
 <tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>8</mn><mo>:</mo><mn>15</mn><mo>:</mo><mn>17</mn></mrow></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>64</mn><mo>+</mo><mn>225</mn><mo>=</mo><mn>289</mn></mrow></math></td></tr>
 <tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>7</mn><mo>:</mo><mn>24</mn><mo>:</mo><mn>25</mn></mrow></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>49</mn><mo>+</mo><mn>576</mn><mo>=</mo><mn>625</mn></mrow></math></td></tr>
 </table>
-<p>縄を <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3</mn><mo>:</mo><mn>4</mn><mo>:</mo><mn>5</mn></mrow></math> に区切れば直角を作れます。<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>6</mn><mo>:</mo><mn>8</mn><mo>:</mo><mn>10</mn></mrow></math> や <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>9</mn><mo>:</mo><mn>12</mn><mo>:</mo><mn>15</mn></mrow></math> でも同じです。脚が16と30なら <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>8</mn><mo>:</mo><mn>15</mn><mo>:</mo><mn>17</mn></mrow></math> の2倍なので斜辺は34です。</p>
+<p>縄を <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3</mn><mo>:</mo><mn>4</mn><mo>:</mo><mn>5</mn></mrow></math> に区切れば直角を作れます。<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>6</mn><mo>:</mo><mn>8</mn><mo>:</mo><mn>10</mn></mrow></math> や <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>9</mn><mo>:</mo><mn>12</mn><mo>:</mo><mn>15</mn></mrow></math> でも同じです。直角をはさむ辺が16と30なら <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>8</mn><mo>:</mo><mn>15</mn><mo>:</mo><mn>17</mn></mrow></math> の2倍なので斜辺は34です。</p>
 </section>
 <section class="example">
 <h2>例題</h2>
@@ -57,6 +59,10 @@ table.data-table th { background: #22374F; }
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mn>4</mn><mn>2</mn></msup><mo>+</mo><msup><mn>5</mn><mn>2</mn></msup><mo>=</mo><mn>41</mn><mo>≠</mo><mn>36</mn><mo>=</mo><msup><mn>6</mn><mn>2</mn></msup></mrow></math>
 </div>
 <p class="answer"><strong>答え</strong>　5、12、13の方だけが直角三角形です。</p>
+<svg class="fig" viewBox="0 0 264 286" role="img" aria-label="上は辺が5、12、13で直角の印がつく。下は4、5、6で直角がない" xmlns="http://www.w3.org/2000/svg">
+<path d="M54 30 L54 110 L246 110Z" stroke="#50D7BE" stroke-width="2" fill="#235450" stroke-linejoin="round"/><path d="M54 96h14v14" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linejoin="round"/><text x="39" y="76" text-anchor="middle" fill="#FFFFFF">5</text><text x="150" y="134" text-anchor="middle" fill="#FFFFFF">12</text><text x="163" y="59" text-anchor="middle" fill="#FFFFFF">13</text><path d="M62 185.502 L54 249 L134 249Z" stroke="#77C5FF" stroke-width="2" fill="#20496A" stroke-linejoin="round"/><text x="42" y="222" text-anchor="middle" fill="#FFFFFF">4</text><text x="94" y="274" text-anchor="middle" fill="#FFFFFF">5</text><text x="116" y="205" text-anchor="middle" fill="#FFFFFF">6</text><text x="199" y="227" text-anchor="middle" fill="#FFFFFF">直角なし</text>
+</svg>
+<p>上の図では、長さ13の辺と向かい合う角が直角です。下の図では <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>41</mn></math> と <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>36</mn></math> が近くても、等しくないので直角はありません。</p>
 </section>
 <section class="caution">
 <h2>つまずきやすいところ</h2>

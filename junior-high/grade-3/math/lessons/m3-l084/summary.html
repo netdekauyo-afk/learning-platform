@@ -13,6 +13,10 @@
 .lesson-summary a { text-underline-offset: 3px; }
 .lesson-summary .fig { display: block; width: 100%; max-width: 360px; height: auto; margin: 14px auto; color: #fff; }
 @media (max-width: 420px) { .lesson-summary section { padding-inline: 10px; } }
+table.data-table { border-collapse: collapse; max-width: 100%; margin: 14px auto; }
+table.data-table :is(th,td) { border: 1px solid #527491; padding: 5px 9px; text-align: center; text-wrap: balance; }
+table.data-table th { background: #22374F; }
+@media (max-width: 480px) { table.data-table :is(th,td) { padding: 4px 3px; } }
 </style>
 </head>
 <body class="lesson-summary">
@@ -34,12 +38,20 @@
 <svg class="fig" viewBox="0 0 288 207" role="img" aria-label="台形の対角線がOで交わり、上下に相似な三角形ができる" xmlns="http://www.w3.org/2000/svg">
 <polygon points="134,40 22,173.6263 222,173.6263 254,40" stroke="#77C5FF" stroke-width="2" fill="#20496A"/><line x1="134" y1="40" x2="222" y2="173.6263" stroke="#FFCC80" stroke-width="2"/><text x="127" y="30" text-anchor="middle" fill="#FFFFFF">A</text><text x="260" y="30" text-anchor="middle" fill="#FFFFFF">D</text><text x="14" y="194.6263" text-anchor="middle" fill="#FFFFFF">B</text><text x="232" y="194.6263" text-anchor="middle" fill="#FFFFFF">C</text><line x1="22" y1="173.6263" x2="254" y2="40" stroke="#FFCC80" stroke-width="2"/><text x="146" y="87.1099" text-anchor="middle" fill="#FFFFFF">O</text>
 </svg>
-<p>台形で <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mi>D</mi><mo>∥</mo><mi>B</mi><mi>C</mi></mrow></math>、対角線の交点を <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>O</mi></math> とします。対頂角と錯角から、</p>
+<p>台形で <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mi>D</mi><mo>∥</mo><mi>B</mi><mi>C</mi></mrow></math>、対角線の交点を <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>O</mi></math> とします。対頂角と<ruby>錯角<rt>さっかく</rt></ruby>から、</p>
 <div class="math-line">
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∠</mo><mi>A</mi><mi>O</mi><mi>D</mi><mo>=</mo><mo>∠</mo><mi>C</mi><mi>O</mi><mi>B</mi></mrow></math>
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∠</mo><mi>O</mi><mi>A</mi><mi>D</mi><mo>=</mo><mo>∠</mo><mi>O</mi><mi>C</mi><mi>B</mi></mrow></math>
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>△</mo><mi>O</mi><mi>A</mi><mi>D</mi><mo>∽</mo><mo>△</mo><mi>O</mi><mi>C</mi><mi>B</mi></mrow></math>
 </div>
+<table class="data-table">
+<thead><tr><th>上の三角形</th><th><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mi>A</mi></mrow></math></th><th><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mi>D</mi></mrow></math></th><th><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mi>D</mi></mrow></math></th></tr></thead>
+<tbody>
+<tr><td>下の三角形</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mi>C</mi></mrow></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mi>B</mi></mrow></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>C</mi><mi>B</mi></mrow></math></td></tr>
+</tbody>
+</table>
+<p>対角線を交点の先までたどると、<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math> の先には <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>C</mi></math>、<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>D</mi></math> の先には <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi></math> があります。この順に対応させます。</p>
+<p>三角形の内側に底辺と平行な線を引いた形では、左右の辺を「頂点から平行線まで」と「そこから底辺まで」に分けます。左が <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mo>:</mo><mn>5</mn></mrow></math>、右が <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>4</mn><mo>:</mo><mi>x</mi></mrow></math> なら <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi>x</mi><mo>=</mo><mn>5</mn><mo>×</mo><mn>4</mn></mrow></math> から <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>=</mo><mn>10</mn></mrow></math> です。</p>
 </section>
 <section class="example">
 <h2>例題</h2>
@@ -50,6 +62,7 @@
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mi>O</mi><mo>:</mo><mi>O</mi><mi>C</mi><mo>=</mo><mi>A</mi><mi>D</mi><mo>:</mo><mi>B</mi><mi>C</mi></mrow></math>
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3</mn><mo>:</mo><mi>O</mi><mi>C</mi><mo>=</mo><mn>6</mn><mo>:</mo><mn>10</mn></mrow></math>
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>6</mn><mo>×</mo><mi>O</mi><mi>C</mi><mo>=</mo><mn>30</mn></mrow></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mi>C</mi><mo>=</mo><mn>30</mn><mo>÷</mo><mn>6</mn><mo>=</mo><mn>5</mn></mrow></math>
 </div>
 <p class="answer"><strong>答え</strong>　<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mi>C</mi><mo>=</mo><mn>5</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow></mrow></math></p>
 </section>

@@ -16,6 +16,7 @@ table.data-table :is(th,td) { border: 1px solid #527491; padding: 5px 9px; text-
 table.data-table th { background: #22374F; }
 @media (max-width: 480px) { table.data-table :is(th,td) { padding: 4px 3px; } }
 @media (max-width: 420px) { .lesson-summary section { padding-inline: 10px; } }
+.lesson-summary .fig { display: block; width: 100%; max-width: 360px; height: auto; margin: 14px auto; color: #fff; }
 </style>
 </head>
 <body class="lesson-summary">
@@ -33,7 +34,7 @@ table.data-table th { background: #22374F; }
 </section>
 <section class="points">
 <h2>大事なポイント</h2>
-<p>誤差は近似値から真の値を引いた差です。四捨五入して <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>12.4</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow></mrow></math> なら、真の長さを <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow></mrow></math> として、</p>
+<p>誤差は近似値から真の値を引いた差です。小数第2位を四捨五入して <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>12.4</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow></mrow></math> なら、真の長さを <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow></mrow></math> として、</p>
 <div class="math-line">
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>12.35</mn><mo>≤</mo><mi>a</mi><mo>&lt;</mo><mn>12.45</mn></mrow></math>
 </div>
@@ -44,10 +45,14 @@ table.data-table th { background: #22374F; }
 <tr><td>12.44</td><td>12.4</td></tr>
 <tr><td>12.45</td><td>12.5</td></tr>
 </table>
+<svg class="fig" viewBox="0 0 264 87" role="img" aria-label="12.35以上12.45未満の範囲。左端を含み、右端は含まない" xmlns="http://www.w3.org/2000/svg">
+<path d="M9 46 L255 46" stroke="#7F97AD" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M35 46 L229 46" stroke="#50D7BE" stroke-width="5" fill="none" stroke-linejoin="round"/><circle cx="35" cy="46" r="5" stroke="#FFFFFF" stroke-width="1.5" fill="#FFFFFF"/><circle cx="229" cy="46" r="5" stroke="#FFFFFF" stroke-width="1.5" fill="#1A2A3D"/><path d="M132 39 L132 53" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linejoin="round"/><text x="35" y="76" text-anchor="middle" fill="#FFFFFF">12.35</text><text x="132" y="76" text-anchor="middle" fill="#FFFFFF">12.4</text><text x="229" y="76" text-anchor="middle" fill="#FFFFFF">12.45</text><text x="36" y="25" text-anchor="middle" fill="#FFFFFF">含む</text><text x="226" y="25" text-anchor="middle" fill="#FFFFFF">含まない</text>
+</svg>
+<p>緑の範囲は、<math xmlns="http://www.w3.org/1998/Math/MathML"><mn>12.4</mn></math> の左右に <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0.05</mn></math> ずつ広がっています。左端は12.4に、右端は12.5に切り上がるので、左端は入り、右端は入りません。</p>
 </section>
 <section class="example">
 <h2>例題</h2>
-<p>荷物の重さ <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2450</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">g</mi></mrow></math> を、有効数字3けたと分かるように10の累乗を使って表しましょう。</p>
+<p>荷物の重さ <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2450</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">g</mi></mrow></math> を、有効数字3けたと分かるように10の<ruby>累乗<rt>るいじょう</rt></ruby>を使って表しましょう。</p>
 <h3>考え方</h3>
 <p>信頼できる数字は2、4、5です。整数部分を1けたにするため、小数点を左へ3けた移します。</p>
 <div class="math-line">

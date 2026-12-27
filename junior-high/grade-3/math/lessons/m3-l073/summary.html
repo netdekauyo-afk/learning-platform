@@ -13,6 +13,10 @@
 .lesson-summary a { text-underline-offset: 3px; }
 .lesson-summary .fig { display: block; width: 100%; max-width: 360px; height: auto; margin: 14px auto; color: #fff; }
 @media (max-width: 420px) { .lesson-summary section { padding-inline: 10px; } }
+table.data-table { border-collapse: collapse; max-width: 100%; margin: 14px auto; }
+table.data-table :is(th,td) { border: 1px solid #527491; padding: 5px 9px; text-align: center; text-wrap: balance; }
+table.data-table th { background: #22374F; }
+@media (max-width: 480px) { table.data-table :is(th,td) { padding: 4px 3px; } }
 </style>
 </head>
 <body class="lesson-summary">
@@ -30,16 +34,25 @@
 </section>
 <section class="points">
 <h2>大事なポイント</h2>
-<p>共通な角、対頂角、平行線の同位角や錯角が手がかりになります。長さが分かるときは、角をはさむ短い辺どうし、長い辺どうしを比べてみましょう。</p>
+<p>共通な角、対頂角、平行線の同位角や<ruby>錯角<rt>さっかく</rt></ruby>が手がかりになります。長さが分かるときは、角をはさむ短い辺どうし、長い辺どうしを比べてみましょう。</p>
 <svg class="fig" viewBox="0 0 288 267" role="img" aria-label="二辺上の点DとEを結んだ図。ADはACの半分、AEはABの半分である" xmlns="http://www.w3.org/2000/svg">
 <polygon points="54,30 75.7419,236.8606 203.9568,72.9994" stroke="#77C5FF" stroke-width="2" fill="#20496A"/><polygon points="54,30 62.1532,107.5727 153.9712,58.6663" stroke="#50D7BE" stroke-width="2" fill="#235450"/><path d="M56.5087,53.8685 A24,24 0 0 0 77.0703,36.6153" stroke="#FFCC80" stroke-width="2" fill="none"/><text x="46" y="21" text-anchor="middle" fill="#FFFFFF">A</text><text x="65.7419" y="257.8606" text-anchor="middle" fill="#FFFFFF">B</text><text x="219.9568" y="75.9994" text-anchor="middle" fill="#FFFFFF">C</text><text x="45.1532" y="112.5727" text-anchor="middle" fill="#FFFFFF">D</text><text x="156.9712" y="48.6663" text-anchor="middle" fill="#FFFFFF">E</text>
 </svg>
+<p>3辺が分かるときは短い順に並べ、3組すべての比を確認します。たとえば辺が4、5、6と8、10、13なら、最初の2組は2倍でも最後が2倍にならず、相似ではありません。</p>
 </section>
 <section class="example">
 <h2>例題</h2>
 <p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mi>B</mi></mrow></math> 上に <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>D</mi></math>、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mi>C</mi></mrow></math> 上に <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>E</mi></math> があります。<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mi>D</mi><mo>=</mo><mn>3</mn></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mi>E</mi><mo>=</mo><mn>4</mn></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mi>B</mi><mo>=</mo><mn>8</mn></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mi>C</mi><mo>=</mo><mn>6</mn></mrow></math> のとき、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>△</mo><mi>A</mi><mi>D</mi><mi>E</mi></mrow></math> と相似な三角形を対応順に書きましょう。</p>
 <h3>考え方</h3>
 <p>小さい三角形で短いのは <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mi>D</mi></mrow></math>、大きい方で短いのは <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mi>C</mi></mrow></math> です。</p>
+<table class="data-table">
+<thead><tr><th>比べる辺</th><th>短い辺</th><th>長い辺</th></tr></thead>
+<tbody>
+<tr><td>小</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mi>D</mi><mo>=</mo><mn>3</mn></mrow></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mi>E</mi><mo>=</mo><mn>4</mn></mrow></math></td></tr>
+<tr><td>大</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mi>C</mi><mo>=</mo><mn>6</mn></mrow></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mi>B</mi><mo>=</mo><mn>8</mn></mrow></math></td></tr>
+</tbody>
+</table>
+<p>表の同じ列を組にします。どちらの三角形でも、2辺が出会う点は <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math> です。</p>
 <div class="math-line">
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mi>D</mi><mo>:</mo><mi>A</mi><mi>C</mi><mo>=</mo><mn>3</mn><mo>:</mo><mn>6</mn><mo>=</mo><mn>1</mn><mo>:</mo><mn>2</mn></mrow></math>
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mi>E</mi><mo>:</mo><mi>A</mi><mi>B</mi><mo>=</mo><mn>4</mn><mo>:</mo><mn>8</mn><mo>=</mo><mn>1</mn><mo>:</mo><mn>2</mn></mrow></math>
@@ -51,6 +64,10 @@
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <p><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>D</mi></math> は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mi>B</mi></mrow></math> 上ですが、対応するのは <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>C</mi></math> です。<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mi>D</mi><mo>:</mo><mi>A</mi><mi>B</mi></mrow></math> と <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mi>E</mi><mo>:</mo><mi>A</mi><mi>C</mi></mrow></math> では比がそろいません。</p>
+<div class="math-line">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mi>D</mi><mo>:</mo><mi>A</mi><mi>B</mi><mo>=</mo><mn>3</mn><mo>:</mo><mn>8</mn></mrow></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mi>E</mi><mo>:</mo><mi>A</mi><mi>C</mi><mo>=</mo><mn>4</mn><mo>:</mo><mn>6</mn><mo>=</mo><mn>2</mn><mo>:</mo><mn>3</mn></mrow></math>
+</div>
 </section>
 <footer><p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p></footer>
 </main>

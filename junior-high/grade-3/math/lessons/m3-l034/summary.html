@@ -13,6 +13,10 @@
 .lesson-summary a { text-underline-offset: 3px; }
 .lesson-summary .fig { display: block; width: 100%; max-width: 360px; height: auto; margin: 14px auto; color: #fff; }
 @media (max-width: 420px) { .lesson-summary section { padding-inline: 10px; } }
+table.data-table { border-collapse: collapse; max-width: 100%; margin: 14px auto; }
+table.data-table :is(th,td) { border: 1px solid #527491; padding: 5px 9px; text-align: center; text-wrap: balance; }
+table.data-table th { background: #22374F; }
+@media (max-width: 480px) { table.data-table :is(th,td) { padding: 4px 3px; } }
 </style>
 </head>
 <body class="lesson-summary">
@@ -30,17 +34,26 @@
 </section>
 <section class="points">
 <h2>大事なポイント</h2>
-<p>A判やB判の紙の理想的な形を考えます。短辺を <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math>、長辺を <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math> とすると、長辺を半分に折った後の短辺は <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mi>x</mi><mn>2</mn></mfrac></math>、長辺は <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math> です。</p>
+<p>A判やB判の紙のように、長辺を半分に折っても縦横の比が変わらない長方形を考えます。長辺は短辺の2倍より短いとします。短辺を <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math>、長辺を <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math> とすると、長辺を半分に折った後の短辺は <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mi>x</mi><mn>2</mn></mfrac></math>、長辺は <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math> です。</p>
 <svg class="fig" viewBox="0 0 288 213" role="img" aria-label="長辺の中央で折ると、折った後の短辺は長辺の半分、長辺はもとの短辺になる" xmlns="http://www.w3.org/2000/svg">
 <polygon points="44,39 244,39 244,180.4214 44,180.4214" stroke="#77C5FF" stroke-width="1.5" fill="#20496A"/><polygon points="44,39 144,39 144,180.4214 44,180.4214" stroke="#50D7BE" stroke-width="1.5" fill="#235450"/><line x1="144" y1="34" x2="144" y2="185" stroke="#FFCC80" stroke-width="2" stroke-dasharray="5 4"/><text x="144" y="26" text-anchor="middle" fill="#FFFFFF">長辺</text><text x="22" y="113" text-anchor="middle" fill="#FFFFFF">1</text><text x="94" y="117" text-anchor="middle" fill="#FFFFFF">半分</text><text x="144" y="205" text-anchor="middle" fill="#FFFFFF">折り目</text>
 </svg>
-<p>短い方から順に比を書くと、</p>
+<p>折った後も同じ形になるには、短辺に対する長辺の割合が、折る前と後で等しくなければなりません。</p>
+<table class="data-table">
+<thead><tr><th>紙</th><th>短辺</th><th>長辺</th></tr></thead>
+<tbody>
+<tr><td>折る前</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math></td></tr>
+<tr><td>折った後</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mi>x</mi><mn>2</mn></mfrac></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math></td></tr>
+</tbody>
+</table>
+<p>短辺と長辺の比をそろえ、外側どうしの積と内側どうしの積を等しくすると、</p>
 <div class="math-line">
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mo>:</mo><mi>x</mi><mo>=</mo><mfrac><mi>x</mi><mn>2</mn></mfrac><mo>:</mo><mn>1</mn></mrow></math>
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mo>=</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>2</mn></mfrac></mrow></math>
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn></mrow></math>
 </div>
 <p>長さなので <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>=</mo><msqrt><mn>2</mn></msqrt></mrow></math> です。</p>
+<p>横に並べる枚数は、掲示板の幅を折った後の横幅で割り、端数を切り捨てます。縦と横を両方とも半分にする折り方では、どんな長方形でも元の比が保たれます。</p>
 </section>
 <section class="example">
 <h2>例題</h2>

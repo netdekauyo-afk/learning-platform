@@ -12,6 +12,10 @@
 .lesson-summary h3 { margin: 1.1em 0 .4em; }
 .lesson-summary a { text-underline-offset: 3px; }
 @media (max-width: 420px) { .lesson-summary section { padding-inline: 10px; } }
+table.data-table { border-collapse: collapse; max-width: 100%; margin: 14px auto; }
+table.data-table :is(th,td) { border: 1px solid #527491; padding: 5px 9px; text-align: center; text-wrap: balance; }
+table.data-table th { background: #22374F; }
+@media (max-width: 480px) { table.data-table :is(th,td) { padding: 4px 3px; } }
 </style>
 </head>
 <body class="lesson-summary">
@@ -29,10 +33,14 @@
 </section>
 <section class="points">
 <h2>大事なポイント</h2>
-<p>単項式をかけるときは各項にかけ、単項式でわるときも各項を同じ数や式でわります。わる式は <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn></math> でないことが必要です。</p>
+<p>単項式をかけるときは各項にかけ、単項式でわるときも各項を同じ数や式でわります。わる式の値は <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn></math> でないことが必要です。</p>
+<h3>かけた式を、もとの式に戻す</h3>
+<p>たとえば、次の割り算では <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3</mn><mi>x</mi><mo>≠</mo><mn>0</mn></mrow></math>、つまり <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>≠</mo><mn>0</mn></mrow></math> とします。</p>
 <div class="math-line">
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3</mn><mi>x</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><mo>=</mo><mn>6</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn><mi>x</mi></mrow></math>
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>6</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><mo>÷</mo><mn>3</mn><mi>x</mi><mo>=</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>1</mn></mrow></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3</mn><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>3</mn><mi>x</mi><mo>×</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>3</mn><mi>x</mi><mo>×</mo><mn>1</mn></mrow></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>=</mo><mn>6</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn><mi>x</mi></mrow></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>÷</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>=</mo><mfrac><mrow><mn>6</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><mn>3</mn><mi>x</mi></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>3</mn><mi>x</mi></mrow><mrow><mn>3</mn><mi>x</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>1</mn></mrow></math>
 </div>
 <h3>積のどこが同じかを見る</h3>
 <div class="math-line">
@@ -42,6 +50,7 @@
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><msup><mi>a</mi><mn>2</mn></msup></mrow></math>
 </div>
 <p>同じまとまりを一文字におきかえても使えます。公式の形が見えないときは、分配法則で前の各項を後ろの各項にかけましょう。</p>
+<p>2枚の正方形の面積を比べるときは、辺を先に平均せず、それぞれの面積を求めます。辺が <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></math> と <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></math>（<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>&gt;</mo><mn>1</mn></mrow></math>）なら、平均は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><mn>2</mn></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn></mrow><mn>2</mn></mfrac><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow></math> です。</p>
 </section>
 <section class="example">
 <h2>例題</h2>
@@ -51,7 +60,17 @@
 </div>
 <h3>考え方</h3>
 <p>前は差の平方です。後ろは <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math> と <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mn>5</mn></mrow></math> の和が <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mn>4</mn></mrow></math>、積が <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mn>5</mn></mrow></math> です。</p>
+<p>後ろの積を表にすると、同じ文字の項をどこで足すかが分かります。</p>
+<table class="data-table">
+<thead><tr><th>かける</th><th><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math></th><th><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mn>5</mn></mrow></math></th></tr></thead>
+<tbody>
+<tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>x</mi><mn>2</mn></msup></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mn>5</mn><mi>x</mi></mrow></math></td></tr>
+<tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mn>5</mn></mrow></math></td></tr>
+</tbody>
+</table>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mn>5</mn><mi>x</mi><mo>+</mo><mi>x</mi><mo>=</mo><mo>−</mo><mn>4</mn><mi>x</mi></mrow></math> です。展開した後も、引く式をひとかたまりにしておきます。</p>
 <div class="math-line">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></math>
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>6</mn><mi>x</mi><mo>+</mo><mn>9</mn><mo>−</mo><mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow></math>
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>6</mn><mi>x</mi><mo>+</mo><mn>9</mn><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>5</mn></mrow></math>
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>=</mo><mrow><mo stretchy="false" form="prefix">(</mo><mo>−</mo><mn>6</mn><mo>+</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><mi>x</mi><mo>+</mo><mrow><mo stretchy="false" form="prefix">(</mo><mn>9</mn><mo>+</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow></math>

@@ -16,6 +16,7 @@ table.data-table :is(th,td) { border: 1px solid #527491; padding: 5px 9px; text-
 table.data-table th { background: #22374F; }
 @media (max-width: 480px) { table.data-table :is(th,td) { padding: 4px 3px; } }
 @media (max-width: 420px) { .lesson-summary section { padding-inline: 10px; } }
+.lesson-summary .fig { display: block; width: 100%; max-width: 360px; height: auto; margin: 14px auto; color: #fff; }
 </style>
 </head>
 <body class="lesson-summary">
@@ -34,7 +35,7 @@ table.data-table th { background: #22374F; }
 <section class="points">
 <h2>大事なポイント</h2>
 <p>進んだ距離を時間で割ると平均の速さになります。途中から測るなら、距離も時間も<strong>終わりと始めの差</strong>です。</p>
-<p>経過時間を秒、距離をメートルで表せば、変化の割合の単位は毎秒何メートルです。</p>
+<p>経過時間を秒、距離をメートルで表せば、変化の割合は、1秒あたりに進む距離（m）を表します。</p>
 </section>
 <section class="example">
 <h2>例題</h2>
@@ -45,6 +46,10 @@ table.data-table th { background: #22374F; }
 <tr><td>3</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>×</mo><msup><mn>3</mn><mn>2</mn></msup><mo>=</mo><mn>4.5</mn></mrow></math></td></tr>
 <tr><td>7</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>×</mo><msup><mn>7</mn><mn>2</mn></msup><mo>=</mo><mn>24.5</mn></mrow></math></td></tr>
 </table>
+<p>時間の目盛りで、平均を求めたい区間を緑にしました。下の数値はその時点までの距離です。</p>
+<svg class="fig" viewBox="0 0 264 85" role="img" aria-label="0秒から7秒までの時間軸で、3秒後から7秒後までを緑で示す" xmlns="http://www.w3.org/2000/svg">
+<path d="M28 43 L231 43" stroke="#7F97AD" stroke-width="4" fill="none" stroke-linejoin="round"/><path d="M115 43 L231 43" stroke="#50D7BE" stroke-width="6" fill="none" stroke-linejoin="round"/><circle cx="28" cy="43" r="4" stroke="#FFFFFF" stroke-width="1.5" fill="#FFFFFF"/><text x="28" y="24" text-anchor="middle" fill="#FFFFFF">0秒</text><text x="28" y="73" text-anchor="middle" fill="#FFFFFF">0 m</text><circle cx="115" cy="43" r="4" stroke="#FFFFFF" stroke-width="1.5" fill="#FFFFFF"/><text x="115" y="24" text-anchor="middle" fill="#FFFFFF">3秒</text><text x="115" y="73" text-anchor="middle" fill="#FFFFFF">4.5 m</text><circle cx="231" cy="43" r="4" stroke="#FFFFFF" stroke-width="1.5" fill="#FFFFFF"/><text x="231" y="24" text-anchor="middle" fill="#FFFFFF">7秒</text><text x="231" y="73" text-anchor="middle" fill="#FFFFFF">24.5 m</text>
+</svg>
 <p>この間に <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>24.5</mn><mo>−</mo><mn>4.5</mn><mo>=</mo><mn>20</mn></mrow></math> メートルを <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>7</mn><mo>−</mo><mn>3</mn><mo>=</mo><mn>4</mn></mrow></math> 秒で進みます。</p>
 <div class="math-line">
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><mn>24.5</mn><mo>−</mo><mn>4.5</mn></mrow><mrow><mn>7</mn><mo>−</mo><mn>3</mn></mrow></mfrac><mo>=</mo><mfrac><mn>20</mn><mn>4</mn></mfrac><mo>=</mo><mn>5</mn></mrow></math>

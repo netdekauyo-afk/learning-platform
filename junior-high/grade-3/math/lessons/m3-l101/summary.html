@@ -13,6 +13,10 @@
 .lesson-summary a { text-underline-offset: 3px; }
 .lesson-summary .fig { display: block; width: 100%; max-width: 360px; height: auto; margin: 14px auto; color: #fff; }
 @media (max-width: 420px) { .lesson-summary section { padding-inline: 10px; } }
+table.data-table { border-collapse: collapse; max-width: 100%; margin: 14px auto; }
+table.data-table :is(th,td) { border: 1px solid #527491; padding: 5px 9px; text-align: center; text-wrap: balance; }
+table.data-table th { background: #22374F; }
+@media (max-width: 480px) { table.data-table :is(th,td) { padding: 4px 3px; } }
 </style>
 </head>
 <body class="lesson-summary">
@@ -32,7 +36,7 @@
 <h2>大事なポイント</h2>
 <p>直角の向かいにある辺を<strong>斜辺</strong>といいます。図の三角形の辺は3、4、5です。それぞれを1辺とする正方形のマスを数えましょう。</p>
 <svg class="fig" viewBox="0 0 288 279" role="img" aria-label="直角をはさむ辺の正方形は9マスと16マス、斜辺の正方形は25マス" xmlns="http://www.w3.org/2000/svg">
-<polygon points="110,110 198,176 110,176" stroke="#FFFFFF" stroke-width="2" fill="#1A2A3D"/><polygon points="44,110 110,110 110,176 44,176" stroke="#77C5FF" stroke-width="1.5" fill="#20496A"/><polygon points="110,176 198,176 198,264 110,264" stroke="#77C5FF" stroke-width="1.5" fill="#20496A"/><polygon points="110,110 198,176 264,88 176,22" stroke="#50D7BE" stroke-width="2" fill="#235450"/><path d="M110,166 L120,166 L120,176" stroke="#FFCC80" stroke-width="1.6" fill="none"/><line x1="66" y1="110" x2="66" y2="176" stroke="#527491" stroke-width="1"/><line x1="44" y1="132" x2="110" y2="132" stroke="#527491" stroke-width="1"/><line x1="88" y1="110" x2="88" y2="176" stroke="#527491" stroke-width="1"/><line x1="44" y1="154" x2="110" y2="154" stroke="#527491" stroke-width="1"/><line x1="132" y1="176" x2="132" y2="264" stroke="#527491" stroke-width="1"/><line x1="110" y1="198" x2="198" y2="198" stroke="#527491" stroke-width="1"/><line x1="154" y1="176" x2="154" y2="264" stroke="#527491" stroke-width="1"/><line x1="110" y1="220" x2="198" y2="220" stroke="#527491" stroke-width="1"/><line x1="176" y1="176" x2="176" y2="264" stroke="#527491" stroke-width="1"/><line x1="110" y1="242" x2="198" y2="242" stroke="#527491" stroke-width="1"/><line x1="127.6" y1="123.2" x2="193.6" y2="35.2" stroke="#50D7BE" stroke-width="0.8"/><line x1="123.2" y1="92.4" x2="211.2" y2="158.4" stroke="#50D7BE" stroke-width="0.8"/><line x1="145.2" y1="136.4" x2="211.2" y2="48.4" stroke="#50D7BE" stroke-width="0.8"/><line x1="136.4" y1="74.8" x2="224.4" y2="140.8" stroke="#50D7BE" stroke-width="0.8"/><line x1="162.8" y1="149.6" x2="228.8" y2="61.6" stroke="#50D7BE" stroke-width="0.8"/><line x1="149.6" y1="57.2" x2="237.6" y2="123.2" stroke="#50D7BE" stroke-width="0.8"/><line x1="180.4" y1="162.8" x2="246.4" y2="74.8" stroke="#50D7BE" stroke-width="0.8"/><line x1="162.8" y1="39.6" x2="250.8" y2="105.6" stroke="#50D7BE" stroke-width="0.8"/><text x="123" y="144" text-anchor="middle" fill="#FFFFFF">3</text><text x="154" y="168" text-anchor="middle" fill="#FFFFFF">4</text><text x="163" y="116" text-anchor="middle" fill="#FFFFFF">5</text>
+<polygon points="110,110 198,176 110,176" stroke="#FFFFFF" stroke-width="2" fill="#1A2A3D"/><polygon points="44,110 110,110 110,176 44,176" stroke="#77C5FF" stroke-width="1.5" fill="#20496A"/><polygon points="110,176 198,176 198,264 110,264" stroke="#77C5FF" stroke-width="1.5" fill="#20496A"/><polygon points="110,110 198,176 264,88 176,22" stroke="#50D7BE" stroke-width="2" fill="#235450"/><path d="M110,166 L120,166 L120,176" stroke="#FFCC80" stroke-width="1.6" fill="none"/><line x1="66" y1="110" x2="66" y2="176" stroke="#527491" stroke-width="1"/><line x1="44" y1="132" x2="110" y2="132" stroke="#527491" stroke-width="1"/><line x1="88" y1="110" x2="88" y2="176" stroke="#527491" stroke-width="1"/><line x1="44" y1="154" x2="110" y2="154" stroke="#527491" stroke-width="1"/><line x1="132" y1="176" x2="132" y2="264" stroke="#527491" stroke-width="1"/><line x1="110" y1="198" x2="198" y2="198" stroke="#527491" stroke-width="1"/><line x1="154" y1="176" x2="154" y2="264" stroke="#527491" stroke-width="1"/><line x1="110" y1="220" x2="198" y2="220" stroke="#527491" stroke-width="1"/><line x1="176" y1="176" x2="176" y2="264" stroke="#527491" stroke-width="1"/><line x1="110" y1="242" x2="198" y2="242" stroke="#527491" stroke-width="1"/><line x1="127.6" y1="123.2" x2="193.6" y2="35.2" stroke="#50D7BE" stroke-width="0.8"/><line x1="123.2" y1="92.4" x2="211.2" y2="158.4" stroke="#50D7BE" stroke-width="0.8"/><line x1="145.2" y1="136.4" x2="211.2" y2="48.4" stroke="#50D7BE" stroke-width="0.8"/><line x1="136.4" y1="74.8" x2="224.4" y2="140.8" stroke="#50D7BE" stroke-width="0.8"/><line x1="162.8" y1="149.6" x2="228.8" y2="61.6" stroke="#50D7BE" stroke-width="0.8"/><line x1="149.6" y1="57.2" x2="237.6" y2="123.2" stroke="#50D7BE" stroke-width="0.8"/><line x1="180.4" y1="162.8" x2="246.4" y2="74.8" stroke="#50D7BE" stroke-width="0.8"/><line x1="162.8" y1="39.6" x2="250.8" y2="105.6" stroke="#50D7BE" stroke-width="0.8"/><text x="123" y="144" text-anchor="middle" fill="#FFFFFF">3</text><text x="154" y="168" text-anchor="middle" fill="#FFFFFF">4</text><text x="160.6" y="139.5" text-anchor="middle" fill="#FFFFFF">5</text>
 </svg>
 <p>青い二つを合わせると、緑と同じ面積になります。</p>
 <div class="math-line">
@@ -50,6 +54,16 @@
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>c</mi><mo>=</mo><msqrt><mn>100</mn></msqrt><mo>=</mo><mn>10</mn></mrow></math>
 </div>
 <p class="answer"><strong>答え</strong>　面積は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>100</mn><mspace width="0.167em"></mspace><msup><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow><mn>2</mn></msup></mrow></math>、斜辺は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>10</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow></mrow></math>。</p>
+<p>図と比べると、直角をはさむ辺がどちらも2倍です。青い正方形のマスは縦にも横にも2倍になり、面積は4倍になります。</p>
+<table class="data-table">
+<thead><tr><th>辺</th><th>面積</th><th>2倍の辺</th><th>面積</th></tr></thead>
+<tbody>
+<tr><td>3</td><td>9</td><td>6</td><td>36</td></tr>
+<tr><td>4</td><td>16</td><td>8</td><td>64</td></tr>
+<tr><td>5</td><td>25</td><td>10</td><td>100</td></tr>
+</tbody>
+</table>
+<p>斜辺の正方形の面積も <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>25</mn><mo>×</mo><mn>4</mn><mo>=</mo><mn>100</mn></mrow></math> となり、計算結果と一致します。</p>
 </section>
 <section class="caution">
 <h2>つまずきやすいところ</h2>

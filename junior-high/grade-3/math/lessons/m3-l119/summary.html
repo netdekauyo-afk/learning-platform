@@ -16,6 +16,7 @@ table.data-table :is(th,td) { border: 1px solid #527491; padding: 5px 9px; text-
 table.data-table th { background: #22374F; }
 @media (max-width: 480px) { table.data-table :is(th,td) { padding: 4px 3px; } }
 @media (max-width: 420px) { .lesson-summary section { padding-inline: 10px; } }
+.lesson-summary .fig { display: block; width: 100%; max-width: 360px; height: auto; margin: 14px auto; color: #fff; }
 </style>
 </head>
 <body class="lesson-summary">
@@ -38,9 +39,9 @@ table.data-table th { background: #22374F; }
 <tr><td>母集団</td><td>製品4000個全体</td></tr>
 <tr><td>標本</td><td>取り出した製品</td></tr>
 <tr><td>標本の大きさ</td><td>200個</td></tr>
-<tr><td>無作為抽出</td><td>どの製品も同じ確率で選ぶ</td></tr>
+<tr><td><ruby>無作為抽出<rt>むさくいちゅうしゅつ</rt></ruby></td><td>どの製品も同じ確率で選ぶ</td></tr>
 </table>
-<p>標本を大きくすると一般に割合のばらつきは小さくなります。特定の時間帯の製品に偏っていないかも大切です。</p>
+<p>同じ母集団から無作為に選ぶ場合、標本を大きくすると一般に標本の割合のばらつきは小さくなります。特定の時間帯の製品に偏っていないかも大切です。</p>
 </section>
 <section class="example">
 <h2>例題</h2>
@@ -52,8 +53,19 @@ table.data-table th { background: #22374F; }
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>200</mn><mi>x</mi><mo>=</mo><mn>4000</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>12000</mn></mrow></math>
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>=</mo><mn>12000</mn><mo>÷</mo><mn>200</mn><mo>=</mo><mn>60</mn></mrow></math>
 </div>
+<p>1区画を200個分として、製品4000個を図に表しました。今回調べたのは黄色の1区画分です。</p>
+<svg class="fig" viewBox="0 0 264 142" role="img" aria-label="製品4000個を200個ずつの大きさで表した20区画。一つが標本の大きさに当たる" xmlns="http://www.w3.org/2000/svg">
+<path d="M19 10h40v26h-40Z" stroke="#FFCC80" stroke-width="1.5" fill="#644A30" stroke-linejoin="round"/><path d="M65 10h40v26h-40Z" stroke="#77C5FF" stroke-width="1.5" fill="#20496A" stroke-linejoin="round"/><path d="M111 10h40v26h-40Z" stroke="#77C5FF" stroke-width="1.5" fill="#20496A" stroke-linejoin="round"/><path d="M157 10h40v26h-40Z" stroke="#77C5FF" stroke-width="1.5" fill="#20496A" stroke-linejoin="round"/><path d="M203 10h40v26h-40Z" stroke="#77C5FF" stroke-width="1.5" fill="#20496A" stroke-linejoin="round"/><path d="M19 42h40v26h-40Z" stroke="#77C5FF" stroke-width="1.5" fill="#20496A" stroke-linejoin="round"/><path d="M65 42h40v26h-40Z" stroke="#77C5FF" stroke-width="1.5" fill="#20496A" stroke-linejoin="round"/><path d="M111 42h40v26h-40Z" stroke="#77C5FF" stroke-width="1.5" fill="#20496A" stroke-linejoin="round"/><path d="M157 42h40v26h-40Z" stroke="#77C5FF" stroke-width="1.5" fill="#20496A" stroke-linejoin="round"/><path d="M203 42h40v26h-40Z" stroke="#77C5FF" stroke-width="1.5" fill="#20496A" stroke-linejoin="round"/><path d="M19 74h40v26h-40Z" stroke="#77C5FF" stroke-width="1.5" fill="#20496A" stroke-linejoin="round"/><path d="M65 74h40v26h-40Z" stroke="#77C5FF" stroke-width="1.5" fill="#20496A" stroke-linejoin="round"/><path d="M111 74h40v26h-40Z" stroke="#77C5FF" stroke-width="1.5" fill="#20496A" stroke-linejoin="round"/><path d="M157 74h40v26h-40Z" stroke="#77C5FF" stroke-width="1.5" fill="#20496A" stroke-linejoin="round"/><path d="M203 74h40v26h-40Z" stroke="#77C5FF" stroke-width="1.5" fill="#20496A" stroke-linejoin="round"/><path d="M19 106h40v26h-40Z" stroke="#77C5FF" stroke-width="1.5" fill="#20496A" stroke-linejoin="round"/><path d="M65 106h40v26h-40Z" stroke="#77C5FF" stroke-width="1.5" fill="#20496A" stroke-linejoin="round"/><path d="M111 106h40v26h-40Z" stroke="#77C5FF" stroke-width="1.5" fill="#20496A" stroke-linejoin="round"/><path d="M157 106h40v26h-40Z" stroke="#77C5FF" stroke-width="1.5" fill="#20496A" stroke-linejoin="round"/><path d="M203 106h40v26h-40Z" stroke="#77C5FF" stroke-width="1.5" fill="#20496A" stroke-linejoin="round"/>
+</svg>
 <p>全体は標本の <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>4000</mn><mo>÷</mo><mn>200</mn><mo>=</mo><mn>20</mn></mrow></math> 倍なので、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3</mn><mo>×</mo><mn>20</mn><mo>=</mo><mn>60</mn></mrow></math> と確かめられます。</p>
 <p class="answer"><strong>答え</strong>　およそ60個。</p>
+<h3>割合から求める方法</h3>
+<p>調べた製品のうち、不良品の割合は次のとおりです。</p>
+<div class="math-line">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mn>3</mn><mn>200</mn></mfrac><mo>=</mo><mn>0.015</mn><mo>=</mo><mn>1.5</mn><mo>%</mo></mrow></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>4000</mn><mo>×</mo><mn>0.015</mn><mo>=</mo><mn>60</mn></mrow></math>
+</div>
+<p>どの区画にも必ず3個ずつあるわけではありません。標本で得た割合を全体に当てはめて、およその個数を求めています。</p>
 </section>
 <section class="caution">
 <h2>つまずきやすいところ</h2>

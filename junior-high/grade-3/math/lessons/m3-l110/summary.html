@@ -13,6 +13,10 @@
 .lesson-summary a { text-underline-offset: 3px; }
 .lesson-summary .fig { display: block; width: 100%; max-width: 360px; height: auto; margin: 14px auto; color: #fff; }
 @media (max-width: 420px) { .lesson-summary section { padding-inline: 10px; } }
+table.data-table { border-collapse: collapse; max-width: 100%; margin: 14px auto; }
+table.data-table :is(th,td) { border: 1px solid #527491; padding: 5px 9px; text-align: center; text-wrap: balance; }
+table.data-table th { background: #22374F; }
+@media (max-width: 480px) { table.data-table :is(th,td) { padding: 4px 3px; } }
 </style>
 </head>
 <body class="lesson-summary">
@@ -31,7 +35,9 @@
 <section class="points">
 <h2>大事なポイント</h2>
 <p>面を開いても、その面に沿ったひもの長さは変わりません。通る面をつなげて開き、両端を結ぶ線分が指定された辺を通るか見ます。</p>
-<p>通る面を自由に選べるなら、別の開き方でも比べます。円錐の側面なら、底面の半径を <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>r</mi></math>、母線を <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>l</mi></math> とすると、おうぎ形の中心角は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mn>360</mn><mo>∘</mo></msup><mo>×</mo><mfrac><mi>r</mi><mi>l</mi></mfrac></mrow></math> です。</p>
+<p>通る面を自由に選べるなら、別の開き方でも比べます。<ruby>円錐<rt>えんすい</rt></ruby>の側面なら、底面の半径を <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>r</mi></math>、母線を <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>l</mi></math> とすると、おうぎ形の中心角は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mn>360</mn><mo>∘</mo></msup><mo>×</mo><mfrac><mi>r</mi><mi>l</mi></mfrac></mrow></math> です。</p>
+<h3>どうして真っすぐ結ぶの？</h3>
+<p>ひもが二つの面の境目を通る点をずらすと、展開図上の道すじは折れ線になります。三角形の2辺の長さの和は残りの1辺より長いので、真っすぐ結べるときに最短になります。</p>
 </section>
 <section class="example">
 <h2>例題</h2>
@@ -50,6 +56,16 @@
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <p>ここでの <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mi>G</mi></mrow></math> は展開図上の長さです。立体の内部を通る対角線とは区別しましょう。</p>
+<p>もし通る辺の指定がなければ、3通りの開き方で長さの2乗を比べられます。</p>
+<table class="data-table">
+<thead><tr><th>横と縦</th><th>対角線の長さの2乗</th></tr></thead>
+<tbody>
+<tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>4</mn><mo>+</mo><mn>3</mn></mrow></math> と <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>5</mn></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mn>7</mn><mn>2</mn></msup><mo>+</mo><msup><mn>5</mn><mn>2</mn></msup><mo>=</mo><mn>74</mn></mrow></math></td></tr>
+<tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>4</mn><mo>+</mo><mn>5</mn></mrow></math> と <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mn>9</mn><mn>2</mn></msup><mo>+</mo><msup><mn>3</mn><mn>2</mn></msup><mo>=</mo><mn>90</mn></mrow></math></td></tr>
+<tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3</mn><mo>+</mo><mn>5</mn></mrow></math> と <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>4</mn></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mn>8</mn><mn>2</mn></msup><mo>+</mo><msup><mn>4</mn><mn>2</mn></msup><mo>=</mo><mn>80</mn></mrow></math></td></tr>
+</tbody>
+</table>
+<p>長さは正ですから、2乗が最も小さい開き方を選べばよいと分かります。</p>
 </section>
 <footer><p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p></footer>
 </main>

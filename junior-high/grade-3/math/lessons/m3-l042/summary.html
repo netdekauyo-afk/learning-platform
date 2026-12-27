@@ -16,6 +16,7 @@ table.data-table :is(th,td) { border: 1px solid #527491; padding: 5px 9px; text-
 table.data-table th { background: #22374F; }
 @media (max-width: 480px) { table.data-table :is(th,td) { padding: 4px 3px; } }
 @media (max-width: 420px) { .lesson-summary section { padding-inline: 10px; } }
+@media (max-width: 30rem) { .lesson-summary table.data-table td:has(> math) { max-width: none; } }
 </style>
 </head>
 <body class="lesson-summary">
@@ -34,10 +35,12 @@ table.data-table th { background: #22374F; }
 <section class="points">
 <h2>大事なポイント</h2>
 <p>右辺を0にそろえ、<math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>x</mi><mn>2</mn></msup></math>、<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math>、定数の順に係数を読みます。ない項の係数は0です。</p>
+<p>使えるのは <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mo>≠</mo><mn>0</mn></mrow></math> のときです。根号の中が負なら、実数の解はありません。</p>
 <div class="math-line">
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mi>b</mi><mo>±</mo><msqrt><mrow><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></mrow></msqrt></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></mrow></math>
 </div>
 <p>分母、分子の初め、根号の中を別々に計算すると、符号を追いやすくなります。</p>
+<p>縦と横をそれぞれ1 cm、5 cm短くして面積が12 cm²なら、元の正方形の辺を <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math> cmとして <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>12</mn></mrow></math> です。公式で <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>=</mo><mfrac><mrow><mn>6</mn><mo>±</mo><msqrt><mrow><mn>36</mn><mo>+</mo><mn>28</mn></mrow></msqrt></mrow><mn>2</mn></mfrac><mo>=</mo><mn>7</mn><mo>,</mo><mo>−</mo><mn>1</mn></mrow></math> となり、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>&gt;</mo><mn>5</mn></mrow></math> を満たす方を使います。</p>
 </section>
 <section class="example">
 <h2>例題</h2>
@@ -52,6 +55,7 @@ table.data-table th { background: #22374F; }
 </table>
 <p>公式に当てはめます。</p>
 <div class="math-line">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mn>3</mn><mo>±</mo><msqrt><mrow><msup><mn>3</mn><mn>2</mn></msup><mo>−</mo><mn>4</mn><mo>×</mo><mn>2</mn><mo>×</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msqrt></mrow><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow></mfrac></mrow></math>
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mn>3</mn><mo>±</mo><msqrt><mrow><mn>9</mn><mo>+</mo><mn>8</mn></mrow></msqrt></mrow><mn>4</mn></mfrac></mrow></math>
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>=</mo><mfrac><mrow><mo>−</mo><mn>3</mn><mo>±</mo><msqrt><mn>17</mn></msqrt></mrow><mn>4</mn></mfrac></mrow></math>
 </div>
@@ -60,6 +64,11 @@ table.data-table th { background: #22374F; }
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <p>分母の4は分子全体にかかります。約分は、分子の両方の項と分母に同じ因数があるときだけできます。</p>
+<p>分数の線がどこまでかかるかは、二つの解を分けて書くと見えます。</p>
+<div class="math-line">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mn>3</mn><mo>+</mo><msqrt><mn>17</mn></msqrt></mrow><mn>4</mn></mfrac></mrow></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mn>3</mn><mo>−</mo><msqrt><mn>17</mn></msqrt></mrow><mn>4</mn></mfrac></mrow></math>
+</div>
 </section>
 <footer><p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p></footer>
 </main>

@@ -16,6 +16,7 @@ table.data-table :is(th,td) { border: 1px solid #527491; padding: 5px 9px; text-
 table.data-table th { background: #22374F; }
 @media (max-width: 480px) { table.data-table :is(th,td) { padding: 4px 3px; } }
 @media (max-width: 420px) { .lesson-summary section { padding-inline: 10px; } }
+@media (max-width: 30rem) { .lesson-summary table.data-table td:has(> math) { max-width: none; } }
 </style>
 </head>
 <body class="lesson-summary">
@@ -40,6 +41,7 @@ table.data-table th { background: #22374F; }
 <tr><td>連続する2偶数</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi>n</mi><mo>,</mo><mspace width="0.222em"></mspace><mn>2</mn><mi>n</mi><mo>+</mo><mn>2</mn></mrow></math></td></tr>
 </table>
 <p>ここで <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math> は整数です。三つの数なら真ん中を基準にすると、前後の増減が打ち消し合うことがあります。</p>
+<p>3つの連続する整数は、真ん中を <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math> として <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>x</mi><mo>,</mo><mi>x</mi><mo>+</mo><mn>1</mn></mrow></math> と表せます。正方形に並べたタイルの枚数は1辺の枚数の2乗なので、総数は3つの平方の和、増加分は隣り合う平方の差です。整数の問題なら負の解も調べます。</p>
 </section>
 <section class="example">
 <h2>例題</h2>
@@ -48,6 +50,8 @@ table.data-table th { background: #22374F; }
 <p>小さい方を <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math> として、別々に2乗してから足します。</p>
 <div class="math-line">
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><msup><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>61</mn></mrow></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo>=</mo><mn>61</mn></mrow></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo>=</mo><mn>61</mn></mrow></math>
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>n</mi><mo>−</mo><mn>60</mn><mo>=</mo><mn>0</mn></mrow></math>
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mi>n</mi><mo>−</mo><mn>30</mn><mo>=</mo><mn>0</mn></mrow></math>
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>6</mn><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>
@@ -58,6 +62,11 @@ table.data-table th { background: #22374F; }
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <p>「2乗の和」と「和の2乗」は違います。整数という条件なら、負の組 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mn>6</mn><mo>,</mo><mspace width="0.167em"></mspace><mo>−</mo><mn>5</mn></mrow></math> も答えに入ります。</p>
+<p>たとえば5と6を使うと、和を先に2乗したときに、余分な項が生まれることが分かります。</p>
+<div class="math-line">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mo>+</mo><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><msup><mn>5</mn><mn>2</mn></msup><mo>+</mo><mn>2</mn><mo>×</mo><mn>5</mn><mo>×</mo><mn>6</mn><mo>+</mo><msup><mn>6</mn><mn>2</mn></msup></mrow></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>=</mo><mn>61</mn><mo>+</mo><mn>60</mn><mo>=</mo><mn>121</mn></mrow></math>
+</div>
 </section>
 <footer><p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p></footer>
 </main>

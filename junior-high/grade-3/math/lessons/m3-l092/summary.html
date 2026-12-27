@@ -13,6 +13,10 @@
 .lesson-summary a { text-underline-offset: 3px; }
 .lesson-summary .fig { display: block; width: 100%; max-width: 360px; height: auto; margin: 14px auto; color: #fff; }
 @media (max-width: 420px) { .lesson-summary section { padding-inline: 10px; } }
+table.data-table { border-collapse: collapse; max-width: 100%; margin: 14px auto; }
+table.data-table :is(th,td) { border: 1px solid #527491; padding: 5px 9px; text-align: center; text-wrap: balance; }
+table.data-table th { background: #22374F; }
+@media (max-width: 480px) { table.data-table :is(th,td) { padding: 4px 3px; } }
 </style>
 </head>
 <body class="lesson-summary">
@@ -26,7 +30,7 @@
 <h1>第92時限「円周角の定理の証明と角の大きさの求め方」</h1>
 <section class="goal">
 <h2>この時間の目標</h2>
-<p>円周角が中心角の半分になる理由を説明し、同じ弧を見込む角を見つけましょう。</p>
+<p>円周角が中心角の半分になる理由を説明し、同じ<ruby>弧<rt>こ</rt></ruby>を見込む角を見つけましょう。</p>
 </section>
 <section class="points">
 <h2>大事なポイント</h2>
@@ -39,7 +43,8 @@
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∠</mo><mi>A</mi><mi>O</mi><mi>B</mi><mo>=</mo><mo>∠</mo><mi>O</mi><mi>P</mi><mi>A</mi><mo>+</mo><mo>∠</mo><mi>P</mi><mi>A</mi><mi>O</mi></mrow></math>
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>=</mo><mn>2</mn><mo>∠</mo><mi>A</mi><mi>P</mi><mi>B</mi></mrow></math>
 </div>
-<p>中心が円周角の内側なら、頂点から直径を引いてこの結果を二つ足します。外側なら大きい方から小さい方を引きます。したがって同じ弧を見込む円周角はすべて等しくなります。</p>
+<p>ポイントは、<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi></math> から見て <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>O</mi></math> と <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi></math> が同じ方向にあることです。<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∠</mo><mi>O</mi><mi>P</mi><mi>A</mi></mrow></math> は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∠</mo><mi>A</mi><mi>P</mi><mi>B</mi></mrow></math> と同じ大きさなので、等しい二つの底角を足すと円周角の2倍になります。</p>
+<p>中心が円周角の内側にあるときは、頂点から中心を通る直径で円周角を二つに分けます。それぞれに対応する中心角はそれぞれの円周角の2倍なので、足しても2倍です。中心が外側のときは、直径と各辺が作る角の差が元の円周角になります。対応する中心角どうしを引いても、やはりその差は円周角の2倍です。したがって同じ弧を見込む円周角はすべて等しくなります。</p>
 </section>
 <section class="example">
 <h2>例題</h2>
@@ -49,6 +54,14 @@
 </svg>
 <h3>考え方</h3>
 <p>両方の円周角とも、辺の先は <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi></math> と <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>C</mi></math> で、同じ黄色い弧を見ています。</p>
+<table class="data-table">
+<thead><tr><th>角</th><th>頂点の位置</th><th>弧の両端</th></tr></thead>
+<tbody>
+<tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∠</mo><mi>B</mi><mi>A</mi><mi>C</mi></mrow></math></td><td>円周上</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>B</mi><mo>,</mo><mi>C</mi></mrow></math></td></tr>
+<tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∠</mo><mi>B</mi><mi>D</mi><mi>C</mi></mrow></math></td><td>円周上</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>B</mi><mo>,</mo><mi>C</mi></mrow></math></td></tr>
+<tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∠</mo><mi>B</mi><mi>O</mi><mi>C</mi></mrow></math></td><td>中心</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>B</mi><mo>,</mo><mi>C</mi></mrow></math></td></tr>
+</tbody>
+</table>
 <div class="math-line">
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∠</mo><mi>B</mi><mi>D</mi><mi>C</mi><mo>=</mo><mo>∠</mo><mi>B</mi><mi>A</mi><mi>C</mi><mo>=</mo><msup><mn>38</mn><mo>∘</mo></msup></mrow></math>
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∠</mo><mi>B</mi><mi>O</mi><mi>C</mi><mo>=</mo><mn>2</mn><mo>×</mo><msup><mn>38</mn><mo>∘</mo></msup><mo>=</mo><msup><mn>76</mn><mo>∘</mo></msup></mrow></math>

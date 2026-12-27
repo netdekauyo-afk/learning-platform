@@ -17,6 +17,7 @@ table.data-table :is(th,td) { border: 1px solid #527491; padding: 5px 9px; text-
 table.data-table th { background: #22374F; }
 @media (max-width: 480px) { table.data-table :is(th,td) { padding: 4px 3px; } }
 @media (max-width: 420px) { .lesson-summary section { padding-inline: 10px; } }
+@media (max-width: 30rem) { .lesson-summary table.data-table td:has(> math) { max-width: none; } }
 </style>
 </head>
 <body class="lesson-summary">
@@ -36,6 +37,7 @@ table.data-table th { background: #22374F; }
 <h2>大事なポイント</h2>
 <p>比例のグラフは直線なので、両端を見れば高さの範囲が分かります。放物線では <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math> を含むとき、頂点も候補です。</p>
 <p>上に開けば原点が最も低く、下に開けば原点が最も高くなります。</p>
+<p>基準の高さに注意します。原点が床から15 cm上なら、床からの高さは <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="true" form="prefix">(</mo><mn>15</mn><mo>+</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></math> cmです。<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi></math> の最小値と最大値の両方に15を足します。</p>
 </section>
 <section class="example">
 <h2>例題</h2>
@@ -56,7 +58,14 @@ table.data-table th { background: #22374F; }
 </section>
 <section class="caution">
 <h2>つまずきやすいところ</h2>
-<p>両端だけだと <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn></math> から <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>8</mn></math> までの途中が抜けます。逆に、区間に原点を含まないときは、勝手に0を入れません。</p>
+<p>両端だけだと <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn></math> 以上 <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>8</mn></math> 未満の値を見落とします。逆に、横軸の区間に0が含まれないときは、頂点を通らないので高さ0は含めません。</p>
+<h3>頂点が入らない場合</h3>
+<p>同じ式で <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mn>3</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mo>−</mo><mn>1</mn></mrow></math> とすると、右へ進むほど原点に近づき、高さは下がり続けます。</p>
+<div class="math-line">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mo>×</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>18</mn></mrow></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mo>×</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>2</mn></mrow></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mo>≤</mo><mi>y</mi><mo>≤</mo><mn>18</mn></mrow></math>
+</div>
 </section>
 <footer><p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p></footer>
 </main>

@@ -16,6 +16,7 @@ table.data-table :is(th,td) { border: 1px solid #527491; padding: 5px 9px; text-
 table.data-table th { background: #22374F; }
 @media (max-width: 480px) { table.data-table :is(th,td) { padding: 4px 3px; } }
 @media (max-width: 420px) { .lesson-summary section { padding-inline: 10px; } }
+.lesson-summary .fig { display: block; width: 100%; max-width: 360px; height: auto; margin: 14px auto; color: #fff; }
 </style>
 </head>
 <body class="lesson-summary">
@@ -41,11 +42,16 @@ table.data-table th { background: #22374F; }
 <tr><td>3</td><td>9</td><td>45</td><td>5</td></tr>
 <tr><td>4</td><td>16</td><td>80</td><td>5</td></tr>
 </table>
+<p>下の直線は球が通る道です。数値は出発点からの距離（cm）を表します。同じ1秒でも、後になるほど点の間隔が広がります。</p>
+<svg class="fig" viewBox="0 0 264 156" role="img" aria-label="出発点を0として、1秒ごとの球の位置は5、20、45、80センチメートル" xmlns="http://www.w3.org/2000/svg">
+<path d="M22 79 L238 79" stroke="#7F97AD" stroke-width="1.5" fill="none" stroke-linejoin="round"/><circle cx="22" cy="79" r="4" stroke="#FFCC80" stroke-width="1.5" fill="#FFCC80"/><path d="M22 85 L22 99" stroke="#FFFFFF" stroke-width="1.2" fill="none" stroke-linejoin="round"/><text x="22" y="124" text-anchor="middle" fill="#FFFFFF">0秒</text><text x="22" y="145" text-anchor="middle" fill="#FFFFFF">0</text><circle cx="35.5" cy="79" r="4" stroke="#50D7BE" stroke-width="1.5" fill="#50D7BE"/><path d="M35.5 73 L41 52" stroke="#FFFFFF" stroke-width="1.2" fill="none" stroke-linejoin="round"/><text x="41" y="21" text-anchor="middle" fill="#FFFFFF">1秒</text><text x="41" y="42" text-anchor="middle" fill="#FFFFFF">5</text><circle cx="76" cy="79" r="4" stroke="#FFCC80" stroke-width="1.5" fill="#FFCC80"/><path d="M76 85 L89 99" stroke="#FFFFFF" stroke-width="1.2" fill="none" stroke-linejoin="round"/><text x="89" y="124" text-anchor="middle" fill="#FFFFFF">2秒</text><text x="89" y="145" text-anchor="middle" fill="#FFFFFF">20</text><circle cx="143.5" cy="79" r="4" stroke="#50D7BE" stroke-width="1.5" fill="#50D7BE"/><path d="M143.5 73 L143.5 52" stroke="#FFFFFF" stroke-width="1.2" fill="none" stroke-linejoin="round"/><text x="143.5" y="21" text-anchor="middle" fill="#FFFFFF">3秒</text><text x="143.5" y="42" text-anchor="middle" fill="#FFFFFF">45</text><circle cx="238" cy="79" r="4" stroke="#FFCC80" stroke-width="1.5" fill="#FFCC80"/><path d="M238 85 L235 99" stroke="#FFFFFF" stroke-width="1.2" fill="none" stroke-linejoin="round"/><text x="235" y="124" text-anchor="middle" fill="#FFFFFF">4秒</text><text x="235" y="145" text-anchor="middle" fill="#FFFFFF">80</text>
+</svg>
 <p><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi></math> は <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>x</mi><mn>2</mn></msup></math> の5倍です。一般に <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi><mo>=</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></math> と書けるとき、<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi></math> は <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math> の2乗に比例するといい、0でない定数 <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>a</mi></math> を比例定数といいます。</p>
+<p>途中の2地点の間だけの距離は、出発点からの距離の差です。<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi><mo>=</mo><mn>4</mn><msup><mi>x</mi><mn>2</mn></msup></mrow></math> なら、2秒後から4秒後までは <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>4</mn><mo>×</mo><msup><mn>4</mn><mn>2</mn></msup><mo>−</mo><mn>4</mn><mo>×</mo><msup><mn>2</mn><mn>2</mn></msup><mo>=</mo><mn>48</mn></mrow></math> だけ進みます。</p>
 </section>
 <section class="example">
 <h2>例題</h2>
-<p>表の関係が続くとき、時間を4倍にすると距離は何倍ですか。</p>
+<p>表の関係が続くとします。出発からの時間が0秒より長いとき、その時間を4倍にすると距離は何倍ですか。</p>
 <h3>考え方</h3>
 <p>時間を <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math> から <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>4</mn><mi>x</mi></mrow></math> に変えます。</p>
 <div class="math-line">

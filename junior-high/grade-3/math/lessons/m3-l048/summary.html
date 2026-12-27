@@ -13,6 +13,11 @@
 .lesson-summary a { text-underline-offset: 3px; }
 .lesson-summary .fig { display: block; width: 100%; max-width: 360px; height: auto; margin: 14px auto; color: #fff; }
 @media (max-width: 420px) { .lesson-summary section { padding-inline: 10px; } }
+table.data-table { border-collapse: collapse; max-width: 100%; margin: 14px auto; }
+table.data-table :is(th,td) { border: 1px solid #527491; padding: 5px 9px; text-align: center; text-wrap: balance; }
+table.data-table th { background: #22374F; }
+@media (max-width: 480px) { table.data-table :is(th,td) { padding: 4px 3px; } }
+@media (max-width: 30rem) { .lesson-summary table.data-table td:has(> math) { max-width: none; } }
 </style>
 </head>
 <body class="lesson-summary">
@@ -35,14 +40,25 @@
 <polygon points="32,32 256,32 256,192 32,192" stroke="#77C5FF" stroke-width="1.5" fill="#20496A"/><polygon points="64,64 224,64 224,160 64,160" stroke="#50D7BE" stroke-width="1.5" fill="#235450"/><polygon points="32,32 64,32 64,64 32,64" stroke="#FFCC80" stroke-width="1.5" fill="#1A2A3D"/><line x1="36" y1="36" x2="60" y2="60" stroke="#FFCC80" stroke-width="2"/><line x1="60" y1="36" x2="36" y2="60" stroke="#FFCC80" stroke-width="2"/><polygon points="32,160 64,160 64,192 32,192" stroke="#FFCC80" stroke-width="1.5" fill="#1A2A3D"/><line x1="36" y1="164" x2="60" y2="188" stroke="#FFCC80" stroke-width="2"/><line x1="60" y1="164" x2="36" y2="188" stroke="#FFCC80" stroke-width="2"/><polygon points="224,32 256,32 256,64 224,64" stroke="#FFCC80" stroke-width="1.5" fill="#1A2A3D"/><line x1="228" y1="36" x2="252" y2="60" stroke="#FFCC80" stroke-width="2"/><line x1="252" y1="36" x2="228" y2="60" stroke="#FFCC80" stroke-width="2"/><polygon points="224,160 256,160 256,192 224,192" stroke="#FFCC80" stroke-width="1.5" fill="#1A2A3D"/><line x1="228" y1="164" x2="252" y2="188" stroke="#FFCC80" stroke-width="2"/><line x1="252" y1="164" x2="228" y2="188" stroke="#FFCC80" stroke-width="2"/><text x="144" y="21" text-anchor="middle" fill="#FFFFFF">もとの横</text><text x="144" y="117" text-anchor="middle" fill="#FFFFFF">底面</text><text x="48" y="214" text-anchor="middle" fill="#FFFFFF">2</text><text x="240" y="214" text-anchor="middle" fill="#FFFFFF">2</text><text x="16" y="53" text-anchor="middle" fill="#FFFFFF">2</text><text x="16" y="181" text-anchor="middle" fill="#FFFFFF">2</text>
 </svg>
 <p>図では <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mo>=</mo><mn>2</mn></mrow></math> です。底面の面積に高さをかけると容積になります。</p>
+<p>一辺 <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math> の正方形の<ruby>四隅<rt>よすみ</rt></ruby>から一辺 <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>a</mi></math> の正方形を切ると、残る紙の面積は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><msup><mi>a</mi><mn>2</mn></msup></mrow></math>、箱の容積は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow></math> です（<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0</mn><mo>&lt;</mo><mn>2</mn><mi>a</mi><mo>&lt;</mo><mi>x</mi></mrow></math>）。切る大きさが違う箱を比べるときは、それぞれの容積を式にします。</p>
 </section>
 <section class="example">
 <h2>例題</h2>
-<p>横が縦より <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>4</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow></mrow></math> 長い紙で、図のようにして容積 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>120</mn><mspace width="0.167em"></mspace><msup><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow><mn>3</mn></msup></mrow></math> の箱を作りました。紙の縦と横を求めましょう。</p>
+<p>横が縦より <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>4</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow></mrow></math> 長い長方形の紙の四すみから、一辺が2 cmの正方形を一つずつ切り取り、残った部分を折って容積 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>120</mn><mspace width="0.167em"></mspace><msup><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow><mn>3</mn></msup></mrow></math> の箱を作りました。紙の縦と横を求めましょう。</p>
 <h3>考え方</h3>
 <p>縦を <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow></mrow></math> とすると <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>&gt;</mo><mn>4</mn></mrow></math>。横は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow></mrow></math> です。底面の縦は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>−</mo><mn>4</mn></mrow></math>、横は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>+</mo><mn>4</mn><mo>−</mo><mn>4</mn><mo>=</mo><mi>x</mi></mrow></math> です。</p>
+<table class="data-table">
+<thead><tr><th>寸法</th><th>もとの紙</th><th>底面</th></tr></thead>
+<tbody>
+<tr><td>縦</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>−</mo><mn>2</mn><mo>×</mo><mn>2</mn><mo>=</mo><mi>x</mi><mo>−</mo><mn>4</mn></mrow></math></td></tr>
+<tr><td>横</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>+</mo><mn>4</mn></mrow></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>+</mo><mn>4</mn><mo>−</mo><mn>2</mn><mo>×</mo><mn>2</mn><mo>=</mo><mi>x</mi></mrow></math></td></tr>
+</tbody>
+</table>
+<p>底面積を求めてから、高さの2をかけます。</p>
 <div class="math-line">
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><mi>x</mi><mo>=</mo><mn>120</mn></mrow></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi><mo>=</mo><mn>120</mn><mo>÷</mo><mn>2</mn></mrow></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>=</mo><mn>60</mn></mrow></math>
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>60</mn><mo>=</mo><mn>0</mn></mrow></math>
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>10</mn><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>6</mn><mo stretchy="false" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>
 </div>
@@ -52,6 +68,10 @@
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <p>底面の寸法は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>6</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow></mrow></math> と <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>10</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow></mrow></math> です。聞かれたのが紙か底面かを見直しましょう。</p>
+<p>底面の長さに戻して、容積も確かめられます。</p>
+<div class="math-line">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>6</mn><mo>×</mo><mn>10</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>120</mn><mspace width="0.167em"></mspace><msup><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow><mn>3</mn></msup></mrow></math>
+</div>
 </section>
 <footer><p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p></footer>
 </main>

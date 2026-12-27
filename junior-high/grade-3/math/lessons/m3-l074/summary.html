@@ -13,6 +13,10 @@
 .lesson-summary a { text-underline-offset: 3px; }
 .lesson-summary .fig { display: block; width: 100%; max-width: 360px; height: auto; margin: 14px auto; color: #fff; }
 @media (max-width: 420px) { .lesson-summary section { padding-inline: 10px; } }
+table.data-table { border-collapse: collapse; max-width: 100%; margin: 14px auto; }
+table.data-table :is(th,td) { border: 1px solid #527491; padding: 5px 9px; text-align: center; text-wrap: balance; }
+table.data-table th { background: #22374F; }
+@media (max-width: 480px) { table.data-table :is(th,td) { padding: 4px 3px; } }
 </style>
 </head>
 <body class="lesson-summary">
@@ -35,6 +39,7 @@
 <polygon points="110.4,60.8 24,176 264,176" stroke="#77C5FF" stroke-width="2" fill="#20496A"/><polygon points="110.4,60.8 24,176 110.4,176" stroke="#50D7BE" stroke-width="2" fill="#235450"/><path d="M102.6,71.2 L113,79 L120.8,68.6" stroke="#FFCC80" stroke-width="1.6" fill="none"/><path d="M110.4,165 L99.4,165 L99.4,176" stroke="#FFCC80" stroke-width="1.6" fill="none"/><path d="M38.4,156.8 A24,24 0 0 1 48,176" stroke="#FFCC80" stroke-width="2" fill="none"/><text x="110.4" y="50.8" text-anchor="middle" fill="#FFFFFF">A</text><text x="13" y="195" text-anchor="middle" fill="#FFFFFF">B</text><text x="276" y="195" text-anchor="middle" fill="#FFFFFF">C</text><text x="110.4" y="198" text-anchor="middle" fill="#FFFFFF">D</text>
 </svg>
 <p>大きい三角形の直角は <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math>、緑の三角形の直角は <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>D</mi></math> にあります。</p>
+<p>2本の直線が交わる砂時計の形では、交点の対頂角が等しくなります。上下の辺が平行なら、斜めの直線をたどって<ruby>錯角<rt>さっかく</rt></ruby>を探すと、もう1組の等しい角が見つかります。</p>
 </section>
 <section class="example">
 <h2>例題</h2>
@@ -49,6 +54,17 @@
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∠</mo><mi>A</mi><mi>B</mi><mi>C</mi><mo>=</mo><mo>∠</mo><mi>D</mi><mi>B</mi><mi>A</mi></mrow></math>
 </div>
 <p class="answer"><strong>答え</strong>　2組の角がそれぞれ等しいので <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>△</mo><mi>A</mi><mi>B</mi><mi>C</mi><mo>∽</mo><mo>△</mo><mi>D</mi><mi>B</mi><mi>A</mi></mrow></math>。</p>
+<h3>対応をたどって辺の関係を読む</h3>
+<p>直角の頂点は <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math> と <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>D</mi></math>、共通の角の頂点はともに <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi></math> です。したがって残った <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>C</mi></math> に対応するのは、小さい三角形の <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math> です。</p>
+<table class="data-table">
+<thead><tr><th>大きい三角形</th><th><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mi>B</mi></mrow></math></th><th><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>B</mi><mi>C</mi></mrow></math></th><th><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>C</mi><mi>A</mi></mrow></math></th></tr></thead>
+<tbody>
+<tr><td>小さい三角形</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>D</mi><mi>B</mi></mrow></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>B</mi><mi>A</mi></mrow></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mi>D</mi></mrow></math></td></tr>
+</tbody>
+</table>
+<div class="math-line">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mi>B</mi><mo>:</mo><mi>D</mi><mi>B</mi><mo>=</mo><mi>B</mi><mi>C</mi><mo>:</mo><mi>B</mi><mi>A</mi><mo>=</mo><mi>C</mi><mi>A</mi><mo>:</mo><mi>A</mi><mi>D</mi></mrow></math>
+</div>
 </section>
 <section class="caution">
 <h2>つまずきやすいところ</h2>

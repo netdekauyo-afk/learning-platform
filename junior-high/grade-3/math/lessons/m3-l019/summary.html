@@ -16,6 +16,7 @@ table.data-table :is(th,td) { border: 1px solid #527491; padding: 5px 9px; text-
 table.data-table th { background: #22374F; }
 @media (max-width: 480px) { table.data-table :is(th,td) { padding: 4px 3px; } }
 @media (max-width: 420px) { .lesson-summary section { padding-inline: 10px; } }
+table.data-table .unit { white-space: nowrap; }
 </style>
 </head>
 <body class="lesson-summary">
@@ -35,10 +36,10 @@ table.data-table th { background: #22374F; }
 <h2>大事なポイント</h2>
 <table class="data-table">
 <tr><th>求めるもの</th><th>最初に見るところ</th></tr>
-<tr><td>積を開いた式</td><td>同じかっこ・符号の違い</td></tr>
-<tr><td>因数の積</td><td>共通因数・平方・和と積</td></tr>
+<tr><td>積を開いた式</td><td><span class="unit">同じかっこ</span>・<span class="unit">符号の違い</span></td></tr>
+<tr><td>因数の積</td><td><span class="unit">共通因数</span>・<span class="unit">平方</span>・<span class="unit">和と積</span></td></tr>
 <tr><td>式の値</td><td>先にまとめられる部分</td></tr>
-<tr><td>整数や図形の性質</td><td>文字で表せる共通の量</td></tr>
+<tr><td>整数や<span class="unit">図形</span>の性質</td><td>文字で表せる共通の量</td></tr>
 </table>
 <h3>公式を往復する</h3>
 <div class="math-line">
@@ -49,6 +50,15 @@ table.data-table th { background: #22374F; }
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><msup><mi>a</mi><mn>2</mn></msup></mrow></math>
 </div>
 <p>左から右が展開、右から左が因数分解です。長い式では、繰り返す部分を一文字におきかえます。</p>
+<h3>文字で説明するときの式の選び方</h3>
+<p>続いた二つの整数の平方の差を調べます。小さい方を整数 <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math> とすれば、二数の差は <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math> です。</p>
+<div class="math-line">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>−</mo><msup><mi>n</mi><mn>2</mn></msup></mrow></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>×</mo><mn>1</mn><mo>=</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math>
+</div>
+<p>整数を2倍して1を足した形になったので、差はいつも奇数だと分かります。</p>
+<p>和と積が分かれば <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>a</mi><mi>b</mi></mrow></math> が使えます。4数の積では、外側と内側を組にしてみましょう。<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi><mo>−</mo><mn>2</mn></mrow></math> と <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi></mrow></math> なら、後者を <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>T</mi></math> とおくと <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>1</mn><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow></math> です。</p>
 </section>
 <section class="example">
 <h2>例題</h2>

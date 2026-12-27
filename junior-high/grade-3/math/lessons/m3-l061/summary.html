@@ -13,6 +13,12 @@
 .lesson-summary a { text-underline-offset: 3px; }
 .lesson-summary .fig { display: block; width: 100%; max-width: 360px; height: auto; margin: 14px auto; color: #fff; }
 @media (max-width: 420px) { .lesson-summary section { padding-inline: 10px; } }
+table.data-table { border-collapse: collapse; max-width: 100%; margin: 14px auto; }
+table.data-table :is(th,td) { border: 1px solid #527491; padding: 5px 9px; text-align: center; text-wrap: balance; }
+table.data-table th { background: #22374F; }
+@media (max-width: 480px) { table.data-table :is(th,td) { padding: 4px 3px; } }
+@media (max-width: 30rem) { .lesson-summary table.data-table td:has(> math) { max-width: none; } }
+@media (max-width: 360px) { table.data-table :is(th,td) { padding-inline: 2px; } table.data-table td:first-child { word-break: keep-all; } table.data-table td:first-child math { display: block; width: fit-content; margin-inline: auto; } }
 </style>
 </head>
 <body class="lesson-summary">
@@ -54,6 +60,15 @@
 <section class="caution">
 <h2>つまずきやすいところ</h2>
 <p>変化の割合が正でも、途中で下がることがあります。始めと終わりの高さを比べた値だからです。</p>
+<p>実際に、頂点で区間を二つに分けて比べてみましょう。</p>
+<table class="data-table">
+<thead><tr><th><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math> の区間</th><th><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi></math> の増加量</th><th>変化の割合</th></tr></thead>
+<tbody>
+<tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mn>4</mn></mrow></math> から <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0</mn><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>8</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>8</mn></mrow></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>8</mn><mo>÷</mo><mn>4</mn><mo>=</mo><mn>2</mn></mrow></math></td></tr>
+<tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn></math> から <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mn>2</mn><mo>−</mo><mn>0</mn><mo>=</mo><mo>−</mo><mn>2</mn></mrow></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mn>2</mn><mo>÷</mo><mn>2</mn><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math></td></tr>
+</tbody>
+</table>
+<p>後半だけの変化の割合は負です。区間全体では、高さが <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>8</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>6</mn></mrow></math> だけ増えます。</p>
 </section>
 <footer><p>この要約の内容が分かれば、この時間の<a href="./questions.html">確認問題</a>に取り組めます。</p></footer>
 </main>

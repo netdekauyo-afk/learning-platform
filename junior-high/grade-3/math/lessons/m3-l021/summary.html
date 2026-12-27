@@ -13,6 +13,10 @@
 .lesson-summary a { text-underline-offset: 3px; }
 .lesson-summary .fig { display: block; width: 100%; max-width: 360px; height: auto; margin: 14px auto; color: #fff; }
 @media (max-width: 420px) { .lesson-summary section { padding-inline: 10px; } }
+table.data-table { border-collapse: collapse; max-width: 100%; margin: 14px auto; }
+table.data-table :is(th,td) { border: 1px solid #527491; padding: 5px 9px; text-align: center; text-wrap: balance; }
+table.data-table th { background: #22374F; }
+@media (max-width: 480px) { table.data-table :is(th,td) { padding: 4px 3px; } }
 </style>
 </head>
 <body class="lesson-summary">
@@ -30,8 +34,8 @@
 </section>
 <section class="points">
 <h2>大事なポイント</h2>
-<p>面積2の正方形の1辺は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1.41421356</mn><mi>…</mi></mrow></math> と続きます。この値を正確に書く記号が根号で、<math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mn>2</mn></msqrt></math> を「ルートに」と読みます。</p>
-<p>負の数も2乗すると正になるので、2乗して2になる数は左右に一つずつあります。</p>
+<p>面積2の正方形の1辺は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1.41421356</mn><mo>…</mo></mrow></math> と続きます。この値を正確に書く記号が根号で、<math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mn>2</mn></msqrt></math> を「ルートに」と読みます。</p>
+<p>絶対値が同じ正の数と負の数は、2乗すると同じ値になります。だから、2乗して2になる数は左右に一つずつあります。</p>
 <svg class="fig" viewBox="0 0 288 98" role="img" aria-label="2乗して2になる二つの数は原点をはさんで左右対称" xmlns="http://www.w3.org/2000/svg">
 <line x1="8" y1="60" x2="280" y2="60" stroke="#FFFFFF" stroke-width="1.5"/><polygon points="280,60 273,57 273,63" stroke="#FFFFFF" stroke-width="1" fill="#FFFFFF"/><line x1="25" y1="54" x2="25" y2="66" stroke="#FFFFFF" stroke-width="2"/><text x="25" y="87" text-anchor="middle" fill="#FFFFFF">−2</text><line x1="82.5" y1="54" x2="82.5" y2="66" stroke="#FFFFFF" stroke-width="2"/><text x="82.5" y="87" text-anchor="middle" fill="#FFFFFF">−1</text><line x1="140" y1="54" x2="140" y2="66" stroke="#FFFFFF" stroke-width="2"/><text x="140" y="87" text-anchor="middle" fill="#FFFFFF">0</text><line x1="197.5" y1="54" x2="197.5" y2="66" stroke="#FFFFFF" stroke-width="2"/><text x="197.5" y="87" text-anchor="middle" fill="#FFFFFF">1</text><line x1="255" y1="54" x2="255" y2="66" stroke="#FFFFFF" stroke-width="2"/><text x="255" y="87" text-anchor="middle" fill="#FFFFFF">2</text><line x1="58.6827" y1="34" x2="58.6827" y2="60" stroke="#FFCC80" stroke-width="2"/><circle cx="58.6827" cy="60" r="4" stroke="#FFCC80" fill="#FFCC80" stroke-width="1"/><text x="58.6827" y="24" text-anchor="middle" fill="#FFFFFF">負の方</text><line x1="221.3173" y1="34" x2="221.3173" y2="60" stroke="#FFCC80" stroke-width="2"/><circle cx="221.3173" cy="60" r="4" stroke="#FFCC80" fill="#FFCC80" stroke-width="1"/><text x="221.3173" y="24" text-anchor="middle" fill="#FFFFFF">正の方</text>
 </svg>
@@ -40,12 +44,22 @@
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mo stretchy="false" form="prefix">(</mo><mo>−</mo><msqrt><mn>2</mn></msqrt><mo stretchy="false" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>2</mn></mrow></math>
 </div>
 <p><math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mn>2</mn></msqrt></math> 自体が表すのは正の方だけです。</p>
+<h3>小数でどこまで近づけるか</h3>
+<table class="data-table">
+<thead><tr><th>長さの候補</th><th>2乗した値</th></tr></thead>
+<tbody>
+<tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1.41</mn></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mn>1.41</mn><mn>2</mn></msup><mo>=</mo><mn>1.9881</mn></mrow></math></td></tr>
+<tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1.42</mn></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mn>1.42</mn><mn>2</mn></msup><mo>=</mo><mn>2.0164</mn></mrow></math></td></tr>
+</tbody>
+</table>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1.41</mn><mo>&lt;</mo><msqrt><mn>2</mn></msqrt><mo>&lt;</mo><mn>1.42</mn></mrow></math> と分かります。小数の<ruby>桁<rt>けた</rt></ruby>を増やすほど、長さの範囲をしぼれます。</p>
+<p>根号を含む数を代入する前に展開してみましょう。<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math> なので、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></math> のように文字が消えることがあります。</p>
 </section>
 <section class="example">
 <h2>例題</h2>
 <p><math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mo stretchy="false" form="prefix">(</mo><msqrt><mn>5</mn></msqrt><mo stretchy="false" form="postfix">)</mo></mrow><mn>2</mn></msup></math> と <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mo stretchy="false" form="prefix">(</mo><mo>−</mo><msqrt><mn>7</mn></msqrt><mo stretchy="false" form="postfix">)</mo></mrow><mn>2</mn></msup></math> を求めましょう。</p>
 <h3>考え方</h3>
-<p>同じ正の数を2回かけると根号の中の数に戻ります。負の数なら符号も2回かけます。</p>
+<p>根号が表す正の数を2乗すると、根号の中の数に戻ります。根号の前にマイナスがあっても、かっこごと2乗すれば負の数どうしの積になります。</p>
 <div class="math-line">
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mo stretchy="false" form="prefix">(</mo><msqrt><mn>5</mn></msqrt><mo stretchy="false" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><msqrt><mn>5</mn></msqrt><mo>×</mo><msqrt><mn>5</mn></msqrt><mo>=</mo><mn>5</mn></mrow></math>
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mo stretchy="false" form="prefix">(</mo><mo>−</mo><msqrt><mn>7</mn></msqrt><mo stretchy="false" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mrow><mo stretchy="false" form="prefix">(</mo><mo>−</mo><msqrt><mn>7</mn></msqrt><mo stretchy="false" form="postfix">)</mo></mrow><mo>×</mo><mrow><mo stretchy="false" form="prefix">(</mo><mo>−</mo><msqrt><mn>7</mn></msqrt><mo stretchy="false" form="postfix">)</mo></mrow><mo>=</mo><mn>7</mn></mrow></math>
