@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>しょう4 さんすう・だい155じげん 直方体と立方体のまとめ「箱を十字に包む」</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);--block:#5CC8FF;--accent:#67B7FF;--yellow:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}.controls:empty{display:none}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.mini-btn:disabled{opacity:.45;cursor:default}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer;color:#fff}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.rowbtns .mini-btn{flex:1 1 110px}
+.choice-title{font-weight:900;margin-top:4px}
+.g-note{text-align:center;font-weight:800;font-size:.92rem}
+.warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
+svg.fig{width:100%;height:auto;display:block}
+svg text{font-family:inherit;font-weight:900;fill:#fff}
+.stickyfig{position:sticky;top:6px;z-index:5;background:#16283C;align-self:stretch}
+.legend{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-weight:800;font-size:.88rem}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:4px;vertical-align:-2px;border:1.5px solid #fff}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.tabs3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.tabs .mini-btn,.tabs3 .mini-btn{min-height:48px;font-size:1rem;padding-inline:2px}
+.stepper{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+.stepper .mini-btn{min-height:48px;font-size:1.1rem;min-width:56px}
+.stepval{text-align:center;font-weight:900;font-size:1.05rem}
+.slot{min-width:64px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
+.slot.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.slot small{font-size:.62rem;display:block;line-height:1.15;font-weight:800}
+.slotrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pad .mini-btn{min-height:48px;font-size:1.15rem;padding-inline:2px}
+.net{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:420px;margin:0 auto;width:100%}
+.face{min-height:70px;border-radius:12px;border:2.5px solid var(--border);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;gap:0}
+.face .fl{font-size:.8rem;color:var(--block)}
+.face .fn{font-size:1.7rem;line-height:1.1}
+.face.fixed{background:#223852}
+.face.target{cursor:pointer}
+.face.target:active{transform:scale(.97)}
+.face.emptycell{border:none;background:transparent;min-height:70px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:420px;margin:0 auto;width:100%}
+.cards .mini-btn{min-height:56px;font-size:1.4rem}
+.twoview{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.twoview .panel{padding:6px}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}
+.face{min-height:60px}.face.emptycell{min-height:60px}.face .fn{font-size:1.45rem}}
+ruby rt{font-size:.55em;font-weight:700}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card" aria-label="しょう4 さんすう だい155じげん">
+<header class="header">
+<span id="badge" class="badge">しょう4 さんすう・だい155じげん</span>
+<h1 id="question" class="question">たて15cm、横20cm、高さ10cmの箱を、ひもで十字に包むよ。たて回りと横回りに1周ずつかけ、結び目には全部で25cm使うよ。ひもの長さは全部で何cmかな。</h1>
+<p id="guide" class="guide">箱を回して、たて回りと横回りのひもを色分けしよう。ひもをほどいて長さ別にならべ、結び目の分も足そう。</p>
+</header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions">
+<button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+</div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど あそぶ</button></div>
+</section>
+</main>
+<script>
+(function(){
+
+const el={stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
+let s;
+function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
+function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function correct(html){setFeedback("correct",html);}
+function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
+function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
+function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
+function esc(n){return Math.round(n*10)/10;}
+
+
+// 箱: たて15cm 横20cm 高さ10cm。たて回り50 横回り60 結び目25 合計135
+function start(){
+ s={warn:null,view:"iso",loopT:false,loopY:false,seenT:false,seenY:false,untied:false,
+    slots:{t:"",y:"",all:""},active:"t",height:null};
+ setFeedback(null,"");render();}
+// 立体図: x=横cm y=たてcm z=高さcm
+function P3(x,y,z){return [78+x*7.6+y*3.4,238+x*0-y*2.4-z*7.2];}
+function seg(a,b,col,w){
+ return '<line x1="'+esc(a[0])+'" y1="'+esc(a[1])+'" x2="'+esc(b[0])+'" y2="'+esc(b[1])+'" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round"/>';
+}
+function isoSvg(){
+ let g="";
+ const poly=(pts,fill)=>'<polygon points="'+pts.map(p=>esc(p[0])+","+esc(p[1])).join(" ")+'" fill="'+fill+'" stroke="none"/>';
+ g+=poly([P3(0,0,10),P3(20,0,10),P3(20,15,10),P3(0,15,10)],"rgba(92,200,255,.18)");
+ g+=poly([P3(0,0,0),P3(20,0,0),P3(20,0,10),P3(0,0,10)],"rgba(62,156,135,.18)");
+ g+=poly([P3(20,0,0),P3(20,15,0),P3(20,15,10),P3(20,0,10)],"rgba(244,201,93,.15)");
+ const E=[[[0,0,0],[20,0,0]],[[20,0,0],[20,15,0]],[[0,0,0],[0,0,10]],[[20,0,0],[20,0,10]],
+          [[20,15,0],[20,15,10]],[[0,0,10],[20,0,10]],[[20,0,10],[20,15,10]],
+          [[20,15,10],[0,15,10]],[[0,15,10],[0,0,10]]];
+ E.forEach(e=>{g+=seg(P3(e[0][0],e[0][1],e[0][2]),P3(e[1][0],e[1][1],e[1][2]),"#FFFFFF",2.6);});
+ // たて回り(x=10の面を1周): 上15・高さ10・下15・高さ10
+ if(s.loopT){
+  const cols=["#F48B82","#B5654D","#F48B82","#B5654D"];
+  const pts=[[10,0,10],[10,15,10],[10,15,0],[10,0,0]];
+  for(let i=0;i<4;i++){const a=pts[i],b=pts[(i+1)%4];
+   g+=seg(P3(a[0],a[1],a[2]),P3(b[0],b[1],b[2]),cols[i],7);}
+ }
+ // 横回り(y=7.5の面を1周): 上20・高さ10・下20・高さ10
+ if(s.loopY){
+  const cols=["#5CC8FF","#2E6DA8","#5CC8FF","#2E6DA8"];
+  const pts=[[0,7.5,10],[20,7.5,10],[20,7.5,0],[0,7.5,0]];
+  for(let i=0;i<4;i++){const a=pts[i],b=pts[(i+1)%4];
+   g+=seg(P3(a[0],a[1],a[2]),P3(b[0],b[1],b[2]),cols[i],7);}
+ }
+ g+='<text x="154" y="272" text-anchor="middle" font-size="15">横20cm</text>';
+ g+='<text x="316" y="226" text-anchor="middle" font-size="15">たて15cm</text>';
+ g+='<text x="46" y="206" text-anchor="middle" font-size="15">高さ10cm</text>';
+ const aria="箱の立体の図。横20cm、たて15cm、高さ10cm。"+
+  (s.loopT?"たて回りのひもが色分けされて見えている。":"")+
+  (s.loopY?"横回りのひもが色分けされて見えている。":"");
+ return '<svg class="fig" viewBox="0 0 384 288" role="img" aria-label="'+aria+'">'+g+'</svg>';
+}
+function flatSvg(kind){
+ // 前から: 横20×高さ10 / 横から: たて15×高さ10 / 上から: 横20×たて15 (8px/cm)
+ const cfg={front:{w:20,h:10,wl:"横20cm",hl:"高さ10cm"},
+            side:{w:15,h:10,wl:"たて15cm",hl:"高さ10cm"},
+            top:{w:20,h:15,wl:"横20cm",hl:"たて15cm"}}[kind];
+ const u=8,x0=(384-cfg.w*u)/2,y0=238-cfg.h*u;
+ let g='<rect x="'+x0+'" y="'+y0+'" width="'+cfg.w*u+'" height="'+cfg.h*u+'" fill="rgba(92,200,255,.16)" stroke="#fff" stroke-width="3"/>';
+ if(kind==="front"&&s.loopY)g+=seg([x0,y0],[x0+cfg.w*u,y0],"#5CC8FF",7)+seg([x0+cfg.w*u,y0],[x0+cfg.w*u,y0+cfg.h*u],"#2E6DA8",7)+seg([x0+cfg.w*u,y0+cfg.h*u],[x0,y0+cfg.h*u],"#5CC8FF",7)+seg([x0,y0+cfg.h*u],[x0,y0],"#2E6DA8",7);
+ if(kind==="side"&&s.loopT)g+=seg([x0,y0],[x0+cfg.w*u,y0],"#F48B82",7)+seg([x0+cfg.w*u,y0],[x0+cfg.w*u,y0+cfg.h*u],"#B5654D",7)+seg([x0+cfg.w*u,y0+cfg.h*u],[x0,y0+cfg.h*u],"#F48B82",7)+seg([x0,y0+cfg.h*u],[x0,y0],"#B5654D",7);
+ if(kind==="top"){
+  if(s.loopT)g+=seg([x0+10*u,y0+cfg.h*u],[x0+10*u,y0],"#F48B82",7);
+  if(s.loopY)g+=seg([x0,y0+7.5*u],[x0+cfg.w*u,y0+7.5*u],"#5CC8FF",7);
+ }
+ g+='<text x="192" y="272" text-anchor="middle" font-size="15">'+cfg.wl+'</text>';
+ g+='<text x="'+Math.max(34,x0-8)+'" y="'+(y0+cfg.h*u/2+5)+'" text-anchor="end" font-size="15">'+cfg.hl+'</text>';
+ const names={front:"前から見た箱。横20cm、高さ10cm。",side:"横から見た箱。たて15cm、高さ10cm。",top:"上から見た箱。横20cm、たて15cm。"};
+ return '<svg class="fig" viewBox="0 0 384 288" role="img" aria-label="'+names[kind]+'">'+g+'</svg>';
+}
+function untiedSvg(){
+ // ほどいたひも: 5px/cm 同じものさし
+ const u=5,x0=68;let g="";
+ const row=(y,label,segs)=>{
+  let x=x0,h='<text x="62" y="'+(y+22)+'" text-anchor="end" font-size="14">'+label+'</text>';
+  segs.forEach(sg=>{
+   h+='<rect x="'+x+'" y="'+y+'" width="'+sg[0]*u+'" height="30" fill="'+sg[1]+'" stroke="#fff" stroke-width="1.5"/>';
+   h+='<text x="'+(x+sg[0]*u/2)+'" y="'+(y+21)+'" text-anchor="middle" font-size="14" fill="#132030">'+sg[0]+'cm</text>';
+   x+=sg[0]*u;});
+  return h;};
+ g+=row(18,"たて回り",[[15,"#F48B82"],[10,"#E8A798"],[15,"#F48B82"],[10,"#E8A798"]]);
+ g+=row(72,"横回り",[[20,"#5CC8FF"],[10,"#9AD4F5"],[20,"#5CC8FF"],[10,"#9AD4F5"]]);
+ g+=row(126,"結び目",[[25,"#F4C95D"]]);
+ return '<svg class="fig" viewBox="0 0 400 176" role="img" aria-label="ほどいたひもを長さ別にならべた図。たて回りは15cm、10cm、15cm、10cm。横回りは20cm、10cm、20cm、10cm。結び目は25cm。">'+g+'</svg>';
+}
+function slotHtml(id,label){
+ const v=s.slots[id];
+ return '<button type="button" class="slot'+(s.active===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数を入れるらん">'+(v===""?"？":v)+'<small>'+label+'</small></button>';
+}
+function padHtml(){
+ let h='<div class="pad" role="group" aria-label="数ボタン">';
+ [1,2,3,4,5,6,7,8,9,"けす",0].forEach(d=>{
+  h+='<button type="button" class="mini-btn" data-pad="'+d+'">'+d+'</button>';});
+ return h+'</div>';
+}
+function render(){
+ const fig=s.view==="iso"?isoSvg():flatSvg(s.view);
+ const viewNames={iso:"箱（立体）",front:"箱（前から）",side:"箱（横から）",top:"箱（上から）"};
+ el.stage.innerHTML=
+ '<div class="panel stickyfig"><div class="panel-title">'+viewNames[s.view]+'</div>'+fig+
+ '<div class="legend"><span><span class="sw" style="background:#F48B82"></span>たて回りのひも</span>'+
+ '<span><span class="sw" style="background:#5CC8FF"></span>横回りのひも</span></div></div>'+
+ '<div class="panel"><div class="choice-title">箱を回して、ひもの通るところを見よう</div>'+
+ warnWrap('<div class="tabs">'+
+ [["iso","立体"],["front","前から"],["side","横から"],["top","上から"]].map(v=>
+ '<button type="button" class="mini-btn'+(s.view===v[0]?" is-selected":"")+'" data-view="'+v[0]+'" aria-pressed="'+(s.view===v[0])+'">'+v[1]+'</button>').join("")+
+ '</div>',"view")+
+ warnWrap('<div class="rowbtns">'+
+ '<button type="button" class="mini-btn'+(s.loopT?" is-selected":"")+'" id="loopTBtn" aria-pressed="'+s.loopT+'">たて回りを色分け</button>'+
+ '<button type="button" class="mini-btn'+(s.loopY?" is-selected":"")+'" id="loopYBtn" aria-pressed="'+s.loopY+'">横回りを色分け</button></div>',"loop")+
+ '<div class="choice-title">ひもをほどいて、長さ別にならべてみよう</div>'+
+ warnWrap('<div class="rowbtns"><button type="button" class="mini-btn'+(s.untied?" is-selected":"")+'" id="untieBtn" aria-pressed="'+s.untied+'">'+(s.untied?"ほどいたひもをかくす":"ひもをほどく")+'</button></div>'+
+ (s.untied?untiedSvg():""),"untie")+
+ '<div class="choice-title">ひもの長さを求めよう</div>'+
+ warnWrap('<div class="slotrow"><span>たて回り</span>'+slotHtml("t","cm")+'<span>横回り</span>'+slotHtml("y","cm")+'</div>'+
+ '<div class="slotrow"><span>結び目も入れて、全部で</span>'+slotHtml("all","cm")+'</div>',"rec")+
+ '<div class="choice-title">高さ10cmのところは、全部で何回通る？</div>'+
+ warnWrap('<div class="tabs">'+[3,6,2,4].map(n=>
+ '<button type="button" class="mini-btn'+(s.height===n?" is-selected":"")+'" data-height="'+n+'" aria-pressed="'+(s.height===n)+'">'+n+'回</button>').join("")+'</div>',"height")+
+ padHtml()+'</div>';
+ document.querySelectorAll("[data-view]").forEach(b=>b.onclick=upd(()=>{s.view=b.dataset.view;}));
+ on("loopTBtn",()=>{s.loopT=!s.loopT;if(s.loopT)s.seenT=true;});
+ on("loopYBtn",()=>{s.loopY=!s.loopY;if(s.loopY)s.seenY=true;});
+ on("untieBtn",()=>{s.untied=!s.untied;});
+ document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{s.active=b.dataset.slot;}));
+ document.querySelectorAll("[data-pad]").forEach(b=>b.onclick=upd(()=>{
+  const d=b.dataset.pad;
+  if(d==="けす")s.slots[s.active]=s.slots[s.active].slice(0,-1);
+  else if(s.slots[s.active].length<3)s.slots[s.active]+=d;}));
+ document.querySelectorAll("[data-height]").forEach(b=>b.onclick=upd(()=>{s.height=Number(b.dataset.height);}));
+}
+function check(){
+ if(!s.seenT||!s.seenY)return hint("loop","たて回りと横回りの両方を色分けして、ひもの通るところを見てみよう。");
+ if(!s.untied)return hint("untie","ひもをほどいて、長さ別にならべた図も見てみよう。");
+ if(s.slots.t===""||s.slots.y===""||s.slots.all==="")return hint("rec","長さのらんがまだ空いているよ。たて回り、横回り、全部の長さを入れよう。");
+ if(!s.height)return hint("height","高さのところを何回通るか、えらぼう。");
+ const ok=Number(s.slots.t)===50&&Number(s.slots.y)===60&&Number(s.slots.all)===135&&s.height===4;
+ if(ok)return correct("せいかい！たて回りは15＋10＋15＋10＝50cm、横回りは20＋10＋20＋10＝60cmだね。高さ10cmのところは、たて回りで2回、横回りで2回、全部で4回通るよ。結び目の25cmも入れて、50＋60＋25＝135cmだね。");
+ wrongBulk("ほどいたひものならびを見て、たて回りと横回りで通る長さを1つずつ数え直そう。");
+}
+
+el.checkBtn.onclick=()=>check();
+el.resetBtn.onclick=()=>start();
+el.replayBtn.onclick=()=>start();
+start();
+})();
+</script>
+</body>
+</html>

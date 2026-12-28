@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>しょう4 さんすう・だい145じげん 直方体と立方体って どんな形？</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;
+--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);
+--block:#5CC8FF;--accent:#67B7FF;--hl:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,sans-serif;
+line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;
+display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);
+font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;
+display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #FFFFFF;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--border);
+background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.mini-btn.is-warn{border:2px dashed var(--wrong);background:var(--wrong-bg)}
+.mini-btn:disabled{opacity:.45;cursor:default}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;
+font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.feedback-pill{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 14px;background:var(--correct);
+color:#FFFFFF;padding:4px 12px;border-radius:14px;font-size:.96rem;font-weight:800;margin-bottom:6px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);
+font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);
+border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);
+display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.rowbtns .mini-btn{flex:1 1 110px}
+.choice-title{font-weight:900;margin-top:4px}
+.warn-box{outline:2px dashed var(--wrong);outline-offset:2px;border-radius:12px}
+.slot{min-width:56px;min-height:50px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);
+background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
+.slot.sel{border-color:var(--hl);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.slot small{font-size:.6rem;display:block;line-height:1.1;font-weight:800}
+.slotrow{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pad .mini-btn{min-height:48px;font-size:1.15rem;padding-inline:2px}
+.note{font-size:.88rem;text-align:center}
+.big{font-size:1.25rem;font-weight:900;text-align:center}
+svg{max-width:100%;height:auto;display:block;margin:0 auto}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}
+.stage{padding:10px 6px;gap:10px}}
+
+.palette{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.facebtn{min-height:86px;border:2px solid var(--border);border-radius:12px;background:var(--card);
+cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+font-weight:900;font-size:.85rem;padding:6px 2px;color:var(--text)}
+.facebtn.is-selected{border-color:var(--hl);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.facerect{background:rgba(92,200,255,.45);border:2.5px solid var(--block);border-radius:3px}
+.frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.framecell{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.framecell .fname{font-weight:900}
+.frame{position:relative;border:2.5px dashed #FFFFFF;background:rgba(255,255,255,.07);
+cursor:pointer;padding:0;overflow:visible;flex:none}
+.placed{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+background:rgba(92,200,255,.5);border:2.5px solid var(--block);border-radius:3px;pointer-events:none}
+.countgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+.countgrid .slotrow{justify-content:flex-start;font-size:.95rem}
+.countgrid .slot{min-width:48px;min-height:46px;font-size:1.15rem}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card" aria-label="しょう4 さんすう だい145じげん">
+<header class="header">
+<span class="badge">しょう4 さんすう・だい145じげん</span>
+<h1 class="question">直方体と 立方体の 箱を 作る 面を えらぼう。面を 回して、6つの わくに 当てよう。</h1>
+<p class="guide">面を えらんで「回す」で 向きを 変え、わくを タップして 当てよう。合わないと、はみ出しや すき間が 見えるよ。</p>
+</header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions">
+<button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+</div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど あそぶ</button></div>
+</section>
+</main>
+<script>
+
+const el={stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),
+controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),
+resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),
+replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";
+if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");
+el.feedback.innerHTML=html;}
+el.replayBox.classList.toggle("is-visible",type==="correct");
+if(type)el.feedback.scrollIntoView({block:"nearest"});}
+function wrongFb(msg){setFeedback("wrong","<div>まだ ちがう ところが あるよ。</div><div>"+msg+"</div>");}
+function incompleteFb(items){setFeedback("wrong","<div>まだ できていない ところが あるよ。</div><div>・"+items.join("<br>・")+"</div>");}
+let slots={},activeSlot=null,slotMax={},slotDot={};
+function slotHtml(id,label){const v=slots[id];
+return '<button type="button" class="slot'+(activeSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+' の こたえを 入れる らん">'+(v===""||v===undefined?"？":v)+'<small>'+label+'</small></button>';}
+function padHtml(dot){let h='<div class="pad" role="group" aria-label="数ボタン">';
+const ds=["1","2","3","4","5","6","7","8","9"].concat(dot?[".","0","けす"]:["0","けす",""]);
+for(const d of ds){if(d===""){h+='<span></span>';continue;}
+h+='<button type="button" class="mini-btn" data-pad="'+d+'">'+d+'</button>';}
+return h+"</div>";}
+function bindSlots(root,rerender){
+root.querySelectorAll("[data-slot]").forEach(b=>b.onclick=()=>{activeSlot=b.dataset.slot;rerender();});
+root.querySelectorAll("[data-pad]").forEach(b=>b.onclick=()=>{
+if(!activeSlot)return;const d=b.dataset.pad;let v=slots[activeSlot]||"";
+if(d==="けす")v=v.slice(0,-1);
+else if(d==="."){if(!v.includes("."))v=(v===""?"0":v)+".";}
+else{if(v.replace(".","").length>=(slotMax[activeSlot]||4))return;
+v=(v==="0"?"":v)+d;}
+slots[activeSlot]=v;setFeedback(null,"");rerender();});}
+function slotVal(id){const v=slots[id];return(v===""||v===undefined)?null:Number(v);}
+
+
+const FACES=[["64",6,4],["63",6,3],["43",4,3],["44",4,4]];
+const BOXES=[
+{id:"a",title:"直方体（たて6cm・よこ4cm・高さ3cm）",
+ frames:[["上",4,6],["下",4,6],["前",4,3],["後",4,3],["左",6,3],["右",6,3]]},
+{id:"b",title:"立方体（1辺4cm）",
+ frames:[["上",4,4],["下",4,4],["前",4,4],["後",4,4],["左",4,4],["右",4,4]]}];
+const PX=11;
+let selFace,rotated,placed;
+function start(){selFace=null;rotated=false;placed={};
+slots={};slotMax={};
+for(const bx of BOXES)for(const [f] of FACES){slots[bx.id+f]="";slotMax[bx.id+f]=1;}
+activeSlot=null;setFeedback(null,"");render();}
+function faceDims(id){const f=FACES.find(x=>x[0]===id);
+return rotated?[f[2],f[1]]:[f[1],f[2]];}
+function render(){
+let h='<div class="panel-title">えらべる 面（cm）</div><div class="palette">';
+for(const [id,w,hh] of FACES){
+const d=(selFace===id)?faceDims(id):[w,hh];
+h+='<button type="button" class="facebtn'+(selFace===id?" is-selected":"")+'" data-face="'+id+'" aria-pressed="'+(selFace===id)+'" aria-label="'+w+'cmかける'+hh+'cmの面をえらぶ">'
++'<span class="facerect" style="width:'+(d[0]*8)+'px;height:'+(d[1]*8)+'px"></span>'
++'<span>'+w+'×'+hh+'</span></button>';}
+h+='</div><div class="rowbtns">'
++'<button type="button" class="mini-btn" id="rotBtn" '+(selFace?"":"disabled")+'>えらんだ 面を 回す</button></div>'
++'<div class="note">'+(selFace
+?("いまの 面は よこ"+faceDims(selFace)[0]+"cm・たて"+faceDims(selFace)[1]+"cm。わくを タップして 当てよう。")
+:"面を えらんでから、箱の わくを タップしよう。おいた 面は、もう一度 タップすると 外せるよ。")
++'</div>';
+for(const bx of BOXES){
+h+='<div class="panel"><div class="panel-title">'+bx.title+'</div><div class="frames">';
+bx.frames.forEach(([name,fw,fh],i)=>{
+const key=bx.id+i,p=placed[key];
+let inner="";
+if(p){const d=p.rot?[p.h,p.w]:[p.w,p.h];
+inner='<span class="placed" style="width:'+(d[0]*PX)+'px;height:'+(d[1]*PX)+'px"></span>';}
+h+='<div class="framecell"><div class="fname">'+name+'</div>'
++'<button type="button" class="frame" data-frame="'+key+'" '
++'style="width:'+(fw*PX)+'px;height:'+(fh*PX)+'px" '
++'aria-label="'+bx.title+'の'+name+'のわく'+(p?"。"+p.w+"かける"+p.h+"の面がおいてある":"。まだ何もおいていない")+'">'
++inner+'</button></div>';});
+h+='</div></div>';}
+// まい数の集計
+h+='<div class="panel"><div class="panel-title">面の まい数を 数えよう</div>';
+for(const bx of BOXES){
+h+='<div class="choice-title">'+bx.title.split("（")[0]+'に いる 面</div><div class="countgrid">';
+for(const [f,w,hh] of FACES){
+h+='<div class="slotrow">'+w+'×'+hh+' '+slotHtml(bx.id+f,"まい")+'</div>';}
+h+='</div>';}
+h+='</div>';
+el.stage.innerHTML=h;
+el.controls.innerHTML='<div class="note">入れる らんを タップして、数ボタンを おそう。0まいも 入れよう。</div>'+padHtml(false);
+el.stage.querySelectorAll("[data-face]").forEach(b=>b.onclick=()=>{
+if(selFace!==b.dataset.face){selFace=b.dataset.face;rotated=false;}
+setFeedback(null,"");render();});
+const rb=document.getElementById("rotBtn");
+if(rb)rb.onclick=()=>{rotated=!rotated;setFeedback(null,"");render();};
+el.stage.querySelectorAll("[data-frame]").forEach(b=>b.onclick=()=>{
+const key=b.dataset.frame,p=placed[key];
+if(p&&(!selFace||(p.id===selFace&&p.rot===rotated))){delete placed[key];}
+else if(selFace){const f=FACES.find(x=>x[0]===selFace);
+placed[key]={id:selFace,w:f[1],h:f[2],rot:rotated};}
+setFeedback(null,"");render();});
+bindSlots(el.stage,render);bindSlots(el.controls,render);
+}
+el.checkBtn.onclick=()=>{
+const missing=[];
+for(const bx of BOXES){
+const empty=bx.frames.filter((f,i)=>!placed[bx.id+i]).map(f=>f[0]);
+if(empty.length)missing.push(bx.title.split("（")[0]+"の "+empty.join("・")+"の わくに 面を 当てよう");}
+for(const bx of BOXES){
+const un=FACES.filter(([f])=>slotVal(bx.id+f)===null);
+if(un.length)missing.push(bx.title.split("（")[0]+"の まい数を ぜんぶ 入れよう（0まいも）");}
+if(missing.length){incompleteFb(missing);return;}
+let framesOk=true;
+for(const bx of BOXES)bx.frames.forEach(([name,fw,fh],i)=>{
+const p=placed[bx.id+i];const d=p.rot?[p.h,p.w]:[p.w,p.h];
+if(d[0]!==fw||d[1]!==fh)framesOk=false;});
+const countsOk=slotVal("a64")===2&&slotVal("a63")===2&&slotVal("a43")===2&&slotVal("a44")===0
+&&slotVal("b64")===0&&slotVal("b63")===0&&slotVal("b43")===0&&slotVal("b44")===6;
+if(framesOk&&countsOk){
+setFeedback("correct",'<span class="feedback-pill"><span>せいかい！</span></span>'
++'<div>直方体は 上と下が 6×4、前と後が 4×3、左と右が 6×3で、'
++'向かい合う 面は 同じ 形・同じ 大きさ。だから 3つの 種類が 2まいずつだね。'
++'立方体は どの 面も 4×4の 正方形で、6まい いるよ。'
++'回して 向きを 合わせると、はみ出しも すき間も なくなるね。</div>');
+}else{
+wrongFb("はみ出して いる ところや すき間が ある わくと、まい数の 数え方を 見直そう。");
+}};
+el.resetBtn.onclick=start;el.replayBtn.onclick=start;start();
+
+</script>
+</body>
+</html>

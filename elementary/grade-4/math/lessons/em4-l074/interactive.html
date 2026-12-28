@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>しょう4 さんすう・だい74じげん 足す図と引く図</title>
+<style>
+:root{
+      --bg: #0D1622;
+      --card: #1A2A3D;
+      --surface: #132030;
+      --border: #466A8C;
+      --text: #FFFFFF;
+      --correct: #3E9C87;
+      --correct-bg: rgba(62, 156, 135, 0.22);
+      --wrong: #F48B82;
+      --wrong-bg: rgba(244, 139, 130, 0.18);
+      --block: #5CC8FF;
+      --accent: #67B7FF;
+    }
+*, *::before, *::after{
+      box-sizing: border-box;
+    }
+html, body{
+      margin: 0;
+      padding: 0;
+      min-height: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Hiragino Maru Gothic ProN", "BIZ UDPGothic", "Yu Gothic", "Meiryo", system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
+    }
+.app{
+      width: 100%;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 14px 12px;
+    }
+.card{
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+.header{
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+.badge{
+      align-self: flex-start;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+.question{
+      margin: 0;
+      font-size: clamp(1.08rem, 3.6vw, 1.42rem);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+.guide{
+      margin: 0;
+      color: var(--text);
+      font-size: clamp(0.9rem, 2.8vw, 1rem);
+    }
+.stage{
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+.controls{
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+.controls:empty{
+      display: none;
+    }
+button{
+      font-family: inherit;
+      color: var(--text);
+      touch-action: manipulation;
+    }
+button:focus-visible{
+      outline: 3px solid #FFFFFF;
+      outline-offset: 2px;
+    }
+.num-grid.is-warn-box,
+    .warn-box{
+      padding: 6px;
+      border-radius: 12px;
+      border: 2.5px dashed var(--wrong);
+      background: var(--wrong-bg);
+    }
+.num-btn.is-selected{
+      background: #27486B;
+      border-color: var(--block);
+      box-shadow: 0 0 0 2px rgba(92, 200, 255, 0.35);
+    }
+.num-btn.is-correct-choice{
+      background: var(--correct);
+      border-color: #FFFFFF;
+    }
+.mini-btn{
+      min-height: 44px;
+      padding: 6px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+.mini-btn:hover{ background: #223852; }
+.mini-btn:active{ transform: scale(0.96); }
+.feedback{
+      border-radius: 12px;
+      padding: 12px 14px;
+      border: 2px solid transparent;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      font-size: clamp(0.95rem, 2.9vw, 1.06rem);
+      font-weight: 700;
+    }
+.feedback.is-visible{ display: flex; }
+.feedback.is-correct{ background: var(--correct-bg); border-color: var(--correct); }
+.feedback.is-wrong{ background: var(--wrong-bg); border-color: var(--wrong); }
+.feedback-pill{ flex-wrap:wrap; max-width:100%;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      align-self: flex-start;
+      background: var(--correct);
+      color: #FFFFFF;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+.actions{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+.action-btn{
+      flex: 1 1 140px;
+      min-height: 50px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      font-size: clamp(0.98rem, 3.2vw, 1.1rem);
+      font-weight: 800;
+      cursor: pointer;
+    }
+.action-btn:active{ transform: scale(0.97); }
+.btn-primary{ background: var(--correct); border-color: var(--correct); }
+.btn-primary:hover{ filter: brightness(1.08); }
+.btn-secondary{ background: var(--surface); }
+.btn-secondary:hover{ background: #20344C; }
+.replay-box{
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      background: rgba(62, 156, 135, 0.12);
+      border: 2px solid var(--correct);
+      border-radius: 12px;
+      padding: 12px;
+    }
+.replay-box.is-visible{ display: flex; }
+@media (max-width: 420px){.app{ padding: 8px; }
+.card{ padding: 14px 10px; border-radius: 14px; gap: 12px; }
+.stage{ padding: 10px 6px; gap: 10px; }}
+.replay-box .action-btn{
+      flex: 0 0 auto;
+      width: 100%;
+    }
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35);}
+.mini-btn.is-warn{border:2.5px dashed var(--wrong);background:var(--wrong-bg);}
+.mini-btn:disabled{ opacity:.5; cursor:default; }
+.mini-btn{ min-width:0; padding-inline:8px; }
+.feedback-pill{ border-radius:14px; gap:4px 14px; font-variant-numeric:tabular-nums; }
+.feedback-pill span{ display:inline-block; }
+.warn-box{ padding:0; border:0; outline:2px dashed var(--wrong); outline-offset:2px; }
+.mini-btn.is-warn{ border-width:2px; }
+.pair,.trio{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));}
+.trio{grid-template-columns:repeat(3,minmax(0,1fr));}
+.trio .mini-btn{font-size:1.02rem;min-height:50px;padding-inline:3px;}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:8px;min-width:0;}
+.panel-title{font-weight:900;text-align:center;}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
+.rowbtns .mini-btn{flex:1 1 120px;}
+.choice-title{font-weight:900;margin-top:4px;}
+.kuku button.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35);}
+.kuku-v button.is-selected,.kuku-h button.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35);}
+.trio-eq .mini-btn{white-space:nowrap;font-size:.9rem;letter-spacing:-.02em;}
+@media(max-width:420px){.trio .mini-btn{font-size:.92rem}
+.trio-eq .mini-btn{font-size:.84rem}}
+.pool .mini-btn{min-height:52px;font-size:1.2rem}
+.blockcol .panel-title{font-size:.82rem;white-space:nowrap}
+@media(max-width:420px){.pool .mini-btn{font-size:1.05rem}
+.trio-eq .mini-btn{font-size:.76rem}
+.blockcol .panel-title{font-size:.78rem}}
+.blockcol .panel-title{white-space:normal}
+.digitpool .mini-btn{min-height:48px;font-size:1.15rem}
+@media(max-width:420px){.cols4 .panel{padding:6px 3px}
+.cols4 .panel-title{font-size:.7rem}
+.digitpool .mini-btn{min-height:46px}}
+.nline button.is-selected{border-left-color:#F4C95D;background:rgba(244,201,93,.18)}
+.nline2 button.is-selected{z-index:2}
+.nline2 button.is-selected .tick{background:#F4C95D}
+@media(max-width:420px){.cols5 .panel{padding:6px 2px}
+.cols5 .panel-title{font-size:.68rem}}
+.pair .bgraph{margin-left:28px}
+.pair .xlabels{margin-left:28px}
+.pair .panel-title{font-size:.85rem}
+@media(max-width:420px){.cols6 .panel{padding:6px 2px}
+.cols6 .panel-title{font-size:.64rem}
+.cols7 .panel{padding:6px 1px}
+.cols7 .panel-title{font-size:.6rem}}
+.smallrow .mini-btn{flex:1 1 58px;min-height:38px;padding:3px 4px;font-size:.8rem}
+.markgrid .mini-btn{min-height:36px;padding:2px 0;font-size:.78rem}
+.itemgrid .mini-btn{min-height:64px}
+.unitpool .mini-btn{min-width:58px}
+.markbtns .mini-btn{min-height:42px;padding:2px 0;font-size:.78rem}
+.casebox.sel{border-color:#F4C95D;background:rgba(244,201,93,.12)}
+.cmdchip .mini-btn{min-height:34px;padding:2px 8px}
+.flagmark.sel{color:#8FCB9B}
+@media(max-width:420px){.cardgrid .mini-btn{padding-inline:2px}}
+.eqslot.sel{border-color:#F4C95D;background:rgba(244,201,93,.16)}
+.placecell.sel{outline:3px solid #F4C95D}
+.numcard.sel{border-color:#F4C95D;background:rgba(244,201,93,.2)}
+.x-slot{min-width:48px;min-height:54px;padding:4px 6px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);font-size:1.45rem;font-weight:900;cursor:pointer}
+.x-slot.sel{border-color:#F4C95D;box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.x-slot small{font-size:.62rem;display:block;line-height:1.1}
+.x-pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.x-pad .mini-btn{min-height:48px;font-size:1.15rem;padding-inline:2px}
+.y-tabs{display:grid;grid-template-columns:repeat(var(--tc,2),minmax(0,1fr));gap:7px}
+.y-tabs .mini-btn{min-height:48px;padding-inline:2px;font-size:.95rem}
+.y-lab{font-weight:900;text-align:center}
+.y-slotrow{display:flex;gap:4px;align-items:center;justify-content:center;flex-wrap:wrap}
+.y-slotrow .x-slot{min-width:44px;min-height:50px}
+
+.z-expr{font-size:clamp(1.35rem,6vw,2rem);font-weight:900;text-align:center;letter-spacing:.02em;overflow-wrap:anywhere}
+.z-expr .hl{color:#F4C95D}
+.z-items{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.z-item{min-height:64px;border-radius:12px;border:2px solid var(--border);background:var(--card);font-weight:900;font-size:clamp(.88rem,4.2vw,1rem);cursor:pointer;padding:8px 4px}
+.z-item.is-in{border-color:var(--block);background:#27486B}
+.z-item small{display:block;font-size:.8rem;font-weight:700}
+.z-basket{border:2.5px dashed var(--block);border-radius:14px;padding:10px;min-height:64px;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;background:rgba(92,200,255,.08)}
+.z-chip{display:inline-block;border:2px solid var(--border);border-radius:999px;padding:4px 12px;font-weight:900;background:var(--surface)}
+.z-chiprow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.z-bar{display:flex;width:100%;height:30px;border:2px solid #fff;border-radius:8px;overflow:hidden}
+.z-seg{height:100%}
+.z-seg.a{background:#5CC8FF}.z-seg.b{background:#F4C95D}.z-seg.c{background:#3E9C87}.z-seg.d{background:rgba(255,255,255,.16)}
+.z-legend{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-weight:800;font-size:.88rem}
+.z-dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.z-opts{display:flex;flex-direction:column;gap:8px}
+.z-opts .mini-btn{min-height:52px;font-size:clamp(1.05rem,4.5vw,1.35rem)}
+.z-tokens{display:flex;align-items:flex-end;justify-content:center;gap:2px;flex-wrap:wrap;font-size:clamp(1.2rem,6vw,2.2rem);font-weight:900}
+.z-bridge{border-top:5px solid #F4C95D;border-left:3px solid #F4C95D;border-right:3px solid #F4C95D;border-radius:14px 14px 0 0;padding:8px 8px 0;display:flex;gap:2px;align-items:flex-end}
+.z-sym{position:relative;padding:14px 4px 0}
+.z-badge{position:absolute;top:-4px;left:50%;transform:translateX(-50%);background:#F4C95D;color:#132030;border-radius:999px;min-width:24px;height:24px;line-height:24px;font-size:.9rem;text-align:center;padding:0 4px}
+.z-symbtns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.z-symbtns .mini-btn{min-height:58px;font-size:1.3rem;padding-inline:2px}
+.z-symbtns small{display:block;font-size:.72rem}
+.z-dots{display:grid;gap:4px}
+.z-pdot{width:15px;height:15px;border-radius:50%;background:#5CC8FF;border:1.5px solid #fff}
+.z-pdot.alt{background:#F4C95D}
+.z-pdot.off{opacity:.22;background:transparent;border-style:dashed}
+.z-dotwrap{display:flex;justify-content:center;align-items:flex-start}
+.z-dotpart{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px}
+.z-dotpart.joined{border:2.5px solid var(--correct);border-radius:12px;background:rgba(62,156,135,.12)}
+.z-rowbar{display:flex;width:100%;height:20px;border:2px solid #fff;border-radius:6px;overflow:hidden}
+.z-rows{display:flex;flex-direction:column;gap:5px}
+.z-pair{display:flex;gap:10px;align-items:center}
+.z-pair .z-rowbar{flex:1}
+.z-merge{outline:2.5px solid var(--correct);outline-offset:2px;border-radius:8px}
+.z-cards{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.z-card25{width:46px;height:46px;border:2px solid var(--border);border-radius:10px;background:var(--card);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.05rem}
+.z-group{border:2.5px solid #F4C95D;border-radius:12px;padding:6px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.z-form{display:flex;align-items:center;justify-content:center;gap:3px;flex-wrap:wrap;font-size:clamp(1.2rem,5.5vw,1.7rem);font-weight:900}
+.z-form .x-slot{min-width:36px;min-height:50px;padding-inline:2px}
+.z-lab2{text-align:center;font-weight:800}
+@media (max-width:360px){.z-pdot{width:12px;height:12px}.z-card25{width:40px;height:40px}}
+
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card" aria-label="しょう4 さんすう だい74じげん">
+<header class="header">
+<span id="badge" class="badge">しょう4 さんすう・だい74じげん</span>
+<h1 id="question" class="question">点の図をくっつけたり外したりして、まとめた式を作ろう。</h1>
+<p id="guide" class="guide">共通のたての数をかっこの外へ運び、よこの列の数をかっこの中でまとめよう。</p>
+</header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions">
+<button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+</div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど あそぶ</button></div>
+</section>
+</main>
+<script>
+(function(){
+
+const el={badge:document.getElementById("badge"),question:document.getElementById("question"),guide:document.getElementById("guide"),stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
+let s;
+function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
+function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function correct(html){setFeedback("correct",html);}
+function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
+function slotBtn(key,label){const v=s.slots[key];const disp=(v===""||v===undefined?"□":v);return `<button type="button" class="x-slot${s.sel===key?" sel":""}" data-slot="${key}" aria-label="${label||key}のらん">${disp}</button>`;}
+function padHtml(){return `<div class="choice-title">らんをタップしてから、数字の札をタップしよう</div><div class="x-pad">${[1,2,3,4,5,6,7,8,9,0].map(d=>`<button type="button" class="mini-btn" data-digit="${d}">${d}</button>`).join("")}<button type="button" class="mini-btn" data-digit="C">消す</button></div>`;}
+function bindSlots(){document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=()=>{s.sel=b.dataset.slot;render();});
+ document.querySelectorAll("[data-digit]").forEach(b=>b.onclick=upd(()=>{if(!s.sel)return;const d=b.dataset.digit;s.slots[s.sel]=(d==="C"?"":d);}));}
+function vLead(keys){const vs=keys.map(k=>s.slots[k]);let i=0;while(i<vs.length&&(vs[i]===""||vs[i]===undefined))i++;
+ if(i===vs.length)return null;const rest=vs.slice(i);if(rest.some(v=>v===""||v===undefined))return NaN;return parseInt(rest.join(""),10);}
+function warnWrap(html,key){return s.warn===key?`<div class="warn-box">${html}</div>`:html;}
+function tabsHtml(labels){return `<div class="y-tabs" style="--tc:${labels.length}">${labels.map((t,i)=>`<button type="button" class="mini-btn${s.tab===i?" is-selected":""}" data-tab="${i}" aria-pressed="${s.tab===i}">${t}</button>`).join("")}</div>`;}
+function bindTabs(selMap){document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.tab=Number(b.dataset.tab);s.sel=selMap[s.tab];}));}
+function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
+function initSlots(keys){s.slots={};keys.forEach(k=>s.slots[k]="");}
+
+
+function start(){s={tab:0,joined:false,removed:false,sel:"f0",warn:null};initSlots(["f0","f1","f2","t0","t1","g0","g1","g2","u0","u1"]);setFeedback(null,"");render();}
+function dots(cols,rows,altFrom,offFrom){
+ let out=`<div class="z-dots" style="grid-template-columns:repeat(${cols},auto)" role="img" aria-label="点の図">`;
+ for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+  let cls="z-pdot";if(offFrom!==null&&c>=offFrom)cls+=" off";else if(altFrom!==null&&c>=altFrom)cls+=" alt";
+  out+=`<span class="${cls}"></span>`;
+ }
+ return out+"</div>";
+}
+function render(){
+ let body="";
+ if(s.tab===0){
+  body=`<div class="panel"><div class="panel-title">たて4こ、よこ6列と4列の点</div>
+   ${warnWrap(`<div class="z-dotwrap" style="gap:${s.joined?"0":"26px"}">
+     <div class="z-dotpart${s.joined?" joined":""}">${dots(6,4,null,null)}<span class="y-lab">6列</span></div>
+     <div class="z-dotpart${s.joined?" joined":""}">${dots(4,4,0,null)}<span class="y-lab">4列</span></div>
+    </div>`,"fig0")}
+   <div class="rowbtns"><button type="button" class="mini-btn" id="joinBtn">${s.joined?"2つの図をはなす":"2つの図をくっつける"}</button></div>
+   <div class="z-lab2">たての数は、どちらも同じだよ。その数をかっこの外へ運んで式を作ろう。</div>
+   ${warnWrap(`<div class="z-form">${slotBtn("f0","たての数のらん")}<span>×(</span>${slotBtn("f1","よこの列の数のらん1")}<span>＋</span>${slotBtn("f2","よこの列の数のらん2")}<span>)</span></div><div class="z-form"><span>＝</span>${slotBtn("t0","答えのらん1")}${slotBtn("t1","答えのらん2")}<span>こ</span></div>`,"form0")}
+  </div>`;
+ }else{
+  body=`<div class="panel"><div class="panel-title">たて6こ、よこ8列の点</div>
+   ${warnWrap(`<div class="z-dotwrap"><div class="z-dotpart">${dots(8,6,null,s.removed?5:null)}<span class="y-lab">8列${s.removed?"のうち3列を外した図":""}</span></div></div>`,"fig1")}
+   <div class="rowbtns"><button type="button" class="mini-btn" id="remBtn">${s.removed?"外した3列をもどす":"3列を外す"}</button></div>
+   <div class="z-lab2">たての数をかっこの外へ運んで式を作ろう。</div>
+   ${warnWrap(`<div class="z-form">${slotBtn("g0","たての数のらん")}<span>×(</span>${slotBtn("g1","もとの列の数のらん")}<span>−</span>${slotBtn("g2","外す列の数のらん")}<span>)</span></div><div class="z-form"><span>＝</span>${slotBtn("u0","答えのらん1")}${slotBtn("u1","答えのらん2")}<span>こ</span></div>`,"form1")}
+  </div>`;
+ }
+ el.stage.innerHTML=tabsHtml(["足す図","引く図"])+body;
+ el.controls.innerHTML=padHtml();
+ bindTabs(["f0","g0"]);
+ on("joinBtn",()=>{s.joined=!s.joined;});
+ on("remBtn",()=>{s.removed=!s.removed;});
+ bindSlots();
+}
+function check(){
+ if(!s.joined){s.tab=0;s.sel="f0";return hint("fig0","足す図で、2つの図をまだくっつけていないよ。くっつけて、よこの列がどうなるか見よう。");}
+ if(["f0","f1","f2"].some(k=>s.slots[k]==="")||vLead(["t0","t1"])===null||Number.isNaN(vLead(["t0","t1"]))){s.tab=0;s.sel="f0";return hint("form0","足す図の式のらんが空っぽだよ。たての数と列の数、答えを入れよう。");}
+ if(!s.removed){s.tab=1;s.sel="g0";return hint("fig1","引く図で、3列をまだ外していないよ。外して、残りの列を見よう。");}
+ if(["g0","g1","g2"].some(k=>s.slots[k]==="")||vLead(["u0","u1"])===null||Number.isNaN(vLead(["u0","u1"]))){s.tab=1;s.sel="g0";return hint("form1","引く図の式のらんが空っぽだよ。たての数と列の数、答えを入れよう。");}
+ const f=[s.slots.f0,s.slots.f1,s.slots.f2].join("");
+ const ok=(f==="464"||f==="446")&&vLead(["t0","t1"])===40&&[s.slots.g0,s.slots.g1,s.slots.g2].join("")==="683"&&vLead(["u0","u1"])===30;
+ if(ok)return correct("せいかい！足す図は、たて4こが共通だから4×(6＋4)＝4×10＝40こ。引く図は、たて6こが共通だから6×(8−3)＝6×5＝30こだよ。共通のたての数をかっこの外へ運ぶと、列の数だけを先にまとめられるね。");
+ wrongBulk("共通のたての数がかっこの外にあるか、列の数のまとめ方を見直そう。");
+}
+
+el.checkBtn.onclick=()=>check();
+el.resetBtn.onclick=()=>start();
+el.replayBtn.onclick=()=>start();
+start();
+})();
+</script>
+</body>
+</html>

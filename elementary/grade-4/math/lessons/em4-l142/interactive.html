@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>しょう4 さんすう・だい142じげん かわりかたの きまりを つかって もんだいを とこう</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;
+--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);
+--block:#5CC8FF;--accent:#67B7FF;--hl:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,sans-serif;
+line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;
+display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);
+font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;
+display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #FFFFFF;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--border);
+background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.mini-btn.is-warn{border:2px dashed var(--wrong);background:var(--wrong-bg)}
+.mini-btn:disabled{opacity:.45;cursor:default}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;
+font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.feedback-pill{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 14px;background:var(--correct);
+color:#FFFFFF;padding:4px 12px;border-radius:14px;font-size:.96rem;font-weight:800;margin-bottom:6px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);
+font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);
+border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);
+display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.rowbtns .mini-btn{flex:1 1 110px}
+.choice-title{font-weight:900;margin-top:4px}
+.warn-box{outline:2px dashed var(--wrong);outline-offset:2px;border-radius:12px}
+.slot{min-width:56px;min-height:50px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);
+background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
+.slot.sel{border-color:var(--hl);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.slot small{font-size:.6rem;display:block;line-height:1.1;font-weight:800}
+.slotrow{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pad .mini-btn{min-height:48px;font-size:1.15rem;padding-inline:2px}
+.note{font-size:.88rem;text-align:center}
+.big{font-size:1.25rem;font-weight:900;text-align:center}
+svg{max-width:100%;height:auto;display:block;margin:0 auto}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}
+.stage{padding:10px 6px;gap:10px}}
+
+.tbl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;text-align:center}
+.tbl .cell{border:2px solid var(--border);border-radius:10px;padding:6px 2px;font-weight:900;min-width:0}
+.tbl .cell small{display:block;font-size:.72rem;font-weight:800}
+.choices{display:flex;flex-direction:column;gap:7px}
+.choices .mini-btn{text-align:left;min-height:48px;font-size:1rem}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card" aria-label="しょう4 さんすう だい142じげん">
+<header class="header">
+<span class="badge">しょう4 さんすう・だい142じげん</span>
+<h1 class="question">正方形を 横に つないで、ぼうで 作るよ。となりどうしは 1辺を 共有するよ。10この ときの ぼうの 数を 見つけよう。</h1>
+<p class="guide">正方形を ふやすと、かさなる ぼうが 出るよ。1本 外してから 数えよう。</p>
+</header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions">
+<button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+</div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど あそぶ</button></div>
+</section>
+</main>
+<script>
+
+const el={stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),
+controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),
+resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),
+replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";
+if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");
+el.feedback.innerHTML=html;}
+el.replayBox.classList.toggle("is-visible",type==="correct");
+if(type)el.feedback.scrollIntoView({block:"nearest"});}
+function wrongFb(msg){setFeedback("wrong","<div>まだ ちがう ところが あるよ。</div><div>"+msg+"</div>");}
+function incompleteFb(items){setFeedback("wrong","<div>まだ できていない ところが あるよ。</div><div>・"+items.join("<br>・")+"</div>");}
+let slots={},activeSlot=null,slotMax={},slotDot={};
+function slotHtml(id,label){const v=slots[id];
+return '<button type="button" class="slot'+(activeSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+' の こたえを 入れる らん">'+(v===""||v===undefined?"？":v)+'<small>'+label+'</small></button>';}
+function padHtml(dot){let h='<div class="pad" role="group" aria-label="数ボタン">';
+const ds=["1","2","3","4","5","6","7","8","9"].concat(dot?[".","0","けす"]:["0","けす",""]);
+for(const d of ds){if(d===""){h+='<span></span>';continue;}
+h+='<button type="button" class="mini-btn" data-pad="'+d+'">'+d+'</button>';}
+return h+"</div>";}
+function bindSlots(root,rerender){
+root.querySelectorAll("[data-slot]").forEach(b=>b.onclick=()=>{activeSlot=b.dataset.slot;rerender();});
+root.querySelectorAll("[data-pad]").forEach(b=>b.onclick=()=>{
+if(!activeSlot)return;const d=b.dataset.pad;let v=slots[activeSlot]||"";
+if(d==="けす")v=v.slice(0,-1);
+else if(d==="."){if(!v.includes("."))v=(v===""?"0":v)+".";}
+else{if(v.replace(".","").length>=(slotMax[activeSlot]||4))return;
+v=(v==="0"?"":v)+d;}
+slots[activeSlot]=v;setFeedback(null,"");rerender();});}
+function slotVal(id){const v=slots[id];return(v===""||v===undefined)?null:Number(v);}
+
+
+let count,pendingDouble,recorded,formulaSel;
+const FORMULAS=[
+["f1","3×こ数",false],
+["f2","1＋3×こ数",true],
+["f3","4×こ数",false],
+["f4","4＋3×(こ数−1)",true],
+["f5","4＋3×こ数",false]];
+function sticks(n){return 1+3*n;}
+function start(){count=1;pendingDouble=false;recorded={1:4};formulaSel=new Set();
+slots={ans:""};slotMax={ans:3};activeSlot=null;setFeedback(null,"");render();}
+function svg(){
+const s=52,x0=34,y0=26;let g="";
+const W=x0+s*4+30,H=y0+s+44;
+for(let i=0;i<count;i++){
+const x=x0+i*s,latest=(i===count-1&&count>1);
+const col=latest?"#F4C95D":"#5CC8FF";
+// 上・下
+g+='<line x1="'+x+'" y1="'+y0+'" x2="'+(x+s)+'" y2="'+y0+'" stroke="'+col+'" stroke-width="7" stroke-linecap="round"/>';
+g+='<line x1="'+x+'" y1="'+(y0+s)+'" x2="'+(x+s)+'" y2="'+(y0+s)+'" stroke="'+col+'" stroke-width="7" stroke-linecap="round"/>';
+// 右（かさなり中は、前の正方形の右は二重の1本として出す）
+if(!(pendingDouble&&i===count-2)){
+g+='<line x1="'+(x+s)+'" y1="'+y0+'" x2="'+(x+s)+'" y2="'+(y0+s)+'" stroke="'+col+'" stroke-width="7" stroke-linecap="round"/>';}
+// 左（最初の1本だけ、共有辺は1本として太く）
+if(i===0){
+g+='<line x1="'+x+'" y1="'+y0+'" x2="'+x+'" y2="'+(y0+s)+'" stroke="#5CC8FF" stroke-width="7" stroke-linecap="round"/>';
+}else if(pendingDouble&&i===count-1){
+g+='<line x1="'+(x-6)+'" y1="'+y0+'" x2="'+(x-6)+'" y2="'+(y0+s)+'" stroke="#C792EA" stroke-width="7" stroke-linecap="round"/>';
+g+='<line x1="'+(x+6)+'" y1="'+y0+'" x2="'+(x+6)+'" y2="'+(y0+s)+'" stroke="#F48B82" stroke-width="7" stroke-linecap="round"/>';
+}else{
+g+='<line x1="'+x+'" y1="'+y0+'" x2="'+x+'" y2="'+(y0+s)+'" stroke="#C792EA" stroke-width="9" stroke-linecap="round"/>';
+}
+}
+const label=pendingDouble
+?"かさなった ぼうが 2本 あるよ"
+:("正方形 "+count+"こ・ぼう "+sticks(count)+"本");
+g+='<text x="'+(W/2)+'" y="'+(y0+s+32)+'" fill="#FFFFFF" font-size="16" font-weight="800" text-anchor="middle">'+label+'</text>';
+return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="横に つながった 正方形 '+count+'こ。'
++(pendingDouble?"となりと かさなった ぼうが 2本 見える。":"となりと 共有する 辺は 1本だけ 見える。")
++'">'+g+"</svg>";
+}
+function render(){
+let h=svg();
+h+='<div class="rowbtns">'
++'<button type="button" class="mini-btn" id="addBtn" '+(count>=4||pendingDouble?"disabled":"")+'>正方形を 1こ ふやす</button>'
++'<button type="button" class="mini-btn" id="removeBtn" '+(count<=1||pendingDouble?"disabled":"")+'>1こ へらす</button>'
++'</div>';
+if(pendingDouble){
+h+='<div class="panel"><div class="note">新しい 正方形の 左の ぼうと、'
++'前の 正方形の 右の ぼうが かさなったよ。</div>'
++'<button type="button" class="mini-btn" id="undoubleBtn">かさなった ぼうを 1本 外す</button></div>';
+}
+h+='<div class="panel-title">表に 記録しよう（4こまで）</div><div class="tbl">';
+for(let n=1;n<=4;n++){
+h+='<div class="cell"><small>正方形 '+n+'こ</small>'+(recorded[n]!==undefined?recorded[n]+"本":"？本")+'</div>';}
+h+='</div>';
+const tableDone=[1,2,3,4].every(n=>recorded[n]!==undefined);
+if(tableDone){
+h+='<div class="panel"><div class="choice-title">ぼうの 数を 出す 式を、合う もの ぜんぶ えらぼう。</div>'
++'<div class="choices">';
+for(const [k,t] of FORMULAS){
+h+='<button type="button" class="mini-btn'+(formulaSel.has(k)?" is-selected":"")+'" data-formula="'+k+'" aria-pressed="'+formulaSel.has(k)+'">ぼうの 数 ＝ '+t+'</button>';}
+h+='</div><div class="slotrow">正方形 10この とき ぼうは '+slotHtml("ans","本")+'</div></div>';
+}else{
+h+='<div class="note">正方形を ふやして、外して、4こまでの ぼうの 数を 表に 記録しよう。</div>';
+}
+el.stage.innerHTML=h;
+el.controls.innerHTML=tableDone
+?'<div class="note">入れる らんを タップして、数ボタンを おそう。</div>'+padHtml(false):"";
+const add=document.getElementById("addBtn"),rem=document.getElementById("removeBtn"),
+und=document.getElementById("undoubleBtn");
+if(add)add.onclick=()=>{if(count<4){count++;pendingDouble=true;setFeedback(null,"");render();}};
+if(rem)rem.onclick=()=>{if(count>1){count--;setFeedback(null,"");render();}};
+if(und)und.onclick=()=>{pendingDouble=false;recorded[count]=sticks(count);
+setFeedback(null,"");render();};
+el.stage.querySelectorAll("[data-formula]").forEach(b=>b.onclick=()=>{
+const k=b.dataset.formula;
+if(formulaSel.has(k))formulaSel.delete(k);else formulaSel.add(k);
+setFeedback(null,"");render();});
+bindSlots(el.stage,render);bindSlots(el.controls,render);
+}
+el.checkBtn.onclick=()=>{
+const missing=[];
+if(pendingDouble)missing.push("かさなった ぼうを 1本 外そう");
+const un=[1,2,3,4].filter(n=>recorded[n]===undefined);
+if(un.length)missing.push("正方形 "+un.join("・")+"この ぼうの 数を 表に 記録しよう");
+if(!un.length&&!pendingDouble){
+if(formulaSel.size===0)missing.push("合う 式を えらぼう");
+if(slotVal("ans")===null)missing.push("正方形 10この ぼうの 数を 入れよう");
+}
+if(missing.length){incompleteFb(missing);return;}
+const okF=FORMULAS.every(([k,t,ok])=>formulaSel.has(k)===ok);
+if(okF&&slotVal("ans")===31){
+setFeedback("correct",'<span class="feedback-pill"><span>せいかい！</span></span>'
++'<div>表は 4本・7本・10本・13本と、1こ ふえるごとに 3本ずつ ふえたね。'
++'となりと 共有する 辺は 1本だから、新しい 正方形で ふえるのは 上・下・右の 3本だよ。'
++'式は 1＋3×こ数 でも、4＋3×(こ数−1) でも 同じ 数に なる。'
++'10こでは 1＋3×10＝31本だよ。</div>');
+}else{
+wrongFb("表の ふえ方と、かさなった ぼうを 外した 図を 見て、式と 10この 数を 見直そう。");
+}};
+el.resetBtn.onclick=start;el.replayBtn.onclick=start;start();
+
+</script>
+</body>
+</html>

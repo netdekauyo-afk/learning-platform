@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>しょう4 さんすう・だい154じげん 立体の中の位置の表し方「空中の星にとどけ」</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);--block:#5CC8FF;--accent:#67B7FF;--yellow:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}.controls:empty{display:none}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.mini-btn:disabled{opacity:.45;cursor:default}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer;color:#fff}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.rowbtns .mini-btn{flex:1 1 110px}
+.choice-title{font-weight:900;margin-top:4px}
+.g-note{text-align:center;font-weight:800;font-size:.92rem}
+.warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
+svg.fig{width:100%;height:auto;display:block}
+svg text{font-family:inherit;font-weight:900;fill:#fff}
+.stickyfig{position:sticky;top:6px;z-index:5;background:#16283C;align-self:stretch}
+.legend{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-weight:800;font-size:.88rem}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:4px;vertical-align:-2px;border:1.5px solid #fff}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.tabs3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.tabs .mini-btn,.tabs3 .mini-btn{min-height:48px;font-size:1rem;padding-inline:2px}
+.stepper{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+.stepper .mini-btn{min-height:48px;font-size:1.1rem;min-width:56px}
+.stepval{text-align:center;font-weight:900;font-size:1.05rem}
+.slot{min-width:64px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
+.slot.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.slot small{font-size:.62rem;display:block;line-height:1.15;font-weight:800}
+.slotrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pad .mini-btn{min-height:48px;font-size:1.15rem;padding-inline:2px}
+.net{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:420px;margin:0 auto;width:100%}
+.face{min-height:70px;border-radius:12px;border:2.5px solid var(--border);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;gap:0}
+.face .fl{font-size:.8rem;color:var(--block)}
+.face .fn{font-size:1.7rem;line-height:1.1}
+.face.fixed{background:#223852}
+.face.target{cursor:pointer}
+.face.target:active{transform:scale(.97)}
+.face.emptycell{border:none;background:transparent;min-height:70px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:420px;margin:0 auto;width:100%}
+.cards .mini-btn{min-height:56px;font-size:1.4rem}
+.twoview{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.twoview .panel{padding:6px}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}
+.face{min-height:60px}.face.emptycell{min-height:60px}.face .fn{font-size:1.45rem}}
+ruby rt{font-size:.55em;font-weight:700}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card" aria-label="しょう4 さんすう だい154じげん">
+<header class="header">
+<span id="badge" class="badge">しょう4 さんすう・だい154じげん</span>
+<h1 id="question" class="question">空中に星があるよ。手前左下のスタートから、右・おく・上へすすんで、機体を星のところへ行かせよう。星の位置を表そう。</h1>
+<p id="guide" class="guide">上から見た図で右とおくを、前から見た図で高さを合わせよう。3つの図で機体はいっしょに動くよ。位置は右・おく・上の順に記録しよう。</p>
+</header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions">
+<button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+</div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど あそぶ</button></div>
+</section>
+</main>
+<script>
+(function(){
+
+const el={stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
+let s;
+function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
+function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function correct(html){setFeedback("correct",html);}
+function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
+function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
+function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
+function esc(n){return Math.round(n*10)/10;}
+
+
+// 空間: 右0〜4 おく0〜4 上0〜4、星は右3おく2上4(数は書かない)
+const SX=3,SY=2,SZ=4;
+function start(){
+ s={warn:null,x:0,y:0,z:0,moved:false,slots:{rx:"",ry:"",rz:""},active:"rx",floor:null};
+ setFeedback(null,"");render();}
+// 立体図の投かげ
+function P3(x,y,z){return [64+x*36+y*21,252+x*9-y*17-z*36];}
+function isoSvg(){
+ let g="";
+ const line=(a,b,col,w,dash)=>'<line x1="'+esc(a[0])+'" y1="'+esc(a[1])+'" x2="'+esc(b[0])+'" y2="'+esc(b[1])+'" stroke="'+col+'" stroke-width="'+w+'"'+(dash?' stroke-dasharray="5 5"':"")+'/>';
+ for(let i=0;i<=4;i++){
+  g+=line(P3(i,0,0),P3(i,4,0),"#466A8C",1.3);
+  g+=line(P3(0,i,0),P3(4,i,0),"#466A8C",1.3);
+ }
+ // わく
+ [[0,0,0],[4,0,0],[4,4,0],[0,4,0]].forEach(c=>{g+=line(P3(c[0],c[1],0),P3(c[0],c[1],4),"#466A8C",1.6);});
+ g+=line(P3(0,0,4),P3(4,0,4),"#466A8C",1.6)+line(P3(4,0,4),P3(4,4,4),"#466A8C",1.6)+
+    line(P3(4,4,4),P3(0,4,4),"#466A8C",1.6)+line(P3(0,4,4),P3(0,0,4),"#466A8C",1.6);
+ const st=P3(SX,SY,SZ),sf=P3(SX,SY,0);
+ g+=line(st,sf,"#F4C95D",2,true);
+ g+='<circle cx="'+esc(sf[0])+'" cy="'+esc(sf[1])+'" r="5" fill="none" stroke="#F4C95D" stroke-width="2"/>';
+ g+='<text x="'+esc(st[0])+'" y="'+esc(st[1]+12)+'" text-anchor="middle" font-size="34" fill="#F4C95D">★</text>';
+ const c=P3(s.x,s.y,s.z),cf=P3(s.x,s.y,0);
+ g+=line(c,cf,"#5CC8FF",2,true);
+ g+='<circle cx="'+esc(cf[0])+'" cy="'+esc(cf[1])+'" r="5" fill="none" stroke="#5CC8FF" stroke-width="2"/>';
+ g+='<circle cx="'+esc(c[0])+'" cy="'+esc(c[1])+'" r="11" fill="#5CC8FF" stroke="#fff" stroke-width="2.5"/>';
+ g+='<text x="'+esc(c[0])+'" y="'+esc(c[1]+5)+'" text-anchor="middle" font-size="13" fill="#132030">き</text>';
+ g+='<text x="238" y="300" text-anchor="middle" font-size="14">右→</text>';
+ g+='<text x="330" y="196" text-anchor="middle" font-size="14">おく↗</text>';
+ g+='<text x="34" y="120" text-anchor="middle" font-size="14">上↑</text>';
+ g+='<text x="64" y="286" text-anchor="middle" font-size="13">スタート</text>';
+ const aria="立体の図。手前左下がスタートで、右、おく、上へ道がある。星は空中にあり、黄色い点線がゆかの真下を表す。いまの機体は右に"+s.x+"、おくに"+s.y+"、上に"+s.z+"のところ。";
+ return '<svg class="fig" viewBox="0 0 384 312" role="img" aria-label="'+aria+'">'+g+'</svg>';
+}
+function topSvg(){
+ // 上面図: 横=右 たて=おく(上がおく)
+ const o=[26,150],u=32;let g="";
+ for(let i=0;i<=4;i++){
+  g+='<line x1="'+(o[0]+i*u)+'" y1="'+o[1]+'" x2="'+(o[0]+i*u)+'" y2="'+(o[1]-4*u)+'" stroke="#466A8C" stroke-width="1.3"/>';
+  g+='<line x1="'+o[0]+'" y1="'+(o[1]-i*u)+'" x2="'+(o[0]+4*u)+'" y2="'+(o[1]-i*u)+'" stroke="#466A8C" stroke-width="1.3"/>';
+ }
+ const st=[o[0]+SX*u,o[1]-SY*u],c=[o[0]+s.x*u,o[1]-s.y*u];
+ g+='<circle cx="'+st[0]+'" cy="'+st[1]+'" r="11" fill="none" stroke="#F4C95D" stroke-width="3"/>';
+ g+='<text x="'+st[0]+'" y="'+(st[1]+5)+'" text-anchor="middle" font-size="15" fill="#F4C95D">★</text>';
+ g+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="10" fill="#5CC8FF" stroke="#fff" stroke-width="2.5"/>';
+ g+='<text x="'+c[0]+'" y="'+(c[1]+5)+'" text-anchor="middle" font-size="12" fill="#132030">き</text>';
+ g+='<text x="92" y="176" text-anchor="middle" font-size="13">右→</text>';
+ g+='<text x="92" y="16" text-anchor="middle" font-size="13">おく↑</text>';
+ return '<svg class="fig" viewBox="0 0 184 184" role="img" aria-label="上から見た図。星の真下の位置と、機体のゆかの位置が見えている。">'+g+'</svg>';
+}
+function frontSvg(){
+ // 正面図: 横=右 たて=上
+ const o=[26,150],u=32;let g="";
+ for(let i=0;i<=4;i++){
+  g+='<line x1="'+(o[0]+i*u)+'" y1="'+o[1]+'" x2="'+(o[0]+i*u)+'" y2="'+(o[1]-4*u)+'" stroke="#466A8C" stroke-width="1.3"/>';
+  g+='<line x1="'+o[0]+'" y1="'+(o[1]-i*u)+'" x2="'+(o[0]+4*u)+'" y2="'+(o[1]-i*u)+'" stroke="#466A8C" stroke-width="1.3"/>';
+ }
+ const st=[o[0]+SX*u,o[1]-SZ*u],c=[o[0]+s.x*u,o[1]-s.z*u];
+ g+='<text x="'+st[0]+'" y="'+(st[1]+9)+'" text-anchor="middle" font-size="26" fill="#F4C95D">★</text>';
+ g+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="10" fill="#5CC8FF" stroke="#fff" stroke-width="2.5"/>';
+ g+='<text x="'+c[0]+'" y="'+(c[1]+5)+'" text-anchor="middle" font-size="12" fill="#132030">き</text>';
+ g+='<text x="92" y="176" text-anchor="middle" font-size="13">右→</text>';
+ g+='<text x="92" y="16" text-anchor="middle" font-size="13">上↑</text>';
+ return '<svg class="fig" viewBox="0 0 184 184" role="img" aria-label="前から見た図。星の高さと、機体の高さが見えている。">'+g+'</svg>';
+}
+function slotHtml(id,label){
+ const v=s.slots[id];
+ return '<button type="button" class="slot'+(s.active===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数を入れるらん">'+(v===""?"？":v)+'<small>'+label+'</small></button>';
+}
+function padHtml(){
+ let h='<div class="pad" role="group" aria-label="数ボタン">';
+ [1,2,3,4,5,6,7,8,9,0].forEach(d=>{h+='<button type="button" class="mini-btn" data-pad="'+d+'">'+d+'</button>';});
+ return h+'</div>';
+}
+function stepRow(id,label,val){
+ return '<div class="stepper"><button type="button" class="mini-btn" id="'+id+'Minus">'+label+' −1</button>'+
+ '<div class="stepval">'+label+'に '+val+'</div>'+
+ '<button type="button" class="mini-btn" id="'+id+'Plus">'+label+' ＋1</button></div>';
+}
+function render(){
+ el.stage.innerHTML=
+ '<div class="panel stickyfig"><div class="panel-title">空中の星と機体（き）</div>'+isoSvg()+
+ '<div class="g-note">いまの機体：右に'+s.x+'、おくに'+s.y+'、上に'+s.z+'</div></div>'+
+ '<div class="twoview"><div class="panel"><div class="panel-title">上から見た図</div>'+topSvg()+'</div>'+
+ '<div class="panel"><div class="panel-title">前から見た図</div>'+frontSvg()+'</div></div>'+
+ '<div class="panel"><div class="choice-title">機体を動かして、星のところへ行こう</div>'+
+ warnWrap(stepRow("x","右",s.x)+stepRow("y","おく",s.y)+stepRow("z","上",s.z),"move")+
+ '<div class="choice-title">星の位置を、右・おく・上の順に記録しよう</div>'+
+ warnWrap('<div class="slotrow"><span>星（</span>'+slotHtml("rx","右の数")+'<span>、</span>'+slotHtml("ry","おくの数")+'<span>、</span>'+slotHtml("rz","上の数")+'<span>）</span></div>',"rec")+
+ '<div class="choice-title">ゆかの位置だけ決めれば、高さも決まる？</div>'+
+ warnWrap('<div class="rowbtns">'+
+ '<button type="button" class="mini-btn'+(s.floor==="yes"?" is-selected":"")+'" data-floor="yes" aria-pressed="'+(s.floor==="yes")+'">決まる</button>'+
+ '<button type="button" class="mini-btn'+(s.floor==="no"?" is-selected":"")+'" data-floor="no" aria-pressed="'+(s.floor==="no")+'">決まらない</button></div>',"floor")+
+ padHtml()+'</div>';
+ on("xMinus",()=>{s.x=Math.max(0,s.x-1);s.moved=true;});
+ on("xPlus",()=>{s.x=Math.min(4,s.x+1);s.moved=true;});
+ on("yMinus",()=>{s.y=Math.max(0,s.y-1);s.moved=true;});
+ on("yPlus",()=>{s.y=Math.min(4,s.y+1);s.moved=true;});
+ on("zMinus",()=>{s.z=Math.max(0,s.z-1);s.moved=true;});
+ on("zPlus",()=>{s.z=Math.min(4,s.z+1);s.moved=true;});
+ document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{s.active=b.dataset.slot;}));
+ document.querySelectorAll("[data-pad]").forEach(b=>b.onclick=upd(()=>{
+  s.slots[s.active]=b.dataset.pad;
+  const order=["rx","ry","rz"],i=order.indexOf(s.active);
+  const next=order.slice(i+1).find(k=>s.slots[k]==="");
+  if(next)s.active=next;}));
+ document.querySelectorAll("[data-floor]").forEach(b=>b.onclick=upd(()=>{s.floor=b.dataset.floor;}));
+}
+function check(){
+ if(!s.moved)return hint("move","まだ機体が動いていないよ。右・おく・上のボタンで星のところへ行ってみよう。");
+ if(s.slots.rx===""||s.slots.ry===""||s.slots.rz==="")return hint("rec","星の位置の記録がまだだよ。右・おく・上の順に入れよう。");
+ if(!s.floor)return hint("floor","ゆかの位置だけで高さが決まるかどうか、えらぼう。");
+ const ok=s.x===SX&&s.y===SY&&s.z===SZ&&s.slots.rx==="3"&&s.slots.ry==="2"&&s.slots.rz==="4"&&s.floor==="no";
+ if(ok)return correct("せいかい！星は右に3、おくに2、上に4のところで、（3，2，4）と記録するね。上から見た図では右とおく、前から見た図では高さが合うよ。ゆかの位置だけでは高さは決まらないから、立体の中の位置には3つの数がいるんだね。");
+ wrongBulk("上から見た図と前から見た図の両方で、機体が星に合っているか見直そう。");
+}
+
+el.checkBtn.onclick=()=>check();
+el.resetBtn.onclick=()=>start();
+el.replayBtn.onclick=()=>start();
+start();
+})();
+</script>
+</body>
+</html>

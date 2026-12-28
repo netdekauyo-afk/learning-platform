@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>しょう4 さんすう・だい157じげん きゅうしょくの のこりは いつ へったか</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;
+--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);
+--block:#5CC8FF;--accent:#67B7FF;--hl:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,sans-serif;
+line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;
+display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);
+font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;
+display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #FFFFFF;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--border);
+background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.mini-btn.is-warn{border:2px dashed var(--wrong);background:var(--wrong-bg)}
+.mini-btn:disabled{opacity:.45;cursor:default}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;
+font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.feedback-pill{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 14px;background:var(--correct);
+color:#FFFFFF;padding:4px 12px;border-radius:14px;font-size:.96rem;font-weight:800;margin-bottom:6px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);
+font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);
+border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);
+display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.rowbtns .mini-btn{flex:1 1 110px}
+.choice-title{font-weight:900;margin-top:4px}
+.warn-box{outline:2px dashed var(--wrong);outline-offset:2px;border-radius:12px}
+.slot{min-width:56px;min-height:50px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);
+background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
+.slot.sel{border-color:var(--hl);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.slot small{font-size:.6rem;display:block;line-height:1.1;font-weight:800}
+.slotrow{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pad .mini-btn{min-height:48px;font-size:1.15rem;padding-inline:2px}
+.note{font-size:.88rem;text-align:center}
+.big{font-size:1.25rem;font-weight:900;text-align:center}
+svg{max-width:100%;height:auto;display:block;margin:0 auto}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}
+.stage{padding:10px 6px;gap:10px}}
+
+.slot.is-warn{border:2.5px dashed var(--wrong);background:var(--wrong-bg)}
+.tabs{display:flex;gap:7px;flex-wrap:wrap}
+.tabs .mini-btn{flex:1 1 90px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center}
+.chip{border:2px solid var(--border);border-radius:999px;padding:4px 11px;font-weight:900;background:rgba(255,255,255,.05)}
+.chip.start{border-color:var(--block)}
+.chip.last{border-color:var(--hl);box-shadow:0 0 0 2px rgba(244,201,93,.35)}
+.chip.goal{border-style:dashed;border-color:var(--hl)}
+.arrow{font-weight:900}
+.stepper2{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.stepper2 .mini-btn{min-width:52px;font-size:1.1rem}
+.countbox{font-size:1.3rem;font-weight:900;min-width:86px;text-align:center;border:2.5px solid var(--border);border-radius:10px;padding:6px 4px;background:var(--surface)}
+.tbl2{display:grid;gap:5px;text-align:center}
+.tbl2 .cell{border:2px solid var(--border);border-radius:10px;padding:7px 2px;font-weight:900;min-width:0}
+.tbl2 .cell small{display:block;font-size:.7rem;font-weight:800}
+.months{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.months .mini-btn{padding-inline:1px;font-size:.85rem}
+.intervals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.intervals .mini-btn{padding-inline:2px;font-size:.88rem}
+.ropebar{height:26px;border:2px solid var(--border);border-radius:8px;background:linear-gradient(90deg,#27486B,#27486B)}
+.ropewrap{padding:4px 2px}
+.pieces{display:flex;gap:3px}
+.piece{height:30px;border:2px solid var(--border);border-radius:6px;background:#27486B;flex:1 1 0;min-width:0}
+.piece.alt{background:#3E6B57}
+.digitrow{display:flex;gap:4px;align-items:center;justify-content:center;flex-wrap:wrap}
+.digit{font-size:1.7rem;font-weight:900;padding:2px 3px}
+.dotbtn{min-height:44px;min-width:30px;padding:2px;border-radius:8px;border:1.5px dashed var(--border);background:var(--card);font-size:1.2rem;font-weight:900;cursor:pointer}
+.dotbtn.is-selected{border:2px solid var(--hl);background:#27486B;color:var(--hl)}
+.groups{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.groups .g{border:1.5px solid var(--border);border-radius:6px;height:26px;background:rgba(255,255,255,.05)}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-weight:800;font-size:.88rem}
+.sw{display:inline-block;width:22px;height:6px;border-radius:3px;vertical-align:middle;margin-right:5px}
+.choices2{display:flex;flex-direction:column;gap:7px}
+.choices2 .mini-btn{text-align:left;min-height:48px}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card" aria-label="しょう4 さんすう だい157じげん">
+<header class="header">
+<span class="badge">しょう4 さんすう・だい157じげん</span>
+<h1 class="question">きゅうしょくの のこりの 量を 調べたよ。おれ線グラフを 作って、いつ たくさん へったか 調べよう。</h1>
+<p class="guide">月を タップして 点を おこう。きろくが ない月は、点を おかずに 線を 切るよ。</p>
+</header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions">
+<button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+</div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど あそぶ</button></div>
+</section>
+</main>
+<script>
+
+const el={stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),
+controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),
+resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),
+replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";
+if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");
+el.feedback.innerHTML=html;}
+el.replayBox.classList.toggle("is-visible",type==="correct");
+if(type)el.feedback.scrollIntoView({block:"nearest"});}
+function wrongFb(msg){setFeedback("wrong","<div>まだ ちがう ところが あるよ。</div><div>"+msg+"</div>");}
+function incompleteFb(items){setFeedback("wrong","<div>まだ できていない ところが あるよ。</div><div>・"+items.join("<br>・")+"</div>");}
+let slots={},activeSlot=null,slotMax={},warn=new Set();
+function slotHtml(id,label){const v=slots[id];
+return '<button type="button" class="slot'+(activeSlot===id?" sel":"")+(warn.has(id)?" is-warn":"")+'" data-slot="'+id+'" aria-label="'+label+' の こたえを 入れる らん">'+(v===""||v===undefined?"？":v)+'<small>'+label+'</small></button>';}
+function padHtml(dot){let h='<div class="pad" role="group" aria-label="数ボタン">';
+const ds=["1","2","3","4","5","6","7","8","9"].concat(dot?[".","0","けす"]:["0","けす",""]);
+for(const d of ds){if(d===""){h+='<span></span>';continue;}
+h+='<button type="button" class="mini-btn" data-pad="'+d+'">'+d+'</button>';}
+return h+"</div>";}
+let onSlotChange=null;
+function bindSlots(root,rerender){
+root.querySelectorAll("[data-slot]").forEach(b=>b.onclick=()=>{activeSlot=b.dataset.slot;rerender();});
+root.querySelectorAll("[data-pad]").forEach(b=>{
+const v=activeSlot?(slots[activeSlot]||""):"";
+if(b.dataset.pad==="けす"&&v==="")b.disabled=true;
+if(b.dataset.pad==="."&&v.includes("."))b.disabled=true;
+b.onclick=()=>{
+if(!activeSlot)return;const d=b.dataset.pad;let v=slots[activeSlot]||"";
+if(d==="けす")v=v.slice(0,-1);
+else if(d==="."){if(!v.includes("."))v=(v===""?"0":v)+".";}
+else{if(v.replace(".","").length>=(slotMax[activeSlot]||4))return;
+v=(v==="0"?"":v)+d;}
+slots[activeSlot]=v;warn.delete(activeSlot);setFeedback(null,"");
+if(onSlotChange)onSlotChange(activeSlot);rerender();};});}
+function slotVal(id){const v=slots[id];return(v===""||v===undefined||v===".")?null:Number(v);}
+function correctFb(html){setFeedback("correct",'<span class="feedback-pill"><span>せいかい！</span></span><div>'+html+'</div>');}
+
+
+const MONTHS=[4,5,6,7,8,9,10];
+const VALS={4:12,5:10,6:11,7:8,8:null,9:9,10:7};
+const FOODS=[["a","主食",4,2],["b","主菜",3,3],["c","副菜",2,2]];
+let plotted,missingSeen,interval,food;
+function start(){plotted=new Set();missingSeen=false;interval=null;food=null;warn=new Set();
+slots={total:"",maxAmt:"",foodAmt:""};slotMax={total:2,maxAmt:2,foodAmt:2};activeSlot="total";
+setFeedback(null,"");render();}
+function gx(i){return 48+i*44;}
+function gy(v){return 190-v*12;}
+function graphSvg(){
+let s='<svg class="fig" viewBox="0 0 340 232" role="img" aria-label="4月から10月までの のこりの 量の グラフ。'
++MONTHS.map(m=>m+"月は"+(VALS[m]===null?"きろくなし":VALS[m]+"kg")).join("、")+'">';
+for(let v=0;v<=14;v+=2){
+s+='<line x1="40" y1="'+gy(v)+'" x2="324" y2="'+gy(v)+'" stroke="#466A8C" stroke-width="1"/>'
++'<text x="34" y="'+(gy(v)+4)+'" fill="#FFFFFF" font-size="11" font-weight="700" text-anchor="end">'+v+'</text>';}
+s+='<text x="34" y="12" fill="#FFFFFF" font-size="11" font-weight="700" text-anchor="end">kg</text>';
+s+='<line x1="40" y1="190" x2="324" y2="190" stroke="#FFFFFF" stroke-width="2"/>';
+MONTHS.forEach((m,i)=>{
+s+='<text x="'+gx(i)+'" y="212" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">'+m+'月</text>';});
+if(missingSeen){
+const x=gx(4);
+s+='<line x1="'+x+'" y1="40" x2="'+x+'" y2="190" stroke="#F48B82" stroke-width="1.5" stroke-dasharray="4 4"/>'
++'<text x="'+x+'" y="34" fill="#F48B82" font-size="12" font-weight="900" text-anchor="middle">きろくなし</text>';}
+for(let i=0;i<6;i++){const m1=MONTHS[i],m2=MONTHS[i+1];
+if(plotted.has(m1)&&plotted.has(m2)){
+const sel=interval===(m1+"-"+m2);
+s+='<line x1="'+gx(i)+'" y1="'+gy(VALS[m1])+'" x2="'+gx(i+1)+'" y2="'+gy(VALS[m2])+'" stroke="'
++(sel?"#F4C95D":"#5CC8FF")+'" stroke-width="'+(sel?7:3.5)+'" stroke-linecap="round"/>';}}
+if(interval){const[a,b]=interval.split("-").map(Number);
+const i1=MONTHS.indexOf(a),i2=MONTHS.indexOf(b);
+if(VALS[a]===null||VALS[b]===null){
+s+='<rect x="'+(gx(i1)-8)+'" y="196" width="'+(gx(i2)-gx(i1)+16)+'" height="22" fill="none" stroke="#F4C95D" stroke-width="3" stroke-dasharray="5 3" rx="6"/>';}
+else{
+s+='<rect x="'+(gx(i1)-12)+'" y="'+(Math.min(gy(VALS[a]),gy(VALS[b]))-24)+'" width="'+(gx(i2)-gx(i1)+24)
++'" height="'+(Math.abs(gy(VALS[a])-gy(VALS[b]))+44)+'" fill="none" stroke="#F4C95D" stroke-width="3" rx="8"/>';}}
+MONTHS.forEach((m,i)=>{if(plotted.has(m)){
+s+='<circle cx="'+gx(i)+'" cy="'+gy(VALS[m])+'" r="6.5" fill="#5CC8FF" stroke="#FFFFFF" stroke-width="2"/>'
++'<text x="'+gx(i)+'" y="'+(gy(VALS[m])-13)+'" fill="#FFFFFF" font-size="13" font-weight="900" text-anchor="middle">'+VALS[m]+'</text>';}});
+return s+"</svg>";}
+function allPlotted(){return MONTHS.every(m=>VALS[m]===null?missingSeen:plotted.has(m));}
+function render(){
+let h='<div class="panel"><div class="panel-title">のこりの 量（kg）</div>'
++'<div class="tbl2" style="grid-template-columns:repeat(7,minmax(0,1fr))">';
+for(const m of MONTHS)h+='<div class="cell">'+m+'月<small>'+(VALS[m]===null?"きろくなし":VALS[m]+"kg")+'</small></div>';
+h+='</div>'+graphSvg()
++'<div class="months"'+(warn.has("plot")?' style="outline:2px dashed var(--wrong);outline-offset:3px;border-radius:10px"':"")+'>';
+for(const m of MONTHS){
+const on=VALS[m]===null?missingSeen:plotted.has(m);
+h+='<button type="button" class="mini-btn'+(on?" is-selected":"")+'" data-month="'+m+'" aria-pressed="'+on+'">'+m+'月</button>';}
+h+='</div><div class="note">月を タップすると 点が おけるよ。もう一度 タップすると 点が 消えるよ。'
++'いま 点は '+plotted.size+'／6こ。'+(missingSeen?"8月は きろくが ないので、点は おかないよ。":"")+'</div></div>';
+if(allPlotted()){
+h+='<div class="panel'+(warn.has("interval")?" warn-box":"")+'"><div class="panel-title">へりかたを 調べよう</div>'
++'<div class="choice-title">となり合った 月で、いちばん たくさん へったのは どこから どこまで？</div>'
++'<div class="intervals">';
+for(let i=0;i<6;i++){const k=MONTHS[i]+"-"+MONTHS[i+1];
+h+='<button type="button" class="mini-btn'+(interval===k?" is-selected":"")+'" data-interval="'+k+'" aria-pressed="'+(interval===k)+'">'
++MONTHS[i]+'月→'+MONTHS[i+1]+'月</button>';}
+h+='</div>'
++'<div class="slotrow">4月から 10月までに '+slotHtml("total","kg")+' へった</div>'
++'<div class="slotrow">いちばん へった ところでは '+slotHtml("maxAmt","kg")+' へった</div></div>'
++'<div class="panel'+(warn.has("food")?" warn-box":"")+'"><div class="panel-title">9月と 10月の くわしい 表（kg）</div>'
++'<div class="tbl2" style="grid-template-columns:repeat(3,minmax(0,1fr))">'
++'<div class="cell">しゅるい</div><div class="cell">9月</div><div class="cell">10月</div>';
+for(const[k,name,s9,s10]of FOODS){
+h+='<div class="cell">'+name+'</div><div class="cell">'+s9+'</div><div class="cell">'+s10+'</div>';}
+h+='</div><div class="choice-title">9月から 10月に いちばん へったのは どれ？</div><div class="rowbtns">';
+for(const[k,name]of FOODS){
+h+='<button type="button" class="mini-btn'+(food===k?" is-selected":"")+'" data-food="'+k+'" aria-pressed="'+(food===k)+'">'+name+'</button>';}
+h+='</div><div class="slotrow">それは '+slotHtml("foodAmt","kg")+' へった</div></div>';
+}
+el.stage.innerHTML=h;
+el.controls.innerHTML=allPlotted()
+?'<div class="note">入れる らんを タップして、数ボタンを おそう。</div>'+padHtml(false):"";
+el.stage.querySelectorAll("[data-month]").forEach(b=>b.onclick=()=>{
+const m=Number(b.dataset.month);
+if(VALS[m]===null)missingSeen=!missingSeen;
+else if(plotted.has(m))plotted.delete(m);else plotted.add(m);
+if(allPlotted())warn.delete("plot");
+setFeedback(null,"");render();});
+el.stage.querySelectorAll("[data-interval]").forEach(b=>b.onclick=()=>{
+interval=b.dataset.interval;warn.delete("interval");setFeedback(null,"");render();});
+el.stage.querySelectorAll("[data-food]").forEach(b=>b.onclick=()=>{
+food=b.dataset.food;warn.delete("food");setFeedback(null,"");render();});
+bindSlots(el.stage,render);bindSlots(el.controls,render);
+}
+el.checkBtn.onclick=()=>{
+const missing=[];
+if(!allPlotted()){missing.push("全部の 月を タップして、点を おくか、きろくが ないことを たしかめよう");warn.add("plot");}
+else{
+if(interval===null){missing.push("いちばん へった ところを えらぼう");warn.add("interval");}
+if(slotVal("total")===null){missing.push("4月から 10月までに へった 量を 入れよう");warn.add("total");}
+if(slotVal("maxAmt")===null){missing.push("いちばん へった ところで へった 量を 入れよう");warn.add("maxAmt");}
+if(food===null){missing.push("9月から 10月に いちばん へった しゅるいを えらぼう");warn.add("food");}
+if(slotVal("foodAmt")===null){missing.push("その しゅるいが へった 量を 入れよう");warn.add("foodAmt");}
+}
+if(missing.length){incompleteFb(missing);render();return;}
+const ok=interval==="6-7"&&slotVal("total")===5&&slotVal("maxAmt")===3
+&&food==="a"&&slotVal("foodAmt")===2;
+if(ok){
+correctFb("4月は 12kg、10月は 7kgだから、12－7＝5で 5kg へったね。"
++"となり合った 月では 6月から 7月が 11－8＝3で、いちばん たくさん へったよ。"
++"8月は きろくが ないだけで、0kgでは ないから、7月から 9月を となり合った 月とは 数えないよ。"
++"9月から 10月は 主食が 4－2＝2で 2kg へり、主菜と 副菜は かわらなかったね。");
+}else{
+wrongFb("グラフの 点と 点の あいだや、9月と 10月の 表を もう一度 見て、へった 量を 見直そう。きろくが ない月は 0kgと 考えないよ。");
+}};
+el.resetBtn.onclick=start;el.replayBtn.onclick=start;start();
+
+</script>
+</body>
+</html>

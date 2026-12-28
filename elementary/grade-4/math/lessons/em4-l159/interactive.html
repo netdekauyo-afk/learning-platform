@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>しょう4 さんすう・だい159じげん キャンプ場の じゅんび係</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;
+--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);
+--block:#5CC8FF;--accent:#67B7FF;--hl:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,sans-serif;
+line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;
+display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);
+font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;
+display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #FFFFFF;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--border);
+background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.mini-btn.is-warn{border:2px dashed var(--wrong);background:var(--wrong-bg)}
+.mini-btn:disabled{opacity:.45;cursor:default}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;
+font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.feedback-pill{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 14px;background:var(--correct);
+color:#FFFFFF;padding:4px 12px;border-radius:14px;font-size:.96rem;font-weight:800;margin-bottom:6px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);
+font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);
+border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);
+display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.rowbtns .mini-btn{flex:1 1 110px}
+.choice-title{font-weight:900;margin-top:4px}
+.warn-box{outline:2px dashed var(--wrong);outline-offset:2px;border-radius:12px}
+.slot{min-width:56px;min-height:50px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);
+background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
+.slot.sel{border-color:var(--hl);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.slot small{font-size:.6rem;display:block;line-height:1.1;font-weight:800}
+.slotrow{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pad .mini-btn{min-height:48px;font-size:1.15rem;padding-inline:2px}
+.note{font-size:.88rem;text-align:center}
+.big{font-size:1.25rem;font-weight:900;text-align:center}
+svg{max-width:100%;height:auto;display:block;margin:0 auto}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}
+.stage{padding:10px 6px;gap:10px}}
+
+.slot.is-warn{border:2.5px dashed var(--wrong);background:var(--wrong-bg)}
+.tabs{display:flex;gap:7px;flex-wrap:wrap}
+.tabs .mini-btn{flex:1 1 90px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center}
+.chip{border:2px solid var(--border);border-radius:999px;padding:4px 11px;font-weight:900;background:rgba(255,255,255,.05)}
+.chip.start{border-color:var(--block)}
+.chip.last{border-color:var(--hl);box-shadow:0 0 0 2px rgba(244,201,93,.35)}
+.chip.goal{border-style:dashed;border-color:var(--hl)}
+.arrow{font-weight:900}
+.stepper2{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.stepper2 .mini-btn{min-width:52px;font-size:1.1rem}
+.countbox{font-size:1.3rem;font-weight:900;min-width:86px;text-align:center;border:2.5px solid var(--border);border-radius:10px;padding:6px 4px;background:var(--surface)}
+.tbl2{display:grid;gap:5px;text-align:center}
+.tbl2 .cell{border:2px solid var(--border);border-radius:10px;padding:7px 2px;font-weight:900;min-width:0}
+.tbl2 .cell small{display:block;font-size:.7rem;font-weight:800}
+.months{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.months .mini-btn{padding-inline:1px;font-size:.85rem}
+.intervals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.intervals .mini-btn{padding-inline:2px;font-size:.88rem}
+.ropebar{height:26px;border:2px solid var(--border);border-radius:8px;background:linear-gradient(90deg,#27486B,#27486B)}
+.ropewrap{padding:4px 2px}
+.pieces{display:flex;gap:3px}
+.piece{height:30px;border:2px solid var(--border);border-radius:6px;background:#27486B;flex:1 1 0;min-width:0}
+.piece.alt{background:#3E6B57}
+.digitrow{display:flex;gap:4px;align-items:center;justify-content:center;flex-wrap:wrap}
+.digit{font-size:1.7rem;font-weight:900;padding:2px 3px}
+.dotbtn{min-height:44px;min-width:30px;padding:2px;border-radius:8px;border:1.5px dashed var(--border);background:var(--card);font-size:1.2rem;font-weight:900;cursor:pointer}
+.dotbtn.is-selected{border:2px solid var(--hl);background:#27486B;color:var(--hl)}
+.groups{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.groups .g{border:1.5px solid var(--border);border-radius:6px;height:26px;background:rgba(255,255,255,.05)}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-weight:800;font-size:.88rem}
+.sw{display:inline-block;width:22px;height:6px;border-radius:3px;vertical-align:middle;margin-right:5px}
+.choices2{display:flex;flex-direction:column;gap:7px}
+.choices2 .mini-btn{text-align:left;min-height:48px}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card" aria-label="しょう4 さんすう だい159じげん">
+<header class="header">
+<span class="badge">しょう4 さんすう・だい159じげん</span>
+<h1 class="question">キャンプ場の じゅんびを しよう。とちの 広さ、ロープの 長さ、係の 人数を 調べよう。</h1>
+<p class="guide">上の ボタンで じゅんびする ものを かえられるよ。全部 できたら「たしかめる」を おそう。</p>
+</header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions">
+<button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+</div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど あそぶ</button></div>
+</section>
+</main>
+<script>
+
+const el={stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),
+controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),
+resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),
+replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";
+if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");
+el.feedback.innerHTML=html;}
+el.replayBox.classList.toggle("is-visible",type==="correct");
+if(type)el.feedback.scrollIntoView({block:"nearest"});}
+function wrongFb(msg){setFeedback("wrong","<div>まだ ちがう ところが あるよ。</div><div>"+msg+"</div>");}
+function incompleteFb(items){setFeedback("wrong","<div>まだ できていない ところが あるよ。</div><div>・"+items.join("<br>・")+"</div>");}
+let slots={},activeSlot=null,slotMax={},warn=new Set();
+function slotHtml(id,label){const v=slots[id];
+return '<button type="button" class="slot'+(activeSlot===id?" sel":"")+(warn.has(id)?" is-warn":"")+'" data-slot="'+id+'" aria-label="'+label+' の こたえを 入れる らん">'+(v===""||v===undefined?"？":v)+'<small>'+label+'</small></button>';}
+function padHtml(dot){let h='<div class="pad" role="group" aria-label="数ボタン">';
+const ds=["1","2","3","4","5","6","7","8","9"].concat(dot?[".","0","けす"]:["0","けす",""]);
+for(const d of ds){if(d===""){h+='<span></span>';continue;}
+h+='<button type="button" class="mini-btn" data-pad="'+d+'">'+d+'</button>';}
+return h+"</div>";}
+let onSlotChange=null;
+function bindSlots(root,rerender){
+root.querySelectorAll("[data-slot]").forEach(b=>b.onclick=()=>{activeSlot=b.dataset.slot;rerender();});
+root.querySelectorAll("[data-pad]").forEach(b=>{
+const v=activeSlot?(slots[activeSlot]||""):"";
+if(b.dataset.pad==="けす"&&v==="")b.disabled=true;
+if(b.dataset.pad==="."&&v.includes("."))b.disabled=true;
+b.onclick=()=>{
+if(!activeSlot)return;const d=b.dataset.pad;let v=slots[activeSlot]||"";
+if(d==="けす")v=v.slice(0,-1);
+else if(d==="."){if(!v.includes("."))v=(v===""?"0":v)+".";}
+else{if(v.replace(".","").length>=(slotMax[activeSlot]||4))return;
+v=(v==="0"?"":v)+d;}
+slots[activeSlot]=v;warn.delete(activeSlot);setFeedback(null,"");
+if(onSlotChange)onSlotChange(activeSlot);rerender();};});}
+function slotVal(id){const v=slots[id];return(v===""||v===undefined||v===".")?null:Number(v);}
+function correctFb(html){setFeedback("correct",'<span class="feedback-pill"><span>せいかい！</span></span><div>'+html+'</div>');}
+
+
+let tab,placed,cuts,same,tabSlot;
+function start(){tab="land";placed=0;cuts=0;same=null;warn=new Set();
+slots={area:"",a:"",len:"",aCook:"",bCook:"",tentTotal:"",cookTotal:""};
+slotMax={area:4,a:2,len:5,aCook:2,bCook:2,tentTotal:2,cookTotal:2};
+tabSlot={land:"area",rope:"len",table:"aCook"};activeSlot="area";
+setFeedback(null,"");render();}
+onSlotChange=id=>{tabSlot[tab]=id;};
+function panelDone(k){
+if(k==="land")return placed===6&&slotVal("area")!==null&&slotVal("a")!==null;
+if(k==="rope")return cuts===3&&slotVal("len")!==null;
+return ["aCook","bCook","tentTotal","cookTotal"].every(id=>slotVal(id)!==null)&&same!==null;}
+function tabsHtml(){
+const T=[["land","とち"],["rope","ロープ"],["table","係の 表"]];
+let h='<div class="tabs">';
+for(const[k,name]of T){
+h+='<button type="button" class="mini-btn'+(tab===k?" is-selected":"")+(warn.has("tab"+k)?" is-warn":"")
++'" data-tab="'+k+'" aria-pressed="'+(tab===k)+'">'+name+(panelDone(k)?" ●":"")+'</button>';}
+return h+"</div>";}
+function landSvg(){
+let s='<svg class="fig" viewBox="0 0 374 250" role="img" aria-label="よこ30m、たて20mの とちに、10m角の わくが '+placed+'こ おかれている 図">';
+s+='<rect x="54" y="14" width="300" height="200" fill="rgba(255,255,255,.04)" stroke="#FFFFFF" stroke-width="2.5"/>';
+for(let i=0;i<placed;i++){const cx=54+(i%3)*100,cy=14+Math.floor(i/3)*100;
+s+='<rect x="'+cx+'" y="'+cy+'" width="100" height="100" fill="rgba(92,200,255,.30)" stroke="#5CC8FF" stroke-width="2.5"/>'
++'<text x="'+(cx+50)+'" y="'+(cy+46)+'" fill="#FFFFFF" font-size="14" font-weight="900" text-anchor="middle">10m</text>'
++'<text x="'+(cx+50)+'" y="'+(cy+66)+'" fill="#FFFFFF" font-size="14" font-weight="900" text-anchor="middle">×10m</text>';}
+s+='<text x="204" y="240" fill="#FFFFFF" font-size="15" font-weight="900" text-anchor="middle">30m</text>'
++'<text x="46" y="120" fill="#FFFFFF" font-size="15" font-weight="900" text-anchor="end">20m</text>';
+return s+"</svg>";}
+function render(){
+let h=tabsHtml();
+if(tab==="land"){
+h+='<div class="panel"><div class="panel-title">よこ30m、たて20mの とち</div>'+landSvg()
++'<div class="note">10m角の わくを ならべて、とちを 全部 うめよう。</div>'
++'<div class="rowbtns"><button type="button" class="mini-btn" id="placeBtn"'+(placed>=6?" disabled":"")+'>'
++(placed>=6?"とちは 全部 うまった":"わくを 1つ おく")+'</button>'
++'<button type="button" class="mini-btn" id="unplaceBtn"'+(placed<=0?" disabled":"")+'>わくを 1つ もどす</button></div>'
++'<div class="slotrow">とちの 広さ '+slotHtml("area","m²")+'</div>'
++'<div class="slotrow">aで あらわすと '+slotHtml("a","a")+'</div></div>';
+}
+if(tab==="rope"){
+h+='<div class="panel"><div class="panel-title">5.5mの ロープを 4等分する</div>'
++'<div class="big">5.5m</div><div class="pieces">';
+for(let i=0;i<cuts+1;i++)h+='<div class="piece'+(i%2?" alt":"")+'"></div>';
+h+='</div><div class="note">いま '+(cuts+1)+'つに 分かれているよ。切り目を 入れて 4等分に しよう。</div>'
++'<div class="rowbtns"><button type="button" class="mini-btn" id="cutBtn"'+(cuts>=3?" disabled":"")+'>'
++(cuts>=3?"4等分に なった":"切り目を 1つ 入れる")+'</button>'
++'<button type="button" class="mini-btn" id="uncutBtn"'+(cuts<=0?" disabled":"")+'>切り目を 1つ もどす</button></div>'
++'<div class="slotrow">1本の 長さ '+slotHtml("len","m")+'</div></div>';
+}
+if(tab==="table"){
+h+='<div class="panel"><div class="panel-title">テント係と 調理係</div>'
++'<div class="note">Aグループは 12人で テント係が 7人、Bグループは 10人で テント係が 4人。のこりは 調理係だよ。</div>'
++'<div class="tbl2" style="grid-template-columns:repeat(4,minmax(0,1fr))">'
++'<div class="cell"></div><div class="cell">テント係</div><div class="cell">調理係</div><div class="cell">合計</div>'
++'<div class="cell">Aグループ</div><div class="cell">7人</div><div class="cell">'+slotHtml("aCook","人")+'</div><div class="cell">12人</div>'
++'<div class="cell">Bグループ</div><div class="cell">4人</div><div class="cell">'+slotHtml("bCook","人")+'</div><div class="cell">10人</div>'
++'<div class="cell">合計</div><div class="cell">'+slotHtml("tentTotal","人")+'</div><div class="cell">'+slotHtml("cookTotal","人")+'</div><div class="cell"></div>'
++'</div>'
++'<div class="choice-title">テント係と 調理係は、同じ人数に なっている？</div><div class="rowbtns">'
++'<button type="button" class="mini-btn'+(same==="yes"?" is-selected":"")+'" data-same="yes" aria-pressed="'+(same==="yes")+'">同じ人数</button>'
++'<button type="button" class="mini-btn'+(same==="no"?" is-selected":"")+'" data-same="no" aria-pressed="'+(same==="no")+'">同じ人数では ない</button>'
++'</div></div>';
+}
+el.stage.innerHTML=h;
+el.controls.innerHTML='<div class="note">入れる らんを タップして、数ボタンを おそう。</div>'
++padHtml(tab==="rope");
+el.stage.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
+tab=b.dataset.tab;activeSlot=tabSlot[tab];setFeedback(null,"");render();});
+const pb=document.getElementById("placeBtn");
+if(pb)pb.onclick=()=>{placed=Math.min(6,placed+1);warn.delete("tabland");setFeedback(null,"");render();};
+const ub=document.getElementById("unplaceBtn");
+if(ub)ub.onclick=()=>{placed=Math.max(0,placed-1);setFeedback(null,"");render();};
+const cb=document.getElementById("cutBtn");
+if(cb)cb.onclick=()=>{cuts=Math.min(3,cuts+1);warn.delete("tabrope");setFeedback(null,"");render();};
+const ucb=document.getElementById("uncutBtn");
+if(ucb)ucb.onclick=()=>{cuts=Math.max(0,cuts-1);setFeedback(null,"");render();};
+el.stage.querySelectorAll("[data-same]").forEach(b=>b.onclick=()=>{
+same=b.dataset.same;warn.delete("tabtable");setFeedback(null,"");render();});
+bindSlots(el.stage,render);bindSlots(el.controls,render);
+}
+el.checkBtn.onclick=()=>{
+const missing=[];
+if(placed<6){missing.push("とち：10m角の わくで 全部 うめよう");warn.add("tabland");}
+if(slotVal("area")===null){missing.push("とち：広さを m²で 入れよう");warn.add("tabland");warn.add("area");}
+if(slotVal("a")===null){missing.push("とち：広さを aで 入れよう");warn.add("tabland");warn.add("a");}
+if(cuts<3){missing.push("ロープ：切り目を 入れて 4等分に しよう");warn.add("tabrope");}
+if(slotVal("len")===null){missing.push("ロープ：1本の 長さを 入れよう");warn.add("tabrope");warn.add("len");}
+for(const[id,name]of[["aCook","Aグループの 調理係"],["bCook","Bグループの 調理係"],
+["tentTotal","テント係の 合計"],["cookTotal","調理係の 合計"]])
+if(slotVal(id)===null){missing.push("係の 表："+name+"を 入れよう");warn.add("tabtable");warn.add(id);}
+if(same===null){missing.push("係の 表：同じ人数か えらぼう");warn.add("tabtable");}
+if(missing.length){incompleteFb(missing);render();return;}
+const ok=slotVal("area")===600&&slotVal("a")===6
+&&Math.round(slotVal("len")*1000)===1375
+&&slotVal("aCook")===5&&slotVal("bCook")===6
+&&slotVal("tentTotal")===11&&slotVal("cookTotal")===11&&same==="yes";
+if(ok){
+correctFb("とちは 20×30＝600で 600m²。10m角の わく1つは 100m²＝1aで、わくが 6こ ならぶから 6aだね。"
++"ロープは 5.5÷4＝1.375で、1本は 1.375mだね。"
++"調理係は Aグループが 12－7＝5人、Bグループが 10－4＝6人。"
++"テント係は 7＋4＝11人、調理係は 5＋6＝11人で、同じ人数だね。");
+}else{
+wrongFb("わくの 数、ロープの 等分の 計算、表の たてと よこの 合計を もう一度 見直そう。");
+}};
+el.resetBtn.onclick=start;el.replayBtn.onclick=start;start();
+
+</script>
+</body>
+</html>

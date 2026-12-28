@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>しょう4 さんすう・だい151じげん 直方体と立方体の見取図「見えないかどをさがす」</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);--block:#5CC8FF;--accent:#67B7FF;--yellow:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}.controls:empty{display:none}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.mini-btn:disabled{opacity:.45;cursor:default}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer;color:#fff}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.rowbtns .mini-btn{flex:1 1 110px}
+.choice-title{font-weight:900;margin-top:4px}
+.g-note{text-align:center;font-weight:800;font-size:.92rem}
+.warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
+svg.fig{width:100%;height:auto;display:block}
+svg text{font-family:inherit;font-weight:900;fill:#fff}
+.stickyfig{position:sticky;top:6px;z-index:5;background:#16283C;align-self:stretch}
+.legend{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-weight:800;font-size:.88rem}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:4px;vertical-align:-2px;border:1.5px solid #fff}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.tabs3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.tabs .mini-btn,.tabs3 .mini-btn{min-height:48px;font-size:1rem;padding-inline:2px}
+.stepper{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+.stepper .mini-btn{min-height:48px;font-size:1.1rem;min-width:56px}
+.stepval{text-align:center;font-weight:900;font-size:1.05rem}
+.slot{min-width:64px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
+.slot.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.slot small{font-size:.62rem;display:block;line-height:1.15;font-weight:800}
+.slotrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pad .mini-btn{min-height:48px;font-size:1.15rem;padding-inline:2px}
+.net{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:420px;margin:0 auto;width:100%}
+.face{min-height:70px;border-radius:12px;border:2.5px solid var(--border);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;gap:0}
+.face .fl{font-size:.8rem;color:var(--block)}
+.face .fn{font-size:1.7rem;line-height:1.1}
+.face.fixed{background:#223852}
+.face.target{cursor:pointer}
+.face.target:active{transform:scale(.97)}
+.face.emptycell{border:none;background:transparent;min-height:70px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:420px;margin:0 auto;width:100%}
+.cards .mini-btn{min-height:56px;font-size:1.4rem}
+.twoview{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.twoview .panel{padding:6px}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}
+.face{min-height:60px}.face.emptycell{min-height:60px}.face .fn{font-size:1.45rem}}
+ruby rt{font-size:.55em;font-weight:700}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card" aria-label="しょう4 さんすう だい151じげん">
+<header class="header">
+<span id="badge" class="badge">しょう4 さんすう・だい151じげん</span>
+<h1 id="question" class="question">直方体の見取図だよ。上の面は左手前がA、右手前がB、右おくがC、左おくがD。その真下は順にE・F・Gで、左おくの下のかどはかくれているよ。かくれたかどと、そこへ向かう辺をかき入れよう。</h1>
+<p id="guide" class="guide">D・E・Gのかどをえらんで線をのばそう。黄色い辺は平行な手本だよ。長さを変えて、線の先がどうなるか見てみよう。辺ごとに線の種類もえらぼう。</p>
+</header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions">
+<button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+</div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど あそぶ</button></div>
+</section>
+</main>
+<script>
+(function(){
+
+const el={stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
+let s;
+function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
+function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function correct(html){setFeedback("correct",html);}
+function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
+function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
+function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
+function esc(n){return Math.round(n*10)/10;}
+
+
+// 上面 A左手前 B右手前 C右おく D左おく / 真下 E F G H(かくれたかど)
+const P={A:[70,118],B:[228,118],C:[298,66],D:[140,66],E:[70,246],F:[228,246],G:[298,194],H:[140,194]};
+const VIS=[["A","B"],["B","C"],["C","D"],["D","A"],["A","E"],["B","F"],["C","G"],["E","F"],["F","G"]];
+// かくれた辺: 出発点, 向き(正しい長さのベクトル), 手本の辺
+const HID={
+ D:{to:"H",v:[0,128],sample:[["A","E"],["B","F"],["C","G"]],name:"Dから下への辺"},
+ E:{to:"H",v:[70,-52],sample:[["A","D"],["B","C"],["F","G"]],name:"Eからおくへの辺"},
+ G:{to:"H",v:[-158,0],sample:[["A","B"],["D","C"],["E","F"]],name:"Gから左への辺"}
+};
+const SCALE=[0.68,1,1.32];
+function start(){
+ s={warn:null,sel:"D",solved:false,
+    edge:{D:{ext:false,len:0,type:null},E:{ext:false,len:2,type:null},G:{ext:false,len:0,type:null}}};
+ setFeedback(null,"");render();}
+function endPt(k){const e=s.edge[k],h=HID[k],p=P[k],f=SCALE[e.len];
+ return [p[0]+h.v[0]*f,p[1]+h.v[1]*f];}
+function figSvg(){
+ const sampleSet=new Set(HID[s.sel].sample.map(a=>a.join("-")));
+ let g="";
+ // 面の色(上・前・右)
+ const poly=(pts,fill)=>'<polygon points="'+pts.map(p=>P[p].join(",")).join(" ")+'" fill="'+fill+'" stroke="none"/>';
+ g+=poly(["A","B","C","D"],"rgba(92,200,255,.20)");
+ g+=poly(["A","B","F","E"],"rgba(62,156,135,.20)");
+ g+=poly(["B","C","G","F"],"rgba(244,201,93,.16)");
+ VIS.forEach(([a,b])=>{
+  const hl=sampleSet.has(a+"-"+b)||sampleSet.has(b+"-"+a);
+  g+='<line x1="'+P[a][0]+'" y1="'+P[a][1]+'" x2="'+P[b][0]+'" y2="'+P[b][1]+'" stroke="'+(hl?"#F4C95D":"#FFFFFF")+'" stroke-width="'+(hl?5:3)+'" stroke-linecap="round"/>';
+ });
+ ["D","E","G"].forEach(k=>{
+  const e=s.edge[k];if(!e.ext)return;
+  const q=endPt(k),p=P[k];
+  const dash=e.type==="dash"?' stroke-dasharray="7 6"':"";
+  const col=k===s.sel?"#5CC8FF":"#F48B82";
+  g+='<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+esc(q[0])+'" y2="'+esc(q[1])+'" stroke="'+col+'" stroke-width="4" stroke-linecap="round"'+dash+'/>';
+  g+='<circle cx="'+esc(q[0])+'" cy="'+esc(q[1])+'" r="6" fill="'+col+'" stroke="#fff" stroke-width="2"/>';
+ });
+ ["A","B","C","D","E","F","G"].forEach(k=>{
+  const off={A:[-16,4],B:[14,4],C:[14,-2],D:[-4,-12],E:[-16,6],F:[4,20],G:[16,6]}[k];
+  const sel=(k===s.sel);
+  g+='<circle cx="'+P[k][0]+'" cy="'+P[k][1]+'" r="'+(sel?8:5)+'" fill="'+(sel?"#F4C95D":"#fff")+'"/>';
+  g+='<text x="'+(P[k][0]+off[0])+'" y="'+(P[k][1]+off[1])+'" text-anchor="middle" font-size="19">'+k+'</text>';
+ });
+ if(s.solved&&["D","E","G"].every(k=>s.edge[k].ext&&s.edge[k].len===1&&s.edge[k].type==="dash")){
+  g+='<circle cx="'+P.H[0]+'" cy="'+P.H[1]+'" r="8" fill="#3E9C87" stroke="#fff" stroke-width="2"/>';
+  g+='<text x="'+(P.H[0]-18)+'" y="'+(P.H[1]+6)+'" text-anchor="middle" font-size="19">H</text>';
+ }
+ const extList=["D","E","G"].filter(k=>s.edge[k].ext);
+ const aria="直方体の見取図。上の面は左手前A、右手前B、右おくC、左おくD。真下はE、F、Gで、左おくの下のかどはかくれている。いま線をのばしているのは"+(extList.length?extList.join("と"):"まだない")+"。黄色い辺は、えらんだかどから出す辺と平行な手本の辺。";
+ return '<svg class="fig" viewBox="0 0 384 292" role="img" aria-label="'+aria+'">'+g+'</svg>';
+}
+function render(){
+ const e=s.edge[s.sel];
+ const cornerBtns=["D","E","G"].map(k=>
+  '<button type="button" class="mini-btn'+(s.sel===k?" is-selected":"")+'" data-corner="'+k+'" aria-pressed="'+(s.sel===k)+'">'+k+'のかど'+(s.edge[k].ext?"（線あり）":"")+'</button>').join("");
+ let panel='<div class="choice-title">'+HID[s.sel].name+'</div>';
+ if(!e.ext){
+  panel+='<div class="rowbtns"><button type="button" class="mini-btn" id="extBtn">線をのばす</button></div>';
+ }else{
+  panel+='<div class="stepper"><button type="button" class="mini-btn" id="lenMinus" aria-label="線を短くする">− 短く</button>'+
+   '<div class="stepval">線の長さ</div>'+
+   '<button type="button" class="mini-btn" id="lenPlus" aria-label="線を長くする">＋ 長く</button></div>'+
+   '<div class="rowbtns"><button type="button" class="mini-btn" id="extBtn">線を消す</button></div>';
+ }
+ panel+='<div class="choice-title">この辺は、どんな線でかく？</div>'+
+  '<div class="rowbtns">'+
+  '<button type="button" class="mini-btn'+(e.type==="solid"?" is-selected":"")+'" data-type="solid" aria-pressed="'+(e.type==="solid")+'">実線（つながった線）</button>'+
+  '<button type="button" class="mini-btn'+(e.type==="dash"?" is-selected":"")+'" data-type="dash" aria-pressed="'+(e.type==="dash")+'">点線（切れた線）</button></div>';
+ el.stage.innerHTML=
+ '<div class="panel stickyfig"><div class="panel-title">直方体の見取図（上・前・右が見えている）</div>'+figSvg()+
+ '<div class="legend"><span><span class="sw" style="background:#F4C95D"></span>平行な手本の辺</span>'+
+ '<span><span class="sw" style="background:#5CC8FF"></span>いまの辺</span>'+
+ '<span><span class="sw" style="background:#F48B82"></span>ほかの辺</span></div>'+
+ '<div class="g-note">左おくの下のかどは、箱のかげにかくれているよ</div></div>'+
+ '<div class="panel"><div class="choice-title">かくれたかどへ向かう辺を、3つともかこう</div>'+
+ warnWrap('<div class="tabs3">'+cornerBtns+'</div>',"corner")+
+ warnWrap(panel,"edge")+'</div>';
+ document.querySelectorAll("[data-corner]").forEach(b=>b.onclick=upd(()=>{s.sel=b.dataset.corner;}));
+ on("extBtn",()=>{s.edge[s.sel].ext=!s.edge[s.sel].ext;});
+ on("lenMinus",()=>{const ed=s.edge[s.sel];ed.len=Math.max(0,ed.len-1);});
+ on("lenPlus",()=>{const ed=s.edge[s.sel];ed.len=Math.min(2,ed.len+1);});
+ document.querySelectorAll("[data-type]").forEach(b=>b.onclick=upd(()=>{s.edge[s.sel].type=b.dataset.type;}));
+}
+function check(){
+ const ks=["D","E","G"];
+ const noExt=ks.filter(k=>!s.edge[k].ext);
+ if(noExt.length){s.sel=noExt[0];return hint("edge","まだ線がのびていないかどがあるよ。"+noExt.join("と")+"のかどからも線をのばそう。");}
+ const noType=ks.filter(k=>!s.edge[k].type);
+ if(noType.length){s.sel=noType[0];return hint("edge","線の種類をまだえらんでいない辺があるよ。"+noType.join("と")+"から出る辺は、どんな線でかくかな。");}
+ const lenOk=ks.every(k=>s.edge[k].len===1);
+ const typeOk=ks.every(k=>s.edge[k].type==="dash");
+ if(lenOk&&typeOk){
+  s.solved=true;render();
+  return correct("せいかい！D・E・Gから平行な手本の辺と同じ長さだけのばすと、3本の線の先がかくれたかどHでぴったり合うね。DH・EH・GHの3本は箱のかげで見えない辺だから、見取図では点線でかくよ。見えている辺は実線、見えない辺は点線だね。");
+ }
+ wrongBulk("3本の線の先が1つのかどで合っているか、見えない辺の線の種類は合っているか、図を見直そう。");
+}
+
+el.checkBtn.onclick=()=>check();
+el.resetBtn.onclick=()=>start();
+el.replayBtn.onclick=()=>start();
+start();
+})();
+</script>
+</body>
+</html>

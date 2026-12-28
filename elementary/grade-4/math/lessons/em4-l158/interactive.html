@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>しょう4 さんすう・だい158じげん こうさくしつの けんぴんラリー</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;
+--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);
+--block:#5CC8FF;--accent:#67B7FF;--hl:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,sans-serif;
+line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;
+display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);
+font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;
+display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #FFFFFF;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--border);
+background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.mini-btn.is-warn{border:2px dashed var(--wrong);background:var(--wrong-bg)}
+.mini-btn:disabled{opacity:.45;cursor:default}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;
+font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.feedback-pill{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 14px;background:var(--correct);
+color:#FFFFFF;padding:4px 12px;border-radius:14px;font-size:.96rem;font-weight:800;margin-bottom:6px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);
+font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);
+border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);
+display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.rowbtns .mini-btn{flex:1 1 110px}
+.choice-title{font-weight:900;margin-top:4px}
+.warn-box{outline:2px dashed var(--wrong);outline-offset:2px;border-radius:12px}
+.slot{min-width:56px;min-height:50px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);
+background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
+.slot.sel{border-color:var(--hl);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.slot small{font-size:.6rem;display:block;line-height:1.1;font-weight:800}
+.slotrow{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pad .mini-btn{min-height:48px;font-size:1.15rem;padding-inline:2px}
+.note{font-size:.88rem;text-align:center}
+.big{font-size:1.25rem;font-weight:900;text-align:center}
+svg{max-width:100%;height:auto;display:block;margin:0 auto}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}
+.stage{padding:10px 6px;gap:10px}}
+
+.slot.is-warn{border:2.5px dashed var(--wrong);background:var(--wrong-bg)}
+.tabs{display:flex;gap:7px;flex-wrap:wrap}
+.tabs .mini-btn{flex:1 1 90px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center}
+.chip{border:2px solid var(--border);border-radius:999px;padding:4px 11px;font-weight:900;background:rgba(255,255,255,.05)}
+.chip.start{border-color:var(--block)}
+.chip.last{border-color:var(--hl);box-shadow:0 0 0 2px rgba(244,201,93,.35)}
+.chip.goal{border-style:dashed;border-color:var(--hl)}
+.arrow{font-weight:900}
+.stepper2{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.stepper2 .mini-btn{min-width:52px;font-size:1.1rem}
+.countbox{font-size:1.3rem;font-weight:900;min-width:86px;text-align:center;border:2.5px solid var(--border);border-radius:10px;padding:6px 4px;background:var(--surface)}
+.tbl2{display:grid;gap:5px;text-align:center}
+.tbl2 .cell{border:2px solid var(--border);border-radius:10px;padding:7px 2px;font-weight:900;min-width:0}
+.tbl2 .cell small{display:block;font-size:.7rem;font-weight:800}
+.months{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.months .mini-btn{padding-inline:1px;font-size:.85rem}
+.intervals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.intervals .mini-btn{padding-inline:2px;font-size:.88rem}
+.ropebar{height:26px;border:2px solid var(--border);border-radius:8px;background:linear-gradient(90deg,#27486B,#27486B)}
+.ropewrap{padding:4px 2px}
+.pieces{display:flex;gap:3px}
+.piece{height:30px;border:2px solid var(--border);border-radius:6px;background:#27486B;flex:1 1 0;min-width:0}
+.piece.alt{background:#3E6B57}
+.digitrow{display:flex;gap:4px;align-items:center;justify-content:center;flex-wrap:wrap}
+.digit{font-size:1.7rem;font-weight:900;padding:2px 3px}
+.dotbtn{min-height:44px;min-width:30px;padding:2px;border-radius:8px;border:1.5px dashed var(--border);background:var(--card);font-size:1.2rem;font-weight:900;cursor:pointer}
+.dotbtn.is-selected{border:2px solid var(--hl);background:#27486B;color:var(--hl)}
+.groups{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.groups .g{border:1.5px solid var(--border);border-radius:6px;height:26px;background:rgba(255,255,255,.05)}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-weight:800;font-size:.88rem}
+.sw{display:inline-block;width:22px;height:6px;border-radius:3px;vertical-align:middle;margin-right:5px}
+.choices2{display:flex;flex-direction:column;gap:7px}
+.choices2 .mini-btn{text-align:left;min-height:48px}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card" aria-label="しょう4 さんすう だい158じげん">
+<header class="header">
+<span class="badge">しょう4 さんすう・だい158じげん</span>
+<h1 class="question">こうさくしつの ものを 3つ けんぴんしよう。ひもの 長さ、カードの まい数、板の 面積を 求めよう。</h1>
+<p class="guide">上の ボタンで けんぴんする ものを かえられるよ。全部 できたら「たしかめる」を おそう。</p>
+</header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions">
+<button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+</div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど あそぶ</button></div>
+</section>
+</main>
+<script>
+
+const el={stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),
+controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),
+resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),
+replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";
+if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");
+el.feedback.innerHTML=html;}
+el.replayBox.classList.toggle("is-visible",type==="correct");
+if(type)el.feedback.scrollIntoView({block:"nearest"});}
+function wrongFb(msg){setFeedback("wrong","<div>まだ ちがう ところが あるよ。</div><div>"+msg+"</div>");}
+function incompleteFb(items){setFeedback("wrong","<div>まだ できていない ところが あるよ。</div><div>・"+items.join("<br>・")+"</div>");}
+let slots={},activeSlot=null,slotMax={},warn=new Set();
+function slotHtml(id,label){const v=slots[id];
+return '<button type="button" class="slot'+(activeSlot===id?" sel":"")+(warn.has(id)?" is-warn":"")+'" data-slot="'+id+'" aria-label="'+label+' の こたえを 入れる らん">'+(v===""||v===undefined?"？":v)+'<small>'+label+'</small></button>';}
+function padHtml(dot){let h='<div class="pad" role="group" aria-label="数ボタン">';
+const ds=["1","2","3","4","5","6","7","8","9"].concat(dot?[".","0","けす"]:["0","けす",""]);
+for(const d of ds){if(d===""){h+='<span></span>';continue;}
+h+='<button type="button" class="mini-btn" data-pad="'+d+'">'+d+'</button>';}
+return h+"</div>";}
+let onSlotChange=null;
+function bindSlots(root,rerender){
+root.querySelectorAll("[data-slot]").forEach(b=>b.onclick=()=>{activeSlot=b.dataset.slot;rerender();});
+root.querySelectorAll("[data-pad]").forEach(b=>{
+const v=activeSlot?(slots[activeSlot]||""):"";
+if(b.dataset.pad==="けす"&&v==="")b.disabled=true;
+if(b.dataset.pad==="."&&v.includes("."))b.disabled=true;
+b.onclick=()=>{
+if(!activeSlot)return;const d=b.dataset.pad;let v=slots[activeSlot]||"";
+if(d==="けす")v=v.slice(0,-1);
+else if(d==="."){if(!v.includes("."))v=(v===""?"0":v)+".";}
+else{if(v.replace(".","").length>=(slotMax[activeSlot]||4))return;
+v=(v==="0"?"":v)+d;}
+slots[activeSlot]=v;warn.delete(activeSlot);setFeedback(null,"");
+if(onSlotChange)onSlotChange(activeSlot);rerender();};});}
+function slotVal(id){const v=slots[id];return(v===""||v===undefined||v===".")?null:Number(v);}
+function correctFb(html){setFeedback("correct",'<span class="feedback-pill"><span>せいかい！</span></span><div>'+html+'</div>');}
+
+
+let tab,conv,pointPos,method,tagCheckedFor,tabSlot;
+function start(){tab="himo";conv=false;pointPos=null;method=null;tagCheckedFor=null;warn=new Set();
+slots={prod:"",tag:"",whole:"",cut:"",left:"",right:"",area:""};
+slotMax={prod:5,tag:3,whole:3,cut:3,left:3,right:3,area:3};
+tabSlot={himo:"prod",card:"tag",board:"whole"};activeSlot="prod";
+setFeedback(null,"");render();}
+onSlotChange=id=>{
+if(id==="prod")pointPos=null;
+if(id==="tag")tagCheckedFor=null;
+tabSlot[tab]=id;};
+function panelDone(k){
+if(k==="himo")return conv&&slotVal("prod")!==null&&pointPos!==null;
+if(k==="card")return slotVal("tag")!==null&&tagCheckedFor===slots.tag;
+if(method==="comp")return slotVal("whole")!==null&&slotVal("cut")!==null&&slotVal("area")!==null;
+if(method==="split")return slotVal("left")!==null&&slotVal("right")!==null&&slotVal("area")!==null;
+return false;}
+function tabsHtml(){
+const T=[["himo","ひも"],["card","カード"],["board","板"]];
+let h='<div class="tabs">';
+for(const[k,name]of T){
+h+='<button type="button" class="mini-btn'+(tab===k?" is-selected":"")+(warn.has("tab"+k)?" is-warn":"")
++'" data-tab="'+k+'" aria-pressed="'+(tab===k)+'">'+name+(panelDone(k)?" ●":"")+'</button>';}
+return h+"</div>";}
+function boardSvg(){
+const u=24,x0=48,y0=30,W=7*u,H=9*u,mw=3*u,mh=4*u;
+let s='<svg class="fig" viewBox="0 0 266 300" role="img" aria-label="たて9cm、よこ7cmの 板の 右上が、たて4cm、よこ3cm 切り取られている 図">';
+if(method==="split"){
+s+='<rect x="'+x0+'" y="'+y0+'" width="'+(4*u)+'" height="'+H+'" fill="rgba(92,200,255,.35)" stroke="#5CC8FF" stroke-width="2.5"/>'
++'<rect x="'+(x0+4*u)+'" y="'+(y0+mh)+'" width="'+mw+'" height="'+(5*u)+'" fill="rgba(244,201,93,.35)" stroke="#F4C95D" stroke-width="2.5"/>';}
+else{
+s+='<path d="M'+x0+' '+y0+' H'+(x0+W-mw)+' V'+(y0+mh)+' H'+(x0+W)+' V'+(y0+H)+' H'+x0+' Z" fill="rgba(92,200,255,.30)" stroke="#5CC8FF" stroke-width="2.5"/>';
+if(method==="comp"){
+s+='<rect x="'+(x0+W-mw)+'" y="'+y0+'" width="'+mw+'" height="'+mh+'" fill="rgba(244,201,93,.18)" stroke="#F4C95D" stroke-width="2.5" stroke-dasharray="6 4"/>'
++'<rect x="'+x0+'" y="'+y0+'" width="'+W+'" height="'+H+'" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="3 4"/>';}}
+s+='<text x="'+(x0+W/2)+'" y="'+(y0+H+24)+'" fill="#FFFFFF" font-size="15" font-weight="900" text-anchor="middle">7cm</text>'
++'<text x="'+(x0-8)+'" y="'+(y0+H/2)+'" fill="#FFFFFF" font-size="15" font-weight="900" text-anchor="end">9cm</text>'
++'<text x="'+(x0+W-mw/2)+'" y="'+(y0-10)+'" fill="#F4C95D" font-size="14" font-weight="900" text-anchor="middle">3cm</text>'
++'<text x="'+(x0+W+8)+'" y="'+(y0+mh/2+5)+'" fill="#F4C95D" font-size="14" font-weight="900">4cm</text>';
+return s+"</svg>";}
+function render(){
+let h=tabsHtml();
+if(tab==="himo"){
+h+='<div class="panel"><div class="panel-title">3.45mの ひもが 8本</div>';
+for(let i=0;i<8;i++)h+='<div class="ropewrap"><div class="ropebar" style="width:78%"></div></div>';
+h+='<div class="note">1本は 3.45m。8本の 合計の 長さを 求めよう。</div>'
++'<div class="rowbtns"><button type="button" class="mini-btn'+(conv?" is-selected":"")+'" id="convBtn" aria-pressed="'+conv+'">'
++(conv?"もとの 式に もどす":"100倍して 整数の 計算に する")+'</button></div>';
+if(conv){
+h+='<div class="big">3.45×8 → 345×8</div>'
++'<div class="slotrow">345×8＝'+slotHtml("prod","")+'</div>';
+if(slotVal("prod")!==null){
+const digs=slots.prod.replace(/^0+(?=\d)/,"");
+h+='<div class="choice-title">もとの 長さに もどすには、小数点を どこに つける？（点の 場所を タップ）</div>'
++'<div class="digitrow">';
+for(let i=0;i<=digs.length;i++){
+h+='<button type="button" class="dotbtn'+(pointPos===i?" is-selected":"")+(warn.has("point")?" is-warn":"")
++'" data-point="'+i+'" aria-label="小数点を '+(i===0?"いちばん 左":i+"けた目の 右")+'に つける" aria-pressed="'+(pointPos===i)+'">'
++(pointPos===i?".":"・")+'</button>';
+if(i<digs.length)h+='<span class="digit">'+digs[i]+'</span>';}
+h+='</div>';
+if(pointPos!==null){
+const val=pointPos===0?"0."+digs:digs.slice(0,pointPos)+(pointPos<digs.length?"."+digs.slice(pointPos):"");
+h+='<div class="big">合計は '+val+'m</div>';}
+}else{
+h+='<div class="note">まず 345×8の こたえを 入れよう。</div>';}
+}
+h+='</div>';
+}
+if(tab==="card"){
+h+='<div class="panel"><div class="panel-title">1280まいの カードを 32組に 同じ数ずつ 分ける</div><div class="groups">';
+for(let i=0;i<32;i++)h+='<div class="g"></div>';
+h+='</div><div class="note">32組の 1組に 何まい 入れるか、札を 作ろう。</div>'
++'<div class="slotrow">1組 '+slotHtml("tag","まい")+'</div>'
++'<div class="rowbtns"><button type="button" class="mini-btn" id="tagCheckBtn">組の 数で けん算する</button></div>';
+if(tagCheckedFor!==null&&slotVal("tag")!==null){
+h+='<div class="big">'+slotVal("tag")+'×32＝'+(slotVal("tag")*32)+'</div>'
++'<div class="note">もとの まい数と くらべよう。</div>';}
+h+='</div>';
+}
+if(tab==="board"){
+h+='<div class="panel"><div class="panel-title">右上が 切り取られた 板</div>'+boardSvg()
++'<div class="choice-title">面積の 求めかたを えらぼう</div><div class="choices2">'
++'<button type="button" class="mini-btn'+(method==="comp"?" is-selected":"")+'" data-method="comp" aria-pressed="'+(method==="comp")+'">かけた ところを たして、大きい 長方形として 考える</button>'
++'<button type="button" class="mini-btn'+(method==="split"?" is-selected":"")+'" data-method="split" aria-pressed="'+(method==="split")+'">2つの 長方形に 分けて 考える</button></div>';
+if(method==="comp"){
+h+='<div class="slotrow">大きい 長方形 '+slotHtml("whole","cm²")+'</div>'
++'<div class="slotrow">かけた ところ '+slotHtml("cut","cm²")+'</div>'
++'<div class="slotrow">板の 面積 '+slotHtml("area","cm²")+'</div>';}
+if(method==="split"){
+h+='<div class="slotrow">左の 長方形 '+slotHtml("left","cm²")+'</div>'
++'<div class="slotrow">右下の 長方形 '+slotHtml("right","cm²")+'</div>'
++'<div class="slotrow">板の 面積 '+slotHtml("area","cm²")+'</div>';}
+h+='</div>';
+}
+el.stage.innerHTML=h;
+el.controls.innerHTML='<div class="note">入れる らんを タップして、数ボタンを おそう。</div>'+padHtml(false);
+el.stage.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
+tab=b.dataset.tab;activeSlot=tabSlot[tab];setFeedback(null,"");render();});
+const convBtn=document.getElementById("convBtn");
+if(convBtn)convBtn.onclick=()=>{conv=!conv;warn.delete("tabhimo");setFeedback(null,"");render();};
+el.stage.querySelectorAll("[data-point]").forEach(b=>b.onclick=()=>{
+pointPos=Number(b.dataset.point);warn.delete("point");warn.delete("tabhimo");setFeedback(null,"");render();});
+const tcb=document.getElementById("tagCheckBtn");
+if(tcb)tcb.onclick=()=>{
+if(slotVal("tag")===null){warn.add("tag");incompleteFb(["1組の まい数を 入れてから けん算しよう"]);render();return;}
+tagCheckedFor=slots.tag;warn.delete("tabcard");setFeedback(null,"");render();};
+el.stage.querySelectorAll("[data-method]").forEach(b=>b.onclick=()=>{
+if(method!==b.dataset.method){method=b.dataset.method;
+slots.whole="";slots.cut="";slots.left="";slots.right="";
+tabSlot.board=method==="comp"?"whole":"left";activeSlot=tabSlot.board;}
+warn.delete("tabboard");setFeedback(null,"");render();});
+bindSlots(el.stage,render);bindSlots(el.controls,render);
+}
+el.checkBtn.onclick=()=>{
+const missing=[];
+if(!conv){missing.push("ひも：100倍して 整数の 計算に しよう");warn.add("tabhimo");}
+else if(slotVal("prod")===null){missing.push("ひも：345×8の こたえを 入れよう");warn.add("tabhimo");warn.add("prod");}
+else if(pointPos===null){missing.push("ひも：小数点の 場所を タップしよう");warn.add("tabhimo");warn.add("point");}
+if(slotVal("tag")===null){missing.push("カード：1組の まい数を 入れよう");warn.add("tabcard");warn.add("tag");}
+else if(tagCheckedFor!==slots.tag){missing.push("カード：組の 数で けん算しよう");warn.add("tabcard");}
+if(method===null){missing.push("板：面積の 求めかたを えらぼう");warn.add("tabboard");}
+else{
+const need=method==="comp"?[["whole","大きい 長方形"],["cut","かけた ところ"],["area","板の 面積"]]
+:[["left","左の 長方形"],["right","右下の 長方形"],["area","板の 面積"]];
+for(const[id,name]of need)if(slotVal(id)===null){
+missing.push("板："+name+"の 面積を 入れよう");warn.add("tabboard");warn.add(id);}}
+if(missing.length){incompleteFb(missing);render();return;}
+const digs=slots.prod.replace(/^0+(?=\d)/,"");
+const himoVal=Number(pointPos===0?"0."+digs:digs.slice(0,pointPos)+(pointPos<digs.length?"."+digs.slice(pointPos):""));
+const boardOk=method==="comp"
+?(slotVal("whole")===63&&slotVal("cut")===12&&slotVal("area")===51)
+:(slotVal("left")===36&&slotVal("right")===15&&slotVal("area")===51);
+const ok=slotVal("prod")===2760&&Math.abs(himoVal-27.6)<1e-9&&slotVal("tag")===40&&boardOk;
+if(ok){
+correctFb("ひもは 345×8＝2760で、100倍していたので 小数点を もどして 27.6mだね。"
++"カードは 40×32＝1280だから 1組40まいだね。"
++"板は 大きい 長方形で 考えると 7×9＝63、かけた ところは 3×4＝12で、63－12＝51cm²。"
++"分けて 考えても 4×9＝36と 3×5＝15を たして 51cm²に なるよ。");
+}else{
+wrongFb("ひもの 小数点の 場所、カードの けん算、板の 図の たてと よこを もう一度 見直そう。");
+}};
+el.resetBtn.onclick=start;el.replayBtn.onclick=start;start();
+
+</script>
+</body>
+</html>

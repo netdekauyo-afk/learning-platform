@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>しょう4 さんすう・だい143じげん 2つの りょうの かわりかたと おれせんグラフ</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;
+--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);
+--block:#5CC8FF;--accent:#67B7FF;--hl:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,sans-serif;
+line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;
+display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);
+font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;
+display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #FFFFFF;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--border);
+background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.mini-btn.is-warn{border:2px dashed var(--wrong);background:var(--wrong-bg)}
+.mini-btn:disabled{opacity:.45;cursor:default}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;
+font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.feedback-pill{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 14px;background:var(--correct);
+color:#FFFFFF;padding:4px 12px;border-radius:14px;font-size:.96rem;font-weight:800;margin-bottom:6px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);
+font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);
+border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);
+display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.rowbtns .mini-btn{flex:1 1 110px}
+.choice-title{font-weight:900;margin-top:4px}
+.warn-box{outline:2px dashed var(--wrong);outline-offset:2px;border-radius:12px}
+.slot{min-width:56px;min-height:50px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);
+background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
+.slot.sel{border-color:var(--hl);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.slot small{font-size:.6rem;display:block;line-height:1.1;font-weight:800}
+.slotrow{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pad .mini-btn{min-height:48px;font-size:1.15rem;padding-inline:2px}
+.note{font-size:.88rem;text-align:center}
+.big{font-size:1.25rem;font-weight:900;text-align:center}
+svg{max-width:100%;height:auto;display:block;margin:0 auto}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}
+.stage{padding:10px 6px;gap:10px}}
+
+.minbtns{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.minbtns .mini-btn{padding-inline:1px;font-size:.85rem}
+.stepper{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.stepper .mini-btn{font-size:1.05rem}
+.stepper #putBtn{grid-column:1/-1}
+.tbl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;text-align:center}
+.tbl .cell{border:2px solid var(--border);border-radius:10px;padding:5px 1px;font-weight:900;min-width:0;font-size:.9rem}
+.tbl .cell small{display:block;font-size:.68rem;font-weight:800}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card" aria-label="しょう4 さんすう だい143じげん">
+<header class="header">
+<span class="badge">しょう4 さんすう・だい143じげん</span>
+<h1 class="question">空の すいそうに、毎分2Lずつ 水を 入れるよ。点を 打って 結び、表に ない ところを 読もう。</h1>
+<p class="guide">分を えらんで 水の 量を 決め、「点を おく」を おそう。0分から5分まで おこう。</p>
+</header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions">
+<button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+</div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど あそぶ</button></div>
+</section>
+</main>
+<script>
+
+const el={stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),
+controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),
+resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),
+replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";
+if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");
+el.feedback.innerHTML=html;}
+el.replayBox.classList.toggle("is-visible",type==="correct");
+if(type)el.feedback.scrollIntoView({block:"nearest"});}
+function wrongFb(msg){setFeedback("wrong","<div>まだ ちがう ところが あるよ。</div><div>"+msg+"</div>");}
+function incompleteFb(items){setFeedback("wrong","<div>まだ できていない ところが あるよ。</div><div>・"+items.join("<br>・")+"</div>");}
+let slots={},activeSlot=null,slotMax={},slotDot={};
+function slotHtml(id,label){const v=slots[id];
+return '<button type="button" class="slot'+(activeSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+' の こたえを 入れる らん">'+(v===""||v===undefined?"？":v)+'<small>'+label+'</small></button>';}
+function padHtml(dot){let h='<div class="pad" role="group" aria-label="数ボタン">';
+const ds=["1","2","3","4","5","6","7","8","9"].concat(dot?[".","0","けす"]:["0","けす",""]);
+for(const d of ds){if(d===""){h+='<span></span>';continue;}
+h+='<button type="button" class="mini-btn" data-pad="'+d+'">'+d+'</button>';}
+return h+"</div>";}
+function bindSlots(root,rerender){
+root.querySelectorAll("[data-slot]").forEach(b=>b.onclick=()=>{activeSlot=b.dataset.slot;rerender();});
+root.querySelectorAll("[data-pad]").forEach(b=>b.onclick=()=>{
+if(!activeSlot)return;const d=b.dataset.pad;let v=slots[activeSlot]||"";
+if(d==="けす")v=v.slice(0,-1);
+else if(d==="."){if(!v.includes("."))v=(v===""?"0":v)+".";}
+else{if(v.replace(".","").length>=(slotMax[activeSlot]||4))return;
+v=(v==="0"?"":v)+d;}
+slots[activeSlot]=v;setFeedback(null,"");rerender();});}
+function slotVal(id){const v=slots[id];return(v===""||v===undefined)?null:Number(v);}
+
+
+let points,selMin,curVal,vLine,hLine;
+function start(){points={};selMin=0;curVal=0;vLine=false;hLine=false;
+slots={lit:"",min:"",sec:""};slotMax={lit:3,min:2,sec:2};activeSlot=null;
+setFeedback(null,"");render();}
+function graph(){
+const x0=44,y0=196,dx=46,dy=16.5,W=330,H=232;let g="";
+const X=m=>x0+m*dx,Y=v=>y0-v*dy;
+for(let v=0;v<=10;v++){
+g+='<line x1="'+x0+'" y1="'+Y(v)+'" x2="'+X(5)+'" y2="'+Y(v)+'" stroke="#466A8C" stroke-width="'+(v%2===0?1.4:.6)+'" opacity="'+(v%2===0?.9:.45)+'"/>';
+if(v%2===0)g+='<text x="'+(x0-7)+'" y="'+(Y(v)+5)+'" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="end">'+v+'</text>';}
+for(let m=0;m<=5;m++){
+g+='<line x1="'+X(m)+'" y1="'+Y(0)+'" x2="'+X(m)+'" y2="'+Y(10)+'" stroke="#466A8C" stroke-width="1" opacity=".55"/>';
+g+='<text x="'+X(m)+'" y="'+(y0+20)+'" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">'+m+'</text>';}
+g+='<text x="14" y="18" fill="#FFFFFF" font-size="13" font-weight="800">水の 量(L)</text>';
+g+='<text x="'+(X(5)-6)+'" y="'+(y0+20)+'" fill="#FFFFFF" font-size="13" font-weight="800"></text>';
+g+='<text x="'+(W-58)+'" y="'+(y0+20)+'" fill="#FFFFFF" font-size="13" font-weight="800"></text>';
+// 自分の点を結ぶ線
+const placed=[0,1,2,3,4,5].filter(m=>points[m]!==undefined);
+if(placed.length>1){
+g+='<polyline fill="none" stroke="#F4C95D" stroke-width="3.5" points="'
++placed.map(m=>X(m)+","+Y(points[m])).join(" ")+'"/>';}
+// 読み取り線（交点に数は書かない）
+function interpAt(m){
+const ms=placed;if(ms.length<2)return null;
+for(let i=0;i<ms.length-1;i++){const a=ms[i],b=ms[i+1];
+if(m>=a&&m<=b)return points[a]+(points[b]-points[a])*(m-a)/(b-a);}
+return null;}
+function timeAt(v){
+const ms=placed;if(ms.length<2)return null;
+for(let i=0;i<ms.length-1;i++){const a=ms[i],b=ms[i+1];
+const va=points[a],vb=points[b];
+if((v>=va&&v<=vb)||(v>=vb&&v<=va)){if(vb===va)return a;return a+(v-va)/(vb-va)*(b-a);}}
+return null;}
+if(vLine){
+const iv=interpAt(4.5);
+g+='<line x1="'+X(4.5)+'" y1="'+Y(0)+'" x2="'+X(4.5)+'" y2="'+Y(10)+'" stroke="#5CC8FF" stroke-width="2.5" stroke-dasharray="6 4"/>';
+if(iv!==null&&iv>=0&&iv<=10){
+g+='<line x1="'+x0+'" y1="'+Y(iv)+'" x2="'+X(4.5)+'" y2="'+Y(iv)+'" stroke="#5CC8FF" stroke-width="2" stroke-dasharray="6 4"/>';
+g+='<circle cx="'+X(4.5)+'" cy="'+Y(iv)+'" r="6" fill="#5CC8FF" stroke="#FFFFFF" stroke-width="2"/>';}
+g+='<text x="'+(X(4.5)-6)+'" y="'+Y(0.8)+'" fill="#5CC8FF" font-size="12" font-weight="800" text-anchor="end">4分30秒</text>';
+}
+if(hLine){
+const tm=timeAt(7);
+g+='<line x1="'+x0+'" y1="'+Y(7)+'" x2="'+X(5)+'" y2="'+Y(7)+'" stroke="#8FCB9B" stroke-width="2.5" stroke-dasharray="6 4"/>';
+g+='<text x="'+(x0-7)+'" y="'+(Y(7)+5)+'" fill="#8FCB9B" font-size="13" font-weight="800" text-anchor="end">7</text>';
+if(tm!==null){
+g+='<line x1="'+X(tm)+'" y1="'+Y(0)+'" x2="'+X(tm)+'" y2="'+Y(7)+'" stroke="#8FCB9B" stroke-width="2" stroke-dasharray="6 4"/>';
+g+='<circle cx="'+X(tm)+'" cy="'+Y(7)+'" r="6" fill="#8FCB9B" stroke="#FFFFFF" stroke-width="2"/>';}
+}
+for(const m of placed){
+g+='<circle cx="'+X(m)+'" cy="'+Y(points[m])+'" r="6.5" fill="#F4C95D" stroke="#132030" stroke-width="2"/>';}
+// 選んでいる分の置き場所（下書き）
+g+='<circle cx="'+X(selMin)+'" cy="'+Y(curVal)+'" r="9" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="4 3"/>';
+g+='<text x="'+(W-70)+'" y="'+(H-2)+'" fill="#FFFFFF" font-size="12" font-weight="800">時間(分)</text>';
+return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="時間と水の量のグラフ。打った点は '
++placed.map(m=>m+"分で"+points[m]+"L").join("、")+'。">'+g+"</svg>";
+}
+function render(){
+let h=graph();
+h+='<div class="panel-title">1分ごとの 点を 打とう</div><div class="minbtns">';
+for(let m=0;m<=5;m++){
+h+='<button type="button" class="mini-btn'+(selMin===m?" is-selected":"")+'" data-min="'+m+'" aria-pressed="'+(selMin===m)+'">'+m+'分</button>';}
+h+='</div><div class="stepper">'
++'<button type="button" class="mini-btn" id="downBtn" '+(curVal<=0?"disabled":"")+'>−1L</button>'
++'<div class="big">'+selMin+'分で '+curVal+'L</div>'
++'<button type="button" class="mini-btn" id="upBtn" '+(curVal>=10?"disabled":"")+'>＋1L</button>'
++'<button type="button" class="mini-btn" id="putBtn">点を おく</button></div>';
+h+='<div class="tbl">';
+for(let m=0;m<=5;m++){
+h+='<div class="cell"><small>'+m+'分</small>'+(points[m]!==undefined?points[m]+"L":"？")+'</div>';}
+h+='</div>';
+const allPlaced=[0,1,2,3,4,5].every(m=>points[m]!==undefined);
+if(allPlaced){
+h+='<div class="panel"><div class="panel-title">表に ない ところを 読もう</div>'
++'<div class="rowbtns">'
++'<button type="button" class="mini-btn'+(vLine?" is-selected":"")+'" id="vBtn" aria-pressed="'+vLine+'">4分30秒から たてに 線を 引く</button>'
++'<button type="button" class="mini-btn'+(hLine?" is-selected":"")+'" id="hBtn" aria-pressed="'+hLine+'">7Lから よこに 線を 引く</button>'
++'</div>'
++'<div class="slotrow">4分30秒の 水の 量は '+slotHtml("lit","L")+'</div>'
++'<div class="slotrow">水が 7Lに なるのは '+slotHtml("min","分")+slotHtml("sec","秒")+'</div>'
++'</div>';
+}else{
+h+='<div class="note">0分から5分まで 点を おくと、自分の 点を 結ぶ 線が 見えるよ。'
++'点は おき直せるよ。</div>';
+}
+el.stage.innerHTML=h;
+el.controls.innerHTML=allPlaced
+?'<div class="note">入れる らんを タップして、数ボタンを おそう。</div>'+padHtml(true):"";
+el.stage.querySelectorAll("[data-min]").forEach(b=>b.onclick=()=>{
+selMin=Number(b.dataset.min);
+curVal=points[selMin]!==undefined?points[selMin]:0;
+setFeedback(null,"");render();});
+const up=document.getElementById("upBtn"),down=document.getElementById("downBtn"),
+put=document.getElementById("putBtn"),vb=document.getElementById("vBtn"),hb=document.getElementById("hBtn");
+if(up)up.onclick=()=>{curVal=Math.min(10,curVal+1);render();};
+if(down)down.onclick=()=>{curVal=Math.max(0,curVal-1);render();};
+if(put)put.onclick=()=>{points[selMin]=curVal;setFeedback(null,"");render();};
+if(vb)vb.onclick=()=>{vLine=!vLine;setFeedback(null,"");render();};
+if(hb)hb.onclick=()=>{hLine=!hLine;setFeedback(null,"");render();};
+bindSlots(el.stage,render);bindSlots(el.controls,render);
+}
+el.checkBtn.onclick=()=>{
+const missing=[];
+const un=[0,1,2,3,4,5].filter(m=>points[m]===undefined);
+if(un.length)missing.push(un.join("分・")+"分の 点を おこう");
+if(!un.length){
+if(!vLine)missing.push("4分30秒から たてに 線を 引こう");
+if(!hLine)missing.push("7Lから よこに 線を 引こう");
+if(slotVal("lit")===null)missing.push("4分30秒の 水の 量を 入れよう");
+if(slotVal("min")===null||slotVal("sec")===null)missing.push("水が 7Lに なる 時間を 分と 秒で 入れよう");
+}
+if(missing.length){incompleteFb(missing);return;}
+const ptsOk=[0,2,4,6,8,10].every((v,m)=>points[m]===v);
+if(ptsOk&&slotVal("lit")===9&&slotVal("min")===3&&slotVal("sec")===30){
+setFeedback("correct",'<span class="feedback-pill"><span>せいかい！</span></span>'
++'<div>点は 0分0L・1分2L・2分4L・3分6L・4分8L・5分10Lで、'
++'まっすぐな 線に なったね。水は 止まらずに 入るから、表に ない ところも 読めるよ。'
++'4分30秒は 4分と5分の まん中だから、8Lと10Lの まん中の 9L。'
++'7Lは 6Lと8Lの まん中だから、3分と4分の まん中の 3分30秒だよ。</div>');
+}else{
+wrongFb("毎分 何Lずつ ふえるかと、引いた 線が グラフの 線と 合う ところを 見直そう。");
+}};
+el.resetBtn.onclick=start;el.replayBtn.onclick=start;start();
+
+</script>
+</body>
+</html>

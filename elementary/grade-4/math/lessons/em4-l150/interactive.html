@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>しょう4 さんすう・だい150じげん 面と辺の平行・すい直「ゆかにすい直な柱」</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);--block:#5CC8FF;--accent:#67B7FF;--yellow:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}.controls:empty{display:none}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.mini-btn:disabled{opacity:.5;cursor:default}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer;color:#fff}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.rowbtns .mini-btn{flex:1 1 120px}
+.choice-title{font-weight:900;margin-top:4px}
+.g-note{text-align:center;font-weight:800;font-size:.92rem}
+.warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
+svg.fig{width:100%;height:auto;display:block}
+svg text{font-family:inherit;font-weight:900;fill:#fff}
+.stickyfig{position:sticky;top:6px;z-index:5;background:#16283C;align-self:stretch}
+.classrows{display:flex;flex-direction:column;gap:6px}
+.classrow{display:grid;grid-template-columns:58px repeat(3,minmax(0,1fr));gap:6px;align-items:stretch}
+.classrow2{display:grid;grid-template-columns:58px repeat(2,minmax(0,1fr));gap:6px;align-items:stretch}
+.ename{min-height:46px;border-radius:10px;border:2px solid var(--border);background:var(--surface);font-size:1.12rem;font-weight:900;cursor:pointer;padding:2px}
+.ename.is-sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.45);background:rgba(244,201,93,.16)}
+.classrow .mini-btn,.classrow2 .mini-btn{min-height:46px;padding:3px 2px;font-size:.82rem;line-height:1.25}
+.legend{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-weight:800;font-size:.88rem}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:4px;vertical-align:-2px;border:1.5px solid #fff}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.tabs .mini-btn{min-height:48px;font-size:1.05rem;padding-inline:2px}
+.shapegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.shapebox{border:2px solid var(--border);border-radius:12px;padding:8px 6px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:6px;min-width:0}
+.shapebox .sname{font-weight:900;text-align:center;font-size:1.05rem}
+.shapebox .pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.shapebox .pair .mini-btn{min-height:44px;padding:3px 1px;font-size:.82rem}
+.tray6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.tray6 .slot6{border:2px dashed var(--border);border-radius:10px;text-align:center;font-weight:900;padding:6px 1px;font-size:.9rem;min-width:0}
+.tray6 .slot6.full{border-style:solid;color:#132030}
+.tray6 .slot6.dup{border:2.5px solid var(--wrong);color:#fff;background:repeating-linear-gradient(45deg,#8A4A44 0 6px,#5c2f2b 6px 12px)}
+.tray6 .slot6 small{display:block;font-size:.68rem}
+.edgegrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.edgegrid .mini-btn{min-height:48px;padding:3px 1px;font-size:.82rem;line-height:1.3}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}
+.classrow{grid-template-columns:48px repeat(3,minmax(0,1fr));gap:4px}
+.classrow2{grid-template-columns:48px repeat(2,minmax(0,1fr));gap:4px}
+.classrow .mini-btn{font-size:.74rem}.ename{font-size:1rem}
+.edgegrid .mini-btn{font-size:.74rem}.shapebox .pair .mini-btn{font-size:.76rem}}
+ruby rt{font-size:.55em;font-weight:700}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card" aria-label="しょう4 さんすう だい150じげん">
+<header class="header">
+<span id="badge" class="badge">しょう4 さんすう・だい150じげん</span>
+<h1 id="question" class="question">上面ABCD、底面EFGHの直方体だよ。Aの下がE、Bの下がF、Cの下がG、Dの下がHだよ。12本の辺を、底面EFGHに対して分けよう。</h1>
+<p id="guide" class="guide">底面に直角のじょうぎを2つの向きから当ててから、底面に<ruby>垂<rt>すい</rt></ruby>直な辺、底面に平行な辺、底面の上にある辺に分けよう。</p>
+</header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions">
+<button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+</div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど あそぶ</button></div>
+</section>
+</main>
+<script>
+(function(){
+
+const el={badge:document.getElementById("badge"),question:document.getElementById("question"),guide:document.getElementById("guide"),stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
+let s;
+function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
+function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function correct(html){setFeedback("correct",html);}
+function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
+function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
+function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
+
+
+// 上面ABCD, 下面EFGH(同じ回り順), たてAE BF CG DH
+// A前左上 B前右上 C後右上 D後左上 / E前左下 F前右下 G後右下 H後左下
+const V={A:[-1.6,1,1.1],B:[1.6,1,1.1],C:[1.6,1,-1.1],D:[-1.6,1,-1.1],
+         E:[-1.6,-1,1.1],F:[1.6,-1,1.1],G:[1.6,-1,-1.1],H:[-1.6,-1,-1.1]};
+const EDGES=[["A","B"],["B","C"],["C","D"],["D","A"],["E","F"],["F","G"],["G","H"],["H","E"],
+             ["A","E"],["B","F"],["C","G"],["D","H"]];
+const FACES3=[["A","B","C","D"],["E","H","G","F"],["A","E","F","B"],["B","F","G","C"],
+              ["C","G","H","D"],["D","H","E","A"]];
+const VIEWS=[
+ {name:"ななめ右から",yaw:-0.55,pitch:0.38},
+ {name:"ななめ左から",yaw:0.55,pitch:0.38},
+ {name:"上から",yaw:-0.55,pitch:0.95},
+ {name:"下から",yaw:-0.55,pitch:-0.55}
+];
+function rotPt(p,yaw,pitch){
+ const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const x=p[0]*cy+p[2]*sy, z=-p[0]*sy+p[2]*cy, y=p[1];
+ return [x, y*cp-z*sp, y*sp+z*cp];
+}
+function proj(view){
+ const cx=192,cy=138,sc=58,out={};
+ Object.keys(V).forEach(k=>{const r=rotPt(V[k],view.yaw,view.pitch);
+  out[k]={x:cx+r[0]*sc,y:cy-r[1]*sc,z:r[2]};});
+ return out;
+}
+function faceVisible(face,view){
+ const a=rotPt(V[face[0]],view.yaw,view.pitch),b=rotPt(V[face[1]],view.yaw,view.pitch),c=rotPt(V[face[2]],view.yaw,view.pitch);
+ const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],w=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];
+ const nz=u[0]*w[1]-u[1]*w[0];
+ return nz>0.001;
+}
+function cuboidSvg(opts){
+ const view=VIEWS[s.view],P=proj(view);
+ const vis=FACES3.map(f=>faceVisible(f,view));
+ let g="";
+ // 面の色(底面・上面の指定があれば)
+ FACES3.forEach((f,fi)=>{
+  if(!vis[fi])return;
+  let fill="rgba(92,200,255,.10)";
+  if(opts.bottom&&fi===1)fill="rgba(46,125,107,.55)";
+  if(opts.top&&fi===0)fill="rgba(92,200,255,.20)";
+  g+='<polygon points="'+f.map(k=>P[k].x.toFixed(1)+","+P[k].y.toFixed(1)).join(" ")+'" fill="'+fill+'" stroke="none"/>';
+ });
+ if(opts.extra)g+=opts.extra(P);
+ // かくれた辺→見える辺
+ const hiddenNames=[];
+ [true,false].forEach(wantHidden=>{
+  EDGES.forEach(e=>{
+   const adj=FACES3.map((f,fi)=>vis[fi]&&f.includes(e[0])&&f.includes(e[1])).some(Boolean);
+   const hidden=!adj;
+   if(hidden!==wantHidden)return;
+   if(hidden)hiddenNames.push(e.join(""));
+   const a=P[e[0]],b=P[e[1]],name=e.join("");
+   let stroke=hidden?"#7E97AD":"#FFFFFF",width=hidden?2:2.6,dash=hidden?' stroke-dasharray="6 5"':"";
+   if(opts.base===name){stroke="#F48B82";width=6;dash="";}
+   g+='<line x1="'+a.x.toFixed(1)+'" y1="'+a.y.toFixed(1)+'" x2="'+b.x.toFixed(1)+'" y2="'+b.y.toFixed(1)+'" stroke="'+stroke+'" stroke-width="'+width+'" stroke-linecap="round"'+dash+'/>';
+  });
+ });
+ // えらんだ辺
+ if(s.selEdge){
+  const a=P[s.selEdge[0]],b=P[s.selEdge[1]];
+  const selHidden=hiddenNames.includes(s.selEdge)||hiddenNames.includes(s.selEdge[1]+s.selEdge[0]);
+  g+='<line x1="'+a.x.toFixed(1)+'" y1="'+a.y.toFixed(1)+'" x2="'+b.x.toFixed(1)+'" y2="'+b.y.toFixed(1)+'" stroke="#F4C95D" stroke-width="7" stroke-linecap="round" opacity=".9"'+(selHidden?' stroke-dasharray="10 6"':"")+'/>';
+ }
+ // ちょう点の名前
+ Object.keys(V).forEach(k=>{
+  const p=P[k];
+  let dx=p.x-192,dy=p.y-138;const len=Math.hypot(dx,dy)||1;dx=dx/len*15;dy=dy/len*15;
+  g+='<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="3.5" fill="#fff"/>';
+  g+='<text x="'+(p.x+dx).toFixed(1)+'" y="'+(p.y+dy+6).toFixed(1)+'" text-anchor="middle" font-size="17">'+k+'</text>';
+ });
+ const aria=opts.aria+"見る向きは"+view.name+"。点線はかくれて見えない辺で、"+(hiddenNames.length?hiddenNames.join("、"):"なし")+"。"+(s.selEdge?"えらんでいる辺は"+s.selEdge+"で、黄色く光っている。":"");
+ return '<svg class="fig" viewBox="0 0 384 276" role="img" aria-label="'+aria+'">'+g+'</svg>';
+}
+function viewBtns(){
+ return '<div class="tabs">'+VIEWS.map((v,i)=>'<button type="button" class="mini-btn'+(s.view===i?" is-selected":"")+'" data-view="'+i+'" aria-pressed="'+(s.view===i)+'">'+v.name+'</button>').join("")+'</div>';
+}
+function bindViews(){document.querySelectorAll("[data-view]").forEach(b=>b.onclick=upd(()=>{
+ if(Number(b.dataset.view)!==s.view)s.viewChanged=true;s.view=Number(b.dataset.view);}));}
+
+const ROWS150=["AE","EF","AB","BF","FG","BC","CG","GH","CD","DH","HE","DA"];
+const ANS150={AE:"per",BF:"per",CG:"per",DH:"per",AB:"par",BC:"par",CD:"par",DA:"par",EF:"on",FG:"on",GH:"on",HE:"on"};
+const CAT150=[["per","底面にすい直"],["par","底面に平行"],["on","底面の上"]];
+function start(){s={warn:null,view:3,viewChanged:false,selEdge:null,cls:{},ruler:null,tried:{}};setFeedback(null,"");render();}
+function rulerSvg(P){
+ if(!s.ruler)return "";
+ const E=P.E,up=P.A,side=s.ruler==="EF"?P.F:P.H;
+ const p1={x:E.x+(side.x-E.x)*0.85,y:E.y+(side.y-E.y)*0.85};
+ const p2={x:E.x+(up.x-E.x)*0.88,y:E.y+(up.y-E.y)*0.88};
+ // 直角の印
+ const u1={x:(side.x-E.x),y:(side.y-E.y)},u2={x:(up.x-E.x),y:(up.y-E.y)};
+ const l1=Math.hypot(u1.x,u1.y),l2=Math.hypot(u2.x,u2.y),r=17;
+ const a={x:E.x+u1.x/l1*r,y:E.y+u1.y/l1*r};
+ const b={x:a.x+u2.x/l2*r,y:a.y+u2.y/l2*r};
+ const c={x:E.x+u2.x/l2*r,y:E.y+u2.y/l2*r};
+ return '<polygon points="'+E.x+","+E.y+" "+p1.x+","+p1.y+" "+p2.x+","+p2.y+'" fill="rgba(244,201,93,.55)" stroke="#F4C95D" stroke-width="2.5"/>'+
+ '<polyline points="'+a.x+","+a.y+" "+b.x+","+b.y+" "+c.x+","+c.y+'" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>'+
+ '<text x="'+((E.x+p1.x+p2.x)/3+20).toFixed(1)+'" y="'+((E.y+p1.y+p2.y)/3+5).toFixed(1)+'" text-anchor="middle" font-size="13" style="fill:#132030">じょうぎ</text>';
+}
+function render(){
+ const rows=ROWS150.map(e=>{
+  const v=s.cls[e];
+  return '<div class="classrow"><button type="button" class="ename'+(s.selEdge===e?" is-sel":"")+'" data-edge="'+e+'" aria-label="辺'+e+'を図で光らせる">'+e+'</button>'+
+  CAT150.map(c=>'<button type="button" class="mini-btn'+(v===c[0]?" is-selected":"")+'" data-cls="'+e+":"+c[0]+'" aria-pressed="'+(v===c[0])+'">'+c[1]+'</button>').join("")+'</div>';
+ }).join("");
+ el.stage.innerHTML=
+ '<div class="panel stickyfig"><div class="panel-title">直方体（緑の面EFGHが底面）</div>'+
+ cuboidSvg({bottom:true,extra:rulerSvg,aria:"上面ABCD、下面EFGHの直方体。底面EFGHが緑色。"+(s.ruler?"直角のじょうぎを辺"+s.ruler+"の向きに当てている。":"")})+
+ '<div class="g-note">上面ABCD・底面EFGH。辺の名前をおすと、その辺が黄色く光るよ。点線はかくれた辺だよ。</div></div>'+
+ '<div class="panel"><div class="choice-title">底面に直角のじょうぎを、2つの向きから当てよう</div>'+
+ warnWrap('<div class="rowbtns">'+
+ '<button type="button" class="mini-btn'+(s.ruler==="EF"?" is-selected":"")+'" id="rulerEF" aria-pressed="'+(s.ruler==="EF")+'">辺EFの向きに当てる</button>'+
+ '<button type="button" class="mini-btn'+(s.ruler==="EH"?" is-selected":"")+'" id="rulerEH" aria-pressed="'+(s.ruler==="EH")+'">辺EHの向きに当てる</button></div>',"ruler")+
+ '<div class="g-note">じょうぎの直角のところが、底面の辺と、Eから上へのびる辺にぴったり合うか見てみよう。</div>'+
+ '<div class="choice-title">見る向きも変えられるよ</div>'+viewBtns()+
+ '<div class="choice-title">12本の辺を、底面EFGHに対して分けよう</div>'+
+ warnWrap('<div class="classrows">'+rows+'</div>',"cls")+'</div>';
+ bindViews();
+ on("rulerEF",()=>{s.ruler="EF";s.tried.EF=true;s.selEdge="AE";});
+ on("rulerEH",()=>{s.ruler="EH";s.tried.EH=true;s.selEdge="AE";});
+ document.querySelectorAll("[data-edge]").forEach(b=>b.onclick=upd(()=>{s.selEdge=b.dataset.edge;}));
+ document.querySelectorAll("[data-cls]").forEach(b=>b.onclick=upd(()=>{
+  const p=b.dataset.cls.split(":");s.cls[p[0]]=p[1];s.selEdge=p[0];}));
+}
+function check(){
+ if(!s.tried.EF||!s.tried.EH){
+  const miss=[!s.tried.EF?"辺EFの向き":null,!s.tried.EH?"辺EHの向き":null].filter(Boolean).join("と");
+  return hint("ruler","じょうぎをまだ当てていない向きがあるよ。"+miss+"からも当てて、直角のところを見てみよう。");}
+ const miss=ROWS150.filter(e=>!s.cls[e]);
+ if(miss.length)return hint("cls","まだ分けていない辺があるよ。辺"+miss.join("、辺")+"を分けよう。");
+ if(ROWS150.every(e=>s.cls[e]===ANS150[e]))
+  return correct("せいかい！底面EFGHにすい直なのは、底面から上へのびるAE・BF・CG・DHの4本だよ。じょうぎを辺EFの向きと辺EHの向きの2つから当てると、AEが底面と直角になることが分かるね。底面に平行なのは、上面のAB・BC・CD・DAの4本。EF・FG・GH・HEは底面の上にある辺だから、平行とは分けて考えるよ。12本が4本ずつ3つに分かれるね。");
+ wrongBulk("辺の名前をおして図で光らせ、その辺が底面の上にあるか、底面から上へのびているか、上面にあるかを見直そう。");
+}
+
+el.checkBtn.onclick=()=>check();
+el.resetBtn.onclick=()=>start();
+el.replayBtn.onclick=()=>start();
+start();
+})();
+</script>
+</body>
+</html>

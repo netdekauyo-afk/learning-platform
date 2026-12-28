@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>しょう4 さんすう・だい153じげん 平面上の位置の表し方「たからの地図の読み順」</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);--block:#5CC8FF;--accent:#67B7FF;--yellow:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}.controls:empty{display:none}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.mini-btn:disabled{opacity:.45;cursor:default}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer;color:#fff}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.rowbtns .mini-btn{flex:1 1 110px}
+.choice-title{font-weight:900;margin-top:4px}
+.g-note{text-align:center;font-weight:800;font-size:.92rem}
+.warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
+svg.fig{width:100%;height:auto;display:block}
+svg text{font-family:inherit;font-weight:900;fill:#fff}
+.stickyfig{position:sticky;top:6px;z-index:5;background:#16283C;align-self:stretch}
+.legend{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-weight:800;font-size:.88rem}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:4px;vertical-align:-2px;border:1.5px solid #fff}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.tabs3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.tabs .mini-btn,.tabs3 .mini-btn{min-height:48px;font-size:1rem;padding-inline:2px}
+.stepper{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+.stepper .mini-btn{min-height:48px;font-size:1.1rem;min-width:56px}
+.stepval{text-align:center;font-weight:900;font-size:1.05rem}
+.slot{min-width:64px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
+.slot.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.slot small{font-size:.62rem;display:block;line-height:1.15;font-weight:800}
+.slotrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pad .mini-btn{min-height:48px;font-size:1.15rem;padding-inline:2px}
+.net{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:420px;margin:0 auto;width:100%}
+.face{min-height:70px;border-radius:12px;border:2.5px solid var(--border);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;gap:0}
+.face .fl{font-size:.8rem;color:var(--block)}
+.face .fn{font-size:1.7rem;line-height:1.1}
+.face.fixed{background:#223852}
+.face.target{cursor:pointer}
+.face.target:active{transform:scale(.97)}
+.face.emptycell{border:none;background:transparent;min-height:70px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:420px;margin:0 auto;width:100%}
+.cards .mini-btn{min-height:56px;font-size:1.4rem}
+.twoview{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.twoview .panel{padding:6px}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}
+.face{min-height:60px}.face.emptycell{min-height:60px}.face .fn{font-size:1.45rem}}
+ruby rt{font-size:.55em;font-weight:700}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card" aria-label="しょう4 さんすう だい153じげん">
+<header class="header">
+<span id="badge" class="badge">しょう4 さんすう・だい153じげん</span>
+<h1 id="question" class="question">たからの地図だよ。左下がスタートで、右へ横の道、上へたての道があるよ。★のたからの位置を表そう。</h1>
+<p id="guide" class="guide">横とたての道を別々にすすんで、たからのところへ行こう。行き方を変えてもためしてみてね。位置は横・たての順に記録しよう。</p>
+</header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions">
+<button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+</div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど あそぶ</button></div>
+</section>
+</main>
+<script>
+(function(){
+
+const el={stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
+let s;
+function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
+function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function correct(html){setFeedback("correct",html);}
+function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
+function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
+function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
+function esc(n){return Math.round(n*10)/10;}
+
+
+// 地図: 横0〜6 たて0〜5、たからは横4たて3(数は書かない)
+const TX=4,TY=3,GX=6,GY=5;
+function start(){
+ s={warn:null,x:0,y:0,order:"xfirst",orders:{xfirst:true},moved:false,
+    slots:{rx:"",ry:"",vx:"",vy:""},active:"rx",rev:false,same:null};
+ setFeedback(null,"");render();}
+function pt(x,y){return [52+x*46,268-y*46];}
+function mapSvg(){
+ let g="";
+ for(let i=0;i<=GX;i++){const a=pt(i,0),b=pt(i,GY);
+  g+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="#466A8C" stroke-width="1.5"/>';}
+ for(let j=0;j<=GY;j++){const a=pt(0,j),b=pt(GX,j);
+  g+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="#466A8C" stroke-width="1.5"/>';}
+ const o=pt(0,0);
+ g+='<circle cx="'+o[0]+'" cy="'+o[1]+'" r="7" fill="#3E9C87" stroke="#fff" stroke-width="2"/>';
+ g+='<text x="'+(o[0]-6)+'" y="'+(o[1]+24)+'" text-anchor="middle" font-size="14">スタート</text>';
+ g+='<text x="356" y="'+(o[1]+24)+'" text-anchor="middle" font-size="15">横→</text>';
+ g+='<text x="24" y="30" text-anchor="middle" font-size="15">たて↑</text>';
+ const t=pt(TX,TY);
+ g+='<text x="'+t[0]+'" y="'+(t[1]+11)+'" text-anchor="middle" font-size="32" fill="#F4C95D">★</text>';
+ g+='<text x="'+t[0]+'" y="'+(t[1]-22)+'" text-anchor="middle" font-size="14">たから</text>';
+ // すすんだ道
+ if(s.x>0||s.y>0){
+  const mid=s.order==="xfirst"?pt(s.x,0):pt(0,s.y);
+  const end=pt(s.x,s.y);
+  g+='<polyline points="'+o.join(",")+" "+mid.join(",")+" "+end.join(",")+'" fill="none" stroke="#5CC8FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>';
+ }
+ const cur=pt(s.x,s.y);
+ g+='<circle cx="'+cur[0]+'" cy="'+cur[1]+'" r="12" fill="none" stroke="#5CC8FF" stroke-width="4"/>';
+ g+='<circle cx="'+cur[0]+'" cy="'+cur[1]+'" r="3.5" fill="#5CC8FF"/>';
+ if(s.rev&&s.slots.rx!==""&&s.slots.ry!==""){
+  const rv=pt(Number(s.slots.ry),Number(s.slots.rx));
+  g+='<circle cx="'+rv[0]+'" cy="'+rv[1]+'" r="13" fill="none" stroke="#F48B82" stroke-width="3.5"/>';
+  g+='<text x="'+rv[0]+'" y="'+(rv[1]-18)+'" text-anchor="middle" font-size="14" fill="#F48B82">入れかえた地点</text>';
+ }
+ const aria="たからの地図。左下がスタートで、横に6、たてに5まで道がある。たからの印は地図の中にある。いまの地点は横に"+s.x+"、たてに"+s.y+"すすんだところ。";
+ return '<svg class="fig" viewBox="0 0 384 306" role="img" aria-label="'+aria+'">'+g+'</svg>';
+}
+function slotHtml(id,label){
+ const v=s.slots[id];
+ return '<button type="button" class="slot'+(s.active===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数を入れるらん">'+(v===""?"？":v)+'<small>'+label+'</small></button>';
+}
+function padHtml(){
+ let h='<div class="pad" role="group" aria-label="数ボタン">';
+ [1,2,3,4,5,6,7,8,9,0].forEach(d=>{h+='<button type="button" class="mini-btn" data-pad="'+d+'">'+d+'</button>';});
+ return h+'</div>';
+}
+function render(){
+ el.stage.innerHTML=
+ '<div class="panel stickyfig"><div class="panel-title">たからの地図</div>'+mapSvg()+
+ '<div class="g-note">いまの地点：横に'+s.x+'、たてに'+s.y+'すすんだところ</div></div>'+
+ '<div class="panel"><div class="choice-title">横とたての道をすすんで、たからのところへ行こう</div>'+
+ warnWrap('<div class="tabs3">'+
+ '<button type="button" class="mini-btn'+(s.order==="xfirst"?" is-selected":"")+'" data-order="xfirst" aria-pressed="'+(s.order==="xfirst")+'">横からすすむ</button>'+
+ '<button type="button" class="mini-btn'+(s.order==="yfirst"?" is-selected":"")+'" data-order="yfirst" aria-pressed="'+(s.order==="yfirst")+'">たてからすすむ</button>'+
+ '<button type="button" class="mini-btn" id="backBtn">スタートにもどる</button></div>',"order")+
+ warnWrap('<div class="stepper"><button type="button" class="mini-btn" id="xMinus">横 −1</button><div class="stepval">横に '+s.x+'</div><button type="button" class="mini-btn" id="xPlus">横 ＋1</button></div>'+
+ '<div class="stepper"><button type="button" class="mini-btn" id="yMinus">たて −1</button><div class="stepval">たてに '+s.y+'</div><button type="button" class="mini-btn" id="yPlus">たて ＋1</button></div>',"move")+
+ '<div class="choice-title">たからの位置を、横・たての順に記録しよう</div>'+
+ warnWrap('<div class="slotrow"><span>たから（</span>'+slotHtml("rx","横の数")+'<span>、</span>'+slotHtml("ry","たての数")+'<span>）</span></div>',"rec")+
+ '<div class="choice-title">2つの数を入れかえた地点に印を付け、その位置も記録しよう</div>'+
+ warnWrap('<div class="rowbtns"><button type="button" class="mini-btn" id="revBtn">入れかえた地点に印を付ける</button></div>'+
+ '<div class="slotrow"><span>入れかえ（</span>'+slotHtml("vx","横の数")+'<span>、</span>'+slotHtml("vy","たての数")+'<span>）</span></div>',"rev")+
+ '<div class="choice-title">たからと、入れかえた地点は同じところ？</div>'+
+ warnWrap('<div class="rowbtns">'+
+ '<button type="button" class="mini-btn'+(s.same==="same"?" is-selected":"")+'" data-same="same" aria-pressed="'+(s.same==="same")+'">同じ地点</button>'+
+ '<button type="button" class="mini-btn'+(s.same==="diff"?" is-selected":"")+'" data-same="diff" aria-pressed="'+(s.same==="diff")+'">ちがう地点</button></div>',"same")+
+ padHtml()+'</div>';
+ document.querySelectorAll("[data-order]").forEach(b=>b.onclick=upd(()=>{
+  s.order=b.dataset.order;s.orders[s.order]=true;}));
+ on("backBtn",()=>{s.x=0;s.y=0;});
+ on("xMinus",()=>{s.x=Math.max(0,s.x-1);s.moved=true;});
+ on("xPlus",()=>{s.x=Math.min(GX,s.x+1);s.moved=true;});
+ on("yMinus",()=>{s.y=Math.max(0,s.y-1);s.moved=true;});
+ on("yPlus",()=>{s.y=Math.min(GY,s.y+1);s.moved=true;});
+ document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{s.active=b.dataset.slot;}));
+ document.querySelectorAll("[data-pad]").forEach(b=>b.onclick=upd(()=>{
+  s.slots[s.active]=b.dataset.pad;
+  const order=["rx","ry","vx","vy"],i=order.indexOf(s.active);
+  const next=order.slice(i+1).find(k=>s.slots[k]==="");
+  if(next)s.active=next;}));
+ const rb=document.getElementById("revBtn");
+ if(rb)rb.onclick=()=>{
+  if(s.slots.rx===""||s.slots.ry==="")return hint("rec","先に、たからの位置を横・たての順に記録しよう。");
+  upd(()=>{s.rev=true;})();};
+ document.querySelectorAll("[data-same]").forEach(b=>b.onclick=upd(()=>{s.same=b.dataset.same;}));
+}
+function check(){
+ if(!s.moved)return hint("move","まだすすんでいないよ。横とたてのボタンで、たからのところまで行ってみよう。");
+ if(!s.orders.xfirst||!s.orders.yfirst)return hint("order","横からすすむ行き方と、たてからすすむ行き方の両方をためしてみよう。");
+ if(s.slots.rx===""||s.slots.ry==="")return hint("rec","たからの位置の記録がまだだよ。横の数、たての数の順に入れよう。");
+ if(!s.rev)return hint("rev","2つの数を入れかえた地点に、印を付けてみよう。");
+ if(s.slots.vx===""||s.slots.vy==="")return hint("rev","入れかえた地点の位置の記録がまだだよ。横の数、たての数の順に入れよう。");
+ if(!s.same)return hint("same","たからと入れかえた地点が同じところかどうか、えらぼう。");
+ const ok=s.x===TX&&s.y===TY&&s.slots.rx==="4"&&s.slots.ry==="3"&&
+          s.slots.vx==="3"&&s.slots.vy==="4"&&s.same==="diff";
+ if(ok)return correct("せいかい！たからは横に4、たてに3のところで、（4，3）と記録するね。数を入れかえた（3，4）は横に3、たてに4で、ちがう地点になるよ。横からすすんでもたてからすすんでも、記録の順は横・たての順だね。");
+ wrongBulk("たからのところまで行けているか、記録の順が横・たてになっているか、地図を見直そう。");
+}
+
+el.checkBtn.onclick=()=>check();
+el.resetBtn.onclick=()=>start();
+el.replayBtn.onclick=()=>start();
+start();
+})();
+</script>
+</body>
+</html>

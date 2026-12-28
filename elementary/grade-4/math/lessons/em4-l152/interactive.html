@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>しょう4 さんすう・だい152じげん 直方体と立方体の練習「さいころのうらをさがす」</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);--block:#5CC8FF;--accent:#67B7FF;--yellow:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}.controls:empty{display:none}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.mini-btn:disabled{opacity:.45;cursor:default}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer;color:#fff}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.rowbtns .mini-btn{flex:1 1 110px}
+.choice-title{font-weight:900;margin-top:4px}
+.g-note{text-align:center;font-weight:800;font-size:.92rem}
+.warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
+svg.fig{width:100%;height:auto;display:block}
+svg text{font-family:inherit;font-weight:900;fill:#fff}
+.stickyfig{position:sticky;top:6px;z-index:5;background:#16283C;align-self:stretch}
+.legend{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-weight:800;font-size:.88rem}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:4px;vertical-align:-2px;border:1.5px solid #fff}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.tabs3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.tabs .mini-btn,.tabs3 .mini-btn{min-height:48px;font-size:1rem;padding-inline:2px}
+.stepper{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+.stepper .mini-btn{min-height:48px;font-size:1.1rem;min-width:56px}
+.stepval{text-align:center;font-weight:900;font-size:1.05rem}
+.slot{min-width:64px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
+.slot.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.slot small{font-size:.62rem;display:block;line-height:1.15;font-weight:800}
+.slotrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pad .mini-btn{min-height:48px;font-size:1.15rem;padding-inline:2px}
+.net{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:420px;margin:0 auto;width:100%}
+.face{min-height:70px;border-radius:12px;border:2.5px solid var(--border);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;gap:0}
+.face .fl{font-size:.8rem;color:var(--block)}
+.face .fn{font-size:1.7rem;line-height:1.1}
+.face.fixed{background:#223852}
+.face.target{cursor:pointer}
+.face.target:active{transform:scale(.97)}
+.face.emptycell{border:none;background:transparent;min-height:70px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:420px;margin:0 auto;width:100%}
+.cards .mini-btn{min-height:56px;font-size:1.4rem}
+.twoview{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.twoview .panel{padding:6px}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}
+.face{min-height:60px}.face.emptycell{min-height:60px}.face .fn{font-size:1.45rem}}
+ruby rt{font-size:.55em;font-weight:700}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card" aria-label="しょう4 さんすう だい152じげん">
+<header class="header">
+<span id="badge" class="badge">しょう4 さんすう・だい152じげん</span>
+<h1 id="question" class="question">さいころのてん開図だよ。横にA・B・C・Dとならび、Bの上にE、下にFがあるよ。Aに1、Bに2、Eに3が書いてある。向かい合う面の数の合計が7になるように、4・5・6のカードを置こう。</h1>
+<p id="guide" class="guide">カードをえらんで空いている面におそう。Bを真ん中にして折り、前からと後ろからの両方で見てみよう。</p>
+</header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions">
+<button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+</div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど あそぶ</button></div>
+</section>
+</main>
+<script>
+(function(){
+
+const el={stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
+let s;
+function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
+function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function correct(html){setFeedback("correct",html);}
+function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
+function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
+function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
+function esc(n){return Math.round(n*10)/10;}
+
+
+// てん開図: 横 A B C D / Bの上E 下F。A=1 B=2 E=3 固定、4・5・6を置く
+const FIXED={A:1,B:2,E:3};
+const TARGETS=["C","D","F"];
+function start(){
+ s={warn:null,selCard:null,place:{C:null,D:null,F:null},view:"net",seenBack:false};
+ setFeedback(null,"");render();}
+function faceVal(k){return FIXED[k]!==undefined?FIXED[k]:s.place[k];}
+function faceHtml(k){
+ const v=faceVal(k);
+ if(FIXED[k]!==undefined)
+  return '<div class="face fixed" aria-label="'+k+'の面、数は'+v+'"><span class="fl">'+k+'</span><span class="fn">'+v+'</span></div>';
+ return '<button type="button" class="face target" data-face="'+k+'" aria-label="'+k+'の面、'+(v?"数は"+v+"。おすとカードがもどる":"まだ空いている")+'"><span class="fl">'+k+'</span><span class="fn">'+(v||"？")+'</span></button>';
+}
+function netHtml(){
+ const E='<span class="face emptycell"></span>';
+ return '<div class="net">'+E+faceHtml("E")+E+E+
+  faceHtml("A")+faceHtml("B")+faceHtml("C")+faceHtml("D")+
+  E+faceHtml("F")+E+E+'</div>';
+}
+function viewHtml(back){
+ // 前から: 中心B 上E 下F 左A 右C / 後ろから: 中心D 上E 下F 左C 右A
+ const c=back?{m:"D",l:"C",r:"A"}:{m:"B",l:"A",r:"C"};
+ const cell=k=>{const v=faceVal(k);
+  return '<div class="face fixed" aria-label="'+k+'の面、数は'+(v||"まだ決まっていない")+'"><span class="fl">'+k+'</span><span class="fn">'+(v||"？")+'</span></div>';};
+ const E='<span class="face emptycell"></span>';
+ return '<div class="net" style="grid-template-columns:repeat(3,minmax(0,1fr));max-width:320px">'+
+  E+cell("E")+E+cell(c.l)+cell(c.m)+cell(c.r)+E+cell("F")+E+'</div>';
+}
+function render(){
+ const used=Object.values(s.place).filter(v=>v);
+ const cards=[4,5,6].map(n=>{
+  const isUsed=used.includes(n);
+  return '<button type="button" class="mini-btn'+(s.selCard===n?" is-selected":"")+'" data-card="'+n+'" '+(isUsed?"disabled":"")+' aria-pressed="'+(s.selCard===n)+'" aria-label="数のカード'+n+(isUsed?"、置いてある":"")+'">'+n+'</button>';
+ }).join("");
+ let fig,note;
+ if(s.view==="net"){fig=netHtml();note="Bの面を真ん中にして折ると、さいころになるよ";}
+ else if(s.view==="front"){fig=viewHtml(false);note="前から見たところ（Bが前）";}
+ else{fig=viewHtml(true);note="後ろから見たところ（Dが前）";}
+ el.stage.innerHTML=
+ '<div class="panel stickyfig"><div class="panel-title">さいころのてん開図</div>'+
+ warnWrap(fig,"faces")+
+ '<div class="g-note">'+note+'</div></div>'+
+ '<div class="panel"><div class="choice-title">数のカードをえらんで、空いている面におそう</div>'+
+ warnWrap('<div class="cards">'+cards+'</div>',"cards")+
+ '<div class="g-note">置いたカードは、その面をおすともどるよ</div>'+
+ '<div class="choice-title">折って、反対側からも見てみよう</div>'+
+ warnWrap('<div class="tabs3">'+
+ '<button type="button" class="mini-btn'+(s.view==="net"?" is-selected":"")+'" data-view="net" aria-pressed="'+(s.view==="net")+'">てん開図</button>'+
+ '<button type="button" class="mini-btn'+(s.view==="front"?" is-selected":"")+'" data-view="front" aria-pressed="'+(s.view==="front")+'">前から見る</button>'+
+ '<button type="button" class="mini-btn'+(s.view==="back"?" is-selected":"")+'" data-view="back" aria-pressed="'+(s.view==="back")+'">後ろから見る</button></div>',"view")+'</div>';
+ document.querySelectorAll("[data-card]").forEach(b=>b.onclick=upd(()=>{
+  const n=Number(b.dataset.card);s.selCard=(s.selCard===n?null:n);}));
+ document.querySelectorAll("[data-face]").forEach(b=>b.onclick=()=>{
+  const k=b.dataset.face;
+  if(s.place[k]){upd(()=>{s.place[k]=null;})();}
+  else if(s.selCard){upd(()=>{s.place[k]=s.selCard;s.selCard=null;})();}
+  else hint("cards","先に数のカードをえらんでから、面をおそう。");
+ });
+ document.querySelectorAll("[data-view]").forEach(b=>b.onclick=upd(()=>{
+  s.view=b.dataset.view;if(s.view==="back")s.seenBack=true;}));
+}
+function check(){
+ const empty=TARGETS.filter(k=>!s.place[k]);
+ if(empty.length)return hint("faces","まだ数が置かれていない面があるよ。"+empty.join("と")+"の面にカードを置こう。");
+ if(!s.seenBack)return hint("view","折ったさいころを、後ろからも見てみよう。「後ろから見る」をおしてね。");
+ if(s.place.C===6&&s.place.D===5&&s.place.F===4)
+  return correct("せいかい！折ると、AとC、BとD、EとFが向かい合う面になるね。1と6、2と5、3と4で、どの向かい合う面も合計が7になるよ。てん開図では、1つおいた面どうしが向かい合うんだね。");
+ wrongBulk("折ったとき、どの面とどの面が向かい合うか、前と後ろの両方から見直そう。");
+}
+
+el.checkBtn.onclick=()=>check();
+el.resetBtn.onclick=()=>start();
+el.replayBtn.onclick=()=>start();
+start();
+})();
+</script>
+</body>
+</html>

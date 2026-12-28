@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>しょう4 さんすう・だい147じげん 立方体のてん開図「折ると重なるのはどの面？」</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);--block:#5CC8FF;--accent:#67B7FF;--yellow:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}.controls:empty{display:none}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.mini-btn:disabled{opacity:.5;cursor:default}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer;color:#fff}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.rowbtns .mini-btn{flex:1 1 120px}
+.choice-title{font-weight:900;margin-top:4px}
+.g-note{text-align:center;font-weight:800;font-size:.92rem}
+.warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
+svg.fig{width:100%;height:auto;display:block}
+svg text{font-family:inherit;font-weight:900;fill:#fff}
+.stickyfig{position:sticky;top:6px;z-index:5;background:#16283C;align-self:stretch}
+.classrows{display:flex;flex-direction:column;gap:6px}
+.classrow{display:grid;grid-template-columns:58px repeat(3,minmax(0,1fr));gap:6px;align-items:stretch}
+.classrow2{display:grid;grid-template-columns:58px repeat(2,minmax(0,1fr));gap:6px;align-items:stretch}
+.ename{min-height:46px;border-radius:10px;border:2px solid var(--border);background:var(--surface);font-size:1.12rem;font-weight:900;cursor:pointer;padding:2px}
+.ename.is-sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.45);background:rgba(244,201,93,.16)}
+.classrow .mini-btn,.classrow2 .mini-btn{min-height:46px;padding:3px 2px;font-size:.82rem;line-height:1.25}
+.legend{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-weight:800;font-size:.88rem}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:4px;vertical-align:-2px;border:1.5px solid #fff}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.tabs .mini-btn{min-height:48px;font-size:1.05rem;padding-inline:2px}
+.shapegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.shapebox{border:2px solid var(--border);border-radius:12px;padding:8px 6px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:6px;min-width:0}
+.shapebox .sname{font-weight:900;text-align:center;font-size:1.05rem}
+.shapebox .pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.shapebox .pair .mini-btn{min-height:44px;padding:3px 1px;font-size:.82rem}
+.tray6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.tray6 .slot6{border:2px dashed var(--border);border-radius:10px;text-align:center;font-weight:900;padding:6px 1px;font-size:.9rem;min-width:0}
+.tray6 .slot6.full{border-style:solid;color:#132030}
+.tray6 .slot6.dup{border:2.5px solid var(--wrong);color:#fff;background:repeating-linear-gradient(45deg,#8A4A44 0 6px,#5c2f2b 6px 12px)}
+.tray6 .slot6 small{display:block;font-size:.68rem}
+.edgegrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.edgegrid .mini-btn{min-height:48px;padding:3px 1px;font-size:.82rem;line-height:1.3}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}
+.classrow{grid-template-columns:48px repeat(3,minmax(0,1fr));gap:4px}
+.classrow2{grid-template-columns:48px repeat(2,minmax(0,1fr));gap:4px}
+.classrow .mini-btn{font-size:.74rem}.ename{font-size:1rem}
+.edgegrid .mini-btn{font-size:.74rem}.shapebox .pair .mini-btn{font-size:.76rem}}
+ruby rt{font-size:.55em;font-weight:700}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card" aria-label="しょう4 さんすう だい147じげん">
+<header class="header">
+<span id="badge" class="badge">しょう4 さんすう・だい147じげん</span>
+<h1 id="question" class="question">正方形の面が6つつながった図が4つあるよ。折って立方体になる図はどれかな。</h1>
+<p id="guide" class="guide">まず予想で分けよう。次に1面ずつ折って、6つの向きに別の面が来るかたしかめ、最後の分け方を直そう。予想は最後の答え合わせに入らないよ。</p>
+</header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions">
+<button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+</div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど あそぶ</button></div>
+</section>
+</main>
+<script>
+(function(){
+
+const el={badge:document.getElementById("badge"),question:document.getElementById("question"),guide:document.getElementById("guide"),stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
+let s;
+function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
+function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function correct(html){setFeedback("correct",html);}
+function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
+function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
+function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
+
+
+const SHAPES={
+ A:{cells:[[1,0],[0,1],[1,1],[2,1],[3,1],[1,2]],order:[[1,1,"下"],[2,1,"右"],[0,1,"左"],[1,2,"前"],[1,0,"後"],[3,1,"上"]]},
+ B:{cells:[[0,0],[1,0],[1,1],[2,1],[2,2],[3,2]],order:[[0,0,"下"],[1,0,"右"],[1,1,"前"],[2,1,"上"],[2,2,"左"],[3,2,"後"]]},
+ C:{cells:[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1]],order:[[0,0,"下"],[1,0,"右"],[0,1,"前"],[2,0,"上"],[1,1,"前"],[2,1,"前"]]},
+ D:{cells:[[0,0],[1,0],[2,0],[1,1],[1,2],[2,2]],order:[[0,0,"下"],[1,0,"右"],[2,0,"上"],[1,1,"前"],[1,2,"左"],[2,2,"上"]]}
+};
+const DIRCOL={"上":"#F4C95D","下":"#5CC8FF","前":"#3E9C87","後":"#C792EA","左":"#F48B82","右":"#FF9F68"};
+const KEYS=["A","B","C","D"];
+function start(){s={warn:null,sel:"A",pred:{A:null,B:null,C:null,D:null},fin:{A:null,B:null,C:null,D:null},step:{A:0,B:0,C:0,D:0}};
+ setFeedback(null,"");render();}
+function netSvg(key,cell,reveal){
+ const sh=SHAPES[key];
+ const maxx=Math.max.apply(null,sh.cells.map(c=>c[0]))+1,maxy=Math.max.apply(null,sh.cells.map(c=>c[1]))+1;
+ const W=maxx*cell+8,H=maxy*cell+8;
+ const dirOf={};
+ if(reveal)sh.order.slice(0,s.step[key]).forEach(o=>{dirOf[o[0]+","+o[1]]=o[2];});
+ const counts={};Object.values(dirOf).forEach(d=>counts[d]=(counts[d]||0)+1);
+ let g="";
+ sh.cells.forEach(c=>{
+  const d=dirOf[c[0]+","+c[1]];
+  const dup=d&&counts[d]>1;
+  g+='<rect x="'+(4+c[0]*cell)+'" y="'+(4+c[1]*cell)+'" width="'+cell+'" height="'+cell+'" fill="'+(d?DIRCOL[d]:"#2E6DA8")+'" stroke="'+(dup?"#F48B82":"#fff")+'" stroke-width="'+(dup?4:2)+'"/>';
+  if(d)g+='<text x="'+(4+c[0]*cell+cell/2)+'" y="'+(4+c[1]*cell+cell/2+6)+'" text-anchor="middle" font-size="'+Math.round(cell*0.42)+'" style="fill:#132030">'+d+'</text>';
+ });
+ const aria=key+"の図。正方形の面が6つつながっている。"+(reveal&&s.step[key]>0?("折った面は"+s.step[key]+"つで、向きは"+sh.order.slice(0,s.step[key]).map(o=>o[2]).join("、")+"。"):"");
+ return '<svg class="fig" viewBox="0 0 '+W+' '+H+'" style="max-width:'+(W*1.6)+'px;margin:0 auto" role="img" aria-label="'+aria+'">'+g+'</svg>';
+}
+function choicePair(kind,key){
+ const v=s[kind][key];
+ return '<div class="pair">'+
+ '<button type="button" class="mini-btn'+(v==="yes"?" is-selected":"")+'" data-'+kind+'="'+key+':yes" aria-pressed="'+(v==="yes")+'">立方体になる</button>'+
+ '<button type="button" class="mini-btn'+(v==="no"?" is-selected":"")+'" data-'+kind+'="'+key+':no" aria-pressed="'+(v==="no")+'">ならない</button></div>';
+}
+function render(){
+ const key=s.sel,step=s.step[key];
+ const counts={};SHAPES[key].order.slice(0,step).forEach(o=>counts[o[2]]=(counts[o[2]]||0)+1);
+ const tray=["上","下","前","後","左","右"].map(d=>{
+  const n=counts[d]||0;
+  const cls=n===0?"slot6":(n===1?"slot6 full":"slot6 dup");
+  const style=n===1?' style="background:'+DIRCOL[d]+'"':"";
+  return '<div class="'+cls+'"'+style+'>'+d+'<small>'+(n===0?"まだ":(n===1?"1つの面":"重なり "+n+"つ"))+'</small></div>';
+ }).join("");
+ el.stage.innerHTML=
+ '<div class="panel"><div class="panel-title">まず予想しよう（予想は最後の答え合わせに入らないよ）</div>'+
+ warnWrap('<div class="shapegrid">'+KEYS.map(k=>
+   '<div class="shapebox"><div class="sname">'+k+'</div>'+netSvg(k,30,false)+choicePair("pred",k)+'</div>').join("")+'</div>',"pred")+'</div>'+
+ '<div class="panel"><div class="panel-title">1面ずつ折って、6つの向きに面が来るかたしかめよう</div>'+
+ '<div class="tabs" role="tablist">'+KEYS.map(k=>'<button type="button" class="mini-btn'+(s.sel===k?" is-selected":"")+'" data-tab="'+k+'" aria-pressed="'+(s.sel===k)+'">'+k+'の図</button>').join("")+'</div>'+
+ netSvg(key,46,true)+
+ '<div class="g-note">'+key+'の図：折った面 '+step+' / 6。面の文字と色は、折ったときにその面が向く向きだよ。</div>'+
+ '<div class="tray6" aria-label="6つの向きの入れ物">'+tray+'</div>'+
+ warnWrap('<div class="rowbtns"><button type="button" class="mini-btn" id="foldNext" '+(step>=6?"disabled":"")+'>次の面を折る</button>'+
+ '<button type="button" class="mini-btn" id="foldReset" '+(step===0?"disabled":"")+'>この図を折り直す</button></div>',"fold")+'</div>'+
+ '<div class="panel"><div class="panel-title">最後に分けよう（あとから直せるよ）</div>'+
+ warnWrap('<div class="shapegrid">'+KEYS.map(k=>
+   '<div class="shapebox"><div class="sname">'+k+'</div>'+netSvg(k,30,false)+choicePair("fin",k)+'</div>').join("")+'</div>',"fin")+'</div>';
+ document.querySelectorAll("[data-pred]").forEach(b=>b.onclick=upd(()=>{const p=b.dataset.pred.split(":");s.pred[p[0]]=p[1];}));
+ document.querySelectorAll("[data-fin]").forEach(b=>b.onclick=upd(()=>{const p=b.dataset.fin.split(":");s.fin[p[0]]=p[1];}));
+ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.sel=b.dataset.tab;}));
+ on("foldNext",()=>{if(s.step[s.sel]<6)s.step[s.sel]++;});
+ on("foldReset",()=>{s.step[s.sel]=0;});
+}
+function check(){
+ const mp=KEYS.filter(k=>!s.pred[k]);
+ if(mp.length)return hint("pred","予想がまだ入っていない図があるよ。"+mp.join("と")+"の図を、まず予想で分けよう。");
+ const mf=KEYS.filter(k=>s.step[k]<6);
+ if(mf.length){s.sel=mf[0];return hint("fold","まだ6面全部を折ってたしかめていない図があるよ。"+mf.join("と")+"の図を、1面ずつ最後まで折ってみよう。");}
+ const mn=KEYS.filter(k=>!s.fin[k]);
+ if(mn.length)return hint("fin","最後の分け方がまだ入っていない図があるよ。"+mn.join("と")+"の図を分けよう。");
+ if(s.fin.A==="yes"&&s.fin.B==="yes"&&s.fin.C==="no"&&s.fin.D==="no")
+  return correct("せいかい！AとBは、折ると上・下・前・後・左・右の6つの向きに1つずつ面が来て、立方体になるよ。Cは正方形が2列に3つならんでいて、2×2に集まった部分があるから、折ると面どうしが重なって、来ない向きができてしまうね。Dは右上と右下の面が同じ向き（上）に来て重なるから、やはり立方体にならないよ。面が6つあっても、重なりと空きがあると立方体にはならないんだね。");
+ wrongBulk("折ったときの向きの入れ物を見直そう。同じ向きに2つの面が来たり、面が来ない向きがあったりする図は、立方体になるかな。");
+}
+
+el.checkBtn.onclick=()=>check();
+el.resetBtn.onclick=()=>start();
+el.replayBtn.onclick=()=>start();
+start();
+})();
+</script>
+</body>
+</html>
