@@ -5,44 +5,52 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>第53回 光と球を使って月の見え方を再現する｜小学6年理科 要約</title>
   <link rel="stylesheet" href="../../../../../assets/style.css">
-</head>
-<body class="lesson-summary">
-  <main>
-    <nav class="summary-nav" aria-label="ページ移動">
-    <a class="summary-previous" href="../es6-l052/summary.html">← 前の授業へ</a>
-    <a id="summary-back" href="../../">学習一覧に戻る</a>
-    <a class="summary-next" href="../es6-l054/summary.html">次の授業へ →</a>
-    </nav>
-    <h1>第53回 光と球を使って月の見え方を再現する</h1>
+<style> .lesson-summary h1{line-height:1.7;text-wrap:balance}
+.lesson-summary .find{padding:12px;background:var(--color-surface)}
+.find svg{width:100%;max-width:420px;display:block;margin:8px auto}
+p{margin:.65em 0}ruby{white-space:nowrap}
+.look{display:flex;flex-wrap:wrap;gap:6px;margin:1em 0 0}
+.look input{position:absolute;opacity:0;width:1px;height:1px}
+.look label,summary{cursor:pointer;border:1px solid #87aac6;border-radius:16px;padding:8px 10px;text-align:center}
+.look label{flex:1 0 auto}
+.look input:checked+label{background:#11675f;box-shadow:inset 0 0 0 2px #8bf5d8}
+.look input:checked+label:before{content:'✓ '}
+.look input:focus-visible+label,summary:focus-visible{outline:3px solid #ffd28e}
+.scene{order:2;flex-basis:100%;min-width:0;display:none}
+.look input:checked+label+.scene{display:block}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:4px;text-align:center;margin-top:16px}
+.pair svg{max-width:210px}
+.find table{border-collapse:collapse;width:100%;margin:14px 0}
+.find th,.find td{padding:6px 4px;border:1px solid #7397b2;text-align:left}
+.find th{background:#21445c}
+details[open] summary{margin-bottom:12px}
 
-    <section class="goal">
-      <h2>学習のねらい</h2>
-      <p>電球（太陽）とボール（月）を使ったモデル実験を行い、地球（自分）から見た月の位置によって形が変わることを確かめられるようになる。</p>
-    </section>
+.lesson-summary h2,.find th,.find td,p{text-wrap:balance}
+.find th:first-child{white-space:nowrap}
+.find td,.find th{padding:6px 3px}
+.find table{line-height:1.65}
+.keep{white-space:nowrap}
+.look label{padding:9px 6px}
+.find svg text{fill:white;text-anchor:middle}
+.find .legend{border-left:3px solid #8cdbbc;padding-left:10px}
 
-    <section class="points">
-      <h2>重要ポイント</h2>
-      <ul>
-      <li>暗い部屋でライトを「太陽」、白いボールを「月」、自分の頭を「地球」に見立てて、ボールを自分のまわりに反時計回りに動かしてみよう。</li>
-      <li>ライトと同じ向き（太陽と地球の間）：暗い面が見えて「新月」。ライトの90°左：右半分が光って「上弦の月（半月）」。</li>
-      <li>ライトと反対側：全体が丸く光って「満月」。さらに90°進むと左半分が光って「下弦の月」がきれいに再現できるよ。</li>
-      </ul>
-    </section>
+main{line-break:strict}
+.find .look{gap:5px}
+.find .scene{width:100%}
+.find td,.find th{text-align:center}
+.find th:first-child{white-space:normal}
+.find table{line-height:1.8}
+.find svg text{paint-order:stroke;stroke:#182939;stroke-width:3px}
 
-    <section class="example">
-      <h2>例題・確認ワーク</h2>
-      <p>【問題】ライト（太陽）を背にして、正面にあるボール（月）を見たとき、ボールはどんな形の月に見えるかな？</p>
-      <div class="answer">
-        <p>【答え】ライトの光がボールの正面全体に当たるので、「満月」に見えるよ。</p>
-      </div>
-    </section>
-
-    <section class="caution">
-      <h2>間違いやすいポイント</h2>
-      <p>ライトの光を直接見ないように気をつけ、ボールが自分の頭の影に入らないように少し高めに持って観察しよう。</p>
-    </section>
-  </main>
-
-<script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
-</body>
-</html>
+.find svg{max-width:390px}.find svg text{fill:#fff;stroke:#142638;stroke-width:3px}
+.look label{padding:8px 5px}.find th,.find td{padding:5px 2px}
+.find th{vertical-align:middle}.find tr:first-child th{background:#235165}
+.math-line+.math-line{margin-top:16px}.math-line math{margin-block:0}.find td{overflow-wrap:anywhere}</style></head>
+<body class="lesson-summary"><main>
+<nav class="summary-nav" aria-label="ページ移動"><a class="summary-previous" href="../es6-l052/summary.html">← 前の<ruby>授業<rt>じゅぎょう</rt></ruby></a><a id="summary-back" href="../../"><ruby>学習<rt>がくしゅう</rt></ruby><ruby>一覧<rt>いちらん</rt></ruby></a><a class="summary-next" href="../es6-l054/summary.html"><ruby>次<rt>つぎ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby> →</a></nav>
+<h1>第<span class="keep">53回</span>　光と<ruby>球<rt>きゅう</rt></ruby>を<span class="keep">使って</span>月の見え方を<ruby>再現<rt>さいげん</rt></ruby>する</h1>
+<section class="find"><h2><ruby>球<rt>きゅう</rt></ruby>を動かすと何が変わる？</h2><p>ライトは<ruby>太陽<rt>たいよう</rt></ruby>、白い<ruby>球<rt>きゅう</rt></ruby>は月、自分の目は<ruby>地球<rt>ちきゅう</rt></ruby>から見る<ruby>位置<rt>いち</rt></ruby>だよ。上の図の緑の<ruby>矢印<rt>やじるし</rt></ruby>が見る方向だよ。</p><div class="look"><input type="radio" name="view" id="v0" checked><label for="v0">光の方</label><div class="scene"><svg viewBox="0 0 280 277" role="img" aria-label="上は光が右から来る配置。下は暗い面" xmlns="http://www.w3.org/2000/svg"><text x="109" y="106">目</text><circle cx="180" cy="103" r="18" fill="#f0f8ff"/><circle cx="180" cy="103" r="17" fill="#26465c"/><path d="M180 86 a17 17 0 0 1 0 34 Z" stroke="#ffcf67" stroke-width="2.5" fill="#ffcf67"/><text x="231" y="36">ライト</text><path d="M270 65 L201 65" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M201 65 L210 60" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M201 65 L210 70" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M270 103 L201 103" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M201 103 L210 98" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M201 103 L210 108" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M270 141 L201 141" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M201 141 L210 136" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M201 141 L210 146" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M134.56 103.0 L157.99 103.0" fill="none" stroke="#81e6bc" stroke-width="3"/><path d="M157.99 103.0 L149 108" fill="none" stroke="#81e6bc" stroke-width="3"/><path d="M157.99 103.0 L149 98" fill="none" stroke="#81e6bc" stroke-width="3"/><path d="M9 201 L271 201" fill="none" stroke="#f0f8ff" stroke-width="2"/><text x="98" y="247">目に見える形</text><circle cx="220" cy="241" r="30" fill="#f0f8ff"/><circle cx="220" cy="241" r="29" fill="#26465c"/></svg><p>目に向く面は暗いね。</p></div><input type="radio" name="view" id="v1"><label for="v1">横</label><div class="scene"><svg viewBox="0 0 280 277" role="img" aria-label="上は光が右から来る配置。下は右半分が明るい月" xmlns="http://www.w3.org/2000/svg"><text x="109" y="106">目</text><circle cx="109" cy="32" r="18" fill="#f0f8ff"/><circle cx="109" cy="32" r="17" fill="#26465c"/><path d="M109 15 a17 17 0 0 1 0 34 Z" stroke="#ffcf67" stroke-width="2.5" fill="#ffcf67"/><text x="231" y="36">ライト</text><path d="M270 65 L201 65" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M201 65 L210 60" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M201 65 L210 70" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M270 103 L201 103" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M201 103 L210 98" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M201 103 L210 108" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M270 141 L201 141" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M201 141 L210 136" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M201 141 L210 146" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M109.0 77.44 L109.0 54.010000000000005" fill="none" stroke="#81e6bc" stroke-width="3"/><path d="M109.0 54.010000000000005 L114 63" fill="none" stroke="#81e6bc" stroke-width="3"/><path d="M109.0 54.010000000000005 L104 63" fill="none" stroke="#81e6bc" stroke-width="3"/><path d="M9 201 L271 201" fill="none" stroke="#f0f8ff" stroke-width="2"/><text x="98" y="247">目に見える形</text><circle cx="220" cy="241" r="30" fill="#f0f8ff"/><circle cx="220" cy="241" r="29" fill="#26465c"/><path d="M220 212 a29 29 0 0 1 0 58 Z" stroke="#ffcf67" stroke-width="2.5" fill="#ffcf67"/></svg><p>明るい部分と暗い部分が半分ずつ見えるよ。</p></div><input type="radio" name="view" id="v2"><label for="v2">反対側</label><div class="scene"><svg viewBox="0 0 280 277" role="img" aria-label="横から見ると球が頭の影から外れる。下は丸い月" xmlns="http://www.w3.org/2000/svg"><text x="140" y="19">横から見た図（ずれを強調）</text><rect x="12" y="105" width="107" height="38" fill="#101925" stroke="none" stroke-width="2" rx="3"/><circle cx="138" cy="124" r="20" fill="#86d6ff"/><text x="138" y="168">頭</text><text x="58" y="130">影</text><circle cx="48" cy="64" r="17" fill="#26465c"/><path d="M48 47 A17 17 0 0 1 48 81 Z" stroke="#ffcf67" stroke-width="2.5" fill="#ffcf67"/><text x="48" y="42">球</text><path d="M120 112 L66 76" fill="none" stroke="#81e6bc" stroke-width="3"/><path d="M66 76 L76 77" fill="none" stroke="#81e6bc" stroke-width="3"/><path d="M66 76 L71 85" fill="none" stroke="#81e6bc" stroke-width="3"/><path d="M269 64 L76 64" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M76 64 L85 59" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M76 64 L85 69" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M269 123 L170 123" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M170 123 L179 118" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M170 123 L179 128" fill="none" stroke="#ffcf67" stroke-width="3"/><text x="218" y="103">ライト</text><text x="140" y="194">球を影より上に</text><path d="M9 201 L271 201" fill="none" stroke="#f0f8ff" stroke-width="2"/><text x="98" y="247">目に見える形</text><circle cx="220" cy="241" r="30" fill="#f0f8ff"/><circle cx="220" cy="241" r="29" fill="#26465c"/><circle cx="220" cy="241" r="29" fill="#ffcf67"/></svg><p>頭の<ruby>影<rt>かげ</rt></ruby>を外すと、ほぼ丸く明るく見えるよ。</p></div><input type="radio" name="view" id="v3"><label for="v3"><ruby>逆<rt>ぎゃく</rt></ruby>の横</label><div class="scene"><svg viewBox="0 0 280 277" role="img" aria-label="上は光が右から来る配置。下は左半分が明るい月" xmlns="http://www.w3.org/2000/svg"><text x="109" y="106">目</text><circle cx="109" cy="174" r="18" fill="#f0f8ff"/><circle cx="109" cy="174" r="17" fill="#26465c"/><path d="M109 157 a17 17 0 0 1 0 34 Z" stroke="#ffcf67" stroke-width="2.5" fill="#ffcf67"/><text x="231" y="36">ライト</text><path d="M270 65 L201 65" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M201 65 L210 60" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M201 65 L210 70" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M270 103 L201 103" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M201 103 L210 98" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M201 103 L210 108" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M270 141 L201 141" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M201 141 L210 136" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M201 141 L210 146" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M109.0 128.56 L109.0 151.99" fill="none" stroke="#81e6bc" stroke-width="3"/><path d="M109.0 151.99 L104 143" fill="none" stroke="#81e6bc" stroke-width="3"/><path d="M109.0 151.99 L114 143" fill="none" stroke="#81e6bc" stroke-width="3"/><path d="M9 201 L271 201" fill="none" stroke="#f0f8ff" stroke-width="2"/><text x="98" y="247">目に見える形</text><circle cx="220" cy="241" r="30" fill="#f0f8ff"/><circle cx="220" cy="241" r="29" fill="#26465c"/><path d="M220 212 a29 29 0 0 0 0 58 Z" stroke="#ffcf67" stroke-width="2.5" fill="#ffcf67"/></svg><p>さっきの<ruby>半月<rt>はんげつ</rt></ruby>とは明るい側が<ruby>逆<rt>ぎゃく</rt></ruby>だよ。</p></div></div></section>
+<section class="points"><h2><ruby>球<rt>きゅう</rt></ruby>の<ruby>位置<rt>いち</rt></ruby>だけを変えよう</h2><p>ライトと目の<ruby>位置<rt>いち</rt></ruby>、目から<ruby>球<rt>きゅう</rt></ruby>までの長さをそろえるよ。<ruby>球<rt>きゅう</rt></ruby>を持つ手をのばし、体の向きを変えて<ruby>球<rt>きゅう</rt></ruby>を見よう。</p><p>ライトを<ruby>球<rt>きゅう</rt></ruby>から十分に<ruby>離<rt>はな</rt></ruby>し、頭や手で光をさえぎらなければ、<ruby>球<rt>きゅう</rt></ruby>のおよそ半分に光が当たるよ。見る方向が変わると、そのうち目に入る部分が変わるね。</p></section>
+<section class="example"><h2>たしかめよう</h2><p>反対側で<ruby>球<rt>きゅう</rt></ruby>が暗くなったら何をたしかめる？</p><details><summary>答えを見る</summary><p>頭で光をさえぎっていないか見よう。<ruby>球<rt>きゅう</rt></ruby>を少し高くして<ruby>影<rt>かげ</rt></ruby>から出すと、光が届くよ。</p></details></section>
+<section class="caution"><h2>ここに気をつけよう</h2><p>ライトを<ruby>直接<rt>ちょくせつ</rt></ruby>のぞかないでね。先生と周りの<ruby>安全<rt>あんぜん</rt></ruby>をたしかめてから<ruby>実験<rt>じっけん</rt></ruby>しよう。</p></section>
+</main><script src="../../../../../assets/summary-return.js?v=20261123-shared"></script></body></html>
