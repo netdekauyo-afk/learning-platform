@@ -51,6 +51,8 @@
       "pickingStrategy": "all-ordered",
       "pickQuestions": 0,
       "questionNames": [
+        "",
+        "",
         ""
       ],
       "variable_overrides": [],
@@ -71,7 +73,7 @@
             "description": ""
           },
           "statement": "<p>植物の分類では、学んだなかまごとの特徴を手がかりにして、種類の分からない植物を分類することができます。</p>",
-          "advice": "",
+          "advice": "<p>子房があるので被子植物です。平行脈はイネなど単子葉類に典型的な特徴です。</p>",
           "rulesets": {},
           "parts": [
             {
@@ -127,10 +129,210 @@
                 0
               ],
               "distractors": [
-                "",
-                "",
-                "",
-                ""
+                "<p>胚珠は子房の中にあります。また単子葉類は被子植物の仲間です。</p>",
+                "<p>子房があるので被子植物です。平行脈はイネなど単子葉類に典型的な特徴です。</p>",
+                "<p>双子葉類では葉脈が網目状になるのが典型です。</p>",
+                "<p>種子ができたという記録は、胞子でふえるシダ植物には当てはまりません。</p>"
+              ]
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "all",
+          "maxMarks": 0,
+          "objectives": [],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": []
+        },
+        {
+          "name": "検索表の分かれ道",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "いろいろな生物とその共通点",
+            "１章 植物の特徴と分類"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>検索表では、種子をつくる植物には子房の有無を、つくらない植物には維管束の有無を使います。</p><table border=\"1\" style=\"width:100%;text-align:center;table-layout:fixed;overflow-wrap:anywhere\"><tr><th scope=\"col\">植物</th><th scope=\"col\">種子</th><th scope=\"col\">維管束</th></tr><tr><th scope=\"row\">P</th><td>つくらない</td><td>ある</td></tr><tr><th scope=\"row\">Q</th><td>つくらない</td><td>ない</td></tr><tr><th scope=\"row\">R</th><td>つくる</td><td>ある</td></tr></table>",
+          "advice": "<p>どちらも種子をつくらず、維管束があるPはシダ植物、ないQはコケ植物です。</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "s1-l017-M2",
+              "marks": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "stepsPenalty": 0,
+              "steps": [
+                {
+                  "type": "information",
+                  "useCustomName": false,
+                  "customName": "",
+                  "marks": 0,
+                  "showCorrectAnswer": true,
+                  "showFeedbackIcon": true,
+                  "scripts": {},
+                  "variableReplacements": [],
+                  "variableReplacementStrategy": "originalfirst",
+                  "adaptiveMarkingPenalty": 0,
+                  "customMarkingAlgorithm": "",
+                  "extendBaseMarkingAlgorithm": true,
+                  "unitTests": [],
+                  "prompt": "<p>ヒント：PとQが同じ道を進むのはどこまでかな。</p>"
+                }
+              ],
+              "scripts": {},
+              "variableReplacements": [],
+              "variableReplacementStrategy": "originalfirst",
+              "adaptiveMarkingPenalty": 0,
+              "customMarkingAlgorithm": "",
+              "extendBaseMarkingAlgorithm": true,
+              "unitTests": [],
+              "prompt": "<p>PとQを順に分類するとどうなりますか。1つ選びなさい。</p>",
+              "minMarks": 0,
+              "maxMarks": 1,
+              "shuffleChoices": true,
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "showCellAnswerState": true,
+              "choices": [
+                "コケ植物とシダ植物",
+                "裸子植物とコケ植物",
+                "シダ植物とコケ植物",
+                "シダ植物と被子植物"
+              ],
+              "matrix": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "distractors": [
+                "<p>シダ植物とコケ植物のうち、維管束をもつのはどちらだったでしょうか。表のPとQをもう一度見比べてみましょう。</p>",
+                "<p>裸子植物は種子をつくるので、Pとは異なります。</p>",
+                "<p>どちらも種子をつくらず、維管束があるPはシダ植物、ないQはコケ植物です。</p>",
+                "<p>被子植物は種子をつくります。Qの記録と比べましょう。</p>"
+              ]
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "all",
+          "maxMarks": 0,
+          "objectives": [],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": []
+        },
+        {
+          "name": "分類できない検索表を直す",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "いろいろな生物とその共通点",
+            "１章 植物の特徴と分類"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>マツとアブラナを見分ける検索表を作りました。「種子をつくるか」に続けて「維管束があるか」と聞くと、どちらも2回とも「はい」になりました。</p>",
+          "advice": "<p>アブラナは子房の中に胚珠があり、マツはむき出しです。「はい」と「いいえ」に分かれます。</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "s1-l017-M3",
+              "marks": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "stepsPenalty": 0,
+              "steps": [
+                {
+                  "type": "information",
+                  "useCustomName": false,
+                  "customName": "",
+                  "marks": 0,
+                  "showCorrectAnswer": true,
+                  "showFeedbackIcon": true,
+                  "scripts": {},
+                  "variableReplacements": [],
+                  "variableReplacementStrategy": "originalfirst",
+                  "adaptiveMarkingPenalty": 0,
+                  "customMarkingAlgorithm": "",
+                  "extendBaseMarkingAlgorithm": true,
+                  "unitTests": [],
+                  "prompt": "<p>ヒント：二つの植物で、胚珠のまわりのつくりを思い出そう。</p>"
+                }
+              ],
+              "scripts": {},
+              "variableReplacements": [],
+              "variableReplacementStrategy": "originalfirst",
+              "adaptiveMarkingPenalty": 0,
+              "customMarkingAlgorithm": "",
+              "extendBaseMarkingAlgorithm": true,
+              "unitTests": [],
+              "prompt": "<p>二つ目の問いをどれに替えると、答えが分かれますか。1つ選びなさい。</p>",
+              "minMarks": 0,
+              "maxMarks": 1,
+              "shuffleChoices": true,
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "showCellAnswerState": true,
+              "choices": [
+                "胚珠が子房に包まれているか。",
+                "根があるか。",
+                "花粉をつくるか。",
+                "胚珠があるか。"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "<p>アブラナは子房の中に胚珠があり、マツはむき出しです。「はい」と「いいえ」に分かれます。</p>",
+                "<p>どちらにも根があるため、同じ道を進みます。</p>",
+                "<p>どちらも花粉をつくります。運ばれ方と有無を区別しましょう。</p>",
+                "<p>どちらも胚珠から種子ができます。胚珠自体の有無では区別できません。</p>"
               ]
             }
           ],
