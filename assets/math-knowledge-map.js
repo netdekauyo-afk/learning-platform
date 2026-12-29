@@ -39,7 +39,10 @@ export function createKnowledgeMastery(data) {
   return function assess(passedLessons) {
     const terminalStates = new Map();
     for (const [id, lessons] of Object.entries(data.requiredLessons)) {
-      if (data.nodes[id].level === "小項目" && everyRequired(lessons, lesson => passedLessons.has(lesson))) {
+      const node = data.nodes[id];
+      const direct = node.level === "小項目" ||
+        (node.school === "中" && node.level === "中項目" && !children.has(id));
+      if (direct && everyRequired(lessons, lesson => passedLessons.has(lesson))) {
         terminalStates.set(id, MASTERED);
       }
     }
