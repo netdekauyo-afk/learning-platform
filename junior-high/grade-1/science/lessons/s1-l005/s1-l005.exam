@@ -51,6 +51,8 @@
       "pickingStrategy": "all-ordered",
       "pickQuestions": 0,
       "questionNames": [
+        "",
+        "",
         ""
       ],
       "variable_overrides": [],
@@ -71,7 +73,7 @@
             "description": ""
           },
           "statement": "<p>顕微鏡を使うと、水中のにごりの中にも、肉眼では見えない小さな生物がいることが分かります。</p>",
-          "advice": "",
+          "advice": "<p>横から見て触れないところまで近づけ、接眼レンズをのぞきながら少しずつ離すと、安全にピントを探せます。</p>",
           "rulesets": {},
           "parts": [
             {
@@ -127,10 +129,210 @@
                 0
               ],
               "distractors": [
-                "",
-                "",
-                "",
-                ""
+                "<p>のぞいたまま近づけると、レンズとガラスの間隔を横から確認できず、ぶつかる危険があります。</p>",
+                "<p>横から見て触れないところまで近づけ、接眼レンズをのぞきながら少しずつ離すと、安全にピントを探せます。</p>",
+                "<p>高倍率では見える範囲が狭いため、最初は低倍率で探します。</p>",
+                "<p>指で押すとガラスが割れるおそれがあります。距離は調節ねじで変えます。</p>"
+              ]
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "all",
+          "maxMarks": 0,
+          "objectives": [],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": []
+        },
+        {
+          "name": "レンズを替えたときの倍率",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "自然の中にあふれる生命",
+            "序章 自然の中にあふれる生命"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>同じ顕微鏡でレンズを次のように組み合わせました。</p><table border=\"1\" style=\"width:100%;text-align:center;table-layout:fixed;overflow-wrap:anywhere\"><tr><th scope=\"col\">観察</th><th scope=\"col\">接眼レンズ</th><th scope=\"col\">対物レンズ</th></tr><tr><th scope=\"row\">A</th><td>10倍</td><td>4倍</td></tr><tr><th scope=\"row\">B</th><td>10倍</td><td>20倍</td></tr></table>",
+          "advice": "<p>Aは10×4＝40倍、Bは10×20＝200倍です。どちらも接眼レンズでさらに10倍に拡大します。</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "s1-l005-M2",
+              "marks": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "stepsPenalty": 0,
+              "steps": [
+                {
+                  "type": "information",
+                  "useCustomName": false,
+                  "customName": "",
+                  "marks": 0,
+                  "showCorrectAnswer": true,
+                  "showFeedbackIcon": true,
+                  "scripts": {},
+                  "variableReplacements": [],
+                  "variableReplacementStrategy": "originalfirst",
+                  "adaptiveMarkingPenalty": 0,
+                  "customMarkingAlgorithm": "",
+                  "extendBaseMarkingAlgorithm": true,
+                  "unitTests": [],
+                  "prompt": "<p>ヒント：対物レンズで拡大した像を、さらにどのレンズで拡大するかな。</p>"
+                }
+              ],
+              "scripts": {},
+              "variableReplacements": [],
+              "variableReplacementStrategy": "originalfirst",
+              "adaptiveMarkingPenalty": 0,
+              "customMarkingAlgorithm": "",
+              "extendBaseMarkingAlgorithm": true,
+              "unitTests": [],
+              "prompt": "<p>観察AとBの顕微鏡全体の倍率は、順に何倍ですか。1つ選びなさい。</p>",
+              "minMarks": 0,
+              "maxMarks": 1,
+              "shuffleChoices": true,
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "showCellAnswerState": true,
+              "choices": [
+                "14倍と30倍",
+                "40倍と200倍",
+                "4倍と20倍",
+                "40倍と80倍"
+              ],
+              "matrix": [
+                0,
+                1,
+                0,
+                0
+              ],
+              "distractors": [
+                "<p>倍率を足すと14と30になりますが、二段階の拡大では倍率をかけます。</p>",
+                "<p>Aは10×4＝40倍、Bは10×20＝200倍です。どちらも接眼レンズでさらに10倍に拡大します。</p>",
+                "<p>それは対物レンズだけの倍率です。接眼レンズも使っています。</p>",
+                "<p>Bでは4倍のレンズを外します。20倍と組み合わせるのは10倍の接眼レンズです。</p>"
+              ]
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "all",
+          "maxMarks": 0,
+          "objectives": [],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": []
+        },
+        {
+          "name": "高倍率にする前のひと工夫",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "自然の中にあふれる生命",
+            "序章 自然の中にあふれる生命"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>像の上下左右が逆になる顕微鏡で、動かない試料の像が視野の左上の端に見えます。高倍率にして詳しく観察したいと思います。</p>",
+          "advice": "<p>左上へ動かすと像は逆の右下へ進みます。中央に寄せておくと、高倍率で視野が狭くなっても見失いにくくなります。</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "s1-l005-M3",
+              "marks": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "stepsPenalty": 0,
+              "steps": [
+                {
+                  "type": "information",
+                  "useCustomName": false,
+                  "customName": "",
+                  "marks": 0,
+                  "showCorrectAnswer": true,
+                  "showFeedbackIcon": true,
+                  "scripts": {},
+                  "variableReplacements": [],
+                  "variableReplacementStrategy": "originalfirst",
+                  "adaptiveMarkingPenalty": 0,
+                  "customMarkingAlgorithm": "",
+                  "extendBaseMarkingAlgorithm": true,
+                  "unitTests": [],
+                  "prompt": "<p>ヒント：像を中央に移す向きを、横と縦に分けて考えよう。</p>"
+                }
+              ],
+              "scripts": {},
+              "variableReplacements": [],
+              "variableReplacementStrategy": "originalfirst",
+              "adaptiveMarkingPenalty": 0,
+              "customMarkingAlgorithm": "",
+              "extendBaseMarkingAlgorithm": true,
+              "unitTests": [],
+              "prompt": "<p>像を中央に寄せてから倍率を上げるには、プレパラートをどちらへ少し動かしますか。1つ選びなさい。</p>",
+              "minMarks": 0,
+              "maxMarks": 1,
+              "shuffleChoices": true,
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "showCellAnswerState": true,
+              "choices": [
+                "右下",
+                "右上",
+                "左下",
+                "左上"
+              ],
+              "matrix": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "distractors": [
+                "<p>右下へ動かすと像は左上へ進み、端に近づきます。</p>",
+                "<p>像は左下へ動きます。下には進みますが、左端に近づきます。</p>",
+                "<p>像は右上へ動きます。右には進みますが、上端に近づきます。</p>",
+                "<p>左上へ動かすと像は逆の右下へ進みます。中央に寄せておくと、高倍率で視野が狭くなっても見失いにくくなります。</p>"
               ]
             }
           ],
