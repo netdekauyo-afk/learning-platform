@@ -182,12 +182,35 @@
 [data-math-knowledge-map] .map-links a,
 [data-math-knowledge-map] .map-cross a { display: inline-flex; align-items: center; min-height: max(44px, 2.75rem); }
 [data-math-knowledge-map] .map-cross { padding-inline-start: 1.3rem; }
+@container (min-width: 700px) {
+  [data-math-knowledge-map][data-school="elementary"] .map-pillars {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: max-content auto;
+  }
+}
 @container (max-width: 699px) {
   [data-math-knowledge-map] .map-pillars { grid-template-columns: repeat(2, minmax(0,1fr)); }
   [data-math-knowledge-map] .map-bar-row { grid-template-columns: 1fr; }
 }
 @container (max-width: 319px) {
   [data-math-knowledge-map] .map-pillars { grid-template-columns: 1fr; }
+}
+@container (max-width: 599px) {
+  [data-school="elementary"] .map-track:has(> :nth-child(6)) {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--color-muted);
+  }
+}
+@container (max-width: 449px) {
+  [data-school="elementary"] .map-track:has(> :nth-child(4)) {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--color-muted);
+  }
+  [data-school="elementary"] .map-unit:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 @media (forced-colors: active) {
   [data-math-knowledge-map] :is(.map-unit,.map-band,.map-legend i) {
