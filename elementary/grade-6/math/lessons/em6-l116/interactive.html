@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小学6年算数・第116時限 島の面積を見積もる</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);--block:#5CC8FF;--accent:#67B7FF;--yellow:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}.controls:empty{display:none}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer;color:#fff}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.g-note{text-align:center;font-weight:800;font-size:.92rem}
+.warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
+svg.fig{width:100%;height:auto;display:block}
+svg text{font-family:inherit;font-weight:900;fill:#fff;font-size:14px}
+.slot{min-width:64px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
+.slot.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.slot small{font-size:.62rem;display:block;line-height:1.15;font-weight:800}
+.slotrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pad .mini-btn{min-height:48px;font-size:1.15rem;padding-inline:2px}
+.padbar{background:#16283C;border:2px solid var(--border);border-radius:14px;padding:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chips .mini-btn{flex:1 1 84px;min-height:52px;font-size:1.05rem}
+.bigchoice{display:flex;gap:8px;flex-wrap:wrap}
+.bigchoice .mini-btn{flex:1 1 120px;min-height:52px;font-size:1.02rem}
+.msg{text-align:center;font-weight:900;color:var(--yellow);min-height:1.4em}
+.eqbig{font-weight:900;font-size:clamp(1.2rem,5vw,1.6rem);text-align:center}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--yellow);cursor:pointer}
+.stepperrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900}
+.stepperrow .mini-btn{min-width:52px;min-height:50px;font-size:1.2rem}
+.stepperrow .val{min-width:110px;text-align:center;font-size:1.15rem}
+.tbl{width:100%;border-collapse:collapse;text-align:center;font-weight:900;font-size:.98rem}
+.tbl th,.tbl td{border:1.5px solid var(--border);padding:6px 3px}
+.tbl .cur{background:rgba(244,201,93,.30)}
+.tbl.wide1{table-layout:fixed}.tbl.wide1 th:first-child{width:36%}
+.tbl .slot{min-width:0;width:100%;min-height:48px;font-size:1.15rem;padding:2px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.18;font-weight:900}
+.frac .fn{border-bottom:2.5px solid currentColor;padding:0 .22em}
+.frac .fd{padding:0 .22em}
+.arrowrows{display:flex;flex-direction:column;gap:4px;font-weight:900;font-size:1.05rem;text-align:center}
+.barwrap{display:flex;flex-direction:column;gap:3px;min-width:0}
+.barlab{font-weight:800;font-size:.88rem}
+.bar{position:relative;width:100%;height:30px;border:2.5px solid #fff;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.06)}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:#5CC8FF;display:block}
+.bar i.over{background:repeating-linear-gradient(45deg,#F48B82 0 6px,rgba(244,139,130,.35) 6px 12px)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-weight:800;font-size:.88rem;justify-content:center}
+.legend i{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:4px;border:1.5px solid #fff}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}}
+ruby rt{font-size:.55em;font-weight:700}
+
+.cell-red{background:rgba(244,139,130,.45)!important;box-shadow:inset 0 0 0 2.5px var(--wrong)}
+.slot.locked{opacity:.55;border-style:dashed}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mini-panel{border:1.5px solid var(--border);border-radius:12px;padding:8px 6px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:6px;min-width:0;text-align:center;font-weight:900}
+.mini-panel .slot{min-width:0;width:100%}
+.animals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.animal{min-height:86px;border-radius:12px;border:2px solid var(--border);background:var(--card);cursor:pointer;padding:4px 2px;font-weight:900;font-size:.9rem;display:flex;flex-direction:column;align-items:center;gap:2px}
+.animal:active{transform:scale(.96)}
+.animal svg{width:100%;max-width:64px;height:auto;display:block}
+.bigread{text-align:center;font-weight:900;font-size:clamp(1.05rem,4vw,1.3rem)}
+.logwrap{overflow-x:auto}
+.choicecol{display:flex;flex-direction:column;gap:8px}
+.tbl.fixed{table-layout:fixed}.tbl.fixed th:first-child{width:15%}.tbl.fixed .slot{font-size:1rem}.tbl.fixed .slot small{display:none}
+.choicecol .mini-btn{min-height:50px;font-size:1rem;text-align:left;padding:8px 12px}
+
+.tabs{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.tabs .mini-btn{flex:1 1 84px;min-height:48px;font-size:.98rem}
+.eqrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.15rem;text-align:center}
+.arrowbox{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:74px}
+.arrowbox .tag{min-height:30px;padding:2px 10px;border-radius:999px;border:2px dashed var(--yellow);color:var(--yellow);font-size:.95rem;background:rgba(244,201,93,.12)}
+.arrowbox .arr{font-size:1.5rem;line-height:1;color:var(--block)}
+.fracslot{display:inline-flex;flex-direction:column;align-items:center;gap:3px;vertical-align:middle}
+.fracslot .slot{min-width:58px;min-height:46px;font-size:1.15rem}
+.fracslot .fbar{width:64px;border-top:3px solid #fff}
+.bottles{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.bottle{min-width:84px;min-height:92px;border-radius:12px;border:2.5px solid var(--border);background:var(--card);cursor:pointer;font-weight:900;font-size:.95rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px}
+.bottle:active{transform:scale(.96)}
+.bottle.on{border-color:var(--yellow);background:#27486B;box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.bottle .cube{width:44px;height:44px;border:2.5px solid #fff;border-radius:6px;background:rgba(92,200,255,.25);display:flex;align-items:center;justify-content:center;font-size:.8rem}
+.bottle.on .cube{background:rgba(92,200,255,.75)}
+.sumrow{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;font-weight:800;font-size:.9rem}
+.sumrow span{border:1.5px solid var(--border);border-radius:999px;padding:3px 9px;background:rgba(255,255,255,.05)}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card" aria-label="小学6年算数・第116時限">
+<header class="header">
+<span id="badge" class="badge">小学6年算数・第116時限</span>
+<h1 id="question" class="question">方眼の1マスの1辺は1kmだよ。島の輪<ruby>郭<rt>かく</rt></ruby>を、三角形と台形の2通りの形に見立てて、島の面積を見積もろう。下の辺の両はしは、どちらの形でも同じ点に固定するよ。</h1>
+<p id="guide" class="guide">「三角形で見る」と「台形で見る」を切りかえて、余る部分と足りない部分の色を見比べよう。マスを数えて、辺の長さと高さと面積を入力しよう。</p>
+</header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions">
+<button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+</div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど あそぶ</button></div>
+</section>
+</main>
+<script>
+(function(){
+
+const el={stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
+let s;
+function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
+function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function correct(html){setFeedback("correct",html);}
+function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。表や図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
+function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
+function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
+function slotHtml(id,label,locked){
+ const v=s.vals[id];
+ return '<button type="button" class="slot'+(s.selSlot===id?" sel":"")+(locked?" locked":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+(locked?"。まだ入れられない":"")+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
+}
+function padHtml(names){
+ let h='<div class="padbar"><div class="g-note">'+(s.selSlot?names[s.selSlot]+"に入れる数字をえらぼう":"□をタップして数字を入れよう")+'</div><div class="pad">';
+ for(let d=1;d<=9;d++)h+='<button type="button" class="mini-btn" data-digit="'+d+'">'+d+'</button>';
+ h+='<button type="button" class="mini-btn" data-digit="0">0</button>';
+ h+='<button type="button" class="mini-btn" data-digit=".">.</button>';
+ h+='<button type="button" class="mini-btn" id="padDel">けす</button></div></div>';
+ return h;
+}
+function bindPad(onChange,lockedFn){
+ document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{
+  if(lockedFn&&lockedFn(b.dataset.slot)){s.msg=lockedFn(b.dataset.slot);return;}
+  s.selSlot=b.dataset.slot;s.msg="";
+ }));
+ document.querySelectorAll("[data-digit]").forEach(b=>b.onclick=upd(()=>{
+  if(!s.selSlot){s.msg="先に□をタップしてね。";return;}
+  const before=s.vals[s.selSlot];
+  if(b.dataset.digit==="."&&before.includes("."))return;
+  if(b.dataset.digit==="."&&before===""){s.vals[s.selSlot]="0.";}
+  else if(before.length<6)s.vals[s.selSlot]+=b.dataset.digit;
+  else return;
+  if(onChange)onChange(s.selSlot);
+ }));
+ on("padDel",()=>{if(!s.selSlot){s.msg="先に□をタップしてね。";return;}if(s.vals[s.selSlot]==="")return;s.vals[s.selSlot]=s.vals[s.selSlot].slice(0,-1);if(onChange)onChange(s.selSlot);});
+}
+function num(id){const v=parseFloat(s.vals[id]);return isFinite(v)?v:NaN;}
+function near(id,target){return Math.round(num(id)*1000)===Math.round(target*1000);}
+function frac(n,d){return '<span class="frac" role="img" aria-label="'+d+'分の'+n+'"><span class="fn" aria-hidden="true">'+n+'</span><span class="fd" aria-hidden="true">'+d+'</span></span>';}
+function gcd(a,b){return b?gcd(b,a%b):a;}
+function fmtRat(n,d){
+ const g=gcd(Math.abs(n),Math.abs(d));n/=g;d/=g;
+ if(d===1)return ""+n;
+ return frac(n,d);
+}
+function msgHtml(){return s.msg?'<div class="msg" role="status">'+s.msg+'</div>':"";}
+
+
+
+const NAMES={tb:"三角形の底辺",th:"三角形の高さ",ta:"三角形の面積",ut:"台形の上底",lb:"台形の下底",th2:"台形の高さ",ta2:"台形の面積"};
+const ISL=[[0,0],[5,1],[12,0],[10,4],[6,8],[2,5]];
+const TRI=[[0,0],[12,0],[6,8]];
+const TRAP=[[0,0],[12,0],[8,6],[4,6]];
+function start(){s={warn:null,selSlot:null,msg:"",mode:"tri",seen:{tri:true,trap:false},choice:null,
+ vals:{tb:"",th:"",ta:"",ut:"",lb:"",th2:"",ta2:""}};setFeedback(null,"");render();}
+function X(x){return 30+x*25;} function Y(y){return 232-y*25;}
+function pts(a){return a.map(p=>X(p[0])+","+Y(p[1])).join(" ");}
+function fig(){
+ const shape=s.mode==="tri"?TRI:TRAP;
+ let h='<svg class="fig" viewBox="0 0 360 262" role="img" aria-label="方眼の上の島の図。1マスの1辺は1キロメートル。'
+  +(s.mode==="tri"?"三角形は下の辺の両はしと島のいちばん高い点を結んだ形で、下の辺は12マス分、高さは8マス分。"
+                   :"台形は下の辺の両はしを固定し、高さ6マス分のところに長さ4マス分の上底を中央に置いた形。")
+  +'青緑は島と重なる部分、赤は形が島からはみ出す余りの部分、黄は島のうち形に入らない不足の部分。">';
+ h+='<defs><clipPath id="islclip"><polygon points="'+pts(ISL)+'"/></clipPath></defs>';
+ for(let i=0;i<=12;i++)h+='<line x1="'+X(i)+'" y1="'+Y(0)+'" x2="'+X(i)+'" y2="'+Y(8)+'" stroke="#466A8C" stroke-width="1"/>';
+ for(let j=0;j<=8;j++)h+='<line x1="'+X(0)+'" y1="'+Y(j)+'" x2="'+X(12)+'" y2="'+Y(j)+'" stroke="#466A8C" stroke-width="1"/>';
+ h+='<polygon points="'+pts(ISL)+'" fill="#F4C95D" fill-opacity="0.55"/>';
+ h+='<polygon points="'+pts(shape)+'" fill="#F48B82" fill-opacity="0.55"/>';
+ h+='<polygon points="'+pts(shape)+'" fill="#3E9C87" fill-opacity="0.85" clip-path="url(#islclip)"/>';
+ h+='<polygon points="'+pts(ISL)+'" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>';
+ h+='<polygon points="'+pts(shape)+'" fill="none" stroke="#5CC8FF" stroke-width="3.5" stroke-linejoin="round"/>';
+ [[0,0],[12,0]].forEach(p=>{h+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="6" fill="#F4C95D" stroke="#0D1622" stroke-width="2"/>';});
+ const tops=s.mode==="tri"?[[6,8]]:[[4,6],[8,6]];
+ tops.forEach(p=>{h+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="6" fill="#5CC8FF" stroke="#0D1622" stroke-width="2"/>';});
+ h+='<text x="30" y="256">下の辺の両はし（黄の点）は固定</text></svg>';
+ return h;
+}
+function render(){
+ let h='<div class="panel"><div class="panel-title">島を見立てる形を切りかえよう</div>'
+  +'<div class="bigchoice">'
+  +'<button type="button" class="mini-btn'+(s.mode==="tri"?" is-selected":"")+'" id="modeTri" aria-pressed="'+(s.mode==="tri")+'">三角形で見る</button>'
+  +'<button type="button" class="mini-btn'+(s.mode==="trap"?" is-selected":"")+'" id="modeTrap" aria-pressed="'+(s.mode==="trap")+'">台形で見る</button></div>'
+  +fig()
+  +'<div class="legend"><span><i style="background:#3E9C87"></i>重なる部分</span>'
+  +'<span><i style="background:#F48B82"></i>余る部分</span>'
+  +'<span><i style="background:#F4C95D"></i>足りない部分</span></div>'
+  +'<div class="g-note">1マスの1辺は1km。余る部分と足りない部分が、だいたい打ち消し合う見立てだよ。</div>'+msgHtml()+'</div>';
+ h+='<div class="panel"><div class="panel-title">三角形で見積もる</div>'
+  +'<div class="slotrow"><span>底辺</span>'+slotHtml("tb",NAMES.tb)+'<span>km</span><span>高さ</span>'+slotHtml("th",NAMES.th)+'<span>km</span></div>'
+  +'<div class="slotrow"><span>面積は約</span>'+slotHtml("ta",NAMES.ta)+'<span>km²</span></div></div>';
+ h+='<div class="panel"><div class="panel-title">台形で見積もる</div>'
+  +'<div class="slotrow"><span>上底</span>'+slotHtml("ut",NAMES.ut)+'<span>km</span><span>下底</span>'+slotHtml("lb",NAMES.lb)+'<span>km</span><span>高さ</span>'+slotHtml("th2",NAMES.th2)+'<span>km</span></div>'
+  +'<div class="slotrow"><span>面積は約</span>'+slotHtml("ta2",NAMES.ta2)+'<span>km²</span></div></div>';
+ h+='<div class="panel"><div class="panel-title">この見積もりで分かった面積は、どちらかな</div>'
+  +'<div class="bigchoice">'
+  +'<button type="button" class="mini-btn'+(s.choice==="approx"?" is-selected":"")+'" data-choice="approx" aria-pressed="'+(s.choice==="approx")+'">約の面積（見積もり）</button>'
+  +'<button type="button" class="mini-btn'+(s.choice==="exact"?" is-selected":"")+'" data-choice="exact" aria-pressed="'+(s.choice==="exact")+'">正確な面積</button>'
+  +'</div></div>';
+ el.stage.innerHTML=warnWrap(h,"main");
+ el.controls.innerHTML=padHtml(NAMES);
+ bindPad();
+ on("modeTri",()=>{s.mode="tri";s.seen.tri=true;s.msg="";});
+ on("modeTrap",()=>{s.mode="trap";s.seen.trap=true;s.msg="";});
+ document.querySelectorAll("[data-choice]").forEach(b=>b.onclick=upd(()=>{s.choice=b.dataset.choice;s.msg="";}));
+}
+function check(){
+ const miss=[];
+ if(!s.seen.trap)miss.push("「台形で見る」の操作");
+ Object.keys(NAMES).forEach(k=>{if(s.vals[k]==="")miss.push(NAMES[k]);});
+ if(!s.choice)miss.push("約か正確かをえらぶこと");
+ if(miss.length)return hint("main","まだできていないところがあるよ。"+miss.join("、")+"をやろう。");
+ const ok=near("tb",12)&&near("th",8)&&near("ta",48)&&near("ut",4)&&near("lb",12)&&near("th2",6)&&near("ta2",48)&&s.choice==="approx";
+ if(!ok)return wrongBulk("マスを数え直して、三角形は最高の点までの高さ、台形は上底・下底・高さが図と合っているか見直そう。");
+ return correct("せいかい！三角形では12×8÷2=48、台形では(12+4)×6÷2=48で、どちらも約48km²だね。"
+  +"<br>形からはみ出す余りの部分と、形に入らない足りない部分がだいたい打ち消し合うように見立てたので、これは正確な面積ではなく、約の面積（見積もり）だよ。");
+}
+
+el.checkBtn.onclick=()=>check();
+el.resetBtn.onclick=()=>start();
+el.replayBtn.onclick=()=>start();
+start();
+})();
+</script>
+</body>
+</html>

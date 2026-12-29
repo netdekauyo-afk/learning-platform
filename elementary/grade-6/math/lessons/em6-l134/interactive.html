@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小学6年算数・第134時限 単位量あたりの大きさと関係の復習</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);--block:#5CC8FF;--accent:#67B7FF;--yellow:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}.controls:empty{display:none}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer;color:#fff}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.g-note{text-align:center;font-weight:800;font-size:.92rem}
+.warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
+svg.fig{width:100%;height:auto;display:block}
+svg text{font-family:inherit;font-weight:900;fill:#fff;font-size:14px}
+.slot{min-width:64px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
+.slot.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.slot small{font-size:.62rem;display:block;line-height:1.15;font-weight:800}
+.slotrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pad .mini-btn{min-height:48px;font-size:1.15rem;padding-inline:2px}
+.padbar{background:#16283C;border:2px solid var(--border);border-radius:14px;padding:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chips .mini-btn{flex:1 1 84px;min-height:52px;font-size:1.05rem}
+.bigchoice{display:flex;gap:8px;flex-wrap:wrap}
+.bigchoice .mini-btn{flex:1 1 120px;min-height:52px;font-size:1.02rem}
+.msg{text-align:center;font-weight:900;color:var(--yellow);min-height:1.4em}
+.eqbig{font-weight:900;font-size:clamp(1.2rem,5vw,1.6rem);text-align:center}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--yellow);cursor:pointer}
+.stepperrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900}
+.stepperrow .mini-btn{min-width:52px;min-height:50px;font-size:1.2rem}
+.stepperrow .val{min-width:110px;text-align:center;font-size:1.15rem}
+.tbl{width:100%;border-collapse:collapse;text-align:center;font-weight:900;font-size:.98rem}
+.tbl th,.tbl td{border:1.5px solid var(--border);padding:6px 3px}
+.tbl .cur{background:rgba(244,201,93,.30)}
+.tbl.wide1{table-layout:fixed}.tbl.wide1 th:first-child{width:36%}
+.tbl .slot{min-width:0;width:100%;min-height:48px;font-size:1.15rem;padding:2px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.18;font-weight:900}
+.frac .fn{border-bottom:2.5px solid currentColor;padding:0 .22em}
+.frac .fd{padding:0 .22em}
+.arrowrows{display:flex;flex-direction:column;gap:4px;font-weight:900;font-size:1.05rem;text-align:center}
+.barwrap{display:flex;flex-direction:column;gap:3px;min-width:0}
+.barlab{font-weight:800;font-size:.88rem}
+.bar{position:relative;width:100%;height:30px;border:2.5px solid #fff;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.06)}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:#5CC8FF;display:block}
+.bar i.over{background:repeating-linear-gradient(45deg,#F48B82 0 6px,rgba(244,139,130,.35) 6px 12px)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-weight:800;font-size:.88rem;justify-content:center}
+.legend i{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:4px;border:1.5px solid #fff}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}}
+ruby rt{font-size:.55em;font-weight:700}
+
+.cell-red{background:rgba(244,139,130,.45)!important;box-shadow:inset 0 0 0 2.5px var(--wrong)}
+.slot.locked{opacity:.55;border-style:dashed}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mini-panel{border:1.5px solid var(--border);border-radius:12px;padding:8px 6px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:6px;min-width:0;text-align:center;font-weight:900}
+.mini-panel .slot{min-width:0;width:100%}
+.animals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.animal{min-height:86px;border-radius:12px;border:2px solid var(--border);background:var(--card);cursor:pointer;padding:4px 2px;font-weight:900;font-size:.9rem;display:flex;flex-direction:column;align-items:center;gap:2px}
+.animal:active{transform:scale(.96)}
+.animal svg{width:100%;max-width:64px;height:auto;display:block}
+.bigread{text-align:center;font-weight:900;font-size:clamp(1.05rem,4vw,1.3rem)}
+.logwrap{overflow-x:auto}
+.choicecol{display:flex;flex-direction:column;gap:8px}
+.tbl.fixed{table-layout:fixed}.tbl.fixed th:first-child{width:15%}.tbl.fixed .slot{font-size:1rem}.tbl.fixed .slot small{display:none}
+.choicecol .mini-btn{min-height:50px;font-size:1rem;text-align:left;padding:8px 12px}
+
+.tabs{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.tabs .mini-btn{flex:1 1 84px;min-height:48px;font-size:.98rem}
+.eqrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.15rem;text-align:center}
+.fracslot{display:inline-flex;flex-direction:column;align-items:center;gap:3px;vertical-align:middle}
+.fracslot .slot{min-width:58px;min-height:46px;font-size:1.15rem}
+.fracslot .fbar{width:64px;border-top:3px solid #fff}
+.tokrow{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.tokrow .mini-btn{flex:0 1 56px;min-height:50px;font-size:1.15rem}
+.exprbox{border:2.5px dashed var(--yellow);border-radius:12px;padding:10px;min-height:58px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.3rem;overflow-wrap:anywhere;text-align:center}
+.numchip{min-width:52px;min-height:48px;padding:4px 10px;border-radius:10px;border:2.5px solid var(--border);background:var(--card);font-size:1.25rem;font-weight:900;cursor:pointer}
+.numchip.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.45)}
+.fraccard{min-width:96px;min-height:104px;border-radius:14px;border:2.5px solid var(--border);background:var(--card);cursor:pointer;font-weight:900;font-size:1.25rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px}
+.fraccard.on{border-color:var(--yellow);background:#27486B}
+.fraccard small{font-size:.8rem}
+.signbtn{min-width:60px;min-height:60px;border-radius:12px;border:2.5px solid var(--yellow);background:rgba(244,201,93,.12);font-size:1.5rem;font-weight:900;cursor:pointer}
+.pricegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pricecard{border:2px solid var(--border);border-radius:12px;padding:8px 5px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;font-weight:900;min-width:0}
+.pricecard .amt{font-size:1.12rem}
+.pricecard .mini-btn{width:100%;min-height:46px;font-size:.88rem;padding:4px 2px}
+@media(max-width:420px){.pricegrid{gap:5px}.pricecard .amt{font-size:1rem}}
+
+.shapegrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.shapegrid .mini-btn{min-height:50px;padding:4px 2px;font-size:.92rem}
+@media(max-width:420px){.shapegrid .mini-btn{font-size:.82rem}}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card" aria-label="小学6年算数・第134時限">
+<header class="header">
+<span id="badge" class="badge">小学6年算数・第134時限</span>
+<h1 id="question" class="question">①A室は20m²に12人、B室は30m²に15人いるよ。どちらが混んでいるかな。1m²あたりの人数も求めよう。②時速60kmで2時間30分進む道のりを求めよう。札で小問を切りかえよう。</h1>
+<p id="guide" class="guide">同じ広さに並べ直したり、1時間分の帯をつないだりして、そろえてから比べよう。切りかえても操作と入力は残るよ。</p>
+</header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions">
+<button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+</div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど あそぶ</button></div>
+</section>
+</main>
+<script>
+(function(){
+
+const el={stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
+let s;
+function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
+function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function correct(html){setFeedback("correct",html);}
+function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。表や図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
+function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
+function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
+function slotHtml(id,label,locked){
+ const v=s.vals[id];
+ return '<button type="button" class="slot'+(s.selSlot===id?" sel":"")+(locked?" locked":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+(locked?"。まだ入れられない":"")+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
+}
+function padHtml(names){
+ let h='<div class="padbar"><div class="g-note">'+(s.selSlot?names[s.selSlot]+"に入れる数字をえらぼう":"□をタップして数字を入れよう")+'</div><div class="pad">';
+ for(let d=1;d<=9;d++)h+='<button type="button" class="mini-btn" data-digit="'+d+'">'+d+'</button>';
+ h+='<button type="button" class="mini-btn" data-digit="0">0</button>';
+ h+='<button type="button" class="mini-btn" data-digit=".">.</button>';
+ h+='<button type="button" class="mini-btn" id="padDel">けす</button></div></div>';
+ return h;
+}
+function bindPad(onChange,lockedFn){
+ document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{
+  if(lockedFn&&lockedFn(b.dataset.slot)){s.msg=lockedFn(b.dataset.slot);return;}
+  s.selSlot=b.dataset.slot;s.msg="";
+ }));
+ document.querySelectorAll("[data-digit]").forEach(b=>b.onclick=upd(()=>{
+  if(!s.selSlot){s.msg="先に□をタップしてね。";return;}
+  const before=s.vals[s.selSlot];
+  if(b.dataset.digit==="."&&before.includes("."))return;
+  if(b.dataset.digit==="."&&before===""){s.vals[s.selSlot]="0.";}
+  else if(before.length<6)s.vals[s.selSlot]+=b.dataset.digit;
+  else return;
+  if(onChange)onChange(s.selSlot);
+ }));
+ on("padDel",()=>{if(!s.selSlot){s.msg="先に□をタップしてね。";return;}if(s.vals[s.selSlot]==="")return;s.vals[s.selSlot]=s.vals[s.selSlot].slice(0,-1);if(onChange)onChange(s.selSlot);});
+}
+function num(id){const v=parseFloat(s.vals[id]);return isFinite(v)?v:NaN;}
+function near(id,target){return Math.round(num(id)*1000)===Math.round(target*1000);}
+function frac(n,d){return '<span class="frac" role="img" aria-label="'+d+'分の'+n+'"><span class="fn" aria-hidden="true">'+n+'</span><span class="fd" aria-hidden="true">'+d+'</span></span>';}
+function gcd(a,b){return b?gcd(b,a%b):a;}
+function fmtRat(n,d){
+ const g=gcd(Math.abs(n),Math.abs(d));n/=g;d/=g;
+ if(d===1)return ""+n;
+ return frac(n,d);
+}
+function msgHtml(){return s.msg?'<div class="msg" role="status">'+s.msg+'</div>':"";}
+
+
+
+
+const NAMES={perA:"A室の1平方メートルあたりの人数",perB:"B室の1平方メートルあたりの人数",
+ half:"30分で進む道のり",dist:"進む道のり"};
+const TABS=["①混みぐあい","②速さと道のり"];
+const CROWD=["B室","同じ","A室"];
+function start(){s={warn:null,selSlot:null,msg:"",cur:0,aCopies:1,bCopies:1,
+ aTouched:false,bTouched:false,crowd:null,units:0,
+ vals:{perA:"",perB:"",half:"",dist:""}};
+ setFeedback(null,"");render();}
+function roomsFig(){
+ const rowsA=1,rowsB=s.bCopies>4?2:1;
+ const H=54+rowsA*52+rowsB*52;
+ let h='<svg class="fig" viewBox="0 0 360 '+H+'" role="img" aria-label="A室は20平方メートルに12人で'+s.aCopies+'室分、B室は30平方メートルに15人で'+s.bCopies+'室分を並べた図。同じ広さにそろえて比べる。">';
+ h+='<text x="10" y="22">A室（20m²に12人）×'+s.aCopies+'室分</text>';
+ for(let i=0;i<s.aCopies;i++){
+  const x=10+i*62;
+  h+='<rect x="'+x+'" y="30" width="56" height="44" fill="#5CC8FF" fill-opacity="0.55" stroke="#FFFFFF" stroke-width="2.5"/>'
+   +'<text x="'+(x+6)+'" y="50" font-size="12">20m²</text><text x="'+(x+10)+'" y="68" font-size="12">12人</text>';
+ }
+ const yB=30+52+24;
+ h+='<text x="10" y="'+(yB-6)+'">B室（30m²に15人）×'+s.bCopies+'室分</text>';
+ for(let i=0;i<s.bCopies;i++){
+  const row=i<4?0:1,col=i<4?i:i-4;
+  const x=10+col*90,y=yB+row*52;
+  h+='<rect x="'+x+'" y="'+y+'" width="84" height="44" fill="#3E9C87" fill-opacity="0.6" stroke="#FFFFFF" stroke-width="2.5"/>'
+   +'<text x="'+(x+16)+'" y="'+(y+20)+'" font-size="12">30m²</text><text x="'+(x+20)+'" y="'+(y+38)+'" font-size="12">15人</text>';
+ }
+ return h+'</svg>';
+}
+function speedFig(){
+ const W=Math.max(360,40+s.units*56);
+ let h='<svg class="fig" viewBox="0 0 '+W+' 150" role="img" aria-label="時速60キロメートルで進む道のりの帯。30分分の帯を'+s.units+'本つないである。30分分の道のりと全体の道のりはあき。">';
+ if(s.units===0)h+='<text x="20" y="70">帯を1本ずつつないでみよう</text>';
+ for(let i=0;i<s.units;i++){
+  const x=20+i*56;
+  h+='<rect x="'+x+'" y="44" width="54" height="40" fill="'+(i%2?"#3E9C87":"#5CC8FF")+'" fill-opacity="0.65" stroke="#FFFFFF" stroke-width="2.5"/>'
+   +'<text x="'+(x+4)+'" y="69" font-size="12">30分</text>';
+ }
+ for(let p=0;p+1<s.units;p+=2){
+  const x=20+p*56;
+  h+='<text x="'+(x+16)+'" y="30">1時間・60km</text>';
+ }
+ if(s.units%2===1){
+  const x=20+(s.units-1)*56;
+  h+='<text x="'+(x-2)+'" y="30">□km</text>';
+ }
+ h+='<text x="20" y="118">つないだ帯 '+s.units+'本（1本は30分分）</text></svg>';
+ return h;
+}
+function render(){
+ let h='<div class="panel"><div class="panel-title">小問を切りかえよう（入力は残るよ）</div><div class="tabs">';
+ TABS.forEach((t,i)=>{h+='<button type="button" class="mini-btn'+(s.cur===i?" is-selected":"")+'" data-tab="'+i+'" aria-pressed="'+(s.cur===i)+'">'+t+'</button>';});
+ h+='</div>'+msgHtml()+'</div>';
+ if(s.cur===0){
+  h+='<div class="panel"><div class="panel-title">A室とB室、どちらが混んでいるかな</div>'+roomsFig()
+   +'<div class="stepperrow"><button type="button" class="mini-btn" id="aMinus" aria-label="A室の室分を1減らす">−1</button>'
+   +'<span class="val">A室 '+s.aCopies+'室分</span>'
+   +'<button type="button" class="mini-btn" id="aPlus" aria-label="A室の室分を1増やす">+1</button></div>'
+   +'<div class="stepperrow"><button type="button" class="mini-btn" id="bMinus" aria-label="B室の室分を1減らす">−1</button>'
+   +'<span class="val">B室 '+s.bCopies+'室分</span>'
+   +'<button type="button" class="mini-btn" id="bPlus" aria-label="B室の室分を1増やす">+1</button></div>'
+   +'<div class="g-note">両方の広さが同じになるように並べ直して比べよう。</div>'
+   +'<div class="g-note">混んでいるのはどちらかな</div><div class="chips">';
+  CROWD.forEach((c,j)=>{h+='<button type="button" class="mini-btn'+(s.crowd===j?" is-selected":"")+'" data-crowd="'+j+'" aria-pressed="'+(s.crowd===j)+'">'+c+'</button>';});
+  h+='</div>'
+   +'<div class="slotrow"><span>A室 1m²あたり</span>'+slotHtml("perA",NAMES.perA)+'<span>人</span></div>'
+   +'<div class="slotrow"><span>B室 1m²あたり</span>'+slotHtml("perB",NAMES.perB)+'<span>人</span></div></div>';
+ }else{
+  h+='<div class="panel"><div class="panel-title">時速60kmで2時間30分進む道のり</div>'+speedFig()
+   +'<div class="stepperrow"><button type="button" class="mini-btn" id="uMinus" aria-label="30分分の帯を1本減らす">−1本</button>'
+   +'<span class="val">帯 '+s.units+'本</span>'
+   +'<button type="button" class="mini-btn" id="uPlus" aria-label="30分分の帯を1本増やす">+1本</button></div>'
+   +'<div class="g-note">1時間分の帯と、その半分の帯をつないで、問題の時間に合わせよう。</div>'
+   +'<div class="slotrow"><span>30分では</span>'+slotHtml("half",NAMES.half)+'<span>km</span></div>'
+   +'<div class="slotrow"><span>道のりは</span>'+slotHtml("dist",NAMES.dist)+'<span>km</span></div></div>';
+ }
+ el.stage.innerHTML=warnWrap(h,"main");
+ el.controls.innerHTML=padHtml(NAMES);
+ bindPad();
+ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.cur=parseInt(b.dataset.tab);s.selSlot=null;s.msg="";}));
+ on("aPlus",()=>{if(s.aCopies>=5){s.msg="A室はこれ以上並べられないよ。";return;}s.aCopies++;s.aTouched=true;s.msg="";});
+ on("aMinus",()=>{if(s.aCopies<=1){s.msg="A室は1室分より減らせないよ。";return;}s.aCopies--;s.aTouched=true;s.msg="";});
+ on("bPlus",()=>{if(s.bCopies>=5){s.msg="B室はこれ以上並べられないよ。";return;}s.bCopies++;s.bTouched=true;s.msg="";});
+ on("bMinus",()=>{if(s.bCopies<=1){s.msg="B室は1室分より減らせないよ。";return;}s.bCopies--;s.bTouched=true;s.msg="";});
+ document.querySelectorAll("[data-crowd]").forEach(b=>b.onclick=upd(()=>{s.crowd=parseInt(b.dataset.crowd);s.msg="";}));
+ on("uPlus",()=>{if(s.units>=8){s.msg="帯はこれ以上つなげないよ。";return;}s.units++;s.msg="";});
+ on("uMinus",()=>{if(s.units<=0){s.msg="帯はまだつないでいないよ。";return;}s.units--;s.msg="";});
+}
+function check(){
+ const miss=[];
+ if(!s.aTouched||!s.bTouched||s.aCopies!==3||s.bCopies!==2)
+  miss.push("①両室を同じ広さに並べ直す操作");
+ if(s.crowd===null)miss.push("①混んでいる室をえらぶこと");
+ if(s.vals.perA==="")miss.push(NAMES.perA);
+ if(s.vals.perB==="")miss.push(NAMES.perB);
+ if(s.units!==5)miss.push("②帯を問題の時間に合わせてつなぐ操作");
+ if(s.vals.half==="")miss.push(NAMES.half);
+ if(s.vals.dist==="")miss.push(NAMES.dist);
+ if(miss.length)return hint("main","まだできていないところがあるよ。"+miss.join("、")+"をやろう。");
+ const ok=s.crowd===2&&near("perA",0.6)&&near("perB",0.5)&&near("half",30)&&near("dist",150);
+ if(!ok)return wrongBulk("同じ広さにしたときの人数と、1m²あたりの人数、1時間分の半分の道のりを見直そう。");
+ return correct("せいかい！①A室を3室分、B室を2室分並べると、どちらも60m²になるね。そのときA室は36人、B室は30人だから、A室の方が混んでいるよ。"
+  +"<br>1m²あたりでは、A室が12÷20=0.6人、B室が15÷30=0.5人で、やはりA室の方が多いね。"
+  +"<br>②時速60kmは1時間で60km進む速さだね。30分ではその半分の30kmだから、2時間30分では60×2+30=150km進むよ。");
+}
+
+el.checkBtn.onclick=()=>check();
+el.resetBtn.onclick=()=>start();
+el.replayBtn.onclick=()=>start();
+start();
+})();
+</script>
+</body>
+</html>

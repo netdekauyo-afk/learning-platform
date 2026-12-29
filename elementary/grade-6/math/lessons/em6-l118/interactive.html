@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小学6年算数・第118時限 単位を変える・逆に変える</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);--block:#5CC8FF;--accent:#67B7FF;--yellow:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}.controls:empty{display:none}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer;color:#fff}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.g-note{text-align:center;font-weight:800;font-size:.92rem}
+.warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
+svg.fig{width:100%;height:auto;display:block}
+svg text{font-family:inherit;font-weight:900;fill:#fff;font-size:14px}
+.slot{min-width:64px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
+.slot.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.slot small{font-size:.62rem;display:block;line-height:1.15;font-weight:800}
+.slotrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pad .mini-btn{min-height:48px;font-size:1.15rem;padding-inline:2px}
+.padbar{background:#16283C;border:2px solid var(--border);border-radius:14px;padding:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chips .mini-btn{flex:1 1 84px;min-height:52px;font-size:1.05rem}
+.bigchoice{display:flex;gap:8px;flex-wrap:wrap}
+.bigchoice .mini-btn{flex:1 1 120px;min-height:52px;font-size:1.02rem}
+.msg{text-align:center;font-weight:900;color:var(--yellow);min-height:1.4em}
+.eqbig{font-weight:900;font-size:clamp(1.2rem,5vw,1.6rem);text-align:center}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--yellow);cursor:pointer}
+.stepperrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900}
+.stepperrow .mini-btn{min-width:52px;min-height:50px;font-size:1.2rem}
+.stepperrow .val{min-width:110px;text-align:center;font-size:1.15rem}
+.tbl{width:100%;border-collapse:collapse;text-align:center;font-weight:900;font-size:.98rem}
+.tbl th,.tbl td{border:1.5px solid var(--border);padding:6px 3px}
+.tbl .cur{background:rgba(244,201,93,.30)}
+.tbl.wide1{table-layout:fixed}.tbl.wide1 th:first-child{width:36%}
+.tbl .slot{min-width:0;width:100%;min-height:48px;font-size:1.15rem;padding:2px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.18;font-weight:900}
+.frac .fn{border-bottom:2.5px solid currentColor;padding:0 .22em}
+.frac .fd{padding:0 .22em}
+.arrowrows{display:flex;flex-direction:column;gap:4px;font-weight:900;font-size:1.05rem;text-align:center}
+.barwrap{display:flex;flex-direction:column;gap:3px;min-width:0}
+.barlab{font-weight:800;font-size:.88rem}
+.bar{position:relative;width:100%;height:30px;border:2.5px solid #fff;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.06)}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:#5CC8FF;display:block}
+.bar i.over{background:repeating-linear-gradient(45deg,#F48B82 0 6px,rgba(244,139,130,.35) 6px 12px)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-weight:800;font-size:.88rem;justify-content:center}
+.legend i{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:4px;border:1.5px solid #fff}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}}
+ruby rt{font-size:.55em;font-weight:700}
+
+.cell-red{background:rgba(244,139,130,.45)!important;box-shadow:inset 0 0 0 2.5px var(--wrong)}
+.slot.locked{opacity:.55;border-style:dashed}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mini-panel{border:1.5px solid var(--border);border-radius:12px;padding:8px 6px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:6px;min-width:0;text-align:center;font-weight:900}
+.mini-panel .slot{min-width:0;width:100%}
+.animals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.animal{min-height:86px;border-radius:12px;border:2px solid var(--border);background:var(--card);cursor:pointer;padding:4px 2px;font-weight:900;font-size:.9rem;display:flex;flex-direction:column;align-items:center;gap:2px}
+.animal:active{transform:scale(.96)}
+.animal svg{width:100%;max-width:64px;height:auto;display:block}
+.bigread{text-align:center;font-weight:900;font-size:clamp(1.05rem,4vw,1.3rem)}
+.logwrap{overflow-x:auto}
+.choicecol{display:flex;flex-direction:column;gap:8px}
+.tbl.fixed{table-layout:fixed}.tbl.fixed th:first-child{width:15%}.tbl.fixed .slot{font-size:1rem}.tbl.fixed .slot small{display:none}
+.choicecol .mini-btn{min-height:50px;font-size:1rem;text-align:left;padding:8px 12px}
+
+.tabs{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.tabs .mini-btn{flex:1 1 84px;min-height:48px;font-size:.98rem}
+.eqrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.15rem;text-align:center}
+.arrowbox{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:74px}
+.arrowbox .tag{min-height:30px;padding:2px 10px;border-radius:999px;border:2px dashed var(--yellow);color:var(--yellow);font-size:.95rem;background:rgba(244,201,93,.12)}
+.arrowbox .arr{font-size:1.5rem;line-height:1;color:var(--block)}
+.fracslot{display:inline-flex;flex-direction:column;align-items:center;gap:3px;vertical-align:middle}
+.fracslot .slot{min-width:58px;min-height:46px;font-size:1.15rem}
+.fracslot .fbar{width:64px;border-top:3px solid #fff}
+.bottles{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.bottle{min-width:84px;min-height:92px;border-radius:12px;border:2.5px solid var(--border);background:var(--card);cursor:pointer;font-weight:900;font-size:.95rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px}
+.bottle:active{transform:scale(.96)}
+.bottle.on{border-color:var(--yellow);background:#27486B;box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.bottle .cube{width:44px;height:44px;border:2.5px solid #fff;border-radius:6px;background:rgba(92,200,255,.25);display:flex;align-items:center;justify-content:center;font-size:.8rem}
+.bottle.on .cube{background:rgba(92,200,255,.75)}
+.sumrow{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;font-weight:800;font-size:.9rem}
+.sumrow span{border:1.5px solid var(--border);border-radius:999px;padding:3px 9px;background:rgba(255,255,255,.05)}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card" aria-label="小学6年算数・第118時限">
+<header class="header">
+<span id="badge" class="badge">小学6年算数・第118時限</span>
+<h1 id="question" class="question">単位の<ruby>換<rt>かん</rt></ruby>算をしよう。2km、3m、5cm、4t、6kg、7gを、それぞれm、cm、mm、kg、g、mgに変えよう。</h1>
+<p id="guide" class="guide">上の札で問題を切りかえよう。矢印に倍率札をつけて答えを入れたら、左右を反転して、逆向きの<ruby>換<rt>かん</rt></ruby>算も確かめよう。切りかえても入力は残るよ。</p>
+</header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions">
+<button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+</div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど あそぶ</button></div>
+</section>
+</main>
+<script>
+(function(){
+
+const el={stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
+let s;
+function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
+function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function correct(html){setFeedback("correct",html);}
+function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。表や図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
+function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
+function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
+function slotHtml(id,label,locked){
+ const v=s.vals[id];
+ return '<button type="button" class="slot'+(s.selSlot===id?" sel":"")+(locked?" locked":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+(locked?"。まだ入れられない":"")+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
+}
+function padHtml(names){
+ let h='<div class="padbar"><div class="g-note">'+(s.selSlot?names[s.selSlot]+"に入れる数字をえらぼう":"□をタップして数字を入れよう")+'</div><div class="pad">';
+ for(let d=1;d<=9;d++)h+='<button type="button" class="mini-btn" data-digit="'+d+'">'+d+'</button>';
+ h+='<button type="button" class="mini-btn" data-digit="0">0</button>';
+ h+='<button type="button" class="mini-btn" data-digit=".">.</button>';
+ h+='<button type="button" class="mini-btn" id="padDel">けす</button></div></div>';
+ return h;
+}
+function bindPad(onChange,lockedFn){
+ document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{
+  if(lockedFn&&lockedFn(b.dataset.slot)){s.msg=lockedFn(b.dataset.slot);return;}
+  s.selSlot=b.dataset.slot;s.msg="";
+ }));
+ document.querySelectorAll("[data-digit]").forEach(b=>b.onclick=upd(()=>{
+  if(!s.selSlot){s.msg="先に□をタップしてね。";return;}
+  const before=s.vals[s.selSlot];
+  if(b.dataset.digit==="."&&before.includes("."))return;
+  if(b.dataset.digit==="."&&before===""){s.vals[s.selSlot]="0.";}
+  else if(before.length<6)s.vals[s.selSlot]+=b.dataset.digit;
+  else return;
+  if(onChange)onChange(s.selSlot);
+ }));
+ on("padDel",()=>{if(!s.selSlot){s.msg="先に□をタップしてね。";return;}if(s.vals[s.selSlot]==="")return;s.vals[s.selSlot]=s.vals[s.selSlot].slice(0,-1);if(onChange)onChange(s.selSlot);});
+}
+function num(id){const v=parseFloat(s.vals[id]);return isFinite(v)?v:NaN;}
+function near(id,target){return Math.round(num(id)*1000)===Math.round(target*1000);}
+function frac(n,d){return '<span class="frac" role="img" aria-label="'+d+'分の'+n+'"><span class="fn" aria-hidden="true">'+n+'</span><span class="fd" aria-hidden="true">'+d+'</span></span>';}
+function gcd(a,b){return b?gcd(b,a%b):a;}
+function fmtRat(n,d){
+ const g=gcd(Math.abs(n),Math.abs(d));n/=g;d/=g;
+ if(d===1)return ""+n;
+ return frac(n,d);
+}
+function msgHtml(){return s.msg?'<div class="msg" role="status">'+s.msg+'</div>':"";}
+
+
+
+const ROWS=[
+ {given:2,from:"km",to:"m",tag:"x1000",ans:2000,revTag:"d1000"},
+ {given:3,from:"m",to:"cm",tag:"x100",ans:300,revTag:"d100"},
+ {given:5,from:"cm",to:"mm",tag:"x10",ans:50,revTag:"d10"},
+ {given:4,from:"t",to:"kg",tag:"x1000",ans:4000,revTag:"d1000"},
+ {given:6,from:"kg",to:"g",tag:"x1000",ans:6000,revTag:"d1000"},
+ {given:7,from:"g",to:"mg",tag:"x1000",ans:7000,revTag:"d1000"}];
+const TAGS=[["x10","×10"],["x100","×100"],["x1000","×1000"],["d10","÷10"],["d100","÷100"],["d1000","÷1000"]];
+const NAMES={};
+ROWS.forEach((r,i)=>{NAMES["a"+i]=r.from+"から"+r.to+"への答え";NAMES["r"+i]=r.to+"から"+r.from+"への逆向きの答え";});
+function start(){s={warn:null,selSlot:null,msg:"",cur:0,vals:{},
+ rows:ROWS.map(()=>({tag:null,flipped:false,revTag:null}))};
+ ROWS.forEach((r,i)=>{s.vals["a"+i]="";s.vals["r"+i]="";});
+ setFeedback(null,"");render();}
+function tagLabel(t){const f=TAGS.find(x=>x[0]===t);return f?f[1]:"札は？";}
+function tagChips(kind,sel){
+ let h='<div class="chips">';
+ TAGS.forEach(t=>{h+='<button type="button" class="mini-btn'+(sel===t[0]?" is-selected":"")+'" data-tag="'+kind+":"+t[0]+'" aria-pressed="'+(sel===t[0])+'" aria-label="倍率札 '+t[1]+'">'+t[1]+'</button>';});
+ return h+'</div>';
+}
+function arrowHtml(tag){return '<span class="arrowbox"><span class="tag">'+tagLabel(tag)+'</span><span class="arr" aria-hidden="true">→</span></span>';}
+function render(){
+ const i=s.cur,r=ROWS[i],st=s.rows[i];
+ let h='<div class="panel"><div class="panel-title">問題を切りかえよう</div><div class="tabs">';
+ ROWS.forEach((q,j)=>{h+='<button type="button" class="mini-btn'+(j===i?" is-selected":"")+'" data-tab="'+j+'" aria-pressed="'+(j===i)+'" aria-label="'+q.from+'から'+q.to+'への問題">'+q.from+'→'+q.to+'</button>';});
+ h+='</div><div class="sumrow">';
+ ROWS.forEach((q,j)=>{h+='<span>'+q.given+q.from+' → '+(s.vals["a"+j]===""?"□":s.vals["a"+j])+q.to+'</span>';});
+ h+='</div>'+msgHtml()+'</div>';
+ h+='<div class="panel"><div class="panel-title">'+r.from+'から'+r.to+'へ変えよう</div>'
+  +'<div class="eqrow"><span>'+r.given+' '+r.from+'</span>'+arrowHtml(st.tag)+slotHtml("a"+i,NAMES["a"+i])+'<span>'+r.to+'</span></div>'
+  +'<div class="g-note">矢印につける倍率札をえらぼう</div>'+tagChips("fwd",st.tag)
+  +'<div class="bigchoice"><button type="button" class="mini-btn'+(st.flipped?" is-selected":"")+'" id="flipBtn" aria-pressed="'+st.flipped+'">'
+  +(st.flipped?"逆向きを表示中（おすと閉じる）":"左右を反転して逆向きにする")+'</button></div></div>';
+ if(st.flipped){
+  h+='<div class="panel"><div class="panel-title">逆向き：'+r.to+'から'+r.from+'へ変えよう</div>'
+   +'<div class="eqrow"><span>'+s.vals["a"+i]+' '+r.to+'</span>'+arrowHtml(st.revTag)+slotHtml("r"+i,NAMES["r"+i])+'<span>'+r.from+'</span></div>'
+   +'<div class="g-note">逆向きの矢印につける倍率札をえらぼう。もとの数にもどるかな。</div>'+tagChips("rev",st.revTag)+'</div>';
+ }
+ el.stage.innerHTML=warnWrap(h,"main");
+ el.controls.innerHTML=padHtml(NAMES);
+ bindPad(id=>{
+  if(id[0]==="a"){
+   const j=parseInt(id.slice(1));
+   if(s.rows[j].flipped&&(s.vals["r"+j]!==""||s.rows[j].revTag)){
+    s.vals["r"+j]="";s.rows[j].revTag=null;
+    s.msg="答えを変えたので、逆向きの札と答えをやり直そう。";
+   }
+  }
+ });
+ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.cur=parseInt(b.dataset.tab);s.selSlot=null;s.msg="";}));
+ document.querySelectorAll("[data-tag]").forEach(b=>b.onclick=upd(()=>{
+  const p=b.dataset.tag.split(":");
+  if(p[0]==="fwd")s.rows[s.cur].tag=p[1];else s.rows[s.cur].revTag=p[1];
+  s.msg="";
+ }));
+ on("flipBtn",()=>{
+  const st2=s.rows[s.cur];
+  if(!st2.flipped&&s.vals["a"+s.cur]===""){s.msg="先に答えを入れてから反転しよう。";return;}
+  st2.flipped=!st2.flipped;s.msg="";
+ });
+}
+function check(){
+ const miss=[];
+ ROWS.forEach((r,i)=>{
+  const st=s.rows[i],nm=r.from+"→"+r.to;
+  if(!st.tag)miss.push(nm+"の倍率札");
+  if(s.vals["a"+i]==="")miss.push(nm+"の答え");
+  if(!st.flipped)miss.push(nm+"の反転の操作");
+  if(st.flipped&&!st.revTag)miss.push(nm+"の逆向きの倍率札");
+  if(st.flipped&&s.vals["r"+i]==="")miss.push(nm+"の逆向きの答え");
+ });
+ if(miss.length)return hint("main","まだできていないところがあるよ。"+miss.join("、")+"をやろう。");
+ let ok=true;
+ ROWS.forEach((r,i)=>{
+  const st=s.rows[i];
+  if(st.tag!==r.tag||!near("a"+i,r.ans)||st.revTag!==r.revTag||!near("r"+i,r.given))ok=false;
+ });
+ if(!ok)return wrongBulk("小さい単位に変えると数は大きくなり、大きい単位に変えると数は小さくなるよ。札の倍率と、0の数が合っているか見直そう。");
+ return correct("せいかい！2km=2000m、3m=300cm、5cm=50mm、4t=4000kg、6kg=6000g、7g=7000mgだね。"
+  +"<br>小さい単位に変えるときはかけ算、逆向きに大きい単位へもどすときは、同じ数でわり算をすると、もとの数にもどるね。");
+}
+
+el.checkBtn.onclick=()=>check();
+el.resetBtn.onclick=()=>start();
+el.replayBtn.onclick=()=>start();
+start();
+})();
+</script>
+</body>
+</html>

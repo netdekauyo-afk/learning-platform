@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小学6年算数・第55時限 せんたいしょうとてんたいしょうに分けて帯グラフ</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);--block:#5CC8FF;--accent:#67B7FF;--yellow:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}.controls:empty{display:none}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.mini-btn:disabled{opacity:.45;cursor:default}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer;color:#fff}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.rowbtns .mini-btn{flex:1 1 110px}
+.g-note{text-align:center;font-weight:800;font-size:.92rem}
+.warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
+svg.fig{width:100%;height:auto;display:block}
+svg text{font-family:inherit;font-weight:900;fill:#fff}
+.slot{min-width:64px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
+.slot.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.slot small{font-size:.62rem;display:block;line-height:1.15;font-weight:800}
+.slotrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pad .mini-btn{min-height:48px;font-size:1.15rem;padding-inline:2px}
+.padbar{position:static;background:#16283C;border:2px solid var(--border);border-radius:14px;padding:10px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs .mini-btn{flex:1 1 110px;min-height:50px;font-size:1rem}
+.msg{text-align:center;font-weight:900;color:var(--yellow);min-height:1.4em}
+.emptybox{border:2.5px dashed var(--border);border-radius:12px;padding:16px;font-weight:900;text-align:center}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.18;font-weight:900}
+.frac .fn{border-bottom:2.5px solid currentColor;padding:0 .22em}
+.frac .fd{padding:0 .22em}
+.stepper{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.stepper .mini-btn{min-width:52px;min-height:50px;font-size:1.3rem}
+.xval{font-size:1.3rem;font-weight:900;min-width:84px;text-align:center}
+.tbl{width:100%;border-collapse:collapse;text-align:center;font-weight:900;font-size:.98rem}
+.tbl th,.tbl td{border:1.5px solid var(--border);padding:6px 4px}
+.tbl .slot{min-width:56px;min-height:48px;font-size:1.15rem}
+.tbl .markbtn{min-height:48px;min-width:52px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-weight:800;font-size:.88rem;justify-content:center}
+.legend i{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:4px;border:1.5px solid #fff}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}}
+ruby rt{font-size:.55em;font-weight:700}
+.itemrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;min-height:58px}
+.candy{width:54px;height:54px;border-radius:50%;border:3px solid #fff;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;line-height:1.1;font-size:.95rem}
+.candy small{font-size:.62rem}
+.candy.ame{background:#B03A3A}.candy.gum{background:#2456A6}
+.totalbig{font-weight:900;font-size:clamp(1.3rem,5vw,1.7rem);text-align:center}
+.reclist{display:flex;flex-direction:column;gap:8px}
+.recitem{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border:2px solid var(--correct);border-radius:12px;padding:8px 10px;background:rgba(62,156,135,.12);font-weight:900}
+.recitem .grow{flex:1 1 auto;min-width:0}
+.regiongrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.region{border:2px solid var(--border);border-radius:12px;padding:8px 6px;display:flex;flex-direction:column;gap:6px;align-items:center;background:rgba(255,255,255,.03);min-width:0}
+.region h3{margin:0;font-size:.98rem;text-align:center}
+.region .cnt{font-size:1.35rem;font-weight:900}
+.dots{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;min-height:12px;max-width:100%}
+.dots i{width:11px;height:11px;border-radius:50%;background:var(--yellow);display:block}
+.movebtns{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+.movebtns .mini-btn{min-height:46px;min-width:48px;padding-inline:4px;font-size:1rem}
+.digitrow{display:flex;gap:8px;justify-content:center;align-items:flex-end;flex-wrap:wrap}
+.dslot{min-width:72px;min-height:64px;border-radius:12px;border:2.5px solid var(--border);background:var(--surface);font-size:1.7rem;font-weight:900;cursor:pointer;color:var(--text);padding:4px}
+.dslot small{display:block;font-size:.66rem;line-height:1.15}
+.dslot.sel{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(244,201,93,.45)}
+.dcard{min-width:64px;min-height:56px;font-size:1.5rem}
+.chiprow{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.chip{border:1.5px solid var(--block);border-radius:999px;padding:3px 12px;font-weight:900;background:rgba(92,200,255,.14)}
+.mtbl{width:100%;border-collapse:collapse;text-align:center;font-weight:900}
+.mtbl th,.mtbl td{border:1.5px solid var(--border);padding:2px}
+.mtbl th{padding:6px 2px;background:rgba(255,255,255,.04)}
+.mcell{width:100%;min-height:48px;border-radius:8px;border:2px solid transparent;background:rgba(255,255,255,.05);font-weight:900;font-size:1.05rem;cursor:pointer;color:#fff;padding:2px 0}
+.mcell.on{background:rgba(92,200,255,.28);box-shadow:inset 0 0 0 2.5px var(--block)}
+.mcell.offcell{background:rgba(255,255,255,.02);color:#8AA3BC}
+.paintbar{display:flex;height:52px;border:2.5px solid #fff;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.05)}
+.paintbar .pc{flex:1 1 0;min-width:0;border-right:1.5px solid rgba(13,22,34,.55);padding:0;background:rgba(255,255,255,.05);cursor:pointer;min-height:44px}
+.paintbar .pc:last-child{border-right:none}
+.paintbar .pc.on{background:#3E9C87}
+.paintbar span.pc{cursor:default}
+.paintbar .pc.added{background:rgba(244,201,93,.20);border-right:1.5px dashed var(--yellow)}
+.barlab{font-weight:800;font-size:.9rem}
+.exprline{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-weight:900;font-size:clamp(1.1rem,4.5vw,1.4rem)}
+.exprline .slot{min-width:58px}
+.shapegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.shapebtn{min-height:44px;border-radius:12px;border:2.5px solid var(--border);background:var(--surface);cursor:pointer;color:var(--text);padding:6px 4px;font-weight:900;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.shapebtn.sel{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(244,201,93,.45)}
+.shapebtn small{font-size:.68rem;line-height:1.15}
+.shapebtn svg{width:100%;max-width:150px;height:auto;display:block}
+.bigshape{width:min(300px,88vw);height:auto;display:block;margin:0 auto}
+.classgrid{display:grid;grid-template-columns:64px repeat(2,minmax(0,1fr));gap:5px;align-items:stretch}
+.classgrid .chead{display:flex;align-items:center;justify-content:center;font-weight:900;text-align:center;font-size:.9rem;border:1.5px solid var(--border);border-radius:10px;padding:6px 2px;background:rgba(255,255,255,.04)}
+.classgrid .ccell{border:2px solid var(--border);border-radius:10px;padding:6px 4px;min-height:64px;display:flex;flex-direction:column;gap:4px;align-items:center;background:rgba(255,255,255,.03)}
+.band{display:flex;width:100%;height:52px;border:2.5px solid #fff;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.05)}
+.band .bc{flex:1 1 0;min-width:0;border-right:1.5px solid rgba(13,22,34,.55);padding:0;background:rgba(255,255,255,.05);cursor:pointer;min-height:44px}
+.band .bc:last-child{border-right:none}
+.bc.c0{background:#5CC8FF}.bc.c1{background:#F4C95D}.bc.c2{background:#F48B82}.bc.c3{background:#3E9C87}
+.catbtns{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.catbtns .mini-btn{flex:1 1 120px;min-height:50px}
+.catbtns .mini-btn.is-selected{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.45)}
+.oxrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.oxrow .mini-btn{flex:1 1 110px;min-height:50px}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card" aria-label="小学6年算数・第55時限">
+<header class="header">
+<span id="badge" class="badge">小学6年算数・第55時限</span>
+<h1 id="question" class="question">正三角形・正五角形・二等辺三角形・平行四辺形・正方形・円・三角形あ・三角形いの8まいを、線対<ruby>称<rt>しょう</rt></ruby>と点対<ruby>称<rt>しょう</rt></ruby>で分けよう。分けた結果を帯グラフに表し、それぞれ全体の何％か求めよう。</h1>
+<p id="guide" class="guide">形を折ってみたり半回転させてみたりして、元の形と重なるかどうかを記録しよう。</p>
+</header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions">
+<button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+</div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど あそぶ</button></div>
+</section>
+</main>
+<script>
+(function(){
+
+const el={stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
+let s;
+function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
+function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function correct(html){setFeedback("correct",html);}
+function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
+function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
+function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
+function slotHtml(id,label){
+ const v=s.vals[id];
+ return '<button type="button" class="slot'+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
+}
+function padHtml(names){
+ let h='<div class="padbar"><div class="g-note">'+(s.selSlot?names[s.selSlot]+"に入れる数字をえらぼう":"□をタップして数字を入れよう")+'</div><div class="pad">';
+ for(let d=1;d<=9;d++)h+='<button type="button" class="mini-btn" data-digit="'+d+'">'+d+'</button>';
+ h+='<button type="button" class="mini-btn" data-digit="0">0</button>';
+ h+='<button type="button" class="mini-btn" data-digit=".">.</button>';
+ h+='<button type="button" class="mini-btn" id="padDel">けす</button></div></div>';
+ return h;
+}
+function bindPad(){
+ document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{s.selSlot=b.dataset.slot;}));
+ document.querySelectorAll("[data-digit]").forEach(b=>b.onclick=upd(()=>{
+  if(!s.selSlot)return;
+  const before=s.vals[s.selSlot];
+  if(b.dataset.digit==="."&&before.includes("."))return;
+  if(b.dataset.digit==="."&&before===""){s.vals[s.selSlot]="0.";}
+  else if(before.length<7)s.vals[s.selSlot]+=b.dataset.digit;
+  if(s.vals[s.selSlot]!==before&&s.onValChange)s.onValChange(s.selSlot);
+ }));
+ on("padDel",()=>{if(!s.selSlot)return;const before=s.vals[s.selSlot];s.vals[s.selSlot]=before.slice(0,-1);if(s.vals[s.selSlot]!==before&&s.onValChange)s.onValChange(s.selSlot);});
+}
+function num(id){const v=parseFloat(s.vals[id]);return isFinite(v)?v:NaN;}
+function tabsHtml(labels){
+ let h='<div class="tabs" role="tablist">';
+ labels.forEach((l,i)=>{h+='<button type="button" class="mini-btn'+(s.tab===i?" is-selected":"")+'" data-tab="'+i+'" aria-pressed="'+(s.tab===i)+'">'+l+'</button>';});
+ return h+'</div>';
+}
+function bindTabs(){document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.tab=parseInt(b.dataset.tab);s.msg="";}));}
+function frac(n,d){return '<span class="frac" role="img" aria-label="'+d+'分の'+n+'"><span class="fn">'+n+'</span><span class="fd">'+d+'</span></span>';}
+
+
+const NAMES={pct0:"割合",pct1:"割合",pct2:"割合",pct3:"割合"};
+const SHAPES=[
+ {name:"正三角形",pts:"60,18 92,74 28,74",cx:60,cy:55,labels:[],line:true,point:false},
+ {name:"正五角形",pts:"60,18 92,42 80,80 40,80 28,42",cx:60,cy:52,labels:[],line:true,point:false},
+ {name:"二等辺三角形",pts:"60,38 90,78 30,78",cx:60,cy:65,labels:[["5",38,54],["5",82,54],["6",60,92]],line:true,point:false},
+ {name:"平行四辺形",pts:"38,32 98,32 83,69 23,69",cx:60,cy:50,labels:[["6",68,24],["4",24,50]],line:false,point:true},
+ {name:"正方形",pts:"32,22 88,22 88,78 32,78",cx:60,cy:50,labels:[],line:true,point:true},
+ {name:"円",circle:true,cx:60,cy:50,r:30,labels:[],line:true,point:true},
+ {name:"三角形あ",pts:"52,43 90,76 30,76",cx:57,cy:65,labels:[["4",36,56],["5",76,56],["6",60,90]],line:false,point:false},
+ {name:"三角形い",pts:"35,30 35,75 95,75",cx:55,cy:60,labels:[["3",26,54],["4",65,89],["5",70,46]],line:false,point:false}
+];
+const CATS=[
+ {name:"線だけ",full:"線対<ruby>称<rt>しょう</rt></ruby>だけ",color:"#5CC8FF"},
+ {name:"点だけ",full:"点対<ruby>称<rt>しょう</rt></ruby>だけ",color:"#F4C95D"},
+ {name:"両方",full:"両方とも",color:"#F48B82"},
+ {name:"どちらもなし",full:"どちらもなし",color:"#3E9C87"}
+];
+function start(){
+ s={tab:0,warn:null,selSlot:null,msg:"",sel:0,exp:null,
+  seenFold:SHAPES.map(()=>false),seenRot:SHAPES.map(()=>false),
+  rec:SHAPES.map(()=>({line:null,point:null})),
+  band:[null,null,null,null,null,null,null,null],bandCat:0,
+  vals:{pct0:"",pct1:"",pct2:"",pct3:""}};
+ setFeedback(null,"");render();
+}
+function shapeSvg(sh,experiment){
+ let body="";
+ const mainAttrs='fill="rgba(92,200,255,.45)" stroke="#fff" stroke-width="2.5"';
+ if(sh.circle)body+='<circle cx="'+sh.cx+'" cy="'+sh.cy+'" r="'+sh.r+'" '+mainAttrs+'/>';
+ else body+='<polygon points="'+sh.pts+'" '+mainAttrs+'/>';
+ if(experiment==="fold"){
+  body+='<line x1="'+sh.cx+'" y1="6" x2="'+sh.cx+'" y2="94" stroke="#fff" stroke-width="2" stroke-dasharray="5 4"/>';
+  const tr='transform="translate('+(2*sh.cx)+' 0) scale(-1 1)"';
+  if(sh.circle)body+='<circle cx="'+sh.cx+'" cy="'+sh.cy+'" r="'+sh.r+'" fill="rgba(244,201,93,.20)" stroke="#F4C95D" stroke-width="2.5" stroke-dasharray="6 4" '+tr+'/>';
+  else body+='<polygon points="'+sh.pts+'" fill="rgba(244,201,93,.20)" stroke="#F4C95D" stroke-width="2.5" stroke-dasharray="6 4" '+tr+'/>';
+ }
+ if(experiment==="rot"){
+  const tr='transform="rotate(180 '+sh.cx+' '+sh.cy+')"';
+  if(sh.circle)body+='<circle cx="'+sh.cx+'" cy="'+sh.cy+'" r="'+sh.r+'" fill="rgba(244,201,93,.20)" stroke="#F4C95D" stroke-width="2.5" stroke-dasharray="6 4" '+tr+'/>';
+  else body+='<polygon points="'+sh.pts+'" fill="rgba(244,201,93,.20)" stroke="#F4C95D" stroke-width="2.5" stroke-dasharray="6 4" '+tr+'/>';
+  body+='<circle cx="'+sh.cx+'" cy="'+sh.cy+'" r="3.5" fill="#F4C95D"/>';
+ }
+ sh.labels.forEach(l=>{body+='<text x="'+l[1]+'" y="'+l[2]+'" text-anchor="middle" font-size="12">'+l[0]+'</text>';});
+ return body;
+}
+function recText(r){
+ if(r.line===null||r.point===null)return "まだ記録していない";
+ return "線"+(r.line?"○":"×")+"・点"+(r.point?"○":"×");
+}
+function render(){
+ let h=tabsHtml(["① 折る・回して分ける","② 帯グラフと割合"]);
+ if(s.tab===0){
+  let grid="";
+  SHAPES.forEach((sh,i)=>{
+   grid+='<button type="button" class="shapebtn'+(s.sel===i?" sel":"")+'" data-shape="'+i+'" aria-pressed="'+(s.sel===i)+'" aria-label="'+sh.name+'をえらぶ。いまは'+recText(s.rec[i])+'">'
+    +'<svg viewBox="0 0 120 100" aria-hidden="true">'+shapeSvg(sh,null)+'</svg>'
+    +'<span>'+sh.name+'</span><small>'+recText(s.rec[i])+'</small></button>';
+  });
+  const sh=SHAPES[s.sel],r=s.rec[s.sel];
+  const expLabel=s.exp==="fold"?"折ったときの形（黄色の点線）と元の形をくらべよう。"
+   :s.exp==="rot"?"中心のまわりに半回転させた形（黄色の点線）と元の形をくらべよう。"
+   :"折ってみる・半回転させてみるをタップして、元の形と重なるか見よう。";
+  function oxRow(kind,label,seen,val){
+   return '<div class="g-note">'+label+'</div><div class="oxrow">'
+    +'<button type="button" class="mini-btn'+(val===true?" is-selected":"")+'" data-ox="'+kind+':1" aria-pressed="'+(val===true)+'"'+(seen?"":" disabled")+'>○ 重なる</button>'
+    +'<button type="button" class="mini-btn'+(val===false?" is-selected":"")+'" data-ox="'+kind+':0" aria-pressed="'+(val===false)+'"'+(seen?"":" disabled")+'>× 重ならない</button></div>'
+    +(seen?"":'<div class="g-note">まず実験してから記録しよう。</div>');
+  }
+  let cells=[[],[],[],[]];
+  SHAPES.forEach((x,i)=>{
+   const rr=s.rec[i];
+   if(rr.line===null||rr.point===null)return;
+   const idx=rr.line&&rr.point?2:rr.line?0:rr.point?1:3;
+   cells[idx].push(x.name);
+  });
+  function cellHtml(idx){
+   return '<div class="ccell">'+(cells[idx].length?cells[idx].map(n=>'<span class="chip">'+n+'</span>').join(""):'<span class="g-note">—</span>')+'</div>';
+  }
+  const table='<div class="panel"><div class="panel-title">分けた表</div>'
+   +'<div class="classgrid" role="img" aria-label="分けた表。線だけは'+(cells[0].join("、")||"なし")+'、点だけは'+(cells[1].join("、")||"なし")+'、両方は'+(cells[2].join("、")||"なし")+'、どちらもなしは'+(cells[3].join("、")||"なし")+'">'
+   +'<div class="chead"></div><div class="chead">点対<ruby>称<rt>しょう</rt></ruby> ○</div><div class="chead">点対<ruby>称<rt>しょう</rt></ruby> ×</div>'
+   +'<div class="chead">線対<ruby>称<rt>しょう</rt></ruby> ○</div>'+cellHtml(2)+cellHtml(0)
+   +'<div class="chead">線対<ruby>称<rt>しょう</rt></ruby> ×</div>'+cellHtml(1)+cellHtml(3)
+   +'</div></div>';
+  const pnl='<div class="panel"><div class="panel-title">形を1まいえらんで調べよう</div>'
+   +'<div class="shapegrid">'+grid+'</div>'
+   +'<div class="panel-title">'+sh.name+'</div>'
+   +'<svg class="bigshape" viewBox="0 0 120 100" role="img" aria-label="'+sh.name+'の図。'+expLabel+'">'+shapeSvg(sh,s.exp)+'</svg>'
+   +'<div class="g-note">'+expLabel+'</div>'
+   +'<div class="rowbtns"><button type="button" class="mini-btn'+(s.exp==="fold"?" is-selected":"")+'" id="foldBtn">折ってみる</button>'
+   +'<button type="button" class="mini-btn'+(s.exp==="rot"?" is-selected":"")+'" id="rotBtn">半回転させてみる</button>'
+   +'<button type="button" class="mini-btn" id="clearExpBtn">元の図にもどす</button></div>'
+   +oxRow("line","折った結果（線対<ruby>称<rt>しょう</rt></ruby>かどうか）",s.seenFold[s.sel],r.line)
+   +oxRow("point","半回転させた結果（点対<ruby>称<rt>しょう</rt></ruby>かどうか）",s.seenRot[s.sel],r.point)
+   +'</div>';
+  h+=warnWrap(pnl,"classify")+table;
+  el.controls.innerHTML="";
+ }else{
+  let catBtns="";
+  CATS.forEach((cat,i)=>{
+   catBtns+='<button type="button" class="mini-btn'+(s.bandCat===i?" is-selected":"")+'" data-bandcat="'+i+'" aria-pressed="'+(s.bandCat===i)+'">'
+    +'<span aria-hidden="true" style="display:inline-block;width:14px;height:14px;border-radius:3px;background:'+cat.color+';border:1.5px solid #fff;vertical-align:-2px;margin-right:5px"></span>'+cat.full+'</button>';
+  });
+  catBtns+='<button type="button" class="mini-btn'+(s.bandCat===-1?" is-selected":"")+'" data-bandcat="-1" aria-pressed="'+(s.bandCat===-1)+'">けす</button>';
+  let bandCells="";
+  for(let i=0;i<8;i++){
+   const v=s.band[i];
+   bandCells+='<button type="button" class="bc'+(v===null?"":" c"+v)+'" data-bandcell="'+i+'" aria-label="帯グラフの'+(i+1)+'番目の区画。いまは'+(v===null?"ぬっていない":CATS[v].name)+'"></button>';
+  }
+  let pctRows="";
+  CATS.forEach((cat,i)=>{
+   pctRows+='<div class="slotrow"><span><span aria-hidden="true" style="display:inline-block;width:14px;height:14px;border-radius:3px;background:'+cat.color+';border:1.5px solid #fff;vertical-align:-2px;margin-right:5px"></span>'
+    +cat.full+'は全体の</span>'+slotHtml("pct"+i,"割合")+'<span>％</span></div>';
+  });
+  const pnl='<div class="panel"><div class="panel-title">帯グラフを作ろう</div>'
+   +'<div class="g-note">帯は8等分してあるよ。色をえらんで区画をタップし、①で分けた枚数の分だけ、それぞれの色でぬろう。色の順番は自由だよ。</div>'
+   +'<div class="catbtns">'+catBtns+'</div>'
+   +'<div class="band" role="group" aria-label="8等分した帯グラフ">'+bandCells+'</div>'
+   +'<div class="g-note">それぞれの割合を入れよう。</div>'+pctRows+'</div>';
+  h+=warnWrap(pnl,"band");
+  el.controls.innerHTML=padHtml(NAMES);
+ }
+ el.stage.innerHTML=h;
+ bindTabs();if(document.getElementById("padDel"))bindPad();
+ document.querySelectorAll("[data-shape]").forEach(b=>b.onclick=upd(()=>{s.sel=parseInt(b.dataset.shape);s.exp=null;}));
+ on("foldBtn",()=>{s.exp="fold";s.seenFold[s.sel]=true;});
+ on("rotBtn",()=>{s.exp="rot";s.seenRot[s.sel]=true;});
+ on("clearExpBtn",()=>{s.exp=null;});
+ document.querySelectorAll("[data-ox]").forEach(b=>b.onclick=upd(()=>{
+  const parts=b.dataset.ox.split(":");
+  s.rec[s.sel][parts[0]]=parts[1]==="1";
+ }));
+ document.querySelectorAll("[data-bandcat]").forEach(b=>b.onclick=upd(()=>{s.bandCat=parseInt(b.dataset.bandcat);}));
+ document.querySelectorAll("[data-bandcell]").forEach(b=>b.onclick=upd(()=>{
+  s.band[parseInt(b.dataset.bandcell)]=s.bandCat===-1?null:s.bandCat;
+ }));
+}
+function check(){
+ const unrec=s.rec.filter(r=>r.line===null||r.point===null).length;
+ if(unrec>0){s.tab=0;return hint("classify","まだ記録していない形が"+unrec+"まいあるよ。全部の形を折って・回して記録しよう。");}
+ if(s.band.some(v=>v===null)){s.tab=1;return hint("band","帯グラフに、まだぬっていない区画があるよ。8区画全部をぬろう。");}
+ if(["pct0","pct1","pct2","pct3"].some(id=>s.vals[id]==="")){
+  s.tab=1;return hint("band","割合の□が、まだ空のところがあるよ。");
+ }
+ let ok=true;
+ SHAPES.forEach((sh,i)=>{if(s.rec[i].line!==sh.line||s.rec[i].point!==sh.point)ok=false;});
+ const counts=[0,0,0,0];
+ s.band.forEach(v=>counts[v]++);
+ if(!(counts[0]===3&&counts[1]===1&&counts[2]===2&&counts[3]===2))ok=false;
+ if(!(num("pct0")===37.5&&num("pct1")===12.5&&num("pct2")===25&&num("pct3")===25))ok=false;
+ if(!ok)return wrongBulk("折ったとき・回したときに重なるか、もう一度実験して見直そう。帯の色の区画の数と割合も見直そう。");
+ return correct("せいかい！線対<ruby>称<rt>しょう</rt></ruby>だけは正三角形・正五角形・二等辺三角形の3まいで37.5％、点対<ruby>称<rt>しょう</rt></ruby>だけは平行四辺形の1まいで12.5％だね。"
+  +"<br>両方ともは正方形・円の2まいで25％、どちらもなしは三角形あ・三角形いの2まいで25％だね。1まいは全体の12.5％だよ。");
+}
+
+el.checkBtn.onclick=()=>check();
+el.resetBtn.onclick=()=>start();
+el.replayBtn.onclick=()=>start();
+start();
+})();
+</script>
+</body>
+</html>
