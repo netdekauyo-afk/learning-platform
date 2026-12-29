@@ -108,7 +108,7 @@ const recognitionStartedAt = initializeRecognitionRule();
 
 let lessonPassTracker = null;
 function connectLessonPass(context, ids = null, mains = null) {
-  if (!context || lessonPassTracker || ids?.length !== 3) return;
+  if (!context || lessonPassTracker || !Array.isArray(ids)) return;
   const slots = ids.map((questionId) => ({ level: "basic", questionId }));
   lessonPassTracker = createLessonPassTracker({ lessonId: context.lessonId, pathname: questionPath, slots, mains },
     { recognitionStartedAt });
