@@ -70,8 +70,8 @@
             "licence": "None specified",
             "description": ""
           },
-          "statement": "<p>モノコード（弦をはった実験器具）を使って、音の大きさと高さが何によって決まるかを調べました。弦の張り方は変えずに実験します。</p>",
-          "advice": "",
+          "statement": "<p>モノコードで、弦の材質、振動する部分の長さ、弦を張る力をそろえて比べます。弦を替える前後で、同じ位置で測った音の大きさは同じでした。</p>",
+          "advice": "<p>長さと張る力が同じなら、同じ材質の太い弦は振動数が小さくなります。音の大きさは測定結果から判断します。</p>",
           "rulesets": {},
           "parts": [
             {
@@ -97,7 +97,7 @@
                   "customMarkingAlgorithm": "",
                   "extendBaseMarkingAlgorithm": true,
                   "unitTests": [],
-                  "prompt": "<p>ヒント：弦の太さが音の高さ・大きさのどちらに関係するかと、はじく強さがどちらに関係するかを、別々に分けて考えよう。</p>"
+                  "prompt": "<p>ヒント：太さによる振動数の変化と、実際に測った音の大きさを分けて考えよう。</p>"
                 }
               ],
               "scripts": {},
@@ -127,10 +127,210 @@
                 0
               ],
               "distractors": [
-                "",
-                "",
-                "",
-                ""
+                "<p>長さと張る力が同じなら、同じ材質の太い弦は振動数が小さくなります。音の大きさは測定結果から判断します。</p>",
+                "<p>音の大きさは測定で変わっていません。</p>",
+                "<p>太くすると振動数は小さくなります。</p>",
+                "<p>太さの変化は音の高さに影響します。</p>"
+              ]
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "all",
+          "maxMarks": 0,
+          "objectives": [],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": []
+        },
+        {
+          "name": "高さだけを比べる計画",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "光・音・力による現象",
+            "２章 音による現象"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>同じ弦で、振動する部分の長さが音の高さに与える影響を調べます。</p>",
+          "advice": "<p>張る力とはじく強さを一定にして長さを変えると、長さによる違いを調べられます。</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "s1-l089-M2",
+              "marks": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "stepsPenalty": 0,
+              "steps": [
+                {
+                  "type": "information",
+                  "useCustomName": false,
+                  "customName": "",
+                  "marks": 0,
+                  "showCorrectAnswer": true,
+                  "showFeedbackIcon": true,
+                  "scripts": {},
+                  "variableReplacements": [],
+                  "variableReplacementStrategy": "originalfirst",
+                  "adaptiveMarkingPenalty": 0,
+                  "customMarkingAlgorithm": "",
+                  "extendBaseMarkingAlgorithm": true,
+                  "unitTests": [],
+                  "prompt": "<p>ヒント：調べたい一つの条件だけを変えよう。</p>"
+                }
+              ],
+              "scripts": {},
+              "variableReplacements": [],
+              "variableReplacementStrategy": "originalfirst",
+              "adaptiveMarkingPenalty": 0,
+              "customMarkingAlgorithm": "",
+              "extendBaseMarkingAlgorithm": true,
+              "unitTests": [],
+              "prompt": "<p>どの二つの条件を比べますか。1つ選びなさい。</p>",
+              "minMarks": 0,
+              "maxMarks": 1,
+              "shuffleChoices": true,
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "showCellAnswerState": true,
+              "choices": [
+                "張る力とはじく強さをそろえ、長さを変える",
+                "長さをそろえ、張る力を変える",
+                "長さと張る力を同時に変える",
+                "長さと張る力をそろえ、はじく強さを変える"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "<p>張る力とはじく強さを一定にして長さを変えると、長さによる違いを調べられます。</p>",
+                "<p>張る力の影響を調べる組です。</p>",
+                "<p>二つの影響を切り分けられません。</p>",
+                "<p>はじく強さの影響を調べる組です。</p>"
+              ]
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "all",
+          "maxMarks": 0,
+          "objectives": [],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": []
+        },
+        {
+          "name": "大きく高い音にする",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "光・音・力による現象",
+            "２章 音による現象"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>同じ弦で張る力を一定にし、最初より大きく、かつ高い音を出したいと思います。</p>",
+          "advice": "<p>短くすると振動数が増えて高くなり、強くはじくと振幅が増えて大きくなります。</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "s1-l089-M3",
+              "marks": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "stepsPenalty": 0,
+              "steps": [
+                {
+                  "type": "information",
+                  "useCustomName": false,
+                  "customName": "",
+                  "marks": 0,
+                  "showCorrectAnswer": true,
+                  "showFeedbackIcon": true,
+                  "scripts": {},
+                  "variableReplacements": [],
+                  "variableReplacementStrategy": "originalfirst",
+                  "adaptiveMarkingPenalty": 0,
+                  "customMarkingAlgorithm": "",
+                  "extendBaseMarkingAlgorithm": true,
+                  "unitTests": [],
+                  "prompt": "<p>ヒント：音の高さと大きさを別々に考えよう。</p>"
+                }
+              ],
+              "scripts": {},
+              "variableReplacements": [],
+              "variableReplacementStrategy": "originalfirst",
+              "adaptiveMarkingPenalty": 0,
+              "customMarkingAlgorithm": "",
+              "extendBaseMarkingAlgorithm": true,
+              "unitTests": [],
+              "prompt": "<p>振動する部分の長さとはじき方をどう変えますか。1つ選びなさい。</p>",
+              "minMarks": 0,
+              "maxMarks": 1,
+              "shuffleChoices": true,
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "showCellAnswerState": true,
+              "choices": [
+                "短くして強くはじく",
+                "短くして弱くはじく",
+                "長くして強くはじく",
+                "長くして弱くはじく"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "<p>短くすると振動数が増えて高くなり、強くはじくと振幅が増えて大きくなります。</p>",
+                "<p>弱くはじくと音は小さくなります。</p>",
+                "<p>長くすると低くなります。</p>",
+                "<p>小さく低い音になる組です。</p>"
               ]
             }
           ],
