@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>しょう5 さんすう・だい22じげん 小数のかけ算と小数点の位置</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);--block:#5CC8FF;--accent:#67B7FF;--yellow:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}.controls:empty{display:none}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.mini-btn:disabled{opacity:.45;cursor:default}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer;color:#fff}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.rowbtns .mini-btn{flex:1 1 110px}
+.choice-title{font-weight:900;margin-top:4px}
+.g-note{text-align:center;font-weight:800;font-size:.92rem}
+.warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
+svg.fig{width:100%;height:auto;display:block}
+svg text{font-family:inherit;font-weight:900;fill:#fff}
+.legend{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-weight:800;font-size:.88rem}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:4px;vertical-align:-2px;border:1.5px solid #fff}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.tabs3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.tabs .mini-btn,.tabs3 .mini-btn{min-height:48px;font-size:1rem;padding-inline:2px}
+.stepper{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+.stepper .mini-btn{min-height:48px;font-size:1.1rem;min-width:56px}
+.stepval{text-align:center;font-weight:900;font-size:1.05rem}
+.slot{min-width:64px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
+.slot.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.slot small{font-size:.62rem;display:block;line-height:1.15;font-weight:800}
+.slotrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pad .mini-btn{min-height:48px;font-size:1.15rem;padding-inline:2px}
+.padbar{position:static;background:#16283C;border:2px solid var(--border);border-radius:14px;padding:10px}
+.twoview{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.twoview .panel{padding:6px}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}}
+ruby rt{font-size:.55em;font-weight:700}
+
+.numline{width:100%}
+.segbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.segbtns .mini-btn{flex:1 1 100px}
+.cardrow{display:flex;flex-direction:column;gap:7px;border:2px solid var(--border);border-radius:12px;padding:10px;background:rgba(255,255,255,.04)}
+.cardrow .expr{font-weight:900;font-size:1.15rem;text-align:center}
+.boxbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.boxbtns .mini-btn{min-height:48px;padding-inline:2px;font-size:.9rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chips .mini-btn{flex:1 1 90px;min-height:48px;font-size:1.05rem}
+
+.digitstrip{display:grid;align-items:center;gap:2px}
+.gapbtn{min-height:52px;min-width:0;padding:0;border-radius:8px;border:1.5px dashed var(--border);background:transparent;color:var(--yellow);font-size:1.35rem;font-weight:900;cursor:pointer}
+.gapbtn.has{border-style:solid;border-color:var(--yellow);background:rgba(244,201,93,.15)}
+.digitbtn{min-height:52px;min-width:0;padding:2px 0;border-radius:10px;border:2px solid var(--border);background:var(--card);font-size:1.5rem;font-weight:900;cursor:pointer;position:relative;color:var(--text);font-family:inherit}
+.digitbtn.marked{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.digitbtn.slashed{opacity:.6}
+.digitbtn.slashed::after{content:"";position:absolute;left:6%;right:6%;top:50%;height:3px;background:var(--wrong);transform:rotate(-24deg);border-radius:2px}
+.factor{display:flex;align-items:center;justify-content:center;gap:3px;flex-wrap:wrap}
+.factor .digitbtn{flex:0 0 44px}
+.factor .dot{font-size:1.5rem;font-weight:900;padding:0 1px}
+.bigexpr{text-align:center;font-size:1.35rem;font-weight:900}
+.reading{text-align:center;font-size:1.25rem;font-weight:900;overflow-wrap:break-word}
+.reading s{color:var(--wrong)}
+.stepbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.stepbtns .mini-btn{flex:1 1 76px;min-height:48px}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card" aria-label="しょう5 さんすう だい22じげん">
+<header class="header">
+<span id="badge" class="badge">しょう5 さんすう・だい22じげん</span>
+<h1 id="question" class="question">4.6×3.2、0.46×3.2、46×3.2。整数どうしで計算すると、どれも1472になるよ。小数点はどこに置くかな。</h1>
+<p id="guide" class="guide">かけられる数とかける数で、小数点より下の数字をタップして数えよう（ないときは「0けた」をおそう）。次に、1472の数字の間に小数点を置こう。3つの式を全部やろう。</p>
+</header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions">
+<button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+</div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど あそぶ</button></div>
+</section>
+</main>
+<script>
+(function(){
+
+const el={stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
+let s;
+function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
+function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function correct(html){setFeedback("correct",html);}
+function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
+function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
+function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
+function slotHtml(id,label){
+ const v=s.vals[id];
+ return '<button type="button" class="slot'+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
+}
+function padHtml(names,dec){
+ let h='<div class="g-note">'+(s.selSlot?names[s.selSlot]+"に入れる数字をえらぼう":"□をタップして数字を入れよう")+'</div><div class="pad">';
+ for(let d=1;d<=9;d++)h+='<button type="button" class="mini-btn" data-digit="'+d+'">'+d+'</button>';
+ h+='<button type="button" class="mini-btn" data-digit="0">0</button>';
+ if(dec)h+='<button type="button" class="mini-btn" data-digit=".">.</button>';
+ h+='<button type="button" class="mini-btn" id="padDel">けす</button></div>';
+ return h;
+}
+function bindPad(){
+ document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{s.selSlot=b.dataset.slot;}));
+ document.querySelectorAll("[data-digit]").forEach(b=>b.onclick=upd(()=>{
+  if(!s.selSlot)return;
+  const cur=s.vals[s.selSlot],d=b.dataset.digit;
+  if(d==="."&&(cur.includes(".")||cur===""))return;
+  if(cur.length<7)s.vals[s.selSlot]=cur+d;
+ }));
+ on("padDel",()=>{if(s.selSlot)s.vals[s.selSlot]=s.vals[s.selSlot].slice(0,-1);});
+}
+function numEq(v,n){return v!==""&&parseInt(v,10)===n&&String(parseInt(v,10))===String(Number(v));}
+function decEq(v,n){return v!==""&&!isNaN(parseFloat(v))&&Math.abs(parseFloat(v)-n)<1e-9;}
+
+const TABS=[
+ {expr:"4.6×3.2",a:"4.6",b:"3.2",point:2,ans:"14.72"},
+ {expr:"0.46×3.2",a:"0.46",b:"3.2",point:1,ans:"1.472"},
+ {expr:"46×3.2",a:"46",b:"3.2",point:3,ans:"147.2"}
+];
+function blank(){return{marksA:{},marksB:{},zeroA:false,zeroB:false,point:null};}
+function start(){
+ s={warn:null,tab:0,st:TABS.map(blank)};
+ setFeedback(null,"");render();
+}
+function factorHtml(t,which,label){
+ const st=s.st[s.tab],marks=which==="A"?st.marksA:st.marksB,zero=which==="A"?st.zeroA:st.zeroB;
+ let h='<div class="panel"><div class="panel-title">'+label+'</div><div class="factor">';
+ [...t].forEach((ch,i)=>{
+  if(ch===".")h+='<span class="dot" aria-hidden="true">.</span>';
+  else h+='<button type="button" class="digitbtn'+(marks[i]?" marked":"")+'" data-factor="'+which+'" data-i="'+i+'" aria-pressed="'+!!marks[i]+'" aria-label="'+label+'の数字'+ch+(marks[i]?"、えらんでいる":"")+'">'+ch+'</button>';
+ });
+ const n=Object.keys(marks).length;
+ h+='</div><div class="g-note">'+(zero?"小数点より下は0けた":n?"小数点より下を"+n+"こ えらんだ":"小数点より下の数字をタップしよう")+'</div>';
+ h+='<div class="rowbtns"><button type="button" class="mini-btn'+(zero?" is-selected":"")+'" data-zero="'+which+'" aria-pressed="'+zero+'">0けた（なし）</button></div></div>';
+ return h;
+}
+function render(){
+ const t=TABS[s.tab],st=s.st[s.tab];
+ const tabs='<div class="tabs3" role="tablist" aria-label="式の切りかえ">'+TABS.map((x,i)=>'<button type="button" class="mini-btn'+(s.tab===i?" is-selected":"")+'" data-tab="'+i+'" aria-pressed="'+(s.tab===i)+'">'+x.expr+'</button>').join("")+'</div>';
+ const total=Object.keys(st.marksA).length+Object.keys(st.marksB).length;
+ let strip='<div class="digitstrip" style="grid-template-columns:20px repeat(4,minmax(0,1fr) 20px)">';
+ for(let gpos=0;gpos<=4;gpos++){
+  const glabel=gpos===0?"1472の左はし、数字1の左に小数点を置く":gpos===4?"1472の右はし、数字2の右に小数点を置く":"数字"+"1472"[gpos-1]+"と数字"+"1472"[gpos]+"の間に小数点を置く";
+  strip+='<button type="button" class="gapbtn'+(st.point===gpos?" has":"")+'" data-gap="'+gpos+'" aria-pressed="'+(st.point===gpos)+'" aria-label="'+glabel+(st.point===gpos?"。いま小数点がある":"")+'">'+(st.point===gpos?".":"")+'</button>';
+  if(gpos<4)strip+='<div class="digitbtn" style="display:flex;align-items:center;justify-content:center" aria-hidden="true">'+"1472"[gpos]+'</div>';
+ }
+ strip+='</div>';
+ let reading="まだ小数点がないよ";
+ if(st.point!==null)reading="いまの置き方："+"1472".slice(0,st.point)+(st.point===0?"0":"")+"."+("1472".slice(st.point)||"");
+ if(st.point===0)reading="いまの置き方：0.1472";
+ if(st.point===4)reading="いまの置き方：1472.";
+ el.stage.innerHTML=tabs+
+  warnWrap('<div class="twoview">'+factorHtml(t.a,"A","かけられる数")+factorHtml(t.b,"B","かける数")+'</div>',"count"+s.tab)+
+  '<div class="g-note">小数点より下は、あわせて'+total+'こ えらんだよ</div>'+
+  warnWrap('<div class="panel"><div class="panel-title">1472に小数点を置こう</div>'+strip+
+   '<div class="reading">'+reading+'</div>'+
+   '<div class="g-note">数字の間のせまいところをタップすると、小数点が置けるよ。もう一度おすと消えるよ</div></div>',"point"+s.tab);
+ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.tab=parseInt(b.dataset.tab,10);}));
+ document.querySelectorAll("[data-factor]").forEach(b=>b.onclick=upd(()=>{
+  const w=b.dataset.factor,i=b.dataset.i,marks=w==="A"?st.marksA:st.marksB;
+  if(marks[i])delete marks[i];else marks[i]=true;
+  if(w==="A")st.zeroA=false;else st.zeroB=false;
+ }));
+ document.querySelectorAll("[data-zero]").forEach(b=>b.onclick=upd(()=>{
+  if(b.dataset.zero==="A"){st.zeroA=!st.zeroA;if(st.zeroA)st.marksA={};}
+  else{st.zeroB=!st.zeroB;if(st.zeroB)st.marksB={};}
+ }));
+ document.querySelectorAll("[data-gap]").forEach(b=>b.onclick=upd(()=>{
+  const gpos=parseInt(b.dataset.gap,10);
+  st.point=st.point===gpos?null:gpos;
+ }));
+}
+function counted(st,which){
+ const marks=which==="A"?st.marksA:st.marksB,zero=which==="A"?st.zeroA:st.zeroB;
+ return zero||Object.keys(marks).length>0;
+}
+function marksOk(t,st,which){
+ const marks=which==="A"?st.marksA:st.marksB,zero=which==="A"?st.zeroA:st.zeroB;
+ const dot=t.indexOf(".");
+ const want=dot<0?[]:[...t].map((c,i)=>i).filter(i=>i>dot);
+ if(want.length===0)return zero&&Object.keys(marks).length===0;
+ return !zero&&Object.keys(marks).length===want.length&&want.every(i=>marks[i]);
+}
+function check(){
+ const miss=[];
+ TABS.forEach((t,i)=>{
+  const st=s.st[i];
+  if(!counted(st,"A")||!counted(st,"B"))miss.push([i,"count"+i,t.expr+"の小数点より下の数え"]);
+  if(st.point===null)miss.push([i,"point"+i,t.expr+"の小数点の置き"]);
+ });
+ if(miss.length){
+  s.tab=miss[0][0];
+  return hint(miss[0][1],"まだできていないところがあるよ："+miss.map(m=>m[2]).join("、")+"。タブを切りかえてやってから、もう一度たしかめよう。");
+ }
+ const ok=TABS.every((t,i)=>marksOk(t.a,s.st[i],"A")&&marksOk(t.b,s.st[i],"B")&&s.st[i].point===t.point);
+ if(ok)return correct("せいかい！4.6×3.2は小数点より下が1けたと1けたで、あわせて2けただから14.72。0.46×3.2は2けたと1けたで、あわせて3けただから1.472。46×3.2は0けたと1けたで、あわせて1けただから147.2だね。かけられる数とかける数の、小数点より下のけた数をあわせた分だけ、答えの小数点より下のけた数が決まるよ。");
+ wrongBulk("数えたけた数と、小数点の右がわのけた数が合っているか、3つの式を見直そう。");
+}
+
+el.checkBtn.onclick=()=>check();
+el.resetBtn.onclick=()=>start();
+el.replayBtn.onclick=()=>start();
+start();
+})();
+</script>
+</body>
+</html>

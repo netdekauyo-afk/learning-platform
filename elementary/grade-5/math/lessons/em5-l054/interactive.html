@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>しょう5 さんすう・だい54じげん たかくけいの かくの わ</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);--block:#5CC8FF;--accent:#67B7FF;--yellow:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}.controls:empty{display:none}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.mini-btn:disabled{opacity:.45;cursor:default}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer;color:#fff}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.rowbtns .mini-btn{flex:1 1 110px}
+.g-note{text-align:center;font-weight:800;font-size:.92rem}
+.warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
+svg.fig{width:100%;height:auto;display:block}
+svg text{font-family:inherit;font-weight:900;fill:#fff}
+.slot{min-width:64px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
+.slot.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.slot small{font-size:.62rem;display:block;line-height:1.15;font-weight:800}
+.slotrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pad .mini-btn{min-height:48px;font-size:1.15rem;padding-inline:2px}
+.padbar{position:static;background:#16283C;border:2px solid var(--border);border-radius:14px;padding:10px}
+.exprbig{font-weight:900;font-size:clamp(1.15rem,4.5vw,1.5rem);text-align:center;overflow-wrap:break-word}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chips .mini-btn{flex:1 1 84px;min-height:52px;font-size:1.1rem}
+.numcard{flex:1 1 84px;min-height:56px;font-size:1.35rem}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}}
+ruby rt{font-size:.55em;font-weight:700}
+
+.cand{display:flex;flex-direction:column;gap:8px}
+.cand .mini-btn{min-height:52px;font-size:1.05rem}
+.msg{text-align:center;font-weight:900;color:var(--yellow);min-height:1.4em}
+.eqbig{font-weight:900;font-size:clamp(1.2rem,5vw,1.6rem);text-align:center}
+
+input[type=range]{width:100%;min-height:44px;accent-color:var(--yellow);cursor:pointer}
+.flow{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.flowbox{min-width:56px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.flowbox small{font-size:.62rem;font-weight:800}
+.cardslot{min-width:74px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px dashed var(--yellow);background:var(--surface);font-size:1.15rem;font-weight:900;cursor:pointer;color:var(--text)}
+.cardslot.sel{box-shadow:0 0 0 3px rgba(244,201,93,.45)}
+.taggrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.taggrid .mini-btn{min-height:48px;padding-inline:1px;font-size:.95rem}
+@media(max-width:420px){.taggrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card" aria-label="しょう5 さんすう だい54じげん">
+<header class="header">
+<span id="badge" class="badge">しょう5 さんすう・だい54じげん</span>
+<h1 id="question" class="question">五角形・六角形・八角形の角の和を、対角線で三角形に分けて調べよう。</h1>
+<p id="guide" class="guide">それぞれの形で、はじめの点をえらび、となりでない点へ対角線を引いて全部三角形に分けよう。三角形ごとに180の札を置き、三角形の数と角の和を入れよう。</p>
+</header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions">
+<button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+</div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど あそぶ</button></div>
+</section>
+</main>
+<script>
+
+(function(){
+
+const el={stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
+let s;
+function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
+function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function correct(html){setFeedback("correct",html);}
+function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
+function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
+function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
+function slotHtml(id,label){
+ const v=s.vals[id];
+ return '<button type="button" class="slot'+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
+}
+function padHtml(names){
+ let h='<div class="padbar"><div class="g-note">'+(s.selSlot?names[s.selSlot]+"に入れる数字をえらぼう":"□をタップして数字を入れよう")+'</div><div class="pad">';
+ for(let d=1;d<=9;d++)h+='<button type="button" class="mini-btn" data-digit="'+d+'">'+d+'</button>';
+ h+='<button type="button" class="mini-btn" data-digit="0">0</button>';
+ h+='<button type="button" class="mini-btn" data-digit=".">.</button>';
+ h+='<button type="button" class="mini-btn" id="padDel">けす</button></div></div>';
+ return h;
+}
+function bindPad(){
+ document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{s.selSlot=b.dataset.slot;}));
+ document.querySelectorAll("[data-digit]").forEach(b=>b.onclick=upd(()=>{
+  if(!s.selSlot)return;
+  const cur=s.vals[s.selSlot];
+  if(b.dataset.digit==="."&&(cur.includes(".")||cur===""))return;
+  if(cur.length<7)s.vals[s.selSlot]+=b.dataset.digit;
+ }));
+ on("padDel",()=>{if(s.selSlot)s.vals[s.selSlot]=s.vals[s.selSlot].slice(0,-1);});
+}
+function numEq(v,n){return v!==""&&Math.abs(parseFloat(v)-n)<1e-9;}
+function fmt(n){return String(Math.round(n*100)/100);}
+function sliderHtml(id,val,min,max,label){
+ return '<input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="0.5" value="'+val+'" aria-label="'+label+'">';
+}
+function bindSlider(id,setter,figFn,labelId,labelFn){
+ const r=document.getElementById(id);if(!r)return;
+ r.oninput=()=>{setter(parseFloat(r.value));s.warn=null;setFeedback(null,"");
+   const fb=document.getElementById("figBox");if(fb)fb.innerHTML=figFn();
+   const lb=document.getElementById(labelId);if(lb)lb.textContent=labelFn();};
+ r.onchange=()=>render();
+}
+
+
+
+
+const SHAPES=[{n:5,name:"五角形",key:"p5"},{n:6,name:"六角形",key:"p6"},{n:8,name:"八角形",key:"p8"}];
+const NAMES={p5c:"五角形の三角形の数",p5s:"五角形の和",p6c:"六角形の三角形の数",p6s:"六角形の和",p8c:"八角形の三角形の数",p8s:"八角形の和"};
+function start(){s={warn:null,cur:0,sh:SHAPES.map(()=>({start:null,diags:[],bad:null,tags:[],note:""})),vals:{p5c:"",p5s:"",p6c:"",p6s:"",p8c:"",p8s:""},selSlot:null};setFeedback(null,"");render();}
+function verts(n){const v=[];for(let i=0;i<n;i++){const a=(-90+i*360/n)*Math.PI/180;v.push([172+116*Math.cos(a),144+116*Math.sin(a)]);}return v;}
+function regions(i){
+ const n=SHAPES[i].n,sh=s.sh[i];
+ if(sh.start===null)return[{vs:Array.from({length:n},(_,k)=>k)}];
+ if(!sh.diags.length)return[{vs:Array.from({length:n},(_,k)=>(sh.start+k)%n)}];
+ const bounds=[sh.start].concat(sh.diags.slice().sort((a,b)=>((a-sh.start+n)%n)-((b-sh.start+n)%n)));
+ const regs=[];
+ for(let k=0;k<bounds.length;k++){
+  const a=bounds[k],b=bounds[(k+1)%bounds.length],chain=[a];let c=a;
+  while(c!==b){c=(c+1)%n;chain.push(c);}
+  regs.push({vs:chain.includes(sh.start)?chain:[sh.start].concat(chain)});
+ }
+ return regs;
+}
+function shapeName(m){return {3:"三角形",4:"四角形",5:"五角形",6:"六角形",7:"七角形",8:"八角形"}[m]||m+"角形";}
+function labelPoint(r,V){
+ if(r.vs.length===3){
+  const p=r.vs.map(v=>V[v]);
+  const a=Math.hypot(p[1][0]-p[2][0],p[1][1]-p[2][1]),b=Math.hypot(p[0][0]-p[2][0],p[0][1]-p[2][1]),c=Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]);
+  const ix=(a*p[0][0]+b*p[1][0]+c*p[2][0])/(a+b+c),iy=(a*p[0][1]+b*p[1][1]+c*p[2][1])/(a+b+c);
+  return [ix+(172-ix)*0.15,iy+(144-iy)*0.15];
+ }
+ return [r.vs.reduce((t,v)=>t+V[v][0],0)/r.vs.length,r.vs.reduce((t,v)=>t+V[v][1],0)/r.vs.length];
+}
+function regKey(r){return r.vs.join("-");}
+function figSvg(i){
+ const n=SHAPES[i].n,sh=s.sh[i],V=verts(n),regs=regions(i);
+ const fills=["rgba(92,200,255,.20)","rgba(244,201,93,.20)","rgba(62,156,135,.25)","rgba(244,139,130,.20)"];
+ let g="";
+ regs.forEach((r,k)=>{g+='<polygon data-reg="'+k+'" points="'+r.vs.map(v=>V[v][0].toFixed(1)+","+V[v][1].toFixed(1)).join(" ")+'" fill="'+fills[k%4]+'" stroke="none" style="cursor:pointer"/>';});
+ g+='<polygon points="'+V.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")+'" fill="none" stroke="#FFFFFF" stroke-width="3"/>';
+ if(sh.start!==null)sh.diags.forEach(v=>{g+='<line x1="'+V[sh.start][0]+'" y1="'+V[sh.start][1]+'" x2="'+V[v][0]+'" y2="'+V[v][1]+'" stroke="#F4C95D" stroke-width="3.5"/>';});
+ if(sh.start!==null&&sh.bad!==null)g+='<line x1="'+V[sh.start][0]+'" y1="'+V[sh.start][1]+'" x2="'+V[sh.bad][0]+'" y2="'+V[sh.bad][1]+'" stroke="#FF3C3C" stroke-width="5" stroke-dasharray="8 5"/>';
+ const kana=["あ","い","う","え","お","か"];
+ regs.forEach((r,k)=>{
+  const pt=labelPoint(r,V),cx=pt[0],cy=pt[1];
+  if(r.vs.length===3&&sh.tags.includes(regKey(r))){
+   g+='<rect x="'+(cx-23).toFixed(1)+'" y="'+(cy-11).toFixed(1)+'" width="46" height="22" rx="8" fill="#F4C95D"/><text x="'+cx.toFixed(1)+'" y="'+(cy+5).toFixed(1)+'" font-size="14" text-anchor="middle" style="fill:#0D1622">'+kana[k]+' 180</text>';
+  }else{
+   g+='<text x="'+cx.toFixed(1)+'" y="'+(cy+5).toFixed(1)+'" font-size="15" text-anchor="middle">'+kana[k]+'</text>';
+  }
+ });
+ V.forEach((p,v)=>{
+  const isStart=sh.start===v;
+  g+='<circle data-v="'+v+'" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(isStart?13:10)+'" fill="'+(isStart?"#F4C95D":"#132030")+'" stroke="#FFFFFF" stroke-width="2.5" style="cursor:pointer"/>';
+  g+='<text x="'+p[0].toFixed(1)+'" y="'+(p[1]+5).toFixed(1)+'" font-size="14" text-anchor="middle" style="fill:'+(isStart?"#0D1622":"#FFFFFF")+'">'+String.fromCharCode(65+v)+'</text>';
+ });
+ const regDesc=regs.map((r,k)=>"部分"+kana[k]+"は"+shapeName(r.vs.length)+"（点"+r.vs.map(v=>String.fromCharCode(65+v)).join("・")+"）で、"+(r.vs.length===3?(sh.tags.includes(regKey(r))?"180の札が置かれている":"180の札はまだ置かれていない"):"三角形ではないので180の札は置けない")).join("。");
+ const desc=SHAPES[i].name+"。はじめの点は"+(sh.start===null?"まだ決まっていない":String.fromCharCode(65+sh.start))+"、対角線は"+sh.diags.length+"本、部分は"+regs.length+"つ。"+regDesc+"。"+(sh.bad!==null?"赤い点線の線も引かれている。":"");
+ return '<svg class="fig" viewBox="0 0 344 288" role="img" aria-label="'+desc+'">'+g+'</svg>';
+}
+function tapVertex(v){
+ const i=s.cur,n=SHAPES[i].n,sh=s.sh[i];
+ if(sh.start===null){sh.start=v;sh.note="";return;}
+ if(v===sh.start){
+  if(!sh.diags.length&&sh.bad===null){sh.start=null;sh.note="";}
+  else sh.note="点"+String.fromCharCode(65+v)+"は、はじめの点だよ。はじめの点を変えるときは、下の「はじめの点を変える」をタップしよう。";
+  return;
+ }
+ sh.note="";
+ const adj=(v===(sh.start+1)%n)||(v===(sh.start+n-1)%n);
+ if(adj){sh.bad=(sh.bad===v?null:v);return;}
+ const k=sh.diags.indexOf(v);
+ if(k>=0)sh.diags.splice(k,1);else sh.diags.push(v);
+ sh.tags=sh.tags.filter(t=>regions(i).some(r=>r.vs.length===3&&regKey(r)===t));
+}
+function render(){
+ const i=s.cur,sh=s.sh[i],regs=regions(i),kana=["あ","い","う","え","お","か"];
+ let h='<div class="rowbtns">';
+ SHAPES.forEach((sp,k)=>{h+='<button type="button" class="mini-btn'+(i===k?" is-selected":"")+'" data-tab="'+k+'" aria-label="'+sp.name+'を表示する">'+sp.name+'</button>';});
+ h+='</div>';
+ let panel='<div class="panel"><div class="panel-title">'+SHAPES[i].name+'</div>'+figSvg(i);
+ panel+='<div class="g-note">'+(sh.start===null?"はじめの点をタップしよう":"点"+String.fromCharCode(65+sh.start)+"から、となりでない点へ対角線を引こう。もう一度タップすると消えるよ")+'</div>';
+ panel+='<div class="taggrid">';
+ for(let v=0;v<SHAPES[i].n;v++)panel+='<button type="button" class="mini-btn'+(sh.start===v?" is-selected":"")+'" data-vbtn="'+v+'" aria-label="点'+String.fromCharCode(65+v)+'をタップする">点'+String.fromCharCode(65+v)+'</button>';
+ panel+='</div>';
+ if(sh.start!==null)panel+='<div class="rowbtns"><button type="button" class="mini-btn" id="restartShape" aria-label="はじめの点を変えて対角線を引き直す">はじめの点を変える</button></div>';
+ if(sh.note)panel+='<div class="msg" role="status" aria-live="polite">'+sh.note+'</div>';
+ panel+='<div class="g-note">三角形になった部分に、180の札を置こう</div><div class="rowbtns">';
+ regs.forEach((r,k)=>{const tagged=r.vs.length===3&&sh.tags.includes(regKey(r));
+  const pts=r.vs.map(v=>String.fromCharCode(65+v)).join("・");
+  const label=r.vs.length===3?"部分"+kana[k]+"（三角形、点"+pts+"）に180の札を置く、または外す":"部分"+kana[k]+"（"+shapeName(r.vs.length)+"、点"+pts+"）。三角形ではないので180の札は置けない。タップするとわけが出る";
+  panel+='<button type="button" class="mini-btn'+(tagged?" is-selected":"")+'" data-regbtn="'+k+'" aria-label="'+label+'">部分'+kana[k]+"・"+shapeName(r.vs.length)+(tagged?" 180":"")+'</button>';});
+ panel+='</div>';
+ const key=SHAPES[i].key;
+ panel+='<div class="slotrow"><span>三角形の数</span>'+slotHtml(key+"c",NAMES[key+"c"])+'<span>角の和</span>'+slotHtml(key+"s",NAMES[key+"s"])+'<span>度</span></div></div>';
+ h+=warnWrap(panel,"shape");
+ el.stage.innerHTML=h+warnWrap(padHtml(NAMES),"pad");
+ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.cur=+b.dataset.tab;}));
+ document.querySelectorAll("[data-v]").forEach(b=>b.onclick=upd(()=>tapVertex(+b.dataset.v)));
+ document.querySelectorAll("[data-vbtn]").forEach(b=>b.onclick=upd(()=>tapVertex(+b.dataset.vbtn)));
+ const toggleReg=k=>{const r=regions(s.cur)[k];if(!r)return;const sh2=s.sh[s.cur];
+  if(r.vs.length!==3){sh2.note="部分"+kana[k]+"は"+shapeName(r.vs.length)+"だよ。180の札は、三角形の部分にだけ置けるよ。対角線を引いて、三角形に分けよう。";return;}
+  sh2.note="";const key2=regKey(r);const t=sh2.tags.indexOf(key2);if(t>=0)sh2.tags.splice(t,1);else sh2.tags.push(key2);};
+ document.querySelectorAll("[data-reg]").forEach(b=>b.onclick=upd(()=>toggleReg(+b.dataset.reg)));
+ document.querySelectorAll("[data-regbtn]").forEach(b=>b.onclick=upd(()=>toggleReg(+b.dataset.regbtn)));
+ on("restartShape",()=>{const sh2=s.sh[s.cur];sh2.start=null;sh2.diags=[];sh2.bad=null;sh2.tags=[];sh2.note="";});
+ bindPad();
+}
+function check(){
+ for(let i=0;i<3;i++){
+  const sh=s.sh[i];
+  if(sh.start===null||sh.diags.length<SHAPES[i].n-3){s.cur=i;return hint("shape",SHAPES[i].name+"の対角線がまだ足りないよ。はじめの点から、となりでない点へ引いて、全部三角形に分けよう。");}
+ }
+ for(let i=0;i<3;i++){
+  const sh=s.sh[i],regs=regions(i);
+  const tagged=regs.filter(r=>r.vs.length===3&&sh.tags.includes(regKey(r))).length;
+  if(tagged<regs.length){s.cur=i;return hint("shape",SHAPES[i].name+"で、180の札がまだ置かれていない三角形があるよ。");}
+ }
+ if(Object.keys(s.vals).some(k=>s.vals[k]===""))return hint("pad","三角形の数や角の和がまだ入っていない形があるよ。タブで形を変えて、□に数字を入れよう。");
+ const ans=[[3,540],[4,720],[6,1080]];
+ const ok=SHAPES.every((sp,i)=>s.sh[i].bad===null&&numEq(s.vals[sp.key+"c"],ans[i][0])&&numEq(s.vals[sp.key+"s"],ans[i][1]));
+ if(ok)return correct("せいかい！五角形は三角形3つで540度、六角形は4つで720度、八角形は6つで1080度だよ。はじめの点をどこにしても、三角形の数は同じになるね。");
+ wrongBulk("赤い点線の線がないかと、札の数・三角形の数・和が合っているか見直そう。");
+}
+
+el.checkBtn.onclick=()=>check();
+el.resetBtn.onclick=()=>start();
+el.replayBtn.onclick=()=>start();
+start();
+})();
+</script>
+</body>
+</html>

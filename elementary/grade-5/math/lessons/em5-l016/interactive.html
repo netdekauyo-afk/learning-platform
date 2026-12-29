@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>しょう5 さんすう・だい16じげん 長さと重さの数直線</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);--block:#5CC8FF;--accent:#67B7FF;--yellow:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}.controls:empty{display:none}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.mini-btn:disabled{opacity:.45;cursor:default}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer;color:#fff}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.rowbtns .mini-btn{flex:1 1 110px}
+.choice-title{font-weight:900;margin-top:4px}
+.g-note{text-align:center;font-weight:800;font-size:.92rem}
+.warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
+svg.fig{width:100%;height:auto;display:block}
+svg text{font-family:inherit;font-weight:900;fill:#fff}
+.legend{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-weight:800;font-size:.88rem}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:4px;vertical-align:-2px;border:1.5px solid #fff}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.tabs3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.tabs .mini-btn,.tabs3 .mini-btn{min-height:48px;font-size:1rem;padding-inline:2px}
+.stepper{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+.stepper .mini-btn{min-height:48px;font-size:1.1rem;min-width:56px}
+.stepval{text-align:center;font-weight:900;font-size:1.05rem}
+.slot{min-width:64px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
+.slot.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.slot small{font-size:.62rem;display:block;line-height:1.15;font-weight:800}
+.slotrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pad .mini-btn{min-height:48px;font-size:1.15rem;padding-inline:2px}
+.padbar{position:static;background:#16283C;border:2px solid var(--border);border-radius:14px;padding:10px}
+.twoview{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.twoview .panel{padding:6px}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}}
+ruby rt{font-size:.55em;font-weight:700}
+
+.numline{width:100%}
+.segbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.segbtns .mini-btn{flex:1 1 100px}
+.cardrow{display:flex;flex-direction:column;gap:7px;border:2px solid var(--border);border-radius:12px;padding:10px;background:rgba(255,255,255,.04)}
+.cardrow .expr{font-weight:900;font-size:1.15rem;text-align:center}
+.boxbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.boxbtns .mini-btn{min-height:48px;padding-inline:2px;font-size:.9rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chips .mini-btn{flex:1 1 90px;min-height:48px;font-size:1.05rem}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card" aria-label="しょう5 さんすう だい16じげん">
+<header class="header">
+<span id="badge" class="badge">しょう5 さんすう・だい16じげん</span>
+<h1 id="question" class="question">1mで80gのはりがねがあるよ。3mでは何g、2.5mでは何gになるかな。</h1>
+<p id="guide" class="guide">2本の数直線は0がそろっていて、1mのところが80gに対応しているよ。1mの写しと半分（0.5m）の写しを足して、点が3mと2.5mのところに来るようにしよう。重さの線の点もいっしょに動くよ。写しは1つずつもどせるよ。</p>
+</header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions">
+<button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+</div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど あそぶ</button></div>
+</section>
+</main>
+<script>
+(function(){
+
+const el={stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
+let s;
+function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
+function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function correct(html){setFeedback("correct",html);}
+function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
+function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
+function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
+function slotHtml(id,label){
+ const v=s.vals[id];
+ return '<button type="button" class="slot'+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
+}
+function padHtml(names){
+ let h='<div class="g-note">'+(s.selSlot?names[s.selSlot]+"に入れる数字をえらぼう":"□をタップして数字を入れよう")+'</div><div class="pad">';
+ for(let d=1;d<=9;d++)h+='<button type="button" class="mini-btn" data-digit="'+d+'">'+d+'</button>';
+ h+='<button type="button" class="mini-btn" data-digit="0">0</button>';
+ h+='<button type="button" class="mini-btn" id="padDel">けす</button></div>';
+ return h;
+}
+function bindPad(){
+ document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{s.selSlot=b.dataset.slot;}));
+ document.querySelectorAll("[data-digit]").forEach(b=>b.onclick=upd(()=>{
+  if(!s.selSlot)return;
+  if(s.vals[s.selSlot].length<6)s.vals[s.selSlot]+=b.dataset.digit;
+ }));
+ on("padDel",()=>{if(s.selSlot)s.vals[s.selSlot]=s.vals[s.selSlot].slice(0,-1);});
+}
+function numEq(v,n){return v!==""&&parseInt(v,10)===n;}
+
+
+const SLOT_NAMES={half:"半分の重さ",w3:"3mの重さ",w25:"2.5mの重さ"};
+function start(){
+ s={warn:null,selSlot:null,build:{a:[],b:[]},vals:{half:"",w3:"",w25:""}};
+ setFeedback(null,"");render();
+}
+function totalLen(arr){return arr.reduce((t,v)=>t+v,0);}
+function linesSvg(key,target){
+ // x: 0..4m を 36..324 に対応。重さの線も同じxで、1mのところが80g
+ const x0=36,x1=324,px=v=>x0+(x1-x0)*v/4;
+ const arr=s.build[key],tot=totalLen(arr);
+ let g="";
+ // 長さの線 (y=46)
+ g+='<text x="36" y="20" font-size="15">長さ（m）</text>';
+ let cx=0;
+ arr.forEach(v=>{
+  g+='<rect x="'+px(cx)+'" y="32" width="'+(px(cx+v)-px(cx))+'" height="20" fill="'+(v===1?"rgba(92,200,255,.8)":"rgba(244,201,93,.85)")+'" stroke="#0D1622" stroke-width="1.5"/>';
+  g+='<text x="'+((px(cx)+px(cx+v))/2)+'" y="47" text-anchor="middle" font-size="13" fill="#0D1622">'+(v===1?"1m":"半分")+'</text>';
+  cx+=v;
+ });
+ g+='<line x1="'+x0+'" y1="62" x2="'+x1+'" y2="62" stroke="#FFFFFF" stroke-width="2.5"/>';
+ for(let i=0;i<=4;i++){
+  g+='<line x1="'+px(i)+'" y1="56" x2="'+px(i)+'" y2="68" stroke="#FFFFFF" stroke-width="2"/>';
+  g+='<text x="'+px(i)+'" y="86" text-anchor="middle" font-size="14">'+i+'</text>';
+ }
+ // 目標の点
+ g+='<line x1="'+px(target)+'" y1="26" x2="'+px(target)+'" y2="68" stroke="#F48B82" stroke-width="2.5" stroke-dasharray="5 4"/>';
+ g+='<text x="'+px(target)+'" y="20" text-anchor="middle" font-size="15" fill="#F48B82">'+target+'m</text>';
+ // いまの点（長さ）
+ g+='<circle cx="'+px(tot)+'" cy="62" r="6" fill="#F4C95D" stroke="#0D1622" stroke-width="2"/>';
+ // 重さの線 (y=128)
+ g+='<text x="36" y="108" font-size="15">重さ（g）</text>';
+ cx=0;
+ arr.forEach(v=>{
+  g+='<rect x="'+px(cx)+'" y="116" width="'+(px(cx+v)-px(cx))+'" height="20" fill="'+(v===1?"rgba(92,200,255,.55)":"rgba(244,201,93,.55)")+'" stroke="#0D1622" stroke-width="1.5"/>';
+  cx+=v;
+ });
+ g+='<line x1="'+x0+'" y1="146" x2="'+x1+'" y2="146" stroke="#FFFFFF" stroke-width="2.5"/>';
+ for(let i=0;i<=4;i++){
+  g+='<line x1="'+px(i)+'" y1="140" x2="'+px(i)+'" y2="152" stroke="#FFFFFF" stroke-width="2"/>';
+ }
+ g+='<text x="'+px(0)+'" y="170" text-anchor="middle" font-size="14">0</text>';
+ g+='<text x="'+px(1)+'" y="170" text-anchor="middle" font-size="14">80</text>';
+ g+='<line x1="'+px(1)+'" y1="62" x2="'+px(1)+'" y2="146" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="4 4" opacity=".6"/>';
+ g+='<circle cx="'+px(tot)+'" cy="146" r="6" fill="#F4C95D" stroke="#0D1622" stroke-width="2"/>';
+ g+='<line x1="'+px(tot)+'" y1="62" x2="'+px(tot)+'" y2="146" stroke="#F4C95D" stroke-width="1.5" stroke-dasharray="4 4" opacity=".8"/>';
+ const aria="長さと重さの2本の数直線。0がそろっていて、1mのところが80gに対応している。いま写しを足して、長さの点は"+tot+"mのところにある。赤い点線が目標の"+target+"m。";
+ return '<svg class="fig" viewBox="0 0 344 182" role="img" aria-label="'+aria+'">'+g+'</svg>';
+}
+function panelHtml(key,target,label){
+ return '<div class="panel"><div class="panel-title">'+label+'</div>'+linesSvg(key,target)+
+  warnWrap('<div class="segbtns">'+
+   '<button type="button" class="mini-btn" id="'+key+'Add1">1mの写しを足す</button>'+
+   '<button type="button" class="mini-btn" id="'+key+'AddHalf">半分の写しを足す</button>'+
+   '<button type="button" class="mini-btn" id="'+key+'Undo">1つ もどす</button></div>',"build_"+key)+
+ '</div>';
+}
+function render(){
+ el.stage.innerHTML=
+  '<div class="legend"><span><span class="sw" style="background:rgba(92,200,255,.8)"></span>1mの写し</span><span><span class="sw" style="background:rgba(244,201,93,.85)"></span>半分（0.5m）の写し</span></div>'+
+  panelHtml("a",3,"3mの点を作ろう")+
+  panelHtml("b",2.5,"2.5mの点を作ろう")+
+  '<div class="panel"><div class="panel-title">重さを入れよう</div>'+
+   warnWrap('<div class="slotrow">半分（0.5m）の重さは '+slotHtml("half","半分")+' g</div>',"half")+
+   warnWrap('<div class="slotrow">3mの重さは '+slotHtml("w3","3m")+' g</div>',"w3")+
+   warnWrap('<div class="slotrow">2.5mの重さは '+slotHtml("w25","2.5m")+' g</div>',"w25")+
+  '</div>'+
+  '<div class="padbar">'+padHtml(SLOT_NAMES)+'</div>';
+ ["a","b"].forEach(key=>{
+  on(key+"Add1",()=>{if(totalLen(s.build[key])+1<=4)s.build[key].push(1);});
+  on(key+"AddHalf",()=>{if(totalLen(s.build[key])+0.5<=4)s.build[key].push(0.5);});
+  on(key+"Undo",()=>{s.build[key].pop();});
+ });
+ bindPad();
+}
+function check(){
+ const ta=totalLen(s.build.a),tb=totalLen(s.build.b);
+ if(ta!==3)return hint("build_a","3mの点が、まだ3mのところに来ていないよ。写しを足したり、1つもどしたりして、点の位置を合わせよう。");
+ if(tb!==2.5)return hint("build_b","2.5mの点が、まだ2.5mのところに来ていないよ。写しを足したり、1つもどしたりして、点の位置を合わせよう。");
+ if(s.vals.half==="")return hint("half","半分（0.5m）の重さの□がまだ空だよ。1mで80gの半分を考えよう。");
+ if(s.vals.w3==="")return hint("w3","3mの重さの□がまだ空だよ。");
+ if(s.vals.w25==="")return hint("w25","2.5mの重さの□がまだ空だよ。");
+ if(numEq(s.vals.half,40)&&numEq(s.vals.w3,240)&&numEq(s.vals.w25,200)){
+  return correct("せいかい！1mで80gだから、半分の0.5mは80÷2＝40gだね。3mは1mの写しが3つ分で80×3＝240g。2.5mは1mの写し2つと半分1つで、80×2＋40＝200gだよ。長さが何倍かになると、重さも同じだけ何倍かになるね。");
+ }
+ wrongBulk("1mで80gのところと、写しの数を数直線で見直そう。");
+}
+
+el.checkBtn.onclick=()=>check();
+el.resetBtn.onclick=()=>start();
+el.replayBtn.onclick=()=>start();
+start();
+})();
+</script>
+</body>
+</html>

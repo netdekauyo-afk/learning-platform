@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>しょう5 さんすう・だい12じげん 単位工場でつなごう</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);--block:#5CC8FF;--accent:#67B7FF;--yellow:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}.controls:empty{display:none}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.mini-btn:disabled{opacity:.45;cursor:default}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer;color:#fff}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.rowbtns .mini-btn{flex:1 1 110px}
+.choice-title{font-weight:900;margin-top:4px}
+.g-note{text-align:center;font-weight:800;font-size:.92rem}
+.warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
+svg.fig{width:100%;height:auto;display:block}
+svg text{font-family:inherit;font-weight:900;fill:#fff}
+.legend{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-weight:800;font-size:.88rem}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:4px;vertical-align:-2px;border:1.5px solid #fff}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.tabs3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.tabs .mini-btn,.tabs3 .mini-btn{min-height:48px;font-size:1rem;padding-inline:2px}
+.stepper{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+.stepper .mini-btn{min-height:48px;font-size:1.1rem;min-width:56px}
+.stepval{text-align:center;font-weight:900;font-size:1.05rem}
+.slot{min-width:64px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
+.slot.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.slot small{font-size:.62rem;display:block;line-height:1.15;font-weight:800}
+.slotrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pad .mini-btn{min-height:48px;font-size:1.15rem;padding-inline:2px}
+.padbar{position:static;background:#16283C;border:2px solid var(--border);border-radius:14px;padding:10px}
+.twoview{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.twoview .panel{padding:6px}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}}
+ruby rt{font-size:.55em;font-weight:700}
+
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.choices .mini-btn{min-height:48px}
+.choices3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.choices3 .mini-btn{min-height:48px;padding-inline:2px}
+.reglist{display:flex;flex-direction:column;gap:7px}
+.regitem{display:flex;gap:8px;align-items:center;justify-content:space-between;border:1.5px solid var(--border);border-radius:10px;padding:8px 10px;font-weight:900;flex-wrap:wrap}
+table.prices{width:100%;border-collapse:collapse;font-weight:900;text-align:center}
+table.prices th,table.prices td{border:1.5px solid var(--border);padding:6px 2px}
+table.prices .slot{min-width:56px;min-height:48px;font-size:1.1rem}
+</style></head><body>
+<main class="app"><section class="card" aria-label="しょう5 さんすう だい12じげん">
+<header class="header"><span id="badge" class="badge">しょう5 さんすう・だい12じげん</span>
+<h1 id="question" class="question">単位工場で、1m・1m²・1m³・1kLの関係を調べよう。3kLは、何Lで、何m³かな。</h1><p id="guide" class="guide">辺・面・立体・容積の順に進もう。それぞれのところで□に数字を入れて、「100の札」の使い方もえらんでから、つぎへ進もう。図のcmの目もりは代表だけかいてあるよ。</p></header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions"><button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button></div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど あそぶ</button></div>
+</section></main>
+<script>(function(){
+
+const el={stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
+let s;
+function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
+function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function correct(html){setFeedback("correct",html);}
+function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
+function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
+function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
+function num(v){return v===""?null:parseInt(v,10);}
+function slotHtml(id,label){const v=s.vals[id];return '<button type="button" class="slot'+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';}
+function padHtml(names){let h='<div class="g-note">'+(s.selSlot?names[s.selSlot]+"に入れる数字をえらぼう":"□をタップして数字を入れよう")+'</div><div class="pad">';for(let d=1;d<=9;d++)h+='<button type="button" class="mini-btn" data-digit="'+d+'">'+d+'</button>';h+='<button type="button" class="mini-btn" data-digit="0">0</button><button type="button" class="mini-btn" id="padDel">けす</button></div>';return h;}
+function bindPad(){document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{s.selSlot=b.dataset.slot;}));document.querySelectorAll("[data-digit]").forEach(b=>b.onclick=upd(()=>{if(!s.selSlot)return;if(s.vals[s.selSlot].length<7)s.vals[s.selSlot]+=b.dataset.digit;}));on("padDel",()=>{if(s.selSlot)s.vals[s.selSlot]=s.vals[s.selSlot].slice(0,-1);});}
+function stepper(id,label,val,unit){return '<div class="stepper"><button type="button" class="mini-btn" id="'+id+'Minus" aria-label="'+label+'を1つへらす">−</button><div class="stepval">'+label+'：'+val+(unit||"個")+'</div><button type="button" class="mini-btn" id="'+id+'Plus" aria-label="'+label+'を1つふやす">＋</button></div>';}
+function choiceBtns(attr,items,cur){return items.map(([k,name])=>'<button type="button" class="mini-btn'+(cur===k?" is-selected":"")+'" data-'+attr+'="'+k+'" aria-pressed="'+(cur===k)+'">'+name+'</button>').join("");}
+
+
+const STAGES=["edge","face","cube","you"];
+function start(){s={warn:null,selSlot:null,stage:"edge",unlocked:1,vals:{edge:"",face:"",cube:"",kl:"",litre:"",l3:"",m3:""},cards:{edge:null,face:null,cube:null}};setFeedback(null,"");render();}
+function stageFilled(st){if(st==="edge")return s.vals.edge!==""&&s.cards.edge;if(st==="face")return s.vals.face!==""&&s.cards.face;if(st==="cube")return s.vals.cube!==""&&s.cards.cube;return s.vals.kl!==""&&s.vals.litre!==""&&s.vals.l3!==""&&s.vals.m3!=="";}
+function figSvg(){let g="";
+ if(s.stage==="edge"){g+='<line x1="32" y1="90" x2="312" y2="90" stroke="#FFFFFF" stroke-width="4"/>';for(let i=0;i<=10;i++){const x=32+i*28;g+='<line x1="'+x+'" y1="78" x2="'+x+'" y2="102" stroke="#5CC8FF" stroke-width="2.5"/>';}g+='<text x="172" y="56" text-anchor="middle" font-size="18">1mの辺</text><text x="172" y="136" text-anchor="middle" font-size="16">cmの目もりを、代表だけかいています</text>';}
+ else if(s.stage==="face"){const ox=92,oy=24,sz=160;g+='<rect x="'+ox+'" y="'+oy+'" width="'+sz+'" height="'+sz+'" fill="rgba(92,200,255,.35)" stroke="#FFFFFF" stroke-width="3.5"/>';for(let i=1;i<8;i++){g+='<line x1="'+(ox+i*sz/8)+'" y1="'+oy+'" x2="'+(ox+i*sz/8)+'" y2="'+(oy+sz)+'" stroke="#5CC8FF" stroke-width="1.5"/>';g+='<line x1="'+ox+'" y1="'+(oy+i*sz/8)+'" x2="'+(ox+sz)+'" y2="'+(oy+i*sz/8)+'" stroke="#5CC8FF" stroke-width="1.5"/>';}g+='<text x="172" y="212" text-anchor="middle" font-size="17">1辺1mの正方形（面積1m²）</text><text x="172" y="236" text-anchor="middle" font-size="15">cmの目もりは代表だけ（まん中は省略）</text>';}
+ else if(s.stage==="cube"){g+='<polygon points="92,196 92,76 212,76 212,196" fill="rgba(92,200,255,.35)" stroke="#FFFFFF" stroke-width="3"/><polygon points="92,76 132,36 252,36 212,76" fill="rgba(92,200,255,.55)" stroke="#FFFFFF" stroke-width="3"/><polygon points="212,76 252,36 252,156 212,196" fill="rgba(92,200,255,.2)" stroke="#FFFFFF" stroke-width="3"/>';for(let i=1;i<6;i++){g+='<line x1="'+(92+i*20)+'" y1="76" x2="'+(92+i*20)+'" y2="196" stroke="#5CC8FF" stroke-width="1.3"/>';g+='<line x1="92" y1="'+(76+i*20)+'" x2="212" y2="'+(76+i*20)+'" stroke="#5CC8FF" stroke-width="1.3"/>';}g+='<text x="172" y="228" text-anchor="middle" font-size="17">1辺1mの立方体（体積1m³）</text>';}
+ else{g+='<polygon points="72,196 72,86 192,86 192,196" fill="rgba(92,200,255,.3)" stroke="#FFFFFF" stroke-width="3"/><polygon points="72,86 112,46 232,46 192,86" fill="rgba(92,200,255,.5)" stroke="#FFFFFF" stroke-width="3"/><polygon points="192,86 232,46 232,156 192,196" fill="rgba(92,200,255,.18)" stroke="#FFFFFF" stroke-width="3"/><rect x="72" y="126" width="120" height="70" fill="rgba(62,156,135,.55)"/><text x="132" y="168" text-anchor="middle" font-size="17">水</text><text x="172" y="228" text-anchor="middle" font-size="16">1m³の入れものに水をいっぱい入れる</text>';}
+ const aria={edge:"1mの辺にcmの目もりを代表だけかいた図。",face:"1辺1mの正方形にcmの目もりを代表だけかいた図。",cube:"1辺1mの立方体の図。",you:"1m³の入れものに水を入れた図。"}[s.stage];
+ return '<svg class="fig" viewBox="0 0 344 '+(s.stage==="edge"?160:252)+'" role="img" aria-label="'+aria+'">'+g+'</svg>';
+}
+function render(){
+ const names={edge:"1mのcm",face:"1m²のcm²",cube:"1m³のcm³",kl:"kL",litre:"L",l3:"3kLのL",m3:"3kLのm³"};
+ const stageNames={edge:"辺",face:"面",cube:"立体",you:"容積"};
+ const tabs=STAGES.map((st,i)=>'<button type="button" class="mini-btn'+(s.stage===st?" is-selected":"")+'" data-stage="'+st+'" aria-pressed="'+(s.stage===st)+'"'+(i>=s.unlocked?" disabled":"")+'>'+stageNames[st]+'</button>').join("");
+ let body="";
+ if(s.stage==="edge")body=warnWrap('<div class="slotrow">1m ＝ '+slotHtml("edge","cm")+' cm</div>',"vals")+'<div class="choice-title">mからcmに変えるとき、「100の札」はどちら向きに使うかな</div>'+warnWrap('<div class="choices3">'+choiceBtns("card",[["div","100でわる"],["mul","100をかける"],["same","そのまま"]],s.cards.edge)+'</div>',"card");
+ else if(s.stage==="face")body=warnWrap('<div class="slotrow">1m² ＝ '+slotHtml("face","cm²")+' cm²</div>',"vals")+'<div class="choice-title">面積では、「100の札」を何回使うかな</div>'+warnWrap('<div class="choices3">'+choiceBtns("card",[["1","1回"],["2","2回"],["3","3回"]],s.cards.face)+'</div>',"card");
+ else if(s.stage==="cube")body=warnWrap('<div class="slotrow">1m³ ＝ '+slotHtml("cube","cm³")+' cm³</div>',"vals")+'<div class="choice-title">体積では、「100の札」を何回使うかな</div>'+warnWrap('<div class="choices3">'+choiceBtns("card",[["2","2回"],["3","3回"],["1","1回"]],s.cards.cube)+'</div>',"card");
+ else body=warnWrap('<div class="slotrow">1m³ ＝ '+slotHtml("kl","kL")+' kL ＝ '+slotHtml("litre","L")+' L</div><div class="slotrow">3kL ＝ '+slotHtml("l3","L")+' L ＝ '+slotHtml("m3","m³")+' m³</div>',"vals");
+ const idx=STAGES.indexOf(s.stage);
+ el.stage.innerHTML='<div class="panel"><div class="panel-title">単位工場：辺 → 面 → 立体 → 容積の順に進もう</div><div class="tabs">'+tabs+'</div>'+figSvg()+body+
+  (idx<3?'<div class="rowbtns"><button type="button" class="mini-btn" id="nextBtn">つぎへ（'+stageNames[STAGES[idx+1]]+'）</button></div>':"")+'</div>'+
+  '<div class="padbar">'+padHtml(names)+'</div>';
+ document.querySelectorAll("[data-stage]").forEach(b=>b.onclick=upd(()=>{s.stage=b.dataset.stage;}));
+ document.querySelectorAll("[data-card]").forEach(b=>b.onclick=upd(()=>{s.cards[s.stage]=b.dataset.card;}));
+ const nb=document.getElementById("nextBtn");
+ if(nb)nb.onclick=()=>{if(!stageFilled(s.stage)){return hint(s.vals[s.stage]===""?"vals":"card","ここの□とえらぶところが、まだ終わっていないよ。入れてからつぎへ進もう。");}s.unlocked=Math.max(s.unlocked,idx+2);s.stage=STAGES[idx+1];s.warn=null;setFeedback(null,"");render();};
+ bindPad();
+}
+function check(){
+ const stageNames={edge:"辺",face:"面",cube:"立体",you:"容積"};
+ for(const st of STAGES){if(!stageFilled(st)){s.stage=st;s.unlocked=Math.max(s.unlocked,STAGES.indexOf(st)+1);return hint("vals","「"+stageNames[st]+"」のところが、まだ終わっていないところがあるよ。□とえらぶところを見直そう。");}}
+ const ok=num(s.vals.edge)===100&&s.cards.edge==="mul"&&num(s.vals.face)===10000&&s.cards.face==="2"&&num(s.vals.cube)===1000000&&s.cards.cube==="3"&&num(s.vals.kl)===1&&num(s.vals.litre)===1000&&num(s.vals.l3)===3000&&num(s.vals.m3)===3;
+ if(ok)return correct("せいかい！1m＝100cmだから、辺では「100の札」を1回かけるよ。面積はたてとよこの2方向だから100×100＝10000で、1m²＝10000cm²。体積は3方向だから100×100×100＝1000000で、1m³＝1000000cm³だね。1m³の水は1kLで、1000L。だから3kLは1000×3＝3000Lで、3m³だよ。方向の数だけ「100の札」を重ねるのがポイントだね。");
+ wrongBulk("辺・面・立体で、「100の札」を何回重ねるか見直そう。");
+}
+
+el.checkBtn.onclick=()=>check();el.resetBtn.onclick=()=>start();el.replayBtn.onclick=()=>start();start();
+})();</script></body></html>

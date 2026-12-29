@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>しょう5 さんすう・だい60じげん 水そうののこりを求めよう</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);--block:#5CC8FF;--accent:#67B7FF;--yellow:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}.controls:empty{display:none}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.mini-btn:disabled{opacity:.45;cursor:default}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer;color:#fff}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.rowbtns .mini-btn{flex:1 1 110px}
+.g-note{text-align:center;font-weight:800;font-size:.92rem}
+.warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
+svg.fig{width:100%;height:auto;display:block}
+svg text{font-family:inherit;font-weight:900;fill:#fff}
+.slot{min-width:64px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
+.slot.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.slot small{font-size:.62rem;display:block;line-height:1.15;font-weight:800}
+.slotrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pad .mini-btn{min-height:48px;font-size:1.15rem;padding-inline:2px}
+.padbar{position:static;background:#16283C;border:2px solid var(--border);border-radius:14px;padding:10px}
+.exprbig{font-weight:900;font-size:clamp(1.15rem,4.5vw,1.5rem);text-align:center;overflow-wrap:break-word}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chips .mini-btn{flex:1 1 84px;min-height:52px;font-size:1.1rem}
+.numcard{flex:1 1 84px;min-height:56px;font-size:1.35rem}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}}
+ruby rt{font-size:.55em;font-weight:700}
+
+.cand{display:flex;flex-direction:column;gap:8px}
+.cand .mini-btn{min-height:52px;font-size:1.05rem}
+.msg{text-align:center;font-weight:900;color:var(--yellow);min-height:1.4em}
+.eqbig{font-weight:900;font-size:clamp(1.2rem,5vw,1.6rem);text-align:center}
+
+input[type=range]{width:100%;min-height:44px;accent-color:var(--yellow);cursor:pointer}
+.flow{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.flowbox{min-width:56px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.flowbox small{font-size:.62rem;font-weight:800}
+.cardslot{min-width:74px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px dashed var(--yellow);background:var(--surface);font-size:1.15rem;font-weight:900;cursor:pointer;color:var(--text)}
+.cardslot.sel{box-shadow:0 0 0 3px rgba(244,201,93,.45)}
+.taggrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.taggrid .mini-btn{min-height:48px;padding-inline:1px;font-size:.95rem}
+@media(max-width:420px){.taggrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.tbl{width:100%;border-collapse:collapse;text-align:center;font-weight:900;font-size:.98rem}
+.tbl th,.tbl td{border:1.5px solid var(--border);padding:6px 4px}
+.tbl .newcol{background:rgba(244,201,93,.28)}
+.tbl .totcol{background:rgba(92,200,255,.24)}
+.tbl tr.lastrow td{outline:2px solid var(--yellow);outline-offset:-2px}
+.magicwrap{display:grid;grid-template-columns:repeat(3,minmax(0,64px)) 56px;gap:7px;justify-content:center;align-items:center}
+.magiccell{min-height:64px;border-radius:12px;border:2.5px solid var(--border);background:var(--surface);font-size:1.6rem;font-weight:900;cursor:pointer;color:var(--text);padding:0}
+.magiccell.sel{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(244,201,93,.45)}
+.magiccell.fixed{background:#27486B;border-color:var(--block)}
+.gauge{min-height:44px;border-radius:10px;border:2px solid var(--border);background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.05rem;padding:2px}
+.gauge.ok{background:var(--correct-bg);border-color:var(--correct)}
+.gauge small{font-size:.6rem;display:block;line-height:1.1}
+.opbtn{min-width:48px;min-height:52px;font-size:1.3rem}
+@media(max-width:420px){.magicwrap{grid-template-columns:repeat(3,minmax(0,56px)) 50px;gap:5px}.magiccell{min-height:56px}}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card" aria-label="しょう5 さんすう だい60じげん">
+<header class="header">
+<span id="badge" class="badge">しょう5 さんすう・だい60じげん</span>
+<h1 id="question" class="question">中の大きさが、横40cm、おく行き25cm、高さ30cmの水そうに、1分に2.5Lずつ8分間水を入れるよ。満水まであと何Lで、のこりの高さは何cmかな。</h1>
+<p id="guide" class="guide">高さ1cm分の水が何Lか考えて、時間を1分ずつ進めて水面と、のこりの帯を見よう。□に数字を入れよう。</p>
+</header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions">
+<button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+</div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど あそぶ</button></div>
+</section>
+</main>
+<script>
+(function(){
+
+const el={stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
+let s;
+function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
+function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function correct(html){setFeedback("correct",html);}
+function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
+function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
+function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
+function slotHtml(id,label){
+ const v=s.vals[id];
+ return '<button type="button" class="slot'+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
+}
+function padHtml(names){
+ let h='<div class="padbar"><div class="g-note">'+(s.selSlot?names[s.selSlot]+"に入れる数字をえらぼう":"□をタップして数字を入れよう")+'</div><div class="pad">';
+ for(let d=1;d<=9;d++)h+='<button type="button" class="mini-btn" data-digit="'+d+'">'+d+'</button>';
+ h+='<button type="button" class="mini-btn" data-digit="0">0</button>';
+ h+='<button type="button" class="mini-btn" data-digit=".">.</button>';
+ h+='<button type="button" class="mini-btn" id="padDel">けす</button></div></div>';
+ return h;
+}
+function bindPad(){
+ document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{s.selSlot=b.dataset.slot;}));
+ document.querySelectorAll("[data-digit]").forEach(b=>b.onclick=upd(()=>{
+  if(!s.selSlot)return;
+  const cur=s.vals[s.selSlot];
+  if(b.dataset.digit==="."&&(cur.includes(".")||cur===""))return;
+  if(cur.length<7)s.vals[s.selSlot]+=b.dataset.digit;
+ }));
+ on("padDel",()=>{if(s.selSlot)s.vals[s.selSlot]=s.vals[s.selSlot].slice(0,-1);});
+}
+function numEq(v,n){return v!==""&&Math.abs(parseFloat(v)-n)<1e-9;}
+function fmt(n){return String(Math.round(n*100)/100);}
+
+
+const NAMES={a:"高さ1cm分の水",b:"あと何L",c:"のこりの高さ"};
+function start(){s={warn:null,mins:0,vals:{a:"",b:"",c:""},selSlot:null};setFeedback(null,"");render();}
+function figSvg(){
+ const x=86,y=36,w=190,h=180,perCm=h/30;
+ const waterCm=s.mins*2.5,waterH=waterCm*perCm;
+ let g='<defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="rgba(244,201,93,.16)"/><line x1="0" y1="0" x2="0" y2="9" stroke="rgba(244,201,93,.75)" stroke-width="2.4"/></pattern></defs>';
+ g+='<text x="120" y="22" font-size="13">横40cm</text>';
+ g+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+(h-waterH)+'" fill="url(#hatch)"/>';
+ if(waterH>0)g+='<rect x="'+x+'" y="'+(y+h-waterH)+'" width="'+w+'" height="'+waterH+'" fill="rgba(92,200,255,.75)"/>';
+ g+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="none" stroke="#FFFFFF" stroke-width="2.4"/>';
+ [0,10,20,30].forEach(v=>{
+  const yy=y+h-v*perCm;
+  g+='<line x1="'+(x-8)+'" y1="'+yy+'" x2="'+x+'" y2="'+yy+'" stroke="#FFFFFF" stroke-width="1.8"/>';
+  g+='<text x="'+(x-44)+'" y="'+(yy+4)+'" font-size="12">'+v+'cm</text>';
+ });
+ g+='<rect x="'+x+'" y="'+(y+h-perCm)+'" width="'+w+'" height="'+perCm+'" fill="none" stroke="#F4C95D" stroke-width="2.6"/>';
+ g+='<line x1="'+(x+w)+'" y1="'+(y+h-perCm/2)+'" x2="'+(x+w+16)+'" y2="'+(y+h-perCm/2)+'" stroke="#F4C95D" stroke-width="2"/>';
+ g+='<text x="'+(x+w+18)+'" y="'+(y+h-2)+'" font-size="11">高さ</text>';
+ g+='<text x="'+(x+w+18)+'" y="'+(y+h+12)+'" font-size="11">1cm分</text>';
+ if(s.mins<8)g+='<text x="'+(x+w/2-26)+'" y="'+(y+(h-waterH)/2+5)+'" font-size="14">のこり</text>';
+ g+='<text x="86" y="240" font-size="13">おく行き25cm・高さ30cm</text>';
+ const aria="横40センチメートル、おく行き25センチメートル、高さ30センチメートルの水そうの図。いま"+s.mins+"分たち、水面は下から約"+fmt(waterCm)+"センチメートルのところで、その上がのこりの帯になっている。いちばん下の黄色い線は高さ1センチメートル分の水を表す。";
+ return '<svg class="fig" viewBox="0 0 344 252" role="img" aria-label="'+aria+'">'+g+'</svg>';
+}
+function render(){
+ const panel='<div class="panel"><div class="panel-title">時間を進めて、水面と のこりの帯を見よう</div>'
+  +figSvg()
+  +'<div class="g-note">いま '+s.mins+'分 たったよ</div>'
+  +'<div class="rowbtns"><button type="button" class="mini-btn" id="minPlus" '+(s.mins>=8?"disabled":"")+'>1分 進める</button>'
+  +'<button type="button" class="mini-btn" id="minMinus" '+(s.mins<=0?"disabled":"")+'>1分 もどす</button></div>'
+  +'<div class="slotrow"><span>高さ1cm分の水は</span>'+slotHtml("a","水の量")+'<span>L</span></div>'
+  +'<div class="slotrow"><span>満水まであと</span>'+slotHtml("b","水の量")+'<span>L</span></div>'
+  +'<div class="slotrow"><span>のこりの高さは</span>'+slotHtml("c","高さ")+'<span>cm</span></div></div>';
+ el.stage.innerHTML=warnWrap(panel,"main")+warnWrap(padHtml(NAMES),"pad");
+ on("minPlus",()=>{if(s.mins<8)s.mins++;});
+ on("minMinus",()=>{if(s.mins>0)s.mins--;});
+ bindPad();
+}
+function check(){
+ if(s.mins<8)return hint("main","まだ8分まで進んでいないよ。「1分 進める」で8分まで進めて、水面とのこりの帯を見よう。");
+ if(s.vals.a===""||s.vals.b===""||s.vals.c==="")return hint("pad","□がまだ全部入っていないよ。□をタップして数字を入れよう。");
+ if(numEq(s.vals.a,1)&&numEq(s.vals.b,10)&&numEq(s.vals.c,10))return correct("せいかい！高さ1cm分は40×25×1＝1000cm³で1Lだよ。満水は30L、8分で2.5×8＝20L入るから、あと10L。1cmで1Lだから、のこりの高さは10cmだね。");
+ wrongBulk("高さ1cm分が何Lかと、8分で何L入ったかを見直そう。");
+}
+
+el.checkBtn.onclick=()=>check();
+el.resetBtn.onclick=()=>start();
+el.replayBtn.onclick=()=>start();
+start();
+})();
+</script>
+</body>
+</html>

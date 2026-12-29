@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>しょう5 さんすう・だい69じげん 広場にタイルを置こう</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);--block:#5CC8FF;--accent:#67B7FF;--yellow:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}.controls:empty{display:none}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.mini-btn:disabled{opacity:.45;cursor:default}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer;color:#fff}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.rowbtns .mini-btn{flex:1 1 110px}
+.g-note{text-align:center;font-weight:800;font-size:.92rem}
+.warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
+svg.fig{width:100%;height:auto;display:block}
+svg text{font-family:inherit;font-weight:900;fill:#fff}
+.slot{min-width:64px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
+.slot.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.slot small{font-size:.62rem;display:block;line-height:1.15;font-weight:800}
+.slotrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pad .mini-btn{min-height:48px;font-size:1.15rem;padding-inline:2px}
+.padbar{position:static;background:#16283C;border:2px solid var(--border);border-radius:14px;padding:10px}
+.exprbig{font-weight:900;font-size:clamp(1.15rem,4.5vw,1.5rem);text-align:center;overflow-wrap:break-word}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chips .mini-btn{flex:1 1 84px;min-height:52px;font-size:1.1rem}
+.numcard{flex:1 1 84px;min-height:56px;font-size:1.35rem}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}}
+ruby rt{font-size:.55em;font-weight:700}
+
+.cand{display:flex;flex-direction:column;gap:8px}
+.cand .mini-btn{min-height:52px;font-size:1.05rem}
+.msg{text-align:center;font-weight:900;color:var(--yellow);min-height:1.4em}
+.eqbig{font-weight:900;font-size:clamp(1.2rem,5vw,1.6rem);text-align:center}
+
+input[type=range]{width:100%;min-height:44px;accent-color:var(--yellow);cursor:pointer}
+.flow{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.flowbox{min-width:56px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.flowbox small{font-size:.62rem;font-weight:800}
+.cardslot{min-width:74px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px dashed var(--yellow);background:var(--surface);font-size:1.15rem;font-weight:900;cursor:pointer;color:var(--text)}
+.cardslot.sel{box-shadow:0 0 0 3px rgba(244,201,93,.45)}
+.taggrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.taggrid .mini-btn{min-height:48px;padding-inline:1px;font-size:.95rem}
+@media(max-width:420px){.taggrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.tbl{width:100%;border-collapse:collapse;text-align:center;font-weight:900;font-size:.98rem}
+.tbl th,.tbl td{border:1.5px solid var(--border);padding:6px 4px}
+.tbl .newcol{background:rgba(244,201,93,.28)}
+.tbl .totcol{background:rgba(92,200,255,.24)}
+.tbl tr.lastrow td{outline:2px solid var(--yellow);outline-offset:-2px}
+.magicwrap{display:grid;grid-template-columns:repeat(3,minmax(0,64px)) 56px;gap:7px;justify-content:center;align-items:center}
+.magiccell{min-height:64px;border-radius:12px;border:2.5px solid var(--border);background:var(--surface);font-size:1.6rem;font-weight:900;cursor:pointer;color:var(--text);padding:0}
+.magiccell.sel{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(244,201,93,.45)}
+.magiccell.fixed{background:#27486B;border-color:var(--block)}
+.gauge{min-height:44px;border-radius:10px;border:2px solid var(--border);background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.05rem;padding:2px}
+.gauge.ok{background:var(--correct-bg);border-color:var(--correct)}
+.gauge small{font-size:.6rem;display:block;line-height:1.1}
+.opbtn{min-width:48px;min-height:52px;font-size:1.3rem}
+@media(max-width:420px){.magicwrap{grid-template-columns:repeat(3,minmax(0,56px)) 50px;gap:5px}.magiccell{min-height:56px}}
+
+.stepper{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.stepper .valbox{min-width:110px;text-align:center;font-weight:900;font-size:1.15rem;border:2px solid var(--border);border-radius:10px;padding:8px 6px;background:var(--surface)}
+.stepper .valbox.is-green{border-color:var(--correct);background:var(--correct-bg)}
+.recchips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;min-height:48px;align-items:center}
+.recchip{min-height:48px;padding:6px 12px;border-radius:999px;border:2px solid var(--yellow);background:rgba(244,201,93,.18);font-weight:900;font-size:1.05rem;cursor:pointer;color:var(--text)}
+.dots{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;align-content:flex-start}
+.dot{width:13px;height:13px;border-radius:50%;border:1.5px solid #fff;flex:0 0 auto}
+.dot.sm{width:10px;height:10px;border-width:1px}
+.baggrid{display:grid;gap:8px}
+.bag{border:2px solid var(--border);border-radius:12px;padding:8px 5px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:5px;min-width:0}
+.bag .bagtitle{text-align:center;font-weight:900;font-size:.85rem}
+.piles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pile{border:2px solid var(--border);border-radius:12px;padding:8px 5px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.pile .bagtitle{text-align:center;font-weight:900;font-size:.9rem}
+.tray{border:2.5px dashed var(--yellow);border-radius:12px;padding:9px;display:flex;flex-direction:column;gap:6px}
+.cal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.calcell{min-height:52px;border:1.5px solid var(--border);border-radius:9px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:900;padding:2px 0}
+.calcell .marks{display:flex;gap:4px;min-height:14px;align-items:center}
+.mark{width:13px;height:13px;border-radius:50%;border:1.5px solid #fff;display:inline-block}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:.92rem}
+.legend span{display:inline-flex;gap:5px;align-items:center}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card" aria-label="しょう5 さんすう だい69じげん">
+<header class="header">
+<span id="badge" class="badge">しょう5 さんすう・だい69じげん</span>
+<h1 id="question" class="question">たて24m、よこ36mの広場に、同じ大きさの正方形タイルをすきまなく置くよ。タイルの1辺はいちばん長くて何mで、タイルは何<ruby>枚<rt>まい</rt></ruby>いるかな。</h1>
+<p id="guide" class="guide">タイルの1辺の長さを変えて、はしのあまりを見よう。たてとよこに何こならぶか数えて、<ruby>枚<rt>まい</rt></ruby>数を考えよう。</p>
+</header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions">
+<button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+</div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど あそぶ</button></div>
+</section>
+</main>
+<script>
+(function(){
+
+const el={stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
+let s;
+function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
+function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function correct(html){setFeedback("correct",html);}
+function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
+function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
+function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
+function slotHtml(id,label){
+ const v=s.vals[id];
+ return '<button type="button" class="slot'+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
+}
+function padHtml(names){
+ let h='<div class="padbar"><div class="g-note">'+(s.selSlot?names[s.selSlot]+"に入れる数字をえらぼう":"□をタップして数字を入れよう")+'</div><div class="pad">';
+ for(let d=1;d<=9;d++)h+='<button type="button" class="mini-btn" data-digit="'+d+'">'+d+'</button>';
+ h+='<button type="button" class="mini-btn" data-digit="0">0</button>';
+ h+='<button type="button" class="mini-btn" data-digit=".">.</button>';
+ h+='<button type="button" class="mini-btn" id="padDel">けす</button></div></div>';
+ return h;
+}
+function bindPad(){
+ document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{s.selSlot=b.dataset.slot;}));
+ document.querySelectorAll("[data-digit]").forEach(b=>b.onclick=upd(()=>{
+  if(!s.selSlot)return;
+  const cur=s.vals[s.selSlot];
+  if(b.dataset.digit==="."&&(cur.includes(".")||cur===""))return;
+  if(cur.length<7)s.vals[s.selSlot]+=b.dataset.digit;
+ }));
+ on("padDel",()=>{if(s.selSlot)s.vals[s.selSlot]=s.vals[s.selSlot].slice(0,-1);});
+}
+function numEq(v,n){return v!==""&&Math.abs(parseFloat(v)-n)<1e-9;}
+function clearWarnLive(){s.warn=null;setFeedback(null,"");document.querySelectorAll(".warn-box").forEach(e=>e.classList.remove("warn-box"));}
+function chipsHtml(unit){
+ if(!s.records.length)return '<div class="recchips"><span class="g-note">まだ記録がないよ</span></div>';
+ let h='<div class="recchips">';
+ s.records.slice().sort((a,b)=>a-b).forEach(v=>{
+  h+='<button type="button" class="recchip" data-del="'+v+'" aria-label="'+v+unit+'の記録を消す">'+v+unit+' ×</button>';
+ });
+ return h+'</div>';
+}
+function bindChips(){
+ document.querySelectorAll("[data-del]").forEach(b=>b.onclick=upd(()=>{
+  const v=+b.dataset.del;s.records=s.records.filter(x=>x!==v);s.msg=v+"の記録を消したよ";
+ }));
+}
+function stepperHtml(id,label,valText,min,max,cur,green){
+ return '<div class="stepper"><button type="button" class="mini-btn opbtn" id="'+id+'Minus" '+(cur<=min?"disabled":"")+' aria-label="'+label+'をへらす">−</button>'
+ +'<div class="valbox'+(green?" is-green":"")+'" id="'+id+'Val">'+valText+'</div>'
+ +'<button type="button" class="mini-btn opbtn" id="'+id+'Plus" '+(cur>=max?"disabled":"")+' aria-label="'+label+'をふやす">＋</button></div>'
+ +'<input type="range" id="'+id+'Range" min="'+min+'" max="'+max+'" step="1" value="'+cur+'" aria-label="'+label+'を動かす">';
+}
+
+
+const NAMES={side:"タイルの1辺",count:"タイルの数"};
+function start(){s={warn:null,side:8,laid:false,vals:{side:"",count:""},selSlot:null};setFeedback(null,"");render();}
+function figSvg(){
+ const side=s.side,scale=7.6,x0=30,y0=26,W=36*scale,H=24*scale;
+ const cols=Math.floor(36/side),rows=Math.floor(24/side);
+ const remX=36-cols*side,remY=24-rows*side;
+ let g='<defs><pattern id="hatch69" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="rgba(255,255,255,.10)"/><line x1="0" y1="0" x2="0" y2="7" stroke="#F4C95D" stroke-width="2"/></pattern></defs>';
+ g+='<text x="'+x0+'" y="16" font-size="13">たて24m</text>';
+ g+='<text x="'+(x0+W-58)+'" y="16" font-size="13">よこ36m</text>';
+ g+='<rect x="'+x0+'" y="'+y0+'" width="'+W+'" height="'+H+'" fill="rgba(92,200,255,.14)" stroke="#FFFFFF" stroke-width="2"/>';
+ const dash=s.laid?"":' stroke-dasharray="5 4"';
+ for(let i=1;i<=cols;i++){
+  const x=x0+i*side*scale;
+  g+='<line x1="'+x+'" y1="'+y0+'" x2="'+x+'" y2="'+(y0+rows*side*scale)+'" stroke="#5CC8FF" stroke-width="1.8"'+dash+'/>';
+ }
+ for(let i=1;i<=rows;i++){
+  const y=y0+i*side*scale;
+  g+='<line x1="'+x0+'" y1="'+y+'" x2="'+(x0+cols*side*scale)+'" y2="'+y+'" stroke="#5CC8FF" stroke-width="1.8"'+dash+'/>';
+ }
+ if(remX>0){
+  const rx=x0+cols*side*scale;
+  g+='<rect x="'+rx+'" y="'+y0+'" width="'+(remX*scale)+'" height="'+H+'" fill="url(#hatch69)" stroke="#F4C95D" stroke-width="1.6"/>';
+  g+='<text x="'+Math.max(x0,rx+remX*scale-86)+'" y="'+(y0+H+20)+'" font-size="12">よこのあまり'+remX+'m</text>';
+ }
+ if(remY>0){
+  const ry=y0+rows*side*scale;
+  g+='<rect x="'+x0+'" y="'+ry+'" width="'+(cols*side*scale)+'" height="'+(remY*scale)+'" fill="url(#hatch69)" stroke="#F4C95D" stroke-width="1.6"/>';
+  g+='<text x="'+x0+'" y="'+(y0+H+20)+'" font-size="12">たてのあまり'+remY+'m</text>';
+ }
+ if(remX===0&&remY===0)g+='<text x="'+x0+'" y="'+(y0+H+20)+'" font-size="12">あまりはないよ</text>';
+ const desc="たて24m、よこ36mの広場に1辺"+side+"mの正方形タイルを置く図。たてに"+rows+"こ、よこに"+cols+"こならんで、たてのあまり"+remY+"m、よこのあまり"+remX+"m。";
+ return '<svg class="fig" viewBox="0 0 336 '+(y0+H+30)+'" role="img" aria-label="'+desc+'">'+g+'</svg>';
+}
+function statusText(){
+ const side=s.side,cols=Math.floor(36/side),rows=Math.floor(24/side);
+ return "1辺"+side+"mだと、たてに"+rows+"こ（あまり"+(24-rows*side)+"m）、よこに"+cols+"こ（あまり"+(36-cols*side)+"m）ならぶよ"+(s.laid?"。置いてみたよ。":"");
+}
+function render(){
+ const panel='<div class="panel"><div class="panel-title">たて24m・よこ36mの広場に、正方形タイルを置こう</div>'
+  +stepperHtml("side","タイルの1辺","1辺 "+s.side+"m",1,24,s.side,false)
+  +'<div id="figBox">'+figSvg()+'</div>'
+  +'<div class="g-note" id="statusBox">'+statusText()+'</div>'
+  +'<div class="rowbtns"><button type="button" class="mini-btn" id="layBtn">この大きさで置いてみる</button></div>'
+  +'<div class="slotrow"><span>1辺はいちばん長くて</span>'+slotHtml("side","1辺の長さ")+'<span>m</span></div>'
+  +'<div class="slotrow"><span>タイルは全部で</span>'+slotHtml("count","タイルの数")+'<span><ruby>枚<rt>まい</rt></ruby></span></div></div>';
+ el.stage.innerHTML=warnWrap(panel,"main")+warnWrap(padHtml(NAMES),"pad");
+ const changeSide=v=>{s.side=v;s.laid=false;};
+ on("sideMinus",()=>{if(s.side>1)changeSide(s.side-1);});
+ on("sidePlus",()=>{if(s.side<24)changeSide(s.side+1);});
+ const rg=document.getElementById("sideRange");
+ rg.oninput=()=>{changeSide(+rg.value);clearWarnLive();
+  document.getElementById("figBox").innerHTML=figSvg();
+  document.getElementById("statusBox").textContent=statusText();
+  document.getElementById("sideVal").textContent="1辺 "+s.side+"m";
+  document.getElementById("sideMinus").disabled=s.side<=1;
+  document.getElementById("sidePlus").disabled=s.side>=24;};
+ on("layBtn",()=>{s.laid=true;});
+ bindPad();
+}
+function check(){
+ if(!s.laid)return hint("main","まだ置いていないよ。1辺の長さを決めて「この大きさで置いてみる」をおして、はしのあまりを見よう。");
+ if(s.vals.side===""||s.vals.count==="")return hint("pad","□がまだ全部入っていないよ。□をタップして数字を入れよう。");
+ if(numEq(s.vals.side,12)&&numEq(s.vals.count,6))
+  return correct("せいかい！24÷12＝2、36÷12＝3で、1辺12mのタイルはたてに2こ、よこに3こならぶよ。全部で2×3＝6<ruby>枚<rt>まい</rt></ruby>だね。1辺の長さは24と36の公約数で、いちばん大きいのが12mだよ。");
+ wrongBulk("たてとよこの両方であまりが0になる1辺の中で、いちばん長いものをさがそう。<ruby>枚<rt>まい</rt></ruby>数は、たてにならぶ数とよこにならぶ数から考えよう。");
+}
+
+el.checkBtn.onclick=()=>check();
+el.resetBtn.onclick=()=>start();
+el.replayBtn.onclick=()=>start();
+start();
+})();
+</script>
+</body>
+</html>

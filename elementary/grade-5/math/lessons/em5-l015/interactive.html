@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>しょう5 さんすう・だい15じげん 帯の代金と比例</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);--block:#5CC8FF;--accent:#67B7FF;--yellow:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}.controls:empty{display:none}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.mini-btn:disabled{opacity:.45;cursor:default}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer;color:#fff}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.rowbtns .mini-btn{flex:1 1 110px}
+.choice-title{font-weight:900;margin-top:4px}
+.g-note{text-align:center;font-weight:800;font-size:.92rem}
+.warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
+svg.fig{width:100%;height:auto;display:block}
+svg text{font-family:inherit;font-weight:900;fill:#fff}
+.legend{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-weight:800;font-size:.88rem}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:4px;vertical-align:-2px;border:1.5px solid #fff}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.tabs3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.tabs .mini-btn,.tabs3 .mini-btn{min-height:48px;font-size:1rem;padding-inline:2px}
+.stepper{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+.stepper .mini-btn{min-height:48px;font-size:1.1rem;min-width:56px}
+.stepval{text-align:center;font-weight:900;font-size:1.05rem}
+.slot{min-width:64px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
+.slot.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.slot small{font-size:.62rem;display:block;line-height:1.15;font-weight:800}
+.slotrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pad .mini-btn{min-height:48px;font-size:1.15rem;padding-inline:2px}
+.padbar{position:static;background:#16283C;border:2px solid var(--border);border-radius:14px;padding:10px}
+.twoview{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.twoview .panel{padding:6px}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}}
+ruby rt{font-size:.55em;font-weight:700}
+
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.choices .mini-btn{min-height:48px}
+.choices3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.choices3 .mini-btn{min-height:48px;padding-inline:2px}
+.reglist{display:flex;flex-direction:column;gap:7px}
+.regitem{display:flex;gap:8px;align-items:center;justify-content:space-between;border:1.5px solid var(--border);border-radius:10px;padding:8px 10px;font-weight:900;flex-wrap:wrap}
+table.prices{width:100%;border-collapse:collapse;font-weight:900;text-align:center}
+table.prices th,table.prices td{border:1.5px solid var(--border);padding:6px 2px}
+table.prices .slot{min-width:56px;min-height:48px;font-size:1.1rem}
+</style></head><body>
+<main class="app"><section class="card" aria-label="しょう5 さんすう だい15じげん">
+<header class="header"><span id="badge" class="badge">しょう5 さんすう・だい15じげん</span>
+<h1 id="question" class="question">帯を売る店が2つあるよ。Aは1mで120円。Bは1mで120円に、つつみの代金50円が1回だけ付くよ。1m・2m・3mの代金はそれぞれ何円かな。長さと代金が比例しているのは、どちらかな。</h1><p id="guide" class="guide">「1m分をふやす」で帯を長くして、AとBを重ねてくらべよう。代金の表を全部入れて、比例している方をえらぼう。</p></header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions"><button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button></div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど あそぶ</button></div>
+</section></main>
+<script>(function(){
+
+const el={stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
+let s;
+function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
+function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function correct(html){setFeedback("correct",html);}
+function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
+function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
+function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
+function num(v){return v===""?null:parseInt(v,10);}
+function slotHtml(id,label){const v=s.vals[id];return '<button type="button" class="slot'+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';}
+function padHtml(names){let h='<div class="g-note">'+(s.selSlot?names[s.selSlot]+"に入れる数字をえらぼう":"□をタップして数字を入れよう")+'</div><div class="pad">';for(let d=1;d<=9;d++)h+='<button type="button" class="mini-btn" data-digit="'+d+'">'+d+'</button>';h+='<button type="button" class="mini-btn" data-digit="0">0</button><button type="button" class="mini-btn" id="padDel">けす</button></div>';return h;}
+function bindPad(){document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{s.selSlot=b.dataset.slot;}));document.querySelectorAll("[data-digit]").forEach(b=>b.onclick=upd(()=>{if(!s.selSlot)return;if(s.vals[s.selSlot].length<7)s.vals[s.selSlot]+=b.dataset.digit;}));on("padDel",()=>{if(s.selSlot)s.vals[s.selSlot]=s.vals[s.selSlot].slice(0,-1);});}
+function stepper(id,label,val,unit){return '<div class="stepper"><button type="button" class="mini-btn" id="'+id+'Minus" aria-label="'+label+'を1つへらす">−</button><div class="stepval">'+label+'：'+val+(unit||"個")+'</div><button type="button" class="mini-btn" id="'+id+'Plus" aria-label="'+label+'を1つふやす">＋</button></div>';}
+function choiceBtns(attr,items,cur){return items.map(([k,name])=>'<button type="button" class="mini-btn'+(cur===k?" is-selected":"")+'" data-'+attr+'="'+k+'" aria-pressed="'+(cur===k)+'">'+name+'</button>').join("");}
+
+
+function start(){s={warn:null,selSlot:null,len:0,maxLen:0,overlay:false,triedOverlay:false,choice:null,vals:{a1:"",a2:"",a3:"",b1:"",b2:"",b3:""}};setFeedback(null,"");render();}
+function bandSvg(){
+ const sc=78,ox=44;let g="";
+ const row=(y,label,isB)=>{let h=label?'<text x="'+ox+'" y="'+(y-10)+'" font-size="16">'+label+'</text>':"";
+  for(let i=0;i<s.len;i++){h+='<rect x="'+(ox+i*sc)+'" y="'+y+'" width="'+sc+'" height="34" fill="'+(isB?"rgba(244,201,93,.75)":"rgba(92,200,255,.75)")+'" stroke="#0D1622" stroke-width="2"/>';h+='<text x="'+(ox+i*sc+sc/2)+'" y="'+(y+23)+'" text-anchor="middle" font-size="15">1m</text>';}
+  if(s.len===0)h+='<text x="'+ox+'" y="'+(y+23)+'" font-size="15">まだ帯がないよ</text>';
+  if(isB&&s.len>0){h+='<rect x="'+(ox+s.len*sc+8)+'" y="'+y+'" width="52" height="34" fill="rgba(244,139,130,.8)" stroke="#0D1622" stroke-width="2"/><text x="'+(ox+s.len*sc+34)+'" y="'+(y+23)+'" text-anchor="middle" font-size="14">つつみ</text>';}
+  return h;};
+ if(s.overlay){g+=row(56,"AとBを重ねてくらべる（上がA、下がB）",false);g+=row(126,"",true);g+='<line x1="'+ox+'" y1="44" x2="'+ox+'" y2="172" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="6 5"/><text x="'+ox+'" y="196" font-size="15">左はしをそろえて重ねているよ</text>';}
+ else{g+=row(56,"Aの帯",false);g+=row(140,"Bの帯（つつみは1回だけ）",true);}
+ const aria="長さ"+s.len+"mの帯の図。Aの帯は1mの部分が"+s.len+"個、Bの帯も同じ長さで、つつみが1回分付いている。"+(s.overlay?"AとBを左はしをそろえて重ねている。":"");
+ return '<svg class="fig" viewBox="0 0 344 212" role="img" aria-label="'+aria+'">'+g+'</svg>';
+}
+function render(){
+ const names={a1:"A・1m",a2:"A・2m",a3:"A・3m",b1:"B・1m",b2:"B・2m",b3:"B・3m"};
+ el.stage.innerHTML='<div class="panel"><div class="panel-title">いまの長さ：'+s.len+'m</div>'+bandSvg()+
+  warnWrap('<div class="rowbtns"><button type="button" class="mini-btn" id="addBtn">1m分をふやす</button><button type="button" class="mini-btn" id="subBtn">1m分をへらす</button><button type="button" class="mini-btn'+(s.overlay?" is-selected":"")+'" id="ovBtn" aria-pressed="'+s.overlay+'">'+(s.overlay?"重ねるのをやめる":"AとBを重ねてくらべる")+'</button></div>',"band")+'</div>'+
+  '<div class="panel"><div class="panel-title">代金を入れよう（円）</div>'+
+  warnWrap('<table class="prices"><tr><th></th><th>1m</th><th>2m</th><th>3m</th></tr><tr><th>A</th><td>'+slotHtml("a1","A・1m")+'</td><td>'+slotHtml("a2","A・2m")+'</td><td>'+slotHtml("a3","A・3m")+'</td></tr><tr><th>B</th><td>'+slotHtml("b1","B・1m")+'</td><td>'+slotHtml("b2","B・2m")+'</td><td>'+slotHtml("b3","B・3m")+'</td></tr></table>',"vals")+'</div>'+
+  '<div class="panel"><div class="panel-title">長さと代金が比例しているのは、どちらかな</div>'+
+  warnWrap('<div class="choices">'+choiceBtns("choice",[["bOnly","Bだけ"],["aOnly","Aだけ"],["both","どちらも"],["neither","どちらもちがう"]],s.choice)+'</div>',"choice")+'</div>'+
+  '<div class="padbar">'+padHtml(names)+'</div>';
+ on("addBtn",()=>{s.len=Math.min(3,s.len+1);s.maxLen=Math.max(s.maxLen,s.len);});
+ on("subBtn",()=>{s.len=Math.max(0,s.len-1);});
+ on("ovBtn",()=>{s.overlay=!s.overlay;s.triedOverlay=true;});
+ document.querySelectorAll("[data-choice]").forEach(b=>b.onclick=upd(()=>{s.choice=b.dataset.choice;}));
+ bindPad();
+}
+function check(){
+ if(s.maxLen<3)return hint("band","帯を3mまで、まだ作っていないよ。「1m分をふやす」で、1m・2m・3mと作ってみよう。");
+ if(!s.triedOverlay)return hint("band","AとBを重ねてくらべるタップを、まだしていないよ。重ねて、ちがいを見てみよう。");
+ if(Object.values(s.vals).some(v=>v===""))return hint("vals","代金の表に、まだ空の□があるよ。全部入れてからたしかめよう。");
+ if(!s.choice)return hint("choice","比例している方を、まだえらんでいないよ。");
+ const ok=num(s.vals.a1)===120&&num(s.vals.a2)===240&&num(s.vals.a3)===360&&num(s.vals.b1)===170&&num(s.vals.b2)===290&&num(s.vals.b3)===410&&s.choice==="aOnly";
+ if(ok)return correct("せいかい！Aは1mで120円だから、2mは120×2＝240円、3mは120×3＝360円で、長さが2倍・3倍になると代金も2倍・3倍になるね。Bは帯の代金に、つつみの50円が1回だけ付くから、1mは120＋50＝170円、2mは240＋50＝290円、3mは360＋50＝410円。長さが2倍になっても代金は2倍にならないから、比例しているのはAだけだよ。");
+ wrongBulk("帯を1m分ずつふやしたとき、代金がどう変わるか見直そう。");
+}
+
+el.checkBtn.onclick=()=>check();el.resetBtn.onclick=()=>start();el.replayBtn.onclick=()=>start();start();
+})();</script></body></html>

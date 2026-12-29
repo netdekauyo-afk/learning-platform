@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>しょう5 さんすう・だい1じげん リボンの筆算を直そう</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);--block:#5CC8FF;--accent:#67B7FF;--yellow:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}.controls:empty{display:none}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.mini-btn:disabled{opacity:.45;cursor:default}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer;color:#fff}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.rowbtns .mini-btn{flex:1 1 110px}
+.choice-title{font-weight:900;margin-top:4px}
+.g-note{text-align:center;font-weight:800;font-size:.92rem}
+.warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
+svg.fig{width:100%;height:auto;display:block}
+svg text{font-family:inherit;font-weight:900;fill:#fff}
+.stickyfig{position:sticky;top:6px;z-index:5;background:#16283C;align-self:stretch}
+.legend{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-weight:800;font-size:.88rem}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:4px;vertical-align:-2px;border:1.5px solid #fff}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.tabs3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.tabs2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.tabs .mini-btn,.tabs3 .mini-btn,.tabs2 .mini-btn{min-height:48px;font-size:1rem;padding-inline:2px}
+.stepper{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+.stepper .mini-btn{min-height:48px;font-size:1.1rem;min-width:56px}
+.stepval{text-align:center;font-weight:900;font-size:1.05rem}
+.slot{min-width:52px;min-height:52px;padding:4px 6px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
+.slot.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.slot small{font-size:.62rem;display:block;line-height:1.15;font-weight:800}
+.slotrow{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pad .mini-btn{min-height:48px;font-size:1.15rem;padding-inline:2px}
+.big-num{text-align:center;font-weight:900;font-size:clamp(1.9rem,9vw,2.8rem);letter-spacing:.06em;line-height:1.2}
+.big-num .dotmark{color:var(--yellow)}
+.rec-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rec-box{border:2px solid var(--border);border-radius:12px;padding:8px;text-align:center;background:rgba(255,255,255,.04);min-width:0}
+.rec-box .rec-label{font-weight:900;font-size:.92rem}
+.rec-box .rec-val{font-weight:900;font-size:1.5rem;min-height:1.6em}
+.rec-box .rec-val.empty{color:#A9C0D8;font-size:1rem}
+.placegrid{display:grid;gap:5px;width:100%}
+.pcell{min-height:56px;border:2px solid var(--border);border-radius:10px;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:900;position:relative;min-width:0;padding:2px}
+button.pcell{cursor:pointer;color:var(--text)}
+.pcell .plabel{position:absolute;top:2px;left:0;right:0;font-size:.6rem;font-weight:800;color:#A9C0D8;text-align:center;line-height:1.1}
+.pcell .pdigit{margin-top:12px}
+.pcell.dotcell{border:none;background:transparent;font-size:1.8rem;color:var(--yellow);align-items:flex-end;padding-bottom:8px}
+.pcell.ghost{color:#A9C0D8}
+.pcell.placed0{border-color:var(--yellow)}
+.pcell.selcard{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.bar{display:flex;width:100%;border:2px solid #fff;border-radius:8px;overflow:hidden}
+.bar .seg{flex:1 1 0;min-width:0;height:44px;border-right:1.5px solid rgba(255,255,255,.55);background:#27486B;padding:0;cursor:pointer}
+.bar .seg:last-child{border-right:none}
+.bar .seg.first{background:var(--yellow)}
+.bar .seg.next{background:var(--block)}
+.bar.tall .seg{height:58px}
+.bar-label{display:flex;justify-content:space-between;font-weight:900;font-size:.92rem;gap:8px;flex-wrap:wrap}
+.arrow-down{text-align:center;font-weight:900;color:var(--yellow);font-size:1.05rem}
+.tray{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.cardbtn{min-width:58px;min-height:62px;border-radius:12px;border:2.5px solid var(--border);background:var(--card);font-size:1.6rem;font-weight:900;cursor:pointer;color:var(--text)}
+.cardbtn.is-selected{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.cardbtn:disabled{opacity:.3;cursor:default}
+.cardbtn.slotcard{background:var(--surface);border-style:dashed}
+.cardbtn.slotcard.filled{border-style:solid;background:#27486B}
+.gapbtn{min-width:30px;min-height:62px;border-radius:10px;border:2px dashed var(--border);background:transparent;font-size:1.6rem;font-weight:900;cursor:pointer;color:var(--yellow);padding:0 2px}
+.gapbtn.hasdot{border-style:solid;border-color:var(--yellow);background:rgba(244,201,93,.15)}
+.cardrow{display:flex;gap:4px;justify-content:center;align-items:stretch;flex-wrap:nowrap;width:100%}
+.cardrow .cardbtn{min-width:0;flex:1 1 0;max-width:66px}
+.cardrow .gapbtn{min-width:24px;flex:0 0 24px;padding:0}
+.stepval{white-space:nowrap}
+.stepper .mini-btn{white-space:nowrap;padding-inline:8px}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}
+.slot{min-width:46px}.cardbtn{min-width:50px}.gapbtn{min-width:26px}.pcell{min-height:50px;font-size:1.35rem}}
+ruby rt{font-size:.55em;font-weight:700}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card" aria-label="しょう5 さんすう だい1じげん">
+<header class="header">
+<span id="badge" class="badge">しょう5 さんすう・だい1じげん</span>
+<h1 id="question" class="question">青いリボンは3.4m、赤いリボンは1.25mあるよ。つなぐと何mになるかな。長さのちがいは何mかな。</h1>
+<p id="guide" class="guide">帯をつないだり、左はしをそろえたりして見てみよう。筆算の下の数を左右に動かして、位がそろうところをさがし、和と差を入れよう。</p>
+</header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions">
+<button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+</div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど あそぶ</button></div>
+</section>
+</main>
+<script>
+(function(){
+
+const el={stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
+let s;
+function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
+function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function correct(html){setFeedback("correct",html);}
+function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
+function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
+function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
+
+
+// リボン 3.4m / 1.25m。帯のつなぐ・左はしそろえる + 筆算の下の数の左右移動 + 和・差入力
+function start(){
+ s={warn:null,mode:null,tried:{join:false,align:false},shift:1,tail0:false,
+    sel:"sum0",ans:{sum0:"",sum1:"",sum2:"",dif0:"",dif1:"",dif2:""}};
+ setFeedback(null,"");render();}
+function ribbonSvg(){
+ // 1m = 62px, 左はし x=34。3.4m=210.8, 1.25m=77.5, つなぐと288.3
+ const X=34,U=62,blue=3.4*U,red=1.25*U;
+ let g="";
+ const ticks=(x0,len,y)=>{let t="";for(let i=0;i<=Math.floor(len/U);i++){const x=x0+i*U;
+   t+='<line x1="'+x+'" y1="'+y+'" x2="'+x+'" y2="'+(y+34)+'" stroke="#fff" stroke-width="1.5" opacity=".65"/>';}
+  return t;};
+ const band=(x,y,len,fill,label)=>{
+   return '<text x="'+x+'" y="'+(y-8)+'" font-size="16">'+label+'</text>'+
+   '<rect x="'+x+'" y="'+y+'" width="'+len+'" height="34" rx="6" fill="'+fill+'" stroke="#fff" stroke-width="2"/>'+ticks(x,len,y);};
+ if(s.mode==="join"){
+  g+=band(X,44,blue,"#2E6FB7","青いリボン 3.4m");
+  g+=band(X+blue,44,red,"#C4554D","赤いリボン 1.25m");
+  const ex=X+blue+red;
+  g+='<line x1="'+X+'" y1="104" x2="'+ex+'" y2="104" stroke="#F4C95D" stroke-width="3"/>'+
+     '<line x1="'+X+'" y1="96" x2="'+X+'" y2="112" stroke="#F4C95D" stroke-width="3"/>'+
+     '<line x1="'+ex+'" y1="96" x2="'+ex+'" y2="112" stroke="#F4C95D" stroke-width="3"/>'+
+     '<text x="'+((X+ex)/2)+'" y="132" text-anchor="middle" font-size="17" fill="#F4C95D">つないだ長さ ?m</text>';
+  return '<svg class="fig" viewBox="0 0 384 146" role="img" aria-label="青いリボン3.4メートルと赤いリボン1.25メートルをつないだ図。つないだ長さは、まだ分からない。">'+g+'</svg>';
+ }
+ if(s.mode==="align"){
+  g+=band(X,44,blue,"#2E6FB7","青いリボン 3.4m");
+  g+=band(X,118,red,"#C4554D","赤いリボン 1.25m");
+  g+='<line x1="'+X+'" y1="34" x2="'+X+'" y2="162" stroke="#F4C95D" stroke-width="3" stroke-dasharray="6 5"/>';
+  const rx=X+red,bx=X+blue;
+  g+='<line x1="'+rx+'" y1="176" x2="'+bx+'" y2="176" stroke="#F4C95D" stroke-width="3"/>'+
+     '<line x1="'+rx+'" y1="152" x2="'+rx+'" y2="184" stroke="#F4C95D" stroke-width="2"/>'+
+     '<line x1="'+bx+'" y1="78" x2="'+bx+'" y2="184" stroke="#F4C95D" stroke-width="2"/>'+
+     '<text x="'+((rx+bx)/2)+'" y="202" text-anchor="middle" font-size="17" fill="#F4C95D">長さのちがい ?m</text>';
+  return '<svg class="fig" viewBox="0 0 384 214" role="img" aria-label="青いリボン3.4メートルと赤いリボン1.25メートルの左はしをそろえた図。右はしのちがいが長さのちがい。">'+g+'</svg>';
+ }
+ g+=band(X,44,blue,"#2E6FB7","青いリボン 3.4m");
+ g+=band(X,118,red,"#C4554D","赤いリボン 1.25m");
+ g+='<text x="192" y="190" text-anchor="middle" font-size="16">下のボタンで、帯を動かして見てみよう</text>';
+ return '<svg class="fig" viewBox="0 0 384 204" role="img" aria-label="青いリボン3.4メートルと赤いリボン1.25メートル。まだ動かしていない。">'+g+'</svg>';
+}
+function hissanHtml(){
+ // 列: -1,0(一の位),1(小数第一位),2(小数第二位),3。小数点は0と1の間
+ const cols=[-1,0,1,2,3];
+ const labels={"-1":"","0":"一の位","1":"小数第一位","2":"小数第二位","3":""};
+ const cell=(txt,extra)=>'<div class="pcell '+(extra||"")+'"><span class="pdigit">'+txt+'</span></div>';
+ let top="",bot="",lab="";
+ cols.forEach(c=>{
+  if(c===0){top+=cell("3");}else if(c===1){top+=cell("4");}
+  else if(c===2){top+='<button type="button" class="pcell'+(s.tail0?" placed0":" ghost")+'" id="tailBtn" aria-label="3.4の最後のます。いまは'+(s.tail0?"0が入っている":"空いている")+'。タップで0を入れたり空にしたりできる"><span class="pdigit">'+(s.tail0?"0":"")+'</span></button>';}
+  else top+=cell("","ghost");
+  const d={"0":"1","1":"2","2":"5"}[String(c-s.shift)];
+  bot+=cell(d||"");
+  lab+='<div class="g-note" style="font-size:.78rem">'+labels[String(c)]+'</div>';
+  if(c===0){top+='<div></div>';bot+='<div></div>';lab+='<div></div>';}
+ });
+ const dotRow='<div></div><div></div><div class="g-note" style="color:var(--yellow);font-size:1.3rem;line-height:1">.</div><div></div><div></div><div></div>';
+ const grid='display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) 16px repeat(3,minmax(0,1fr));gap:5px;max-width:430px;margin:0 auto;width:100%';
+ return '<div style="'+grid+'">'+top+'</div>'+
+  '<div style="'+grid+'">'+dotRow+'</div>'+
+  '<div style="'+grid+'">'+bot+'</div>'+
+  '<div style="'+grid+'">'+lab+'</div>'+
+  '<div class="g-note">上の数が3.4、下の数が1.25。黄色い点は小数点の場所だよ。3.4の最後のますは、空でも0でもいいよ（タップで変えられる）。</div>';
+}
+function ansRow(kind,label){
+ const slot=(k,small)=>'<button type="button" class="slot'+(s.sel===k?" sel":"")+'" data-slot="'+k+'" aria-label="'+label+'の'+small+'のます">'+(s.ans[k]||"・")+'<small>'+small+'</small></button>';
+ return '<div class="choice-title">'+label+'</div><div class="slotrow">'+slot(kind+"0","一の位")+'<span>.</span>'+
+  slot(kind+"1","小数第一位")+slot(kind+"2","小数第二位")+'<span>m</span></div>';
+}
+function render(){
+ const modeBtns='<div class="tabs2">'+
+  '<button type="button" class="mini-btn'+(s.mode==="join"?" is-selected":"")+'" data-mode="join" aria-pressed="'+(s.mode==="join")+'">帯をつなぐ</button>'+
+  '<button type="button" class="mini-btn'+(s.mode==="align"?" is-selected":"")+'" data-mode="align" aria-pressed="'+(s.mode==="align")+'">左はしをそろえる</button></div>';
+ const pad=[0,1,2,3,4,5,6,7,8,9].map(d=>'<button type="button" class="mini-btn" data-pad="'+d+'">'+d+'</button>').join("")+
+  '<button type="button" class="mini-btn" data-pad="del">けす</button>';
+ el.stage.innerHTML=
+ '<div class="panel"><div class="panel-title">リボンの帯</div>'+ribbonSvg()+
+ warnWrap(modeBtns,"mode")+'</div>'+
+ '<div class="panel"><div class="panel-title">筆算の下の数を動かそう</div>'+
+ warnWrap(hissanHtml(),"hissan")+
+ '<div class="stepper"><button type="button" class="mini-btn" id="shiftL" aria-label="下の数を左へ動かす">◀ 左へ</button>'+
+ '<div class="stepval">下の数 1.25</div>'+
+ '<button type="button" class="mini-btn" id="shiftR" aria-label="下の数を右へ動かす">右へ ▶</button></div>'+
+ '<div class="g-note">一の位どうし、小数第一位どうしが、同じ列にそろうように動かそう</div></div>'+
+ '<div class="panel"><div class="panel-title">答えを入れよう</div>'+
+ warnWrap(ansRow("sum","和（つないだ長さ）")+ansRow("dif","差（長さのちがい）"),"ans")+
+ '<div class="choice-title">数を入れるますをえらんで、下の数字をタップしよう</div>'+
+ '<div class="pad">'+pad+'</div></div>';
+ document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=upd(()=>{
+   s.mode=b.dataset.mode;s.tried[s.mode]=true;}));
+ on("tailBtn",()=>{s.tail0=!s.tail0;});
+ on("shiftL",()=>{s.shift=Math.max(-1,s.shift-1);});
+ on("shiftR",()=>{s.shift=Math.min(1,s.shift+1);});
+ document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{s.sel=b.dataset.slot;}));
+ document.querySelectorAll("[data-pad]").forEach(b=>b.onclick=upd(()=>{
+   const v=b.dataset.pad;
+   if(v==="del"){s.ans[s.sel]="";return;}
+   s.ans[s.sel]=v;
+   const order=["sum0","sum1","sum2","dif0","dif1","dif2"];
+   const i=order.indexOf(s.sel);
+   if(i>=0&&i<order.length-1)s.sel=order[i+1];
+ }));
+}
+function check(){
+ if(!s.tried.join||!s.tried.align){
+  const miss=[];if(!s.tried.join)miss.push("「帯をつなぐ」");if(!s.tried.align)miss.push("「左はしをそろえる」");
+  return hint("mode","まだ試していない見方があるよ。"+miss.join("と")+"をタップして、帯がどうなるか見てみよう。");}
+ const emptySum=["sum0","sum1","sum2"].some(k=>s.ans[k]==="");
+ const emptyDif=["dif0","dif1","dif2"].some(k=>s.ans[k]==="");
+ if(emptySum||emptyDif){
+  const miss=[];if(emptySum)miss.push("和");if(emptyDif)miss.push("差");
+  return hint("ans",miss.join("と")+"の答えが、まだ全部入っていないよ。空いているますに数字を入れよう。");}
+ if(s.shift!==0)
+  return hint("hissan","筆算の下の数の位が、上の数とそろっているか見直そう。一の位どうし、小数第一位どうしが同じ列に来るように、下の数を左右に動かしてみよう。");
+ const sum=s.ans.sum0+s.ans.sum1+s.ans.sum2, dif=s.ans.dif0+s.ans.dif1+s.ans.dif2;
+ if(sum==="465"&&dif==="215"){
+  return correct("せいかい！帯をつないだ長さが和、左はしをそろえたときの右はしのちがいが差だね。筆算では小数点をそろえると位がそろうよ。3.4は3.40と同じ大きさだから、3.40＋1.25＝4.65m、3.40－1.25＝2.15mだね。");
+ }
+ wrongBulk("位をそろえた筆算で、和と差をもう一度計算してみよう。");
+}
+
+el.checkBtn.onclick=()=>check();
+el.resetBtn.onclick=()=>start();
+el.replayBtn.onclick=()=>start();
+start();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>しょう5 さんすう・だい27じげん でんぴょうをたしかめよう</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);--block:#5CC8FF;--accent:#67B7FF;--yellow:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}.controls:empty{display:none}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.mini-btn:disabled{opacity:.45;cursor:default}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer;color:#fff}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.rowbtns .mini-btn{flex:1 1 110px}
+.g-note{text-align:center;font-weight:800;font-size:.92rem}
+.warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
+svg.fig{width:100%;height:auto;display:block}
+svg text{font-family:inherit;font-weight:900;fill:#fff}
+.slot{min-width:64px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
+.slot.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.slot small{font-size:.62rem;display:block;line-height:1.15;font-weight:800}
+.slotrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pad .mini-btn{min-height:48px;font-size:1.15rem;padding-inline:2px}
+.padbar{position:static;background:#16283C;border:2px solid var(--border);border-radius:14px;padding:10px}
+.exprbig{font-weight:900;font-size:clamp(1.15rem,4.5vw,1.5rem);text-align:center;overflow-wrap:break-word}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chips .mini-btn{flex:1 1 84px;min-height:52px;font-size:1.1rem}
+.numcard{flex:1 1 84px;min-height:56px;font-size:1.35rem}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}}
+ruby rt{font-size:.55em;font-weight:700}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card" aria-label="しょう5 さんすう だい27じげん">
+<header class="header">
+<span id="badge" class="badge">しょう5 さんすう・だい27じげん</span>
+<h1 id="question" class="question">店のでんぴょうが4まいあるよ。答えが合っているかたしかめて、まちがいは直そう。</h1>
+<p id="guide" class="guide">小数点を動かしたり、0をつけたり、バーをくらべたりして直そう。合っているものは「そのまま残す」をタップしよう。</p>
+</header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions">
+<button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+</div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど あそぶ</button></div>
+</section>
+</main>
+<script>
+(function(){
+
+const el={stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
+let s;
+function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
+function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function correct(html){setFeedback("correct",html);}
+function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
+function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
+function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
+function slotHtml(id,label){
+ const v=s.vals[id];
+ return '<button type="button" class="slot'+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
+}
+function padHtml(names){
+ let h='<div class="padbar"><div class="g-note">'+(s.selSlot?names[s.selSlot]+"に入れる数字をえらぼう":"□をタップして数字を入れよう")+'</div><div class="pad">';
+ for(let d=1;d<=9;d++)h+='<button type="button" class="mini-btn" data-digit="'+d+'">'+d+'</button>';
+ h+='<button type="button" class="mini-btn" data-digit="0">0</button>';
+ h+='<button type="button" class="mini-btn" data-digit=".">.</button>';
+ h+='<button type="button" class="mini-btn" id="padDel">けす</button></div></div>';
+ return h;
+}
+function bindPad(){
+ document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{s.selSlot=b.dataset.slot;}));
+ document.querySelectorAll("[data-digit]").forEach(b=>b.onclick=upd(()=>{
+  if(!s.selSlot)return;
+  const cur=s.vals[s.selSlot];
+  if(b.dataset.digit==="."&&(cur.includes(".")||cur===""))return;
+  if(cur.length<7)s.vals[s.selSlot]+=b.dataset.digit;
+ }));
+ on("padDel",()=>{if(s.selSlot)s.vals[s.selSlot]=s.vals[s.selSlot].slice(0,-1);});
+}
+function numEq(v,n){return v!==""&&Math.abs(parseFloat(v)-n)<1e-9;}
+
+
+function fmt(digits,pos){
+ let ip=digits.slice(0,pos).replace(/^0+(?=\d)/,"");
+ if(ip==="")ip="0";
+ const fp=digits.slice(pos);
+ return fp?ip+"."+fp:ip;
+}
+function start(){
+ s={warn:null,pos1:2,pos4:1,val2:"1",ans3:12,halfLine:false,keep:{s1:false,s2:false,s3:false,s4:false}};
+ setFeedback(null,"");render();
+}
+function barSvg(){
+ const x0=78,u=20,y1=14,y2=58;
+ let ticks="";
+ for(let i=0;i<=8;i++)ticks+='<line x1="'+(x0+i*u)+'" y1="'+y1+'" x2="'+(x0+i*u)+'" y2="'+(y1+24)+'" stroke="#0D1622" stroke-width="1.4"/>';
+ const half=s.halfLine?'<line x1="'+(x0+4*u)+'" y1="6" x2="'+(x0+4*u)+'" y2="92" stroke="#F4C95D" stroke-width="3" stroke-dasharray="6 4"/><text x="'+(x0+4*u)+'" y="108" text-anchor="middle" font-size="13" fill="#F4C95D">半分の線</text>':"";
+ const aria="バーの図。上のバーは8で、下のバーはいまの答えの長さ。"+(s.halfLine?"黄色い点線が上のバーの半分の線。":"");
+ return '<svg class="fig" viewBox="0 0 344 116" role="img" aria-label="'+aria+'">'
+  +'<text x="6" y="'+(y1+18)+'" font-size="14">8</text>'
+  +'<rect x="'+x0+'" y="'+y1+'" width="'+(8*u)+'" height="24" fill="rgba(92,200,255,.85)" stroke="#0D1622" stroke-width="1.4"/>'+ticks
+  +'<text x="6" y="'+(y2+18)+'" font-size="13">答え</text>'
+  +'<rect x="'+x0+'" y="'+y2+'" width="'+(s.ans3*u)+'" height="24" fill="rgba(244,201,93,.9)" stroke="#0D1622" stroke-width="1.4"/>'
+  +half+'</svg>';
+}
+function keepBtn(k,label){
+ return '<button type="button" class="mini-btn'+(s.keep[k]?" is-selected":"")+'" data-keep="'+k+'" aria-pressed="'+s.keep[k]+'" aria-label="'+label+'をそのまま残す">'+(s.keep[k]?"そのまま残すことにした":"そのまま残す")+'</button>';
+}
+function slip(n,expr,ops,key){
+ return '<div class="panel"><div class="panel-title">でんぴょう'+n+'</div>'
+  +'<div class="exprbig" aria-label="でんぴょう'+n+'の式 '+expr+'">'+expr+'</div>'
+  +'<div class="rowbtns">'+ops+keepBtn(key,"でんぴょう"+n)+'</div></div>';
+}
+function render(){
+ const a1=fmt("432",s.pos1),a4=fmt("02",s.pos4);
+ const p1=slip(1,"3.6×1.2="+a1,
+  '<button type="button" class="mini-btn" id="p1L" '+(s.pos1<=0?"disabled":"")+' aria-label="1まい目の答えの小数点を左へ動かす'+(s.pos1<=0?"。もう左はしで、これ以上動かせない":"")+'">小数点を左へ'+(s.pos1<=0?"（もう左はし）":"")+'</button>'
+  +'<button type="button" class="mini-btn" id="p1R" '+(s.pos1>=3?"disabled":"")+' aria-label="1まい目の答えの小数点を右へ動かす'+(s.pos1>=3?"。もう右はしで、これ以上動かせない":"")+'">小数点を右へ'+(s.pos1>=3?"（もう右はし）":"")+'</button>',"s1");
+ const canDel=s.val2.length>1&&s.val2.endsWith("0");
+ const p2=slip(2,"2.5×4="+s.val2,
+  '<button type="button" class="mini-btn" id="zAdd" '+(s.val2.length>=4?"disabled":"")+' aria-label="2まい目の答えの右に0をつける'+(s.val2.length>=4?"。これ以上0をつけられない":"")+'">右に0をつける'+(s.val2.length>=4?"（これ以上つけない）":"")+'</button>'
+  +'<button type="button" class="mini-btn" id="zDel" '+(canDel?"":"disabled")+' aria-label="2まい目の答えの右はしの0を取る'+(canDel?"":"。取る0がない")+'">右はしの0を取る'+(canDel?"":"（取る0がない）")+'</button>',"s2");
+ const p3='<div class="panel"><div class="panel-title">でんぴょう3</div>'
+  +'<div class="exprbig" aria-label="でんぴょう3の式 8かける0.5イコール'+s.ans3+'">8×0.5='+s.ans3+'</div>'
+  +barSvg()
+  +'<div class="rowbtns">'
+  +'<button type="button" class="mini-btn" id="halfBtn" aria-pressed="'+s.halfLine+'">'+(s.halfLine?"半分の線を消す":"8に半分の線を引く")+'</button>'
+  +'<button type="button" class="mini-btn" id="a3minus" '+(s.ans3<=1?"disabled":"")+' aria-label="3まい目の答えを1小さくする'+(s.ans3<=1?"。いちばん小さくて、これ以上小さくできない":"")+'">答えを1小さく'+(s.ans3<=1?"（いちばん小さい）":"")+'</button>'
+  +'<button type="button" class="mini-btn" id="a3plus" '+(s.ans3>=13?"disabled":"")+' aria-label="3まい目の答えを1大きくする'+(s.ans3>=13?"。いちばん大きくて、これ以上大きくできない":"")+'">答えを1大きく'+(s.ans3>=13?"（いちばん大きい）":"")+'</button>'
+  +keepBtn("s3","でんぴょう3")+'</div></div>';
+ const p4=slip(4,"0.4×0.5="+a4,
+  '<button type="button" class="mini-btn" id="p4L" '+(s.pos4<=0?"disabled":"")+' aria-label="4まい目の答えの小数点を左へ動かす'+(s.pos4<=0?"。もう左はしで、これ以上動かせない":"")+'">小数点を左へ'+(s.pos4<=0?"（もう左はし）":"")+'</button>'
+  +'<button type="button" class="mini-btn" id="p4R" '+(s.pos4>=2?"disabled":"")+' aria-label="4まい目の答えの小数点を右へ動かす'+(s.pos4>=2?"。もう右はしで、これ以上動かせない":"")+'">小数点を右へ'+(s.pos4>=2?"（もう右はし）":"")+'</button>',"s4");
+ el.stage.innerHTML=warnWrap(p1,"s1")+warnWrap(p2,"s2")+warnWrap(p3,"s3")+warnWrap(p4,"s4");
+ on("p1L",()=>{if(s.pos1>0)s.pos1--;s.keep.s1=false;});
+ on("p1R",()=>{if(s.pos1<3)s.pos1++;s.keep.s1=false;});
+ on("zAdd",()=>{if(s.val2.length<4)s.val2+="0";s.keep.s2=false;});
+ on("zDel",()=>{if(s.val2.length>1&&s.val2.endsWith("0"))s.val2=s.val2.slice(0,-1);s.keep.s2=false;});
+ on("halfBtn",()=>{s.halfLine=!s.halfLine;});
+ on("a3minus",()=>{if(s.ans3>1)s.ans3--;s.keep.s3=false;});
+ on("a3plus",()=>{if(s.ans3<13)s.ans3++;s.keep.s3=false;});
+ on("p4L",()=>{if(s.pos4>0)s.pos4--;s.keep.s4=false;});
+ on("p4R",()=>{if(s.pos4<2)s.pos4++;s.keep.s4=false;});
+ document.querySelectorAll("[data-keep]").forEach(b=>b.onclick=upd(()=>{s.keep[b.dataset.keep]=!s.keep[b.dataset.keep];}));
+}
+function check(){
+ if(!s.keep.s4)return hint("s4","4まい目は、直すか、そのまま残すかをまだ決めていないよ。合っていると思ったら「そのまま残す」をタップしよう。");
+ if(!s.halfLine)return hint("s3","3まい目で、「8に半分の線を引く」ボタンをまだおしていないよ。おして、8の半分の長さと答えのバーをくらべてから、もう一度たしかめよう。");
+ const ok=fmt("432",s.pos1)==="4.32"&&s.val2==="10"&&s.halfLine&&s.ans3===4&&fmt("02",s.pos4)==="0.2";
+ if(ok)return correct("せいかい！3.6×1.2は36×12=432の小数点を2けた分もどして4.32。2.5×4は25×4=100を10でわって10で、右はしの0がいるね。8×0.5は8の半分で4。0.4×0.5=0.2はそのままで合っていたね。答えの大きさを見ると、まちがいに気づけるよ。");
+ wrongBulk("それぞれの答えの大きさが、もとの数とくらべて合っているか見直そう。");
+}
+
+el.checkBtn.onclick=()=>check();
+el.resetBtn.onclick=()=>start();
+el.replayBtn.onclick=()=>start();
+start();
+})();
+</script>
+</body>
+</html>

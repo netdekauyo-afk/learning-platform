@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>しょう5 さんすう・だい46じげん 対応するちょう点・辺・角</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);--block:#5CC8FF;--accent:#67B7FF;--yellow:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}.controls:empty{display:none}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.mini-btn:disabled{opacity:.45;cursor:default}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer;color:#fff}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.rowbtns .mini-btn{flex:1 1 110px}
+.g-note{text-align:center;font-weight:800;font-size:.92rem}
+.warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
+svg.fig{width:100%;height:auto;display:block}
+svg text{font-family:inherit;font-weight:900;fill:#fff}
+.slot{min-width:64px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
+.slot.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.slot small{font-size:.62rem;display:block;line-height:1.15;font-weight:800}
+.slotrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pad .mini-btn{min-height:48px;font-size:1.15rem;padding-inline:2px}
+.padbar{position:static;background:#16283C;border:2px solid var(--border);border-radius:14px;padding:10px}
+.exprbig{font-weight:900;font-size:clamp(1.15rem,4.5vw,1.5rem);text-align:center;overflow-wrap:break-word}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chips .mini-btn{flex:1 1 84px;min-height:52px;font-size:1.1rem}
+.numcard{flex:1 1 84px;min-height:56px;font-size:1.35rem}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}}
+ruby rt{font-size:.55em;font-weight:700}
+
+.cand{display:flex;flex-direction:column;gap:8px}
+.cand .mini-btn{min-height:52px;font-size:1.05rem}
+.msg{text-align:center;font-weight:900;color:var(--yellow);min-height:1.4em}
+.eqbig{font-weight:900;font-size:clamp(1.2rem,5vw,1.6rem);text-align:center}
+
+.tap{cursor:pointer}
+.tap:focus{outline:none}
+.tap:focus-visible .focusring{stroke:#FFFFFF;stroke-width:2.5}
+.sumrow{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.sumchip{border:1.5px solid var(--border);border-radius:999px;padding:3px 10px;font-size:.88rem;font-weight:800;background:var(--card)}
+.rowbtns .mini-btn{flex:1 1 70px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.tabs .mini-btn{flex:1 1 56px;padding-inline:4px}
+.lbl{font-weight:900;text-align:center;font-size:.95rem}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card" aria-label="しょう5 さんすう だい46じげん">
+<header class="header">
+<span id="badge" class="badge">しょう5 さんすう・だい46じげん</span>
+<h1 id="question" class="question">左の四角形ABCDを90°回した形が、右の四角形EFGHだよ。対応するちょう点・辺・角を見つけよう。</h1>
+<p id="guide" class="guide">見つけるものをえらんで、右の形の相手をタップしよう。回して重ねて、ズレがないかもたしかめよう。まちがえたら、タップし直せば直せるよ。</p>
+</header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions">
+<button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+</div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど あそぶ</button></div>
+</section>
+</main>
+<script>
+(function(){
+
+const el={stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
+let s;
+function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
+function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function correct(html){setFeedback("correct",html);}
+function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
+function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
+function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
+function bindTaps(){document.querySelectorAll("[data-tap]").forEach(e=>{const f=upd(()=>tapAction(e.dataset.tap));e.addEventListener("click",f);e.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();f();}});});}
+function bindData(attr,fn){document.querySelectorAll("[data-"+attr+"]").forEach(b=>b.onclick=upd(()=>fn(b.dataset[attr])));}
+function f1(n){return String(Math.round(n*10)/10);}
+function pt(c,r,deg){const a=deg*Math.PI/180;return [c[0]+r*Math.cos(a),c[1]-r*Math.sin(a)];}
+function arcPath(c,r,a1,a2){const p1=pt(c,r,a1),p2=pt(c,r,a2);const large=Math.abs(a2-a1)>180?1:0;const sweep=a2>a1?0:1;return "M"+p1[0].toFixed(1)+" "+p1[1].toFixed(1)+" A"+r+" "+r+" 0 "+large+" "+sweep+" "+p2[0].toFixed(1)+" "+p2[1].toFixed(1);}
+function poly(pts){return pts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");}
+function dist(p,q){return Math.hypot(p[0]-q[0],p[1]-q[1]);}
+
+
+const L={A:[30,160],B:[140,160],C:[118,116],D:[30,94]};
+const R={E:[236,160],F:[236,50],G:[192,72],H:[170,160]};
+const EDGES=[["EF","E","F"],["FG","F","G"],["GH","G","H"],["HE","H","E"]];
+const ITEMS=[{id:"v",label:"ちょう点Aの相手",short:"ちょう点A"},{id:"e",label:"辺BCの相手",short:"辺BC"},{id:"a",label:"角Dの相手",short:"角D"}];
+function start(){s={warn:null,cur:"v",sel:{v:null,e:null,a:null},overlay:false,seenOverlay:false,msg:""};setFeedback(null,"");render();}
+function tapAction(t){
+ if(s.cur==="e"){
+  if(t.indexOf("edge")===0){s.sel.e=t.slice(4);s.msg="";}
+  else s.msg="辺BCの相手は、右の形の辺をタップしよう。辺のまん中あたりがタップしやすいよ。";
+ }else{
+  if("EFGH".indexOf(t)>=0){s.sel[s.cur]=t;s.msg="";}
+  else s.msg=(s.cur==="v"?"ちょう点A":"角D")+"の相手は、右の形のちょう点をタップしよう。";
+ }
+}
+function figSvg(){
+ let g="";
+ g+='<polygon points="'+poly([L.A,L.B,L.C,L.D])+'" fill="rgba(92,200,255,.16)" stroke="#FFFFFF" stroke-width="2.5"/>';
+ g+='<line x1="'+L.B[0]+'" y1="'+L.B[1]+'" x2="'+L.C[0]+'" y2="'+L.C[1]+'" stroke="#5CC8FF" stroke-width="6" stroke-linecap="round"/>';
+ const d1=pt(L.D,18,-14),d2=pt(L.D,18,-90);
+ g+='<path d="M'+d1[0].toFixed(1)+' '+d1[1].toFixed(1)+' A18 18 0 0 1 '+d2[0].toFixed(1)+' '+d2[1].toFixed(1)+'" fill="none" stroke="#3E9C87" stroke-width="4"/>';
+ g+='<circle cx="'+L.A[0]+'" cy="'+L.A[1]+'" r="7" fill="#F4C95D" stroke="#0D1622" stroke-width="2"/>';
+ if(s.overlay){
+  const back=p=>[-p[1]+190,p[0]-76];
+  g+='<polygon points="'+poly([R.E,R.F,R.G,R.H].map(back))+'" fill="rgba(244,201,93,.14)" stroke="#F4C95D" stroke-width="3" stroke-dasharray="7 5"/>';
+  g+='<text x="52" y="80" font-size="12" fill="#F4C95D">回して重ねた形</text>';
+ }
+ g+='<polygon points="'+poly([R.E,R.F,R.G,R.H])+'" fill="rgba(255,255,255,.07)" stroke="#FFFFFF" stroke-width="2.5"/>';
+ if(s.sel.e){const e=EDGES.filter(x=>x[0]===s.sel.e)[0];
+  g+='<line x1="'+R[e[1]][0]+'" y1="'+R[e[1]][1]+'" x2="'+R[e[2]][0]+'" y2="'+R[e[2]][1]+'" stroke="#5CC8FF" stroke-width="6" stroke-linecap="round"/>';}
+ if(s.sel.a){const p=R[s.sel.a];g+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="13" fill="none" stroke="#3E9C87" stroke-width="4"/>';}
+ if(s.sel.v){const p=R[s.sel.v];g+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="7" fill="#F4C95D" stroke="#0D1622" stroke-width="2"/>';}
+ EDGES.forEach(e=>{
+  g+='<g class="tap" data-tap="edge'+e[0]+'" tabindex="0" role="button" aria-label="辺'+e[0]+'をえらぶ"><line class="focusring" x1="'+R[e[1]][0]+'" y1="'+R[e[1]][1]+'" x2="'+R[e[2]][0]+'" y2="'+R[e[2]][1]+'" stroke="transparent" stroke-width="24" stroke-linecap="round"/></g>';
+ });
+ const lab={A:[16,180],B:[136,180],C:[124,112],D:[14,92],E:[242,180],F:[243,46],G:[180,62],H:[156,180]};
+ ["A","B","C","D"].forEach(k=>{g+='<circle cx="'+L[k][0]+'" cy="'+L[k][1]+'" r="3.5" fill="#FFFFFF"/><text x="'+lab[k][0]+'" y="'+lab[k][1]+'" font-size="15">'+k+'</text>';});
+ ["E","F","G","H"].forEach(k=>{
+  g+='<g class="tap" data-tap="'+k+'" tabindex="0" role="button" aria-label="ちょう点'+k+'をえらぶ"><circle class="focusring" cx="'+R[k][0]+'" cy="'+R[k][1]+'" r="17" fill="transparent" stroke="transparent"/><circle cx="'+R[k][0]+'" cy="'+R[k][1]+'" r="3.5" fill="#FFFFFF"/></g>';
+  g+='<text x="'+lab[k][0]+'" y="'+lab[k][1]+'" font-size="15">'+k+'</text>';
+ });
+ const aria="左は四角形ABCD、右は90度回した四角形EFGH。ちょう点Aの相手は"+(s.sel.v||"まだ")+"、辺BCの相手は"+(s.sel.e||"まだ")+"、角Dの相手は"+(s.sel.a||"まだ")+"。"+(s.overlay?"黄色の破線は、右の形を回して左の形に重ねた形で、左の形の線と重なっている。":"");
+ return '<svg class="fig" viewBox="0 0 340 196" role="img" aria-label="'+aria+'">'+g+'</svg>';
+}
+function render(){
+ const btns=ITEMS.map(it=>'<button type="button" class="mini-btn'+(s.cur===it.id?" is-selected":"")+'" data-item="'+it.id+'" aria-pressed="'+(s.cur===it.id)+'">'+it.label+'</button>').join("");
+ const sum=ITEMS.map(it=>'<span class="sumchip">'+it.short+" → "+(s.sel[it.id]||"まだ")+'</span>').join("");
+ const panel='<div class="panel"><div class="panel-title">回した形の、対応する場所を見つけよう</div>'
+  +'<div class="rowbtns" role="group" aria-label="見つけるもの">'+btns+'</div>'
+  +figSvg()
+  +'<div class="msg" aria-live="polite">'+s.msg+'</div>'
+  +'<div class="sumrow">'+sum+'</div>'
+  +'<div class="rowbtns"><button type="button" class="mini-btn'+(s.overlay?" is-selected":"")+'" id="ovBtn" aria-pressed="'+s.overlay+'">回して重ねて、ズレをたしかめる</button></div>'
+  +'<div class="g-note">黄色はちょう点A、水色は辺BC、緑は角Dのしるしだよ。同じ色の相手をタップしよう。</div></div>';
+ el.stage.innerHTML=warnWrap(panel,"main");
+ bindData("item",v=>{s.cur=v;s.msg="";});
+ on("ovBtn",()=>{s.overlay=!s.overlay;if(s.overlay)s.seenOverlay=true;s.msg=s.overlay?"黄色の破線が、右の形を回して左に重ねた形だよ。左の形とズレはあるかな。":"";});
+ bindTaps();
+}
+function check(){
+ const miss=ITEMS.filter(it=>!s.sel[it.id]).map(it=>it.short);
+ if(miss.length)return hint("main",miss.join("と")+"の相手が、まだえらんでいないよ。");
+ if(!s.seenOverlay)return hint("main","「回して重ねて、ズレをたしかめる」をまだ見ていないよ。重ねてからたしかめよう。");
+ if(s.sel.v==="E"&&s.sel.e==="FG"&&s.sel.a==="H")
+  return correct("せいかい！回すと、ちょう点はA→E、B→F、C→G、D→Hの順に対応するよ。だから辺BCの相手は辺FG、角Dの相手は角Hだね。回しても、辺の長さや角の大きさ、ちょう点の順番は変わらないよ。");
+ wrongBulk("ちょう点の順番をたどって、Aの次はB、その次はC…と、右の形でも同じ順に進んでみよう。");
+}
+
+el.checkBtn.onclick=()=>check();
+el.resetBtn.onclick=()=>start();
+el.replayBtn.onclick=()=>start();
+start();
+})();
+</script>
+</body>
+</html>

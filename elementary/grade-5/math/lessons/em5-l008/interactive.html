@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>しょう5 さんすう・だい8じげん 容積とリットル「水はどこまで入る？」</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);--block:#5CC8FF;--accent:#67B7FF;--yellow:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}.controls:empty{display:none}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.mini-btn:disabled{opacity:.45;cursor:default}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer;color:#fff}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.rowbtns .mini-btn{flex:1 1 110px}
+.choice-title{font-weight:900;margin-top:4px}
+.g-note{text-align:center;font-weight:800;font-size:.92rem}
+.warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
+svg.fig{width:100%;height:auto;display:block}
+svg text{font-family:inherit;font-weight:900;fill:#fff}
+.legend{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-weight:800;font-size:.88rem}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:4px;vertical-align:-2px;border:1.5px solid #fff}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.tabs3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.tabs .mini-btn,.tabs3 .mini-btn{min-height:48px;font-size:1rem;padding-inline:2px}
+.stepper{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+.stepper .mini-btn{min-height:48px;font-size:1.1rem;min-width:56px}
+.stepval{text-align:center;font-weight:900;font-size:1.05rem}
+.slot{min-width:64px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
+.slot.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.slot small{font-size:.62rem;display:block;line-height:1.15;font-weight:800}
+.slotrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pad .mini-btn{min-height:48px;font-size:1.15rem;padding-inline:2px}
+.padbar{position:static;background:#16283C;border:2px solid var(--border);border-radius:14px;padding:10px}
+.twoview{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.twoview .panel{padding:6px}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}}
+ruby rt{font-size:.55em;font-weight:700}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card" aria-label="しょう5 さんすう だい8じげん">
+<header class="header">
+<span id="badge" class="badge">しょう5 さんすう・だい8じげん</span>
+<h1 id="question" class="question">ふたのない箱があるよ。外側の長さは、たて12cm・よこ12cm・高さ11cm。側板も底板も、厚さは1cmだよ。水をいっぱいに入れると、何cm³入るかな。何Lかな。</h1>
+<p id="guide" class="guide">上面図と断面図で、板の厚さの分を取りのぞいてみよう。はずした板は図でうすくなるよ。上のはしに板があるかどうかも考えてみよう。内側の長さが分かれば、水の体積が求められるね。</p>
+</header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions">
+<button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+</div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど あそぶ</button></div>
+</section>
+</main>
+<script>
+(function(){
+const el={stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
+let s;
+function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
+function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function correct(html){setFeedback("correct",html);}
+function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
+function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
+function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
+
+function start(){
+ s={warn:null,selSlot:null,solved:false,poured:false,
+    removed:{left:false,right:false,front:false,back:false,bottom:false},
+    lid:null,
+    vals:{tate:"",yoko:"",takasa:"",vol:"",liter:""}};
+ setFeedback(null,"");render();
+}
+const U=17; // 1cmの大きさ（上面図も断面図も同じ大きさ）
+function boardRect(x,y,w,h,removed){
+ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+(removed?"rgba(244,201,93,.18)":"#C79A2E")+'" stroke="'+(removed?"#F4C95D":"#0D1622")+'" stroke-width="1.5"'+(removed?' stroke-dasharray="5 4"':"")+'/>';
+}
+function topSvg(){
+ const ox=64,oy=30,size=12*U;
+ const r=s.removed;
+ let g="";
+ // 内側（水の入るところ）：はずした板の分だけ広がる
+ const ix=ox+(r.left?0:U), iy=oy+(r.back?0:U);
+ const iw=size-(r.left?0:U)-(r.right?0:U), ih=size-(r.back?0:U)-(r.front?0:U);
+ g+='<rect x="'+ix+'" y="'+iy+'" width="'+iw+'" height="'+ih+'" fill="rgba(92,200,255,.55)" stroke="#5CC8FF" stroke-width="2"/>';
+ // 側板（上=おく、下=手前、左、右）
+ g+=boardRect(ox,oy,size,U,r.back);
+ g+=boardRect(ox,oy+size-U,size,U,r.front);
+ g+=boardRect(ox,oy+U,U,size-2*U,r.left);
+ g+=boardRect(ox+size-U,oy+U,U,size-2*U,r.right);
+ g+='<text x="'+(ox+size/2)+'" y="'+(oy-10)+'" text-anchor="middle" font-size="16">外側 よこ12cm</text>';
+ g+='<text x="'+(ox-8)+'" y="'+(oy+size/2)+'" text-anchor="middle" font-size="16" transform="rotate(-90 '+(ox-8)+' '+(oy+size/2)+')">外側 たて12cm</text>';
+ g+='<text x="'+(ox+size/2)+'" y="'+(oy+size/2+6)+'" text-anchor="middle" font-size="17">水</text>';
+ const names=[["back","おくの側板"],["front","手前の側板"],["left","左の側板"],["right","右の側板"]].map(([k,n])=>n+"は"+(r[k]?"はずした":"まだある")).join("、");
+ const aria="上面図。外側はたて12cm、よこ12cmで、まわりの側板の厚さは1cm。"+names+"。青いところが水の入る内側。";
+ return '<svg class="fig" viewBox="0 0 324 '+(oy+size+16)+'" role="img" aria-label="'+aria+'">'+g+'</svg>';
+}
+function sectionSvg(){
+ const ox=34,oy=30,w=12*U,h=11*U;
+ const r=s.removed;
+ let g="";
+ // 内側の水：底板をはずすと下まで広がる。ふたがあると上1cm分へる
+ const topY=oy+(s.lid==="yes"?U:0);
+ const botY=oy+h-(r.bottom?0:U);
+ const ix=ox+(r.left?0:U), iw=w-(r.left?0:U)-(r.right?0:U);
+ g+='<rect x="'+ix+'" y="'+topY+'" width="'+iw+'" height="'+(botY-topY)+'" fill="rgba(92,200,255,.55)" stroke="#5CC8FF" stroke-width="2"/>';
+ // 側板と底板
+ g+=boardRect(ox,oy,U,h-U,r.left);
+ g+=boardRect(ox+w-U,oy,U,h-U,r.right);
+ g+=boardRect(ox,oy+h-U,w,U,r.bottom);
+ if(s.lid==="yes")g+=boardRect(ox,oy,w,U,false);
+ if(s.lid==="no")g+='<text x="'+(ox+w/2)+'" y="'+(oy-10)+'" text-anchor="middle" font-size="16">上は開いている</text>';
+ g+='<text x="'+(ox+w+10)+'" y="'+(oy+h/2)+'" font-size="16">外側</text>';
+ g+='<text x="'+(ox+w+10)+'" y="'+(oy+h/2+22)+'" font-size="16">高さ11cm</text>';
+ g+='<text x="'+(ox+w/2)+'" y="'+((topY+botY)/2+6)+'" text-anchor="middle" font-size="17">水</text>';
+ const aria="断面図。外側のよこは12cm、高さは11cm。左右の側板と底板の厚さは1cm。底板は"+(r.bottom?"はずした":"まだある")+"。上のはしは"+(s.lid==="yes"?"板がある":s.lid==="no"?"開いている":"まだ決めていない")+"。青いところが水の入る内側。";
+ return '<svg class="fig" viewBox="0 0 324 '+(oy+h+16)+'" role="img" aria-label="'+aria+'">'+g+'</svg>';
+}
+function pourSvg(){
+ // 正解のあと、水を1Lますへ移した図
+ let g="";
+ g+='<rect x="60" y="26" width="120" height="120" fill="rgba(92,200,255,.55)" stroke="#5CC8FF" stroke-width="2"/>';
+ g+='<rect x="60" y="26" width="120" height="120" fill="none" stroke="#FFFFFF" stroke-width="3"/>';
+ g+='<text x="120" y="90" text-anchor="middle" font-size="18">水</text>';
+ g+='<text x="120" y="168" text-anchor="middle" font-size="16">1Lますに、ちょうどいっぱい</text>';
+ const aria="箱の内側の水を1Lますへ移すと、ちょうどいっぱいになった図。";
+ return '<svg class="fig" viewBox="0 0 240 182" role="img" aria-label="'+aria+'">'+g+'</svg>';
+}
+function slotHtml(id,label){
+ const v=s.vals[id];
+ return '<button type="button" class="slot'+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
+}
+function padHtml(){
+ const names={tate:"内側のたて",yoko:"内側のよこ",takasa:"内側の高さ",vol:"水の体積",liter:"リットル"};
+ let h='<div class="g-note">'+(s.selSlot?names[s.selSlot]+"に入れる数字をえらぼう":"□をタップして数字を入れよう")+'</div><div class="pad">';
+ for(let d=1;d<=9;d++)h+='<button type="button" class="mini-btn" data-digit="'+d+'">'+d+'</button>';
+ h+='<button type="button" class="mini-btn" data-digit="0">0</button>';
+ h+='<button type="button" class="mini-btn" id="padDel">けす</button></div>';
+ return h;
+}
+function boardBtn(k,name){
+ return '<button type="button" class="mini-btn'+(s.removed[k]?" is-selected":"")+'" data-board="'+k+'" aria-pressed="'+s.removed[k]+'">'+name+(s.removed[k]?"（はずした）":"をはずす")+'</button>';
+}
+function render(){
+ const legend='<div class="legend"><span><span class="sw" style="background:#C79A2E"></span>板（厚さ1cm）</span><span><span class="sw" style="background:rgba(92,200,255,.8)"></span>水の入る内側</span></div>';
+ el.stage.innerHTML=
+ '<div class="panel"><div class="panel-title">上面図（上から見た図）</div>'+topSvg()+'</div>'+
+ '<div class="panel"><div class="panel-title">断面図（横から切った図）</div>'+sectionSvg()+'</div>'+legend+
+ '<div class="panel"><div class="choice-title">板の厚さの分を取りのぞこう（もう一度タップでもどせる）</div>'+
+  warnWrap('<div class="rowbtns">'+boardBtn("back","おくの側板")+boardBtn("front","手前の側板")+boardBtn("left","左の側板")+boardBtn("right","右の側板")+boardBtn("bottom","底板")+'</div>',"boards")+
+  warnWrap('<div class="choice-title">上のはしは、どうなっている？</div><div class="rowbtns">'+
+   '<button type="button" class="mini-btn'+(s.lid==="yes"?" is-selected":"")+'" data-lid="yes" aria-pressed="'+(s.lid==="yes")+'">上に板がある</button>'+
+   '<button type="button" class="mini-btn'+(s.lid==="no"?" is-selected":"")+'" data-lid="no" aria-pressed="'+(s.lid==="no")+'">上は開いている</button></div>',"lid")+
+ '</div>'+
+ '<div class="panel"><div class="choice-title">内側の長さと、水の体積を入れよう</div>'+
+  warnWrap('<div class="slotrow">内側は たて'+slotHtml("tate","たて")+'cm よこ'+slotHtml("yoko","よこ")+'cm 高さ'+slotHtml("takasa","高さ")+'cm</div>',"dims")+
+  warnWrap('<div class="slotrow">水は '+slotHtml("vol","体積")+' cm³ ＝ '+slotHtml("liter","リットル")+' L</div>',"vol")+
+  '<div class="rowbtns"><button type="button" class="mini-btn" id="pourBtn">'+(s.poured?"水をもどす":"水を1Lますへ移してみる")+'</button></div>'+
+  (s.poured?pourSvg():"")+
+ '</div>'+
+ '<div class="padbar">'+padHtml()+'</div>';
+ document.querySelectorAll("[data-board]").forEach(b=>b.onclick=upd(()=>{s.removed[b.dataset.board]=!s.removed[b.dataset.board];}));
+ document.querySelectorAll("[data-lid]").forEach(b=>b.onclick=upd(()=>{s.lid=b.dataset.lid;}));
+ document.getElementById("pourBtn").onclick=()=>{
+  if(!s.solved){setFeedback("wrong","水を移す前に、まず内側の長さと体積を考えて「たしかめる」をおしてみよう。移した結果は、そのあとで見られるよ。");return;}
+  s.poured=!s.poured;s.warn=null;render();
+  setFeedback("correct","せいかい！たてとよこは、両側に側板があるから12−1−1＝10cm。高さは、底板の分だけ引いて、上は開いているから11−1＝10cmだね。内側は10×10×10＝1000cm³で、1000cm³は1Lだから、水は1000cm³、つまり1L入るよ。");
+ };
+ document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{s.selSlot=b.dataset.slot;}));
+ document.querySelectorAll("[data-digit]").forEach(b=>b.onclick=upd(()=>{
+  if(!s.selSlot)return;
+  if(s.vals[s.selSlot].length<5)s.vals[s.selSlot]+=b.dataset.digit;
+ }));
+ on("padDel",()=>{if(s.selSlot)s.vals[s.selSlot]=s.vals[s.selSlot].slice(0,-1);});
+}
+function check(){
+ const names={back:"おくの側板",front:"手前の側板",left:"左の側板",right:"右の側板",bottom:"底板"};
+ const left=Object.keys(names).filter(k=>!s.removed[k]).map(k=>names[k]);
+ if(left.length)
+  return hint("boards","まだはずしていない板があるよ："+left.join("、")+"。板の厚さの分を取りのぞいて、内側だけにしてみよう。");
+ if(!s.lid)
+  return hint("lid","上のはしがどうなっているか、まだえらんでいないよ。ふたのない箱だったね。");
+ const emptyDims=["tate","yoko","takasa"].filter(k=>s.vals[k]==="");
+ if(emptyDims.length)return hint("dims","内側の長さの□が、まだ空のところがあるよ。外側の長さから、板の厚さの分を引いて考えよう。");
+ const emptyVol=["vol","liter"].filter(k=>s.vals[k]==="");
+ if(emptyVol.length)return hint("vol","水の体積の□が、まだ空のところがあるよ。内側のたて・よこ・高さから求めよう。");
+ if(s.lid==="no"&&s.vals.tate==="10"&&s.vals.yoko==="10"&&s.vals.takasa==="10"&&s.vals.vol==="1000"&&s.vals.liter==="1"){
+  s.solved=true;render();
+  return correct("せいかい！たてとよこは、両側に側板があるから12−1−1＝10cm。高さは、底板の分だけ引いて、上は開いているから11−1＝10cmだね。内側は10×10×10＝1000cm³で、1000cm³は1Lだから、水は1000cm³、つまり1L入るよ。「水を1Lますへ移してみる」をおすと、ちょうどいっぱいになる様子が見られるよ。");
+ }
+ wrongBulk("たて・よこは両側の板の分、高さはどの板の分を引くか、図を見直そう。");
+}
+el.checkBtn.onclick=()=>check();
+el.resetBtn.onclick=()=>start();
+el.replayBtn.onclick=()=>start();
+start();
+})();
+</script>
+</body>
+</html>

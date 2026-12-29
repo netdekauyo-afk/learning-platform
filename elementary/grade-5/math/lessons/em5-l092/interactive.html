@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>しょう5 さんすう・だい92じげん だいけいのめんせき</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);--block:#5CC8FF;--accent:#67B7FF;--yellow:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}.controls:empty{display:none}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.mini-btn:disabled{opacity:.45;cursor:default}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer;color:#fff}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.rowbtns .mini-btn{flex:1 1 110px}
+.g-note{text-align:center;font-weight:800;font-size:.92rem}
+.warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
+svg.fig{width:100%;height:auto;display:block}
+svg text{font-family:inherit;font-weight:900;fill:#fff}
+.slot{min-width:64px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
+.slot.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.slot small{font-size:.62rem;display:block;line-height:1.15;font-weight:800}
+.slotrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pad .mini-btn{min-height:48px;font-size:1.15rem;padding-inline:2px}
+.padbar{position:static;background:#16283C;border:2px solid var(--border);border-radius:14px;padding:10px}
+.exprbig{font-weight:900;font-size:clamp(1.15rem,4.5vw,1.5rem);text-align:center;overflow-wrap:break-word}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chips .mini-btn{flex:1 1 84px;min-height:52px;font-size:1.1rem}
+.numcard{flex:1 1 84px;min-height:56px;font-size:1.35rem}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}}
+ruby rt{font-size:.55em;font-weight:700}
+
+.cand{display:flex;flex-direction:column;gap:8px}
+.cand .mini-btn{min-height:52px;font-size:1.05rem}
+.msg{text-align:center;font-weight:900;color:var(--yellow);min-height:1.4em}
+.eqbig{font-weight:900;font-size:clamp(1.2rem,5vw,1.6rem);text-align:center}
+
+input[type=range]{width:100%;min-height:44px;accent-color:var(--yellow);cursor:pointer}
+.flow{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.flowbox{min-width:56px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.flowbox small{font-size:.62rem;font-weight:800}
+.cardslot{min-width:74px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px dashed var(--yellow);background:var(--surface);font-size:1.15rem;font-weight:900;cursor:pointer;color:var(--text)}
+.cardslot.sel{box-shadow:0 0 0 3px rgba(244,201,93,.45)}
+.taggrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.taggrid .mini-btn{min-height:48px;padding-inline:1px;font-size:.95rem}
+@media(max-width:420px){.taggrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.tbl{width:100%;border-collapse:collapse;text-align:center;font-weight:900;font-size:.98rem}
+.tbl th,.tbl td{border:1.5px solid var(--border);padding:6px 4px}
+.tbl .newcol{background:rgba(244,201,93,.28)}
+.tbl .totcol{background:rgba(92,200,255,.24)}
+.tbl tr.lastrow td{outline:2px solid var(--yellow);outline-offset:-2px}
+.magicwrap{display:grid;grid-template-columns:repeat(3,minmax(0,64px)) 56px;gap:7px;justify-content:center;align-items:center}
+.magiccell{min-height:64px;border-radius:12px;border:2.5px solid var(--border);background:var(--surface);font-size:1.6rem;font-weight:900;cursor:pointer;color:var(--text);padding:0}
+.magiccell.sel{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(244,201,93,.45)}
+.magiccell.fixed{background:#27486B;border-color:var(--block)}
+.gauge{min-height:44px;border-radius:10px;border:2px solid var(--border);background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.05rem;padding:2px}
+.gauge.ok{background:var(--correct-bg);border-color:var(--correct)}
+.gauge small{font-size:.6rem;display:block;line-height:1.1}
+.opbtn{min-width:48px;min-height:52px;font-size:1.3rem}
+@media(max-width:420px){.magicwrap{grid-template-columns:repeat(3,minmax(0,56px)) 50px;gap:5px}.magiccell{min-height:56px}}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:420px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.numcard2{min-height:64px;font-size:1.4rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.numcard2 small{font-size:.68rem;font-weight:800;line-height:1.2}
+.tray{border:2px dashed var(--border);border-radius:12px;padding:12px 8px;display:flex;flex-direction:column;gap:10px;align-items:center;background:rgba(255,255,255,.03)}
+.bundles{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.bundle{border:2px solid var(--block);border-radius:10px;padding:6px;display:grid;grid-template-columns:repeat(5,14px);gap:3px;background:rgba(92,200,255,.10)}
+.bundle i{width:14px;height:14px;border-radius:50%;background:var(--block);display:block}
+.bundlelab{font-size:.8rem;font-weight:800;text-align:center}
+.dotsrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;min-height:44px}
+.pairbox{display:flex;gap:5px;border:2.5px solid var(--yellow);border-radius:999px;padding:6px 8px}
+.dot{width:24px;height:24px;border-radius:50%;background:#fff;display:block;flex:none}
+.pairbox .dot{background:var(--yellow)}
+.emptytray{border:2.5px dashed var(--border);border-radius:12px;padding:22px 30px;font-weight:900;text-align:center}
+.boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.box{border:2px solid var(--border);border-radius:12px;padding:10px;min-height:84px}
+.box h3{margin:0 0 8px;font-size:1rem;text-align:center}
+.chiprow{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.chip{border:1.5px solid var(--block);border-radius:999px;padding:3px 12px;font-weight:900;background:rgba(92,200,255,.14)}
+
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.18;font-weight:900}
+.frac .fn{border-bottom:2.5px solid currentColor;padding:0 .22em}
+.frac .fd{padding:0 .22em}
+.mixed{display:inline-flex;align-items:center;gap:.1em;vertical-align:middle}
+.barwrap{display:flex;flex-direction:column;gap:3px;min-width:0}
+.barlab{font-weight:800;font-size:.88rem}
+.bar{display:flex;width:100%;height:38px;border:2.5px solid #fff;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.06)}
+.bar.small{height:27px}
+.bar .cell{flex:1 1 0;border-right:1.5px solid rgba(13,22,34,.55);min-width:0;padding:0}
+.bar .cell:last-child{border-right:none}
+.cell.cA{background:#5CC8FF}.cell.cB{background:#F4C95D}.cell.cC{background:#F48B82}.cell.cD{background:#3E9C87}.cell.cE{background:#B79CFF}
+.cell.off{background:rgba(255,255,255,.05)}
+.cell.hatch{background:repeating-linear-gradient(45deg,#F48B82 0 6px,rgba(244,139,130,.25) 6px 12px)}
+.cell.pick{box-shadow:inset 0 0 0 3px #fff}
+button.cell{cursor:pointer;min-height:44px}
+.ansfrac{display:inline-flex;flex-direction:column;align-items:center;gap:2px;vertical-align:middle}
+.ansfrac .barline{width:76px;border-top:3px solid #fff}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs .mini-btn{flex:1 1 130px;min-height:50px;font-size:1rem}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-weight:800;font-size:.88rem}
+.legend i{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:4px;border:1.5px solid #fff}
+.linebox{position:relative;height:120px;border:2px solid var(--border);border-radius:12px;background:rgba(255,255,255,.04);margin:4px 8px 0}
+.linerow{position:absolute;left:14px;right:14px;height:2.5px;background:#fff}
+.tick{position:absolute;width:2px;height:9px;background:#fff;transform:translateX(-1px)}
+.ticklab{position:absolute;transform:translateX(-50%);font-size:.78rem;font-weight:900;white-space:nowrap}
+.marker{position:absolute;width:20px;height:20px;border-radius:50%;border:3px solid #fff;transform:translate(-50%,-50%);z-index:2}
+.markerlab{position:absolute;transform:translate(-50%,-130%);font-weight:900;font-size:.85rem;white-space:nowrap}
+.zoombox{position:relative;height:64px;border:2px solid var(--yellow);border-radius:12px;background:rgba(244,201,93,.07);margin:2px 8px 0}
+.stepbtns{display:flex;gap:8px;flex-wrap:wrap}
+.stepbtns .mini-btn{flex:1 1 150px;min-height:50px}
+.divsteps{display:flex;flex-direction:column;gap:6px;font-weight:900;font-size:1.02rem}
+.divsteps .dstep{border:1.5px solid var(--border);border-radius:10px;padding:7px 10px;background:rgba(255,255,255,.04)}
+.emptybox{border:2.5px dashed var(--border);border-radius:12px;padding:16px;font-weight:900;text-align:center}
+
+.plate{border:2.5px solid #fff;border-radius:10px;padding:7px;display:flex;flex-direction:column;gap:5px;background:rgba(255,255,255,.03)}
+.board10{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px}
+.bcell{height:24px;border:1.5px solid rgba(255,255,255,.45);border-radius:3px;background:rgba(255,255,255,.05);min-width:0}
+.board100 .bcell{height:15px}
+.bcell.on{background:#5CC8FF}
+.bcell.half{background:linear-gradient(90deg,#5CC8FF 50%,rgba(255,255,255,.05) 50%)}
+.bcell.hatch{background:repeating-linear-gradient(45deg,#F48B82 0 5px,rgba(244,139,130,.25) 5px 10px)}
+.wholebar{position:relative;height:34px;border:2.5px solid #fff;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.05)}
+.wholebar i{position:absolute;left:0;top:0;bottom:0;background:#5CC8FF;display:block}
+.strip{position:relative;display:flex;width:100%;height:34px;border:2.5px solid #fff;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.05)}
+.strip .sc{flex:1 1 0;min-width:0;border-right:1.5px solid rgba(13,22,34,.55);padding:0}
+.strip .sc:last-child{border-right:none}
+.sc.on{background:#5CC8FF}.sc.off{background:rgba(255,255,255,.05)}
+.sc.hatch{background:repeating-linear-gradient(45deg,#F48B82 0 6px,rgba(244,139,130,.25) 6px 12px)}
+.sc.plate-edge{border-right:3.5px solid #fff}
+.sc.bundle-edge{border-right:3px solid #F4C95D}
+button.sc{cursor:pointer;min-height:44px}
+.strip .stripfill{position:absolute;left:0;top:0;bottom:0;background:rgba(92,200,255,.55);display:block}
+.strip button.sc{position:relative;z-index:1;background:transparent}
+.strip button.sc.hatch{background:repeating-linear-gradient(45deg,#F48B82 0 6px,rgba(244,139,130,.35) 6px 12px)}
+.ribbonwrap{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ribbon{position:relative;height:38px;border:2.5px solid #fff;border-radius:8px;background:rgba(255,255,255,.05);overflow:hidden}
+.ribbon .fill{position:absolute;left:0;top:0;bottom:0;display:block}
+.ribbon .tickline{position:absolute;top:0;bottom:0;width:2.5px;background:#0D1622;transform:translateX(-1px)}
+.ribbon .cutline{position:absolute;top:0;bottom:0;width:4px;background:#F4C95D;transform:translateX(-2px);z-index:2}
+.ribbon .remnant{position:absolute;top:0;bottom:0;right:0;background:repeating-linear-gradient(45deg,#F48B82 0 6px,rgba(244,139,130,.25) 6px 12px);display:block}
+.personbar{display:flex;width:100%;height:30px;border:2.5px solid #fff;border-radius:8px;overflow:hidden}
+.personbar .pc{flex:1 1 0;min-width:0;border-right:2px solid #0D1622}
+.personbar .pc:last-child{border-right:none}
+
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:420px){.grid2{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.grid2 .panel{padding:8px 6px}.grid2 .mini-btn{font-size:.82rem;padding:6px 4px}}
+.figbtns{display:flex;flex-direction:column;gap:6px}
+svg .clickable{cursor:pointer}
+.tagbtn.is-selected{background:#5a4510;border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.state-note{text-align:center;font-weight:800;font-size:.86rem;color:var(--yellow);min-height:1.3em}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card" aria-label="しょう5 さんすう だい92じげん">
+<header class="header">
+<span id="badge" class="badge">しょう5 さんすう・だい92じげん</span>
+<h1 id="question" class="question">上底4cm、下底8cm、高さ5cmの台形の面積を求めよう。</h1>
+<p id="guide" class="guide">同じ台形をもう1まい作って回し、合体させてみよう。</p>
+</header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions">
+<button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+</div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど あそぶ</button></div>
+</section>
+</main>
+<script>
+(function(){
+
+const el={stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
+let s;
+function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
+function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function correct(html){setFeedback("correct",html);}
+function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
+function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
+function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
+function slotHtml(id,label){
+ const v=s.vals[id];
+ return '<button type="button" class="slot'+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
+}
+function padHtml(names){
+ let h='<div class="padbar"><div class="g-note">'+(s.selSlot?names[s.selSlot]+"に入れる数字をえらぼう":"□をタップして数字を入れよう")+'</div><div class="pad">';
+ for(let d=1;d<=9;d++)h+='<button type="button" class="mini-btn" data-digit="'+d+'">'+d+'</button>';
+ h+='<button type="button" class="mini-btn" data-digit="0">0</button>';
+ h+='<button type="button" class="mini-btn" data-digit=".">.</button>';
+ h+='<button type="button" class="mini-btn" id="padDel">けす</button></div></div>';
+ return h;
+}
+function bindPad(){
+ document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{s.selSlot=b.dataset.slot;}));
+ document.querySelectorAll("[data-digit]").forEach(b=>b.onclick=upd(()=>{
+  if(!s.selSlot)return;
+  const cur=s.vals[s.selSlot];
+  if(b.dataset.digit==="."&&(cur.includes(".")||cur===""))return;
+  if(cur.length<7)s.vals[s.selSlot]+=b.dataset.digit;
+ }));
+ on("padDel",()=>{if(s.selSlot)s.vals[s.selSlot]=s.vals[s.selSlot].slice(0,-1);});
+}
+
+
+const NAMES={area:"台形の面積"};
+function start(){s={warn:null,selSlot:null,stage:0,vals:{area:""}};setFeedback(null,"");render();}
+function trap(pts,fill){return '<polygon points="'+pts+'" fill="'+fill+'" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>';}
+function labels(x,y,topLab){
+ // 上底4cm・下底8cm・高さ5cm の札（合体前のみ）
+ return '<text x="'+(x+72)+'" y="'+(y-10)+'" text-anchor="middle" font-size="16">'+topLab+'</text>'
+  +'<text x="'+(x+72)+'" y="'+(y+116)+'" text-anchor="middle" font-size="16">8cm</text>'
+  +'<text x="'+(x-8)+'" y="'+(y+50)+'" text-anchor="end" font-size="16">5cm</text>';
+}
+function fig(){
+ let h='<svg class="fig" viewBox="0 0 420 330" role="img" aria-label="';
+ h+=["上底4cm、下底8cm、高さ5cmの台形の図","台形とコピーした台形が上下に置いてある図","コピーした台形を180度回した図","2まいの台形を合体させて平行四辺形になった図"][s.stage]+'">';
+ const BLUE="rgba(92,200,255,.55)",YEL="rgba(244,201,93,.55)";
+ if(s.stage===0){
+  // x=138..282, 上底210-? 上底72:174..246, y=110..200
+  h+=trap("138,200 282,200 246,110 174,110",BLUE);
+  h+='<line x1="174" y1="110" x2="174" y2="200" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="6 5"/>';
+  h+='<text x="210" y="96" text-anchor="middle" font-size="17">4cm</text>';
+  h+='<text x="210" y="226" text-anchor="middle" font-size="17">8cm</text>';
+  h+='<text x="162" y="160" text-anchor="end" font-size="17">5cm</text>';
+ }else if(s.stage===1||s.stage===2){
+  // 1まい目 上: 90..234, 上底126..198, y=48..138
+  h+=trap("90,138 234,138 198,48 126,48",BLUE);
+  h+='<line x1="126" y1="48" x2="126" y2="138" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="6 5"/>';
+  h+='<text x="162" y="36" text-anchor="middle" font-size="16">4cm</text>';
+  h+='<text x="162" y="162" text-anchor="middle" font-size="16">8cm</text>';
+  h+='<text x="114" y="98" text-anchor="end" font-size="16">5cm</text>';
+  if(s.stage===1){
+   // コピー 同じ向き 下: 186..330, 上底222..294, y=196..286
+   h+=trap("186,286 330,286 294,196 222,196",YEL);
+   h+='<text x="258" y="184" text-anchor="middle" font-size="16">4cm</text>';
+   h+='<text x="258" y="310" text-anchor="middle" font-size="16">8cm</text>';
+  }else{
+   // コピー 180度回転 下: 上の辺が8cm(186..330,y=196), 下の辺4cm(222..294,y=286)
+   h+=trap("222,286 294,286 330,196 186,196",YEL);
+   h+='<text x="258" y="184" text-anchor="middle" font-size="16">8cm</text>';
+   h+='<text x="258" y="310" text-anchor="middle" font-size="16">4cm</text>';
+  }
+ }else{
+  // 合体: 平行四辺形 80,230 296,230 332,140 116,140 / 青=1まい目 80,230 224,230 188,140 116,140 / 黄=コピー 224,230 296,230 332,140 188,140
+  h+=trap("80,230 224,230 188,140 116,140",BLUE);
+  h+=trap("224,230 296,230 332,140 188,140",YEL);
+  h+='<polygon points="80,230 296,230 332,140 116,140" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>';
+  h+='<line x1="116" y1="140" x2="116" y2="230" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="6 5"/>';
+  // 底辺の色分け: 8cm(青)と4cm(黄)
+  h+='<line x1="80" y1="230" x2="224" y2="230" stroke="#5CC8FF" stroke-width="7"/>';
+  h+='<line x1="224" y1="230" x2="296" y2="230" stroke="#F4C95D" stroke-width="7"/>';
+  h+='<text x="152" y="258" text-anchor="middle" font-size="17">8cm</text>';
+  h+='<text x="260" y="258" text-anchor="middle" font-size="17">4cm</text>';
+  h+='<text x="104" y="190" text-anchor="end" font-size="17">5cm</text>';
+  h+='<text x="206" y="112" text-anchor="middle" font-size="17">平行四辺形になったね</text>';
+ }
+ h+='</svg>';
+ return h;
+}
+const STEPS=["コピーしてもう1まい作る","コピーした台形を180°回す","2まいを合体させる"];
+function stateText(){
+ return ["上底4cm、下底8cm、高さ5cmの台形だよ。同じ台形をもう1まい作ってみよう。",
+ "同じ台形が2まいになったね。コピーしたほうを回してみよう。",
+ "コピーした台形を回したね。ななめの辺どうしを合わせて合体させよう。",
+ "2まいで平行四辺形になったね。青い台形は、平行四辺形の半分だよ。"][s.stage];
+}
+function render(){
+ let h='<div class="panel"><div class="panel-title">2まいの台形を合わせよう</div>'
+  +fig()
+  +'<div class="g-note">'+stateText()+'</div>'
+  +'<div class="stepbtns">'
+  +(s.stage<3?'<button type="button" class="mini-btn" id="nextBtn">'+STEPS[s.stage]+'</button>':"")
+  +(s.stage>0?'<button type="button" class="mini-btn" id="backBtn">1つもどる</button>':"")
+  +'</div>'
+  +'<div class="slotrow">台形の面積は '+slotHtml("area","面積")+' cm<sup>2</sup></div>'
+  +'</div>'+padHtml(NAMES);
+ el.stage.innerHTML=warnWrap(h,"main");
+ on("nextBtn",()=>{if(s.stage<3)s.stage++;});
+ on("backBtn",()=>{if(s.stage>0)s.stage--;});
+ bindPad();
+}
+function check(){
+ if(s.stage<3)return hint("main","まだ合体していないよ。次は「"+STEPS[s.stage]+"」をしてみよう。");
+ if(s.vals.area===""){s.selSlot="area";return hint("main","面積が空だよ。数字を入れよう。");}
+ if(parseFloat(s.vals.area)===30)return correct("せいかい！同じ台形を2まい合わせると、底辺が 4＋8＝12cm、高さ5cmの平行四辺形になるね。"
+  +"<br>平行四辺形の面積は 12×5＝60 cm<sup>2</sup> で、台形はその半分だから 60÷2＝30 cm<sup>2</sup> だよ。"
+  +"<br>式にすると（4＋8）×5÷2＝30 cm<sup>2</sup> だね。");
+ wrongBulk("合体した平行四辺形の底辺と高さ、そして台形がその何分の一かを見直そう。");
+}
+
+el.checkBtn.onclick=()=>check();
+el.resetBtn.onclick=()=>start();
+el.replayBtn.onclick=()=>start();
+start();
+})();
+</script>
+</body>
+</html>

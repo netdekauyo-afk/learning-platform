@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>しょう5 さんすう・だい10じげん 立方メートル「百万個をかかずに数える」</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);--block:#5CC8FF;--accent:#67B7FF;--yellow:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}.controls:empty{display:none}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.mini-btn:disabled{opacity:.45;cursor:default}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer;color:#fff}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.rowbtns .mini-btn{flex:1 1 110px}
+.choice-title{font-weight:900;margin-top:4px}
+.g-note{text-align:center;font-weight:800;font-size:.92rem}
+.warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
+svg.fig{width:100%;height:auto;display:block}
+svg text{font-family:inherit;font-weight:900;fill:#fff}
+.legend{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-weight:800;font-size:.88rem}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:4px;vertical-align:-2px;border:1.5px solid #fff}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.tabs3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.tabs .mini-btn,.tabs3 .mini-btn{min-height:48px;font-size:1rem;padding-inline:2px}
+.stepper{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+.stepper .mini-btn{min-height:48px;font-size:1.1rem;min-width:56px}
+.stepval{text-align:center;font-weight:900;font-size:1.05rem}
+.slot{min-width:64px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
+.slot.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.slot small{font-size:.62rem;display:block;line-height:1.15;font-weight:800}
+.slotrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pad .mini-btn{min-height:48px;font-size:1.15rem;padding-inline:2px}
+.padbar{position:static;background:#16283C;border:2px solid var(--border);border-radius:14px;padding:10px}
+.twoview{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.twoview .panel{padding:6px}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}}
+ruby rt{font-size:.55em;font-weight:700}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card" aria-label="しょう5 さんすう だい10じげん">
+<header class="header">
+<span id="badge" class="badge">しょう5 さんすう・だい10じげん</span>
+<h1 id="question" class="question">たて2m・よこ3m・高さ1mの倉庫があるよ。体積は何m³かな。また、1m角の箱（1m³）には、1cm角の積み木（1cm³）が何個入るかな。</h1>
+<p id="guide" class="guide">倉庫には1m角を置いて、ぴったり入る置き方をさがそう。1m角の箱は、一列・一面・全体の順に見ていこう。図は代表の列とだんだけかいて、まん中は省略してあるよ。1mが何cmか思い出して数えよう。</p>
+</header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions">
+<button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+</div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど あそぶ</button></div>
+</section>
+</main>
+<script>
+(function(){
+const el={stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
+let s;
+function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
+function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function correct(html){setFeedback("correct",html);}
+function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
+function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
+function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
+
+function start(){
+ s={warn:null,selSlot:null,
+    put:{yoko:0,tate:0,takasa:0},
+    view:"row",visited:{row:true,face:false,all:false},
+    vals:{vol:"",edge:"",faceCols:"",faceCount:"",layers:"",total:""}};
+ setFeedback(null,"");render();
+}
+function warehouseSvg(){
+ const u=52,ox=82,oy=56; // 上から見た図。よこ3m・たて2m、1m角を置く
+ const W=ox+4*u+30,H=oy+4*u+152;
+ let g="";
+ // 置いた1m角（倉庫からはみ出した分は黄色）
+ for(let r=0;r<s.put.tate;r++)for(let c=0;c<s.put.yoko;c++){
+  const inside=c<3&&r<2;
+  g+='<rect x="'+(ox+c*u)+'" y="'+(oy+r*u)+'" width="'+u+'" height="'+u+'" fill="'+(inside?"rgba(92,200,255,.75)":"rgba(244,201,93,.75)")+'" stroke="#0D1622" stroke-width="2"/>';
+  g+='<text x="'+(ox+c*u+u/2)+'" y="'+(oy+r*u+u/2+6)+'" text-anchor="middle" font-size="15">1m³</text>';
+ }
+ g+='<text x="'+ox+'" y="24" font-size="16" font-weight="900">上から見た図</text>';
+ // 倉庫のわく
+ g+='<rect x="'+ox+'" y="'+oy+'" width="'+(3*u)+'" height="'+(2*u)+'" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>';
+ g+='<text x="'+(ox+1.5*u)+'" y="'+(oy-12)+'" text-anchor="middle" font-size="17">よこ3m</text>';
+ g+='<text x="'+(ox-12)+'" y="'+(oy+u+6)+'" text-anchor="end" font-size="17">たて2m</text>';
+ g+='<text x="'+ox+'" y="'+(oy+4*u+34)+'" font-size="16" font-weight="900">横から見た図（高さ）</text>';
+ // 高さの様子（横から見た図）
+ const hy=oy+4*u+118;
+ g+='<line x1="'+ox+'" y1="'+hy+'" x2="'+(ox+3*u)+'" y2="'+hy+'" stroke="#FFFFFF" stroke-width="3"/>';
+ for(let i=0;i<s.put.takasa;i++){
+  const inside=i<1;
+  g+='<rect x="'+(ox+u)+'" y="'+(hy-(i+1)*26)+'" width="'+u+'" height="26" fill="'+(inside?"rgba(92,200,255,.75)":"rgba(244,201,93,.75)")+'" stroke="#0D1622" stroke-width="2"/>';
+ }
+ g+='<line x1="'+ox+'" y1="'+(hy-26)+'" x2="'+(ox+3*u)+'" y2="'+(hy-26)+'" stroke="#F4C95D" stroke-width="2.5" stroke-dasharray="7 5"/>';
+ g+='<text x="'+(ox+3*u+8)+'" y="'+(hy-14)+'" font-size="15">高さ1m</text>';
+ const aria="倉庫を上から見た図。よこ3m、たて2mのわくの中に、1m角をよこに"+s.put.yoko+"個、たてに"+s.put.tate+"個置いている。はみ出した分は黄色。高さの方向には"+s.put.takasa+"個重ねていて、黄色い点線が高さ1mのところ。";
+ return '<svg class="fig" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+aria+'">'+g+'</svg>';
+}
+function cubeSvg(){
+ // 1m角の箱。一列・一面・全体。代表だけかいてまん中は省略
+ let g="";
+ const small=(x,y,size)=>'<rect x="'+x+'" y="'+y+'" width="'+size+'" height="'+size+'" fill="rgba(92,200,255,.8)" stroke="#0D1622" stroke-width="1.2"/>';
+ if(s.view==="row"){
+  const size=26,y=64;
+  for(let i=0;i<4;i++)g+=small(36+i*(size+3),y,size);
+  g+='<text x="176" y="'+(y+20)+'" text-anchor="middle" font-size="22">…</text>';
+  for(let i=0;i<4;i++)g+=small(196+i*(size+3),y,size);
+  g+='<line x1="36" y1="112" x2="308" y2="112" stroke="#FFFFFF" stroke-width="2.5"/>';
+  g+='<text x="172" y="140" text-anchor="middle" font-size="17">1mの辺に、1cm角がならぶ</text>';
+  g+='<text x="172" y="44" text-anchor="middle" font-size="16">代表の列だけかいています（まん中は省略）</text>';
+ }else if(s.view==="face"){
+  const size=24,ox=58,oy=22;
+  for(let r=0;r<4;r++)for(let c=0;c<4;c++)g+=small(ox+c*(size+3),oy+r*(size+3),size);
+  g+='<text x="'+(ox+4*(size+3)+14)+'" y="'+(oy+2*(size+3))+'" text-anchor="middle" font-size="22">…</text>';
+  for(let r=0;r<4;r++)for(let c=0;c<2;c++)g+=small(ox+4*(size+3)+34+c*(size+3),oy+r*(size+3),size);
+  g+='<text x="172" y="160" text-anchor="middle" font-size="16">…</text>';
+  g+='<text x="172" y="186" text-anchor="middle" font-size="17">一面に、列がならぶ（まん中は省略）</text>';
+ }else{
+  // 全体：代表のだんを3つ重ねて、まん中は省略
+  const w=190,h=30,ox=66;
+  [118,82,46].forEach((y,i)=>{
+   g+='<rect x="'+ox+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="rgba(92,200,255,'+(0.45+i*0.2)+')" stroke="#0D1622" stroke-width="2"/>';
+   g+='<text x="'+(ox+w/2)+'" y="'+(y+21)+'" text-anchor="middle" font-size="16">一面分</text>';
+  });
+  g+='<text x="'+(ox+w+26)+'" y="92" text-anchor="middle" font-size="22">…</text>';
+  g+='<text x="172" y="176" text-anchor="middle" font-size="17">一面を重ねていく（まん中は省略）</text>';
+ }
+ const viewName={row:"一列",face:"一面",all:"全体"}[s.view];
+ const aria="1m角の箱の"+viewName+"の図。1cm角の積み木は代表の列とだんだけかいてあり、まん中は省略してある。";
+ return '<svg class="fig" viewBox="0 0 344 196" role="img" aria-label="'+aria+'">'+g+'</svg>';
+}
+function slotHtml(id,label){
+ const v=s.vals[id];
+ return '<button type="button" class="slot'+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
+}
+function padHtml(){
+ const names={vol:"倉庫の体積",edge:"1辺の個数",faceCols:"列の数",faceCount:"一面の個数",layers:"だんの数",total:"全部の個数"};
+ let h='<div class="g-note">'+(s.selSlot?names[s.selSlot]+"に入れる数字をえらぼう":"□をタップして数字を入れよう")+'</div><div class="pad">';
+ for(let d=1;d<=9;d++)h+='<button type="button" class="mini-btn" data-digit="'+d+'">'+d+'</button>';
+ h+='<button type="button" class="mini-btn" data-digit="0">0</button>';
+ h+='<button type="button" class="mini-btn" id="padDel">けす</button></div>';
+ return h;
+}
+function stepper(id,label,val){
+ return '<div class="stepper"><button type="button" class="mini-btn" id="'+id+'Minus" aria-label="'+label+'を1個へらす">−</button>'+
+ '<div class="stepval">'+label+'：'+val+'個</div>'+
+ '<button type="button" class="mini-btn" id="'+id+'Plus" aria-label="'+label+'を1個ふやす">＋</button></div>';
+}
+function render(){
+ const viewBtns=[["row","一列を見る"],["face","一面を見る"],["all","全体を見る"]].map(([k,name])=>
+  '<button type="button" class="mini-btn'+(s.view===k?" is-selected":"")+'" data-view="'+k+'" aria-pressed="'+(s.view===k)+'">'+name+'</button>').join("");
+ let viewInputs="";
+ if(s.view==="row"){
+  viewInputs=warnWrap('<div class="slotrow">1mの辺には、1cm角が '+slotHtml("edge","1辺")+' 個ならぶ</div>',"edge");
+ }else if(s.view==="face"){
+  viewInputs=warnWrap('<div class="slotrow">一面は、列が '+slotHtml("faceCols","列の数")+' 列で、全部で '+slotHtml("faceCount","一面")+' 個</div>',"face");
+ }else{
+  viewInputs=warnWrap('<div class="slotrow">一面を '+slotHtml("layers","だんの数")+' だん重ねると、全部で '+slotHtml("total","全部")+' 個</div>',"all");
+ }
+ el.stage.innerHTML=
+ '<div class="panel"><div class="panel-title">倉庫に1m角を置こう（上から見た図）</div>'+warehouseSvg()+
+  warnWrap(stepper("putYoko","よこに置く",s.put.yoko)+stepper("putTate","たてに置く",s.put.tate)+stepper("putTakasa","高さに重ねる",s.put.takasa),"put")+
+  warnWrap('<div class="slotrow">倉庫の体積は '+slotHtml("vol","体積")+' m³</div>',"vol")+
+ '</div>'+
+ '<div class="panel"><div class="panel-title">1m角の箱に、1cm角は何個入る？</div>'+
+  warnWrap('<div class="tabs3">'+viewBtns+'</div>',"views")+
+  cubeSvg()+viewInputs+
+ '</div>'+
+ '<div class="padbar">'+padHtml()+'</div>';
+ on("putYokoMinus",()=>{s.put.yoko=Math.max(0,s.put.yoko-1);});
+ on("putYokoPlus",()=>{s.put.yoko=Math.min(4,s.put.yoko+1);});
+ on("putTateMinus",()=>{s.put.tate=Math.max(0,s.put.tate-1);});
+ on("putTatePlus",()=>{s.put.tate=Math.min(4,s.put.tate+1);});
+ on("putTakasaMinus",()=>{s.put.takasa=Math.max(0,s.put.takasa-1);});
+ on("putTakasaPlus",()=>{s.put.takasa=Math.min(3,s.put.takasa+1);});
+ document.querySelectorAll("[data-view]").forEach(b=>b.onclick=upd(()=>{s.view=b.dataset.view;s.visited[s.view]=true;}));
+ document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{s.selSlot=b.dataset.slot;}));
+ document.querySelectorAll("[data-digit]").forEach(b=>b.onclick=upd(()=>{
+  if(!s.selSlot)return;
+  if(s.vals[s.selSlot].length<7)s.vals[s.selSlot]+=b.dataset.digit;
+ }));
+ on("padDel",()=>{if(s.selSlot)s.vals[s.selSlot]=s.vals[s.selSlot].slice(0,-1);});
+}
+function check(){
+ if(s.put.yoko===0||s.put.tate===0||s.put.takasa===0){
+  const missing=[["yoko","よこ"],["tate","たて"],["takasa","高さ"]].filter(([k])=>s.put[k]===0).map(([,n])=>n);
+  return hint("put","倉庫に1m角が、まだ置かれていない方向があるよ："+missing.join("、")+"。＋と−で置く個数を決めて、図がどうなるか見てみよう。");
+ }
+ const notVisited=[["row","一列"],["face","一面"],["all","全体"]].filter(([k])=>!s.visited[k]).map(([,n])=>n);
+ if(notVisited.length)
+  return hint("views","1m角の箱の"+notVisited.join("と")+"の図を、まだ見ていないよ。順に見て、数え方を考えよう。");
+ if(s.vals.vol==="")return hint("vol","倉庫の体積の□がまだ空だよ。置いた1m角の個数から考えよう。");
+ if(s.vals.edge==="")return hint("edge","一列の個数の□がまだ空だよ。「一列を見る」で考えよう。");
+ if(s.vals.faceCols===""||s.vals.faceCount==="")return hint("face","一面の□が、まだ空のところがあるよ。「一面を見る」で考えよう。");
+ if(s.vals.layers===""||s.vals.total==="")return hint("all","全体の□が、まだ空のところがあるよ。「全体を見る」で考えよう。");
+ const putOk=s.put.yoko===3&&s.put.tate===2&&s.put.takasa===1;
+ const numsOk=s.vals.vol==="6"&&s.vals.edge==="100"&&s.vals.faceCols==="100"&&s.vals.faceCount==="10000"&&s.vals.layers==="100"&&s.vals.total==="1000000";
+ if(putOk&&numsOk){
+  return correct("せいかい！倉庫には1m角がよこに3個、たてに2個、高さに1個置けるから、3×2×1＝6個分で、体積は6m³だね。1m角の箱では、1m＝100cmだから1辺に1cm角が100個ならぶよ。一面は100列で100×100＝10000個、それを100だん重ねて10000×100＝1000000個。つまり1m³には1cm³が100万個入るね。辺の100個を、列の100、だんの100と重ねて数えたのがポイントだよ。");
+ }
+ wrongBulk("1m角が倉庫にぴったり入っているか、1mが何cmかを見直そう。");
+}
+el.checkBtn.onclick=()=>check();
+el.resetBtn.onclick=()=>start();
+el.replayBtn.onclick=()=>start();
+start();
+})();
+</script>
+</body>
+</html>

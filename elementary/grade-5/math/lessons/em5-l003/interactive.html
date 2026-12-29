@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>しょう5 さんすう・だい3じげん たりない0をおぎなおう</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);--block:#5CC8FF;--accent:#67B7FF;--yellow:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}.controls:empty{display:none}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.mini-btn:disabled{opacity:.45;cursor:default}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer;color:#fff}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.rowbtns .mini-btn{flex:1 1 110px}
+.choice-title{font-weight:900;margin-top:4px}
+.g-note{text-align:center;font-weight:800;font-size:.92rem}
+.warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
+svg.fig{width:100%;height:auto;display:block}
+svg text{font-family:inherit;font-weight:900;fill:#fff}
+.stickyfig{position:sticky;top:6px;z-index:5;background:#16283C;align-self:stretch}
+.legend{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-weight:800;font-size:.88rem}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:4px;vertical-align:-2px;border:1.5px solid #fff}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.tabs3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.tabs2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.tabs .mini-btn,.tabs3 .mini-btn,.tabs2 .mini-btn{min-height:48px;font-size:1rem;padding-inline:2px}
+.stepper{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+.stepper .mini-btn{min-height:48px;font-size:1.1rem;min-width:56px}
+.stepval{text-align:center;font-weight:900;font-size:1.05rem}
+.slot{min-width:52px;min-height:52px;padding:4px 6px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
+.slot.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.slot small{font-size:.62rem;display:block;line-height:1.15;font-weight:800}
+.slotrow{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pad .mini-btn{min-height:48px;font-size:1.15rem;padding-inline:2px}
+.big-num{text-align:center;font-weight:900;font-size:clamp(1.9rem,9vw,2.8rem);letter-spacing:.06em;line-height:1.2}
+.big-num .dotmark{color:var(--yellow)}
+.rec-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rec-box{border:2px solid var(--border);border-radius:12px;padding:8px;text-align:center;background:rgba(255,255,255,.04);min-width:0}
+.rec-box .rec-label{font-weight:900;font-size:.92rem}
+.rec-box .rec-val{font-weight:900;font-size:1.5rem;min-height:1.6em}
+.rec-box .rec-val.empty{color:#A9C0D8;font-size:1rem}
+.placegrid{display:grid;gap:5px;width:100%}
+.pcell{min-height:56px;border:2px solid var(--border);border-radius:10px;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:900;position:relative;min-width:0;padding:2px}
+button.pcell{cursor:pointer;color:var(--text)}
+.pcell .plabel{position:absolute;top:2px;left:0;right:0;font-size:.6rem;font-weight:800;color:#A9C0D8;text-align:center;line-height:1.1}
+.pcell .pdigit{margin-top:12px}
+.pcell.dotcell{border:none;background:transparent;font-size:1.8rem;color:var(--yellow);align-items:flex-end;padding-bottom:8px}
+.pcell.ghost{color:#A9C0D8}
+.pcell.placed0{border-color:var(--yellow)}
+.pcell.selcard{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.bar{display:flex;width:100%;border:2px solid #fff;border-radius:8px;overflow:hidden}
+.bar .seg{flex:1 1 0;min-width:0;height:44px;border-right:1.5px solid rgba(255,255,255,.55);background:#27486B;padding:0;cursor:pointer}
+.bar .seg:last-child{border-right:none}
+.bar .seg.first{background:var(--yellow)}
+.bar .seg.next{background:var(--block)}
+.bar.tall .seg{height:58px}
+.bar-label{display:flex;justify-content:space-between;font-weight:900;font-size:.92rem;gap:8px;flex-wrap:wrap}
+.arrow-down{text-align:center;font-weight:900;color:var(--yellow);font-size:1.05rem}
+.tray{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.cardbtn{min-width:58px;min-height:62px;border-radius:12px;border:2.5px solid var(--border);background:var(--card);font-size:1.6rem;font-weight:900;cursor:pointer;color:var(--text)}
+.cardbtn.is-selected{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.cardbtn:disabled{opacity:.3;cursor:default}
+.cardbtn.slotcard{background:var(--surface);border-style:dashed}
+.cardbtn.slotcard.filled{border-style:solid;background:#27486B}
+.gapbtn{min-width:30px;min-height:62px;border-radius:10px;border:2px dashed var(--border);background:transparent;font-size:1.6rem;font-weight:900;cursor:pointer;color:var(--yellow);padding:0 2px}
+.gapbtn.hasdot{border-style:solid;border-color:var(--yellow);background:rgba(244,201,93,.15)}
+.cardrow{display:flex;gap:4px;justify-content:center;align-items:stretch;flex-wrap:nowrap;width:100%}
+.cardrow .cardbtn{min-width:0;flex:1 1 0;max-width:66px}
+.cardrow .gapbtn{min-width:24px;flex:0 0 24px;padding:0}
+.stepval{white-space:nowrap}
+.stepper .mini-btn{white-space:nowrap;padding-inline:8px}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}
+.slot{min-width:46px}.cardbtn{min-width:50px}.gapbtn{min-width:26px}.pcell{min-height:50px;font-size:1.35rem}}
+ruby rt{font-size:.55em;font-weight:700}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card" aria-label="しょう5 さんすう だい3じげん">
+<header class="header">
+<span id="badge" class="badge">しょう5 さんすう・だい3じげん</span>
+<h1 id="question" class="question">0.36の100倍と、1000倍を作ろう。</h1>
+<p id="guide" class="guide">小数点の場所は動かない位取り表だよ。数字の3と6の組を左へ送ってみよう。空いた位には、0のカードを置けるよ。100倍と1000倍は、タブで切りかえて両方作ろう。</p>
+</header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions">
+<button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+</div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど あそぶ</button></div>
+</section>
+</main>
+<script>
+(function(){
+
+const el={stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
+let s;
+function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
+function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function correct(html){setFeedback("correct",html);}
+function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
+function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
+function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
+
+
+// 0.36の100倍・1000倍。小数点固定の位取り表、数字組を左へ送る、0カード配置
+const COLS=["百の位","十の位","一の位","小数第一位","小数第二位"]; // index 0..4, 小数点は2と3の間
+function fresh(){return {shift:0,zeroCol:null};}
+function start(){
+ s={warn:null,target:"x100",st:{x100:fresh(),x1000:fresh()},zeroSel:false};
+ setFeedback(null,"");render();}
+function cellsOf(st){
+ // 3は小数第一位(index3)、6は小数第二位(index4)から shift だけ左へ
+ const cells=[null,null,null,null,null];
+ cells[3-st.shift]="3";cells[4-st.shift]="6";
+ if(st.shift===0)cells[2]="0"; // もとの0.36の一の位の0
+ if(st.zeroCol!==null&&cells[st.zeroCol]===null)cells[st.zeroCol]="0card";
+ return cells;
+}
+function reading(st){
+ const cells=cellsOf(st);
+ let first=-1,last=-1;
+ cells.forEach((c,i)=>{if(c!==null){if(first<0)first=i;last=i;}});
+ if(first<0)return "";
+ if(first<=2&&last<2)last=2; // 一の位まで読み、一の位の空きを□で見せる
+ let out="";
+ for(let i=first;i<=last;i++){
+  if(i===3)out+=".";
+  const c=cells[i];
+  out+=c===null?"□":(c==="0card"?"0":c);
+ }
+ if(last<3&&first<=2&&st.shift>0&&last===2){/* 整数で終わる */}
+ return out;
+}
+function tableHtml(){
+ const st=s.st[s.target];
+ const cells=cellsOf(st);
+ let row="";
+ cells.forEach((c,i)=>{
+  if(i===3)row+='<div class="pcell dotcell" aria-hidden="true">.</div>';
+  const txt=c===null?"":(c==="0card"?"0":c);
+  const cls="pcell"+(c==="0card"?" placed0":"")+(s.zeroSel&&c===null?" selcard":"");
+  row+='<button type="button" class="'+cls+'" data-col="'+i+'" aria-label="'+COLS[i]+(txt?"に"+txt+"が入っている":"は空いている")+'">'+
+   '<span class="plabel">'+COLS[i]+'</span><span class="pdigit">'+txt+'</span></button>';
+ });
+ return '<div class="placegrid" style="grid-template-columns:repeat(3,minmax(0,1fr)) 22px repeat(2,minmax(0,1fr))">'+row+'</div>'+
+ '<div class="g-note">黄色い点は小数点。場所は動かないよ。いまの読み方は「'+reading(st)+'」だよ</div>';
+}
+function render(){
+ const st=s.st[s.target];
+ const tabs='<div class="tabs2">'+
+  '<button type="button" class="mini-btn'+(s.target==="x100"?" is-selected":"")+'" data-target="x100" aria-pressed="'+(s.target==="x100")+'">0.36の100倍</button>'+
+  '<button type="button" class="mini-btn'+(s.target==="x1000"?" is-selected":"")+'" data-target="x1000" aria-pressed="'+(s.target==="x1000")+'">0.36の1000倍</button></div>';
+ const zeroBtn=st.zeroCol===null
+  ? '<button type="button" class="mini-btn'+(s.zeroSel?" is-selected":"")+'" id="zeroBtn" aria-pressed="'+s.zeroSel+'">0のカードをえらぶ</button>'
+  : '<button type="button" class="mini-btn" id="zeroBtn">置いた0を取りもどす</button>';
+ el.stage.innerHTML=
+ '<div class="panel stickyfig"><div class="panel-title">位取り表（小数点は動かない）</div>'+
+ warnWrap(tabs,"target")+tableHtml()+'</div>'+
+ '<div class="panel"><div class="choice-title">数字の3と6の組を動かそう</div>'+
+ '<div class="stepper"><button type="button" class="mini-btn" id="sendL" aria-label="数字の組を左へ1けた送る">◀ 左へ</button>'+
+ '<div class="stepval">'+st.shift+'けた左へ</div>'+
+ '<button type="button" class="mini-btn" id="sendR" aria-label="数字の組を右へ1けたもどす">右へ ▶</button></div>'+
+ '<div class="choice-title">空いた位に0が必要なときは</div>'+
+ warnWrap('<div class="rowbtns">'+zeroBtn+'</div>'+
+  '<div class="g-note">'+(s.zeroSel?"0を置きたい空いたますをタップしよう":"0のカードをえらんでから、空いたますをタップすると置けるよ")+'</div>',"zero")+
+ '</div>';
+ document.querySelectorAll("[data-target]").forEach(b=>b.onclick=upd(()=>{s.target=b.dataset.target;s.zeroSel=false;}));
+ on("sendL",()=>{const t=s.st[s.target];t.shift=Math.min(3,t.shift+1);
+   if(t.zeroCol!==null&&cellsOf(t)[t.zeroCol]!=="0card")t.zeroCol=null;});
+ on("sendR",()=>{const t=s.st[s.target];t.shift=Math.max(0,t.shift-1);
+   if(t.zeroCol!==null&&cellsOf(t)[t.zeroCol]!=="0card")t.zeroCol=null;});
+ on("zeroBtn",()=>{
+   const t=s.st[s.target];
+   if(t.zeroCol!==null){t.zeroCol=null;s.zeroSel=false;}
+   else s.zeroSel=!s.zeroSel;});
+ document.querySelectorAll("[data-col]").forEach(b=>b.onclick=upd(()=>{
+   const i=Number(b.dataset.col),t=s.st[s.target];
+   if(s.zeroSel&&t.zeroCol===null&&cellsOf(t)[i]===null){t.zeroCol=i;s.zeroSel=false;}
+   else if(t.zeroCol===i){t.zeroCol=null;}
+ }));
+}
+function check(){
+ const a=s.st.x100,b=s.st.x1000;
+ const notMoved=[];
+ if(a.shift===0)notMoved.push("100倍の方");
+ if(b.shift===0)notMoved.push("1000倍の方");
+ if(notMoved.length){
+  s.target=a.shift===0?"x100":"x1000";
+  return hint("target",notMoved.join("と")+"は、まだ数字の組が動いていないよ。タブでえらんで、左へ送ってみよう。");}
+ // 空いた位が読み方に□として残っている場合、その方を案内する
+ const holeA=reading(a).includes("□"),holeB=reading(b).includes("□");
+ if(holeA||holeB){
+  s.target=holeA?"x100":"x1000";
+  return hint("zero",(holeA?"100倍の方":"1000倍の方")+"の読み方に□が残っているよ。空いた位に0のカードを置く必要がないか見てみよう。");}
+ const okA=a.shift===2&&a.zeroCol===null;
+ const okB=b.shift===3&&b.zeroCol===2;
+ if(okA&&okB){
+  return correct("せいかい！100倍は数字の組を2けた左へ送って36になるね。このとき0をおぎなう必要はないよ。1000倍は3けた左へ送るので、一の位が空いてしまう。そこに0を置いて360だね。小数点は動かさず、数字の位が上がっていくんだね。");
+ }
+ wrongBulk("100倍と1000倍で、数字の組を何けた左へ送ったか、0がいる方といらない方を見直そう。");
+}
+
+el.checkBtn.onclick=()=>check();
+el.resetBtn.onclick=()=>start();
+el.replayBtn.onclick=()=>start();
+start();
+})();
+</script>
+</body>
+</html>

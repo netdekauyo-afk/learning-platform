@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>しょう5 さんすう・だい58じげん 金の重さと広さ</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);--block:#5CC8FF;--accent:#67B7FF;--yellow:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}.controls:empty{display:none}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.mini-btn:disabled{opacity:.45;cursor:default}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer;color:#fff}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.rowbtns .mini-btn{flex:1 1 110px}
+.g-note{text-align:center;font-weight:800;font-size:.92rem}
+.warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
+svg.fig{width:100%;height:auto;display:block}
+svg text{font-family:inherit;font-weight:900;fill:#fff}
+.slot{min-width:64px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
+.slot.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.slot small{font-size:.62rem;display:block;line-height:1.15;font-weight:800}
+.slotrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pad .mini-btn{min-height:48px;font-size:1.15rem;padding-inline:2px}
+.padbar{position:static;background:#16283C;border:2px solid var(--border);border-radius:14px;padding:10px}
+.exprbig{font-weight:900;font-size:clamp(1.15rem,4.5vw,1.5rem);text-align:center;overflow-wrap:break-word}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chips .mini-btn{flex:1 1 84px;min-height:52px;font-size:1.1rem}
+.numcard{flex:1 1 84px;min-height:56px;font-size:1.35rem}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}}
+ruby rt{font-size:.55em;font-weight:700}
+
+.cand{display:flex;flex-direction:column;gap:8px}
+.cand .mini-btn{min-height:52px;font-size:1.05rem}
+.msg{text-align:center;font-weight:900;color:var(--yellow);min-height:1.4em}
+.eqbig{font-weight:900;font-size:clamp(1.2rem,5vw,1.6rem);text-align:center}
+
+input[type=range]{width:100%;min-height:44px;accent-color:var(--yellow);cursor:pointer}
+.flow{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.flowbox{min-width:56px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.flowbox small{font-size:.62rem;font-weight:800}
+.cardslot{min-width:74px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px dashed var(--yellow);background:var(--surface);font-size:1.15rem;font-weight:900;cursor:pointer;color:var(--text)}
+.cardslot.sel{box-shadow:0 0 0 3px rgba(244,201,93,.45)}
+.taggrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.taggrid .mini-btn{min-height:48px;padding-inline:1px;font-size:.95rem}
+@media(max-width:420px){.taggrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.tbl{width:100%;border-collapse:collapse;text-align:center;font-weight:900;font-size:.98rem}
+.tbl th,.tbl td{border:1.5px solid var(--border);padding:6px 4px}
+.tbl .newcol{background:rgba(244,201,93,.28)}
+.tbl .totcol{background:rgba(92,200,255,.24)}
+.tbl tr.lastrow td{outline:2px solid var(--yellow);outline-offset:-2px}
+.magicwrap{display:grid;grid-template-columns:repeat(3,minmax(0,64px)) 56px;gap:7px;justify-content:center;align-items:center}
+.magiccell{min-height:64px;border-radius:12px;border:2.5px solid var(--border);background:var(--surface);font-size:1.6rem;font-weight:900;cursor:pointer;color:var(--text);padding:0}
+.magiccell.sel{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(244,201,93,.45)}
+.magiccell.fixed{background:#27486B;border-color:var(--block)}
+.gauge{min-height:44px;border-radius:10px;border:2px solid var(--border);background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.05rem;padding:2px}
+.gauge.ok{background:var(--correct-bg);border-color:var(--correct)}
+.gauge small{font-size:.6rem;display:block;line-height:1.1}
+.opbtn{min-width:48px;min-height:52px;font-size:1.3rem}
+@media(max-width:420px){.magicwrap{grid-template-columns:repeat(3,minmax(0,56px)) 50px;gap:5px}.magiccell{min-height:56px}}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card" aria-label="しょう5 さんすう だい58じげん">
+<header class="header">
+<span id="badge" class="badge">しょう5 さんすう・だい58じげん</span>
+<h1 id="question" class="question">1m²を金でおおうのに0.8gいることにしよう。25m²おおうには何gいるかな。金が12gあると、何m²おおえるかな。</h1>
+<p id="guide" class="guide">上の板をおおう図と、下の帯を0.8gずつ区切る図を見て、式と答えを入れよう。</p>
+</header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions">
+<button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+</div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど あそぶ</button></div>
+</section>
+</main>
+<script>
+(function(){
+
+const el={stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
+let s;
+function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
+function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function correct(html){setFeedback("correct",html);}
+function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
+function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
+function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
+function slotHtml(id,label){
+ const v=s.vals[id];
+ return '<button type="button" class="slot'+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
+}
+function padHtml(names){
+ let h='<div class="padbar"><div class="g-note">'+(s.selSlot?names[s.selSlot]+"に入れる数字をえらぼう":"□をタップして数字を入れよう")+'</div><div class="pad">';
+ for(let d=1;d<=9;d++)h+='<button type="button" class="mini-btn" data-digit="'+d+'">'+d+'</button>';
+ h+='<button type="button" class="mini-btn" data-digit="0">0</button>';
+ h+='<button type="button" class="mini-btn" data-digit=".">.</button>';
+ h+='<button type="button" class="mini-btn" id="padDel">けす</button></div></div>';
+ return h;
+}
+function bindPad(){
+ document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{s.selSlot=b.dataset.slot;}));
+ document.querySelectorAll("[data-digit]").forEach(b=>b.onclick=upd(()=>{
+  if(!s.selSlot)return;
+  const cur=s.vals[s.selSlot];
+  if(b.dataset.digit==="."&&(cur.includes(".")||cur===""))return;
+  if(cur.length<7)s.vals[s.selSlot]+=b.dataset.digit;
+ }));
+ on("padDel",()=>{if(s.selSlot)s.vals[s.selSlot]=s.vals[s.selSlot].slice(0,-1);});
+}
+function numEq(v,n){return v!==""&&Math.abs(parseFloat(v)-n)<1e-9;}
+function fmt(n){return String(Math.round(n*100)/100);}
+
+
+const NAMES={a:"式1の左",b:"式1の右",ans1:"式1の答え",c:"式2の左",d:"式2の右",ans2:"式2の答え"};
+function start(){s={warn:null,covered:0,chunks:0,op1:null,op2:null,vals:{a:"",b:"",ans1:"",c:"",d:"",ans2:""},selSlot:null};setFeedback(null,"");render();}
+function fig1(){
+ let g='<text x="10" y="18" font-size="13">1ますは1m²だよ</text>';
+ const cell=42,x0=67,y0=28;
+ for(let i=0;i<25;i++){
+  const x=x0+(i%5)*cell,y=y0+Math.floor(i/5)*cell;
+  const fill=i<s.covered?"rgba(244,201,93,.9)":"rgba(92,200,255,.18)";
+  g+='<rect x="'+x+'" y="'+y+'" width="'+cell+'" height="'+cell+'" fill="'+fill+'" stroke="#466A8C" stroke-width="1.6"/>';
+ }
+ g+='<text x="150" y="258" font-size="13">横5m</text><text x="8" y="140" font-size="13">たて5m</text>';
+ const aria="たて5メートル、横5メートルの板を25ますに分けた図。いま"+s.covered+"ますを金でおおった。1ますは1平方メートル。";
+ return '<svg class="fig" viewBox="0 0 344 268" role="img" aria-label="'+aria+'">'+g+'</svg>';
+}
+function fig2(){
+ let g='<text x="10" y="18" font-size="13">金12gの帯だよ</text>';
+ const x0=20,w=304,seg=w/15;
+ for(let i=0;i<s.chunks;i++){
+  const fill=i%2?"rgba(62,156,135,.9)":"rgba(92,200,255,.9)";
+  g+='<rect x="'+(x0+i*seg)+'" y="30" width="'+seg+'" height="44" fill="'+fill+'" stroke="#466A8C" stroke-width="1.4"/>';
+ }
+ if(s.chunks<15)g+='<rect x="'+(x0+s.chunks*seg)+'" y="30" width="'+(w-s.chunks*seg)+'" height="44" fill="rgba(255,255,255,.08)" stroke="#466A8C" stroke-width="1.4"/>';
+ if(s.chunks>0)g+='<text x="20" y="94" font-size="12">1つ分は0.8g</text>';
+ const aria="金12グラムの帯を0.8グラムずつ区切る図。"+(s.chunks===0?"まだ区切られていない。":s.chunks<15?"いま"+s.chunks+"つ分を区切って、のこりはまだ区切られていない。":"最後まで区切った。");
+ return '<svg class="fig" viewBox="0 0 344 104" role="img" aria-label="'+aria+'">'+g+'</svg>';
+}
+function opBtns(which){
+ const cur=which===1?s.op1:s.op2;
+ return '<button type="button" class="mini-btn opbtn'+(cur==="x"?" is-selected":"")+'" data-op="'+which+'x" aria-label="式'+which+'の記号をかけるにする">×</button>'
+  +'<button type="button" class="mini-btn opbtn'+(cur==="/"?" is-selected":"")+'" data-op="'+which+'/" aria-label="式'+which+'の記号をわるにする">÷</button>';
+}
+function render(){
+ const p1='<div class="panel"><div class="panel-title">25m²をおおう金の重さ</div>'
+  +fig1()
+  +'<div class="g-note">いま '+s.covered+'ます おおったよ</div>'
+  +'<div class="rowbtns"><button type="button" class="mini-btn" id="cover1" '+(s.covered>=25?"disabled":"")+'>1ます おおう</button>'
+  +'<button type="button" class="mini-btn" id="coverAll" '+(s.covered>=25?"disabled":"")+'>全部 おおう</button>'
+  +'<button type="button" class="mini-btn" id="coverBack" '+(s.covered<=0?"disabled":"")+'>1ます もどす</button></div>'
+  +'<div class="slotrow">'+slotHtml("a","式の左")+opBtns(1)+slotHtml("b","式の右")+'<span>＝</span>'+slotHtml("ans1","答え")+'<span>g</span></div></div>';
+ const p2='<div class="panel"><div class="panel-title">12gでおおえる広さ</div>'
+  +fig2()
+  +'<div class="g-note">'+(s.chunks>=15?"最後まで区切ったよ":"0.8gずつ区切っていくよ")+'</div>'
+  +'<div class="rowbtns"><button type="button" class="mini-btn" id="chunk1" '+(s.chunks>=15?"disabled":"")+'>1つ 区切る</button>'
+  +'<button type="button" class="mini-btn" id="chunkAll" '+(s.chunks>=15?"disabled":"")+'>全部 区切る</button>'
+  +'<button type="button" class="mini-btn" id="chunkBack" '+(s.chunks<=0?"disabled":"")+'>1つ もどす</button></div>'
+  +'<div class="slotrow">'+slotHtml("c","式の左")+opBtns(2)+slotHtml("d","式の右")+'<span>＝</span>'+slotHtml("ans2","答え")+'<span>m²</span></div></div>';
+ el.stage.innerHTML=warnWrap(p1,"p1")+warnWrap(p2,"p2")+warnWrap(padHtml(NAMES),"pad");
+ on("cover1",()=>{if(s.covered<25)s.covered++;});
+ on("coverAll",()=>{s.covered=25;});
+ on("coverBack",()=>{if(s.covered>0)s.covered--;});
+ on("chunk1",()=>{if(s.chunks<15)s.chunks++;});
+ on("chunkAll",()=>{s.chunks=15;});
+ on("chunkBack",()=>{if(s.chunks>0)s.chunks--;});
+ document.querySelectorAll("[data-op]").forEach(b=>b.onclick=upd(()=>{
+  const w=b.dataset.op;
+  if(w[0]==="1")s.op1=w[1];else s.op2=w[1];
+ }));
+ bindPad();
+}
+function check(){
+ if(s.covered<25)return hint("p1","まだ板を全部おおっていないよ。1ますずつ、または「全部 おおう」で25ます全部おおってみよう。");
+ if(s.chunks<15)return hint("p2","まだ帯を最後まで区切っていないよ。0.8gずつ、最後まで区切ってみよう。");
+ if(!s.op1)return hint("p1","1つ目の式の記号がまだえらばれていないよ。×か÷をタップしよう。");
+ if(!s.op2)return hint("p2","2つ目の式の記号がまだえらばれていないよ。×か÷をタップしよう。");
+ if(s.vals.a===""||s.vals.b===""||s.vals.ans1===""||s.vals.c===""||s.vals.d===""||s.vals.ans2==="")return hint("pad","式の□がまだ全部入っていないよ。□をタップして数字を入れよう。");
+ const ok1=s.op1==="x"&&((numEq(s.vals.a,0.8)&&numEq(s.vals.b,25))||(numEq(s.vals.a,25)&&numEq(s.vals.b,0.8)))&&numEq(s.vals.ans1,20);
+ const ok2=s.op2==="/"&&numEq(s.vals.c,12)&&numEq(s.vals.d,0.8)&&numEq(s.vals.ans2,15);
+ if(ok1&&ok2)return correct("せいかい！1m²で0.8gだから、25m²では0.8×25＝20gだよ。反対に12gの中に0.8gが何こ分あるかは、12÷0.8＝15で、15m²おおえるね。");
+ wrongBulk("1ます分が何gかと、帯を何gずつ区切ったかを見直そう。");
+}
+
+el.checkBtn.onclick=()=>check();
+el.resetBtn.onclick=()=>start();
+el.replayBtn.onclick=()=>start();
+start();
+})();
+</script>
+</body>
+</html>

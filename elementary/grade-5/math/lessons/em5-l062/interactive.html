@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>しょう5 さんすう・だい62じげん 倍数を見つけよう</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);--block:#5CC8FF;--accent:#67B7FF;--yellow:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}.controls:empty{display:none}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.mini-btn:disabled{opacity:.45;cursor:default}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer;color:#fff}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.rowbtns .mini-btn{flex:1 1 110px}
+.g-note{text-align:center;font-weight:800;font-size:.92rem}
+.warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
+svg.fig{width:100%;height:auto;display:block}
+svg text{font-family:inherit;font-weight:900;fill:#fff}
+.slot{min-width:64px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
+.slot.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.slot small{font-size:.62rem;display:block;line-height:1.15;font-weight:800}
+.slotrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pad .mini-btn{min-height:48px;font-size:1.15rem;padding-inline:2px}
+.padbar{position:static;background:#16283C;border:2px solid var(--border);border-radius:14px;padding:10px}
+.exprbig{font-weight:900;font-size:clamp(1.15rem,4.5vw,1.5rem);text-align:center;overflow-wrap:break-word}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chips .mini-btn{flex:1 1 84px;min-height:52px;font-size:1.1rem}
+.numcard{flex:1 1 84px;min-height:56px;font-size:1.35rem}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}}
+ruby rt{font-size:.55em;font-weight:700}
+
+.cand{display:flex;flex-direction:column;gap:8px}
+.cand .mini-btn{min-height:52px;font-size:1.05rem}
+.msg{text-align:center;font-weight:900;color:var(--yellow);min-height:1.4em}
+.eqbig{font-weight:900;font-size:clamp(1.2rem,5vw,1.6rem);text-align:center}
+
+input[type=range]{width:100%;min-height:44px;accent-color:var(--yellow);cursor:pointer}
+.flow{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.flowbox{min-width:56px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.flowbox small{font-size:.62rem;font-weight:800}
+.cardslot{min-width:74px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px dashed var(--yellow);background:var(--surface);font-size:1.15rem;font-weight:900;cursor:pointer;color:var(--text)}
+.cardslot.sel{box-shadow:0 0 0 3px rgba(244,201,93,.45)}
+.taggrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.taggrid .mini-btn{min-height:48px;padding-inline:1px;font-size:.95rem}
+@media(max-width:420px){.taggrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.tbl{width:100%;border-collapse:collapse;text-align:center;font-weight:900;font-size:.98rem}
+.tbl th,.tbl td{border:1.5px solid var(--border);padding:6px 4px}
+.tbl .newcol{background:rgba(244,201,93,.28)}
+.tbl .totcol{background:rgba(92,200,255,.24)}
+.tbl tr.lastrow td{outline:2px solid var(--yellow);outline-offset:-2px}
+.magicwrap{display:grid;grid-template-columns:repeat(3,minmax(0,64px)) 56px;gap:7px;justify-content:center;align-items:center}
+.magiccell{min-height:64px;border-radius:12px;border:2.5px solid var(--border);background:var(--surface);font-size:1.6rem;font-weight:900;cursor:pointer;color:var(--text);padding:0}
+.magiccell.sel{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(244,201,93,.45)}
+.magiccell.fixed{background:#27486B;border-color:var(--block)}
+.gauge{min-height:44px;border-radius:10px;border:2px solid var(--border);background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.05rem;padding:2px}
+.gauge.ok{background:var(--correct-bg);border-color:var(--correct)}
+.gauge small{font-size:.6rem;display:block;line-height:1.1}
+.opbtn{min-width:48px;min-height:52px;font-size:1.3rem}
+@media(max-width:420px){.magicwrap{grid-template-columns:repeat(3,minmax(0,56px)) 50px;gap:5px}.magiccell{min-height:56px}}
+.numrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.numrow .mini-btn{min-height:56px;font-size:1.2rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding-inline:2px}
+.numrow small{font-size:.62rem;font-weight:800;line-height:1.15}
+.digitrow{display:flex;gap:10px;justify-content:center;align-items:stretch;flex-wrap:wrap}
+.digitbox{min-width:66px;min-height:78px;border:2.5px solid var(--border);border-radius:12px;background:var(--surface);font-size:1.9rem;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px;cursor:pointer;color:var(--text)}
+.digitbox small{font-size:.66rem;font-weight:800}
+.digitbox.window{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(244,201,93,.45)}
+.digitbox.used{opacity:.45}
+.sumtray{border:2px dashed var(--border);border-radius:12px;padding:12px;text-align:center;font-weight:900;font-size:1.2rem;min-height:56px}
+.gridtbl{width:100%;border-collapse:collapse;text-align:center;font-weight:900}
+.gridtbl th,.gridtbl td{border:1.5px solid var(--border);padding:5px 3px}
+.cellbtn{width:100%;min-height:46px;border-radius:9px;border:1.5px solid var(--border);background:var(--card);font-size:1.15rem;font-weight:900;cursor:pointer;color:var(--text)}
+.cellbtn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+@media(max-width:420px){.digitbox{min-width:58px}.numrow .mini-btn{font-size:1.05rem}}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card" aria-label="しょう5 さんすう だい62じげん">
+<header class="header">
+<span id="badge" class="badge">しょう5 さんすう・だい62じげん</span>
+<h1 id="question" class="question">126、235、123、91、96のうち、2の倍数、3の倍数、5の倍数、9の倍数をぜんぶ見つけよう。</h1>
+<p id="guide" class="guide">数をタップして位をばらし、一の位にまどをつけて、各位の和をつくってから考えよう。表では、同じ数にいくつ○をつけてもいいよ。</p>
+</header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions">
+<button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+</div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど あそぶ</button></div>
+</section>
+</main>
+<script>
+(function(){
+const el={stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
+let s;
+function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
+function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function correct(html){setFeedback("correct",html);}
+function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
+function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
+function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
+function slotHtml(id,label){
+ const v=s.vals[id];
+ return '<button type="button" class="slot'+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
+}
+function padHtml(names){
+ let h='<div class="padbar"><div class="g-note">'+(s.selSlot?names[s.selSlot]+"に入れる数字をえらぼう":"□をタップして数字を入れよう")+'</div><div class="pad">';
+ for(let d=1;d<=9;d++)h+='<button type="button" class="mini-btn" data-digit="'+d+'">'+d+'</button>';
+ h+='<button type="button" class="mini-btn" data-digit="0">0</button>';
+ h+='<button type="button" class="mini-btn" data-digit=".">.</button>';
+ h+='<button type="button" class="mini-btn" id="padDel">けす</button></div></div>';
+ return h;
+}
+function bindPad(){
+ document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{s.selSlot=b.dataset.slot;}));
+ document.querySelectorAll("[data-digit]").forEach(b=>b.onclick=upd(()=>{
+  if(!s.selSlot)return;
+  const cur=s.vals[s.selSlot];
+  if(b.dataset.digit==="."&&(cur.includes(".")||cur===""))return;
+  if(cur.length<7)s.vals[s.selSlot]+=b.dataset.digit;
+ }));
+ on("padDel",()=>{if(s.selSlot)s.vals[s.selSlot]=s.vals[s.selSlot].slice(0,-1);});
+}
+function numEq(v,n){return v!==""&&Math.abs(parseFloat(v)-n)<1e-9;}
+function fmt(n){return String(Math.round(n*100)/100);}
+const NUMS=[126,235,123,91,96];
+const COLS=[2,3,5,9];
+const PLACES=["百の位","十の位","一の位"];
+function start(){s={warn:null,sel:null,items:NUMS.map(n=>({n:n,opened:false,win:false,used:[]})),grid:{}};setFeedback(null,"");render();}
+function digits(n){return String(n).split("").map(Number);}
+function sumDone(it){return it.used.length===digits(it.n).length;}
+function itemDone(it){return it.opened&&it.win&&sumDone(it);}
+function render(){
+ let row='<div class="numrow">';
+ s.items.forEach((it,i)=>{
+  row+='<button type="button" class="mini-btn'+(s.sel===i?" is-selected":"")+'" data-num="'+i+'" aria-pressed="'+(s.sel===i)+'" aria-label="'+it.n+(itemDone(it)?"。調べ終わり":"")+'">'+it.n+'<small>'+(itemDone(it)?"調べ終わり":"まだ")+'</small></button>';
+ });
+ row+='</div>';
+ let panel='<div class="panel"><div class="panel-title">数をえらんで調べよう</div>'+row;
+ if(s.sel===null){
+  panel+='<div class="g-note">数をタップすると、調べる場所が出るよ</div>';
+ }else{
+  const it=s.items[s.sel],ds=digits(it.n),off=3-ds.length;
+  if(!it.opened){
+   panel+='<div class="eqbig">'+it.n+'</div><div class="rowbtns"><button type="button" class="mini-btn" id="openBtn">位を ばらす</button></div>';
+  }else{
+   panel+='<div class="digitrow" role="group" aria-label="'+it.n+'を位ごとに分けた図">';
+   ds.forEach((d,i)=>{
+    const isOne=i===ds.length-1,used=it.used.includes(i);
+    panel+='<button type="button" class="digitbox'+(isOne&&it.win?" window":"")+(used?" used":"")+'" data-digit-idx="'+i+'" aria-label="'+PLACES[off+i]+'の'+d+(isOne&&it.win?"。まどがついている":"")+(used?"。和に入れた":"。タップで和に入れる")+'">'+d+'<small>'+PLACES[off+i]+(isOne&&it.win?"・まど":"")+'</small></button>';
+   });
+   panel+='</div>';
+   panel+='<div class="rowbtns"><button type="button" class="mini-btn'+(it.win?" is-selected":"")+'" id="winBtn" aria-pressed="'+it.win+'">'+(it.win?"一の位のまどを はずす":"一の位に まどを つける")+'</button>'
+    +'<button type="button" class="mini-btn" id="sumReset" '+(it.used.length?"":"disabled")+'>和を やりなおす</button></div>';
+   const usedDs=it.used.map(i=>ds[i]);
+   const sum=usedDs.reduce((a,b)=>a+b,0);
+   let sumHtml;
+   if(it.used.length===0)sumHtml="数字をタップして、各位の和をつくろう";
+   else if(sumDone(it))sumHtml=usedDs.join("＋")+"＝"+sum+"　各位の和は "+sum;
+   else sumHtml=usedDs.join("＋")+"＝"+sum+"　（まだ数字がのこっているよ）";
+   panel+='<div class="sumtray" aria-live="polite">'+sumHtml+'</div>';
+  }
+ }
+ panel+='</div>';
+ let tbl='<div class="panel"><div class="panel-title">倍数だと思うところに○をつけよう</div><table class="gridtbl"><tr><th>数</th>'
+  +COLS.map(c=>'<th>'+c+'の倍数</th>').join("")+'</tr>';
+ NUMS.forEach(n=>{
+  tbl+='<tr><td>'+n+'</td>'+COLS.map(c=>{
+   const onSel=!!s.grid[n+"-"+c];
+   return '<td><button type="button" class="cellbtn'+(onSel?" is-selected":"")+'" data-cell="'+n+'-'+c+'" aria-pressed="'+onSel+'" aria-label="'+n+'は'+c+'の倍数'+(onSel?"、○をつけている":"")+'">'+(onSel?"○":"―")+'</button></td>';
+  }).join("")+'</tr>';
+ });
+ tbl+='</table><div class="g-note">どれにも当てはまらない数もあるよ</div></div>';
+ el.stage.innerHTML=warnWrap(panel,"main")+warnWrap(tbl,"grid");
+ document.querySelectorAll("[data-num]").forEach(b=>b.onclick=upd(()=>{s.sel=Number(b.dataset.num);}));
+ document.querySelectorAll("[data-cell]").forEach(b=>b.onclick=upd(()=>{const k=b.dataset.cell;s.grid[k]=!s.grid[k];}));
+ if(s.sel!==null){
+  const it=s.items[s.sel];
+  on("openBtn",()=>{it.opened=true;});
+  on("winBtn",()=>{it.win=!it.win;});
+  on("sumReset",()=>{it.used=[];});
+  document.querySelectorAll("[data-digit-idx]").forEach(b=>b.onclick=upd(()=>{
+   const i=Number(b.dataset.digitIdx);
+   if(it.used.includes(i))it.used=it.used.filter(x=>x!==i);else it.used.push(i);
+  }));
+ }
+}
+function check(){
+ const bad=s.items.find(it=>!itemDone(it));
+ if(bad){
+  const miss=!bad.opened?"位をばらして":(!bad.win?"一の位にまどをつけて":"数字をぜんぶタップして各位の和をつくって");
+  return hint("main",bad.n+"の調べがまだ終わっていないよ。その数をタップして、"+miss+"みよう。");
+ }
+ if(!Object.values(s.grid).some(v=>v))return hint("grid","表にまだ○が1つもないよ。倍数だと思うところに○をつけよう。");
+ const ok=NUMS.every(n=>COLS.every(c=>(n%c===0)===!!s.grid[n+"-"+c]));
+ if(ok)return correct("せいかい！2の倍数は126、96。3の倍数は126、123、96。5の倍数は235。9の倍数は126だよ。一の位を見ると2と5の倍数、各位の和を見ると3と9の倍数が分かるね。91はどれにも当てはまらないよ。");
+ wrongBulk("一の位のまどと、各位の和をもう一度見直そう。");
+}
+el.checkBtn.onclick=()=>check();
+el.resetBtn.onclick=()=>start();
+el.replayBtn.onclick=()=>start();
+start();
+})();
+</script>
+</body>
+</html>

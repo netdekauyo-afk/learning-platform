@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>しょう5 さんすう・だい50じげん 対角線から四角形を作ろう</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);--block:#5CC8FF;--accent:#67B7FF;--yellow:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}.controls:empty{display:none}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.mini-btn:disabled{opacity:.45;cursor:default}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer;color:#fff}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.rowbtns .mini-btn{flex:1 1 110px}
+.g-note{text-align:center;font-weight:800;font-size:.92rem}
+.warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
+svg.fig{width:100%;height:auto;display:block}
+svg text{font-family:inherit;font-weight:900;fill:#fff}
+.slot{min-width:64px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
+.slot.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.slot small{font-size:.62rem;display:block;line-height:1.15;font-weight:800}
+.slotrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pad .mini-btn{min-height:48px;font-size:1.15rem;padding-inline:2px}
+.padbar{position:static;background:#16283C;border:2px solid var(--border);border-radius:14px;padding:10px}
+.exprbig{font-weight:900;font-size:clamp(1.15rem,4.5vw,1.5rem);text-align:center;overflow-wrap:break-word}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chips .mini-btn{flex:1 1 84px;min-height:52px;font-size:1.1rem}
+.numcard{flex:1 1 84px;min-height:56px;font-size:1.35rem}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}}
+ruby rt{font-size:.55em;font-weight:700}
+
+.cand{display:flex;flex-direction:column;gap:8px}
+.cand .mini-btn{min-height:52px;font-size:1.05rem}
+.msg{text-align:center;font-weight:900;color:var(--yellow);min-height:1.4em}
+.eqbig{font-weight:900;font-size:clamp(1.2rem,5vw,1.6rem);text-align:center}
+
+.tap{cursor:pointer}
+.tap:focus{outline:none}
+.tap:focus-visible .focusring{stroke:#FFFFFF;stroke-width:2.5}
+.sumrow{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.sumchip{border:1.5px solid var(--border);border-radius:999px;padding:3px 10px;font-size:.88rem;font-weight:800;background:var(--card)}
+.rowbtns .mini-btn{flex:1 1 70px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.tabs .mini-btn{flex:1 1 56px;padding-inline:4px}
+.lbl{font-weight:900;text-align:center;font-size:.95rem}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card" aria-label="しょう5 さんすう だい50じげん">
+<header class="header">
+<span id="badge" class="badge">しょう5 さんすう・だい50じげん</span>
+<h1 id="question" class="question">対角線BD=7cm、AB=4cm、AD=5cm、BC=5cm、CD=6cmの四角形ABCDを作ろう。</h1>
+<p id="guide" class="guide">ちょう点AとCを、円の線の交点からえらんで決めよう。両方決まったら周を結んで、へこんでいない四角形になるか見よう。</p>
+</header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions">
+<button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+</div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど あそぶ</button></div>
+</section>
+</main>
+<script>
+(function(){
+
+const el={stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
+let s;
+function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
+function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function correct(html){setFeedback("correct",html);}
+function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
+function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
+function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
+function bindTaps(){document.querySelectorAll("[data-tap]").forEach(e=>{const f=upd(()=>tapAction(e.dataset.tap));e.addEventListener("click",f);e.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();f();}});});}
+function bindData(attr,fn){document.querySelectorAll("[data-"+attr+"]").forEach(b=>b.onclick=upd(()=>fn(b.dataset[attr])));}
+function f1(n){return String(Math.round(n*10)/10);}
+function pt(c,r,deg){const a=deg*Math.PI/180;return [c[0]+r*Math.cos(a),c[1]-r*Math.sin(a)];}
+function arcPath(c,r,a1,a2){const p1=pt(c,r,a1),p2=pt(c,r,a2);const large=Math.abs(a2-a1)>180?1:0;const sweep=a2>a1?0:1;return "M"+p1[0].toFixed(1)+" "+p1[1].toFixed(1)+" A"+r+" "+r+" 0 "+large+" "+sweep+" "+p2[0].toFixed(1)+" "+p2[1].toFixed(1);}
+function poly(pts){return pts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");}
+function dist(p,q){return Math.hypot(p[0]-q[0],p[1]-q[1]);}
+
+
+const B=[72,140],D=[268,140],SC=28;
+const CAND={
+ A:{up:[72+2.857*SC,140-2.799*SC],down:[72+2.857*SC,140+2.799*SC],rB:4,rD:5},
+ C:{up:[72+2.714*SC,140-4.199*SC],down:[72+2.714*SC,140+4.199*SC],rB:5,rD:6}
+};
+function start(){s={warn:null,target:"A",placed:{A:null,C:null},arcs:{A:false,C:false},connected:false,msg:""};setFeedback(null,"");render();}
+function tapAction(t){
+ s.placed[s.target]=t;s.msg="";
+}
+function figSvg(){
+ const t=s.target,info=CAND[t];
+ let g="";
+ if(s.arcs[t]){
+  g+='<path d="'+arcPath(B,info.rB*SC,-72,72)+'" fill="none" stroke="#F4C95D" stroke-width="3" stroke-dasharray="7 5"/>';
+  g+='<path d="'+arcPath(D,info.rD*SC,108,252)+'" fill="none" stroke="#5CC8FF" stroke-width="3" stroke-dasharray="7 5"/>';
+  g+='<text x="14" y="26" font-size="12" fill="#F4C95D">Bから'+info.rB+'cm</text>';
+  g+='<text x="262" y="26" font-size="12" fill="#5CC8FF">Dから'+info.rD+'cm</text>';
+ }
+ const pA=s.placed.A?CAND.A[s.placed.A]:null,pC=s.placed.C?CAND.C[s.placed.C]:null;
+ if(s.connected&&pA&&pC){
+  g+='<polygon points="'+poly([pA,B,pC,D])+'" fill="rgba(92,200,255,.18)" stroke="#FFFFFF" stroke-width="2.5"/>';
+  const labs=[[pA,B,"4"],[B,pC,"5"],[pC,D,"6"],[D,pA,"5"]];
+  const cen=[(pA[0]+B[0]+pC[0]+D[0])/4,(pA[1]+B[1]+pC[1]+D[1])/4];
+  labs.forEach(L=>{
+   const mx=(L[0][0]+L[1][0])/2,my=(L[0][1]+L[1][1])/2;
+   const dx=mx-cen[0],dy=my-cen[1],mm=Math.hypot(dx,dy)||1;
+   g+='<text x="'+(mx+dx/mm*15-13).toFixed(1)+'" y="'+(my+dy/mm*15+4).toFixed(1)+'" font-size="13">'+L[2]+'cm</text>';
+  });
+ }else{
+  if(pA)g+='<line x1="'+pA[0]+'" y1="'+pA[1]+'" x2="'+B[0]+'" y2="'+B[1]+'" stroke="#FFFFFF" stroke-width="2"/><line x1="'+pA[0]+'" y1="'+pA[1]+'" x2="'+D[0]+'" y2="'+D[1]+'" stroke="#FFFFFF" stroke-width="2"/>';
+  if(pC)g+='<line x1="'+pC[0]+'" y1="'+pC[1]+'" x2="'+B[0]+'" y2="'+B[1]+'" stroke="#FFFFFF" stroke-width="2"/><line x1="'+pC[0]+'" y1="'+pC[1]+'" x2="'+D[0]+'" y2="'+D[1]+'" stroke="#FFFFFF" stroke-width="2"/>';
+ }
+ g+='<line x1="'+B[0]+'" y1="'+B[1]+'" x2="'+D[0]+'" y2="'+D[1]+'" stroke="#F4C95D" stroke-width="3" stroke-dasharray="8 5"/>';
+ g+='<text x="146" y="132" font-size="13" fill="#F4C95D">BD=7cm</text>';
+ if(s.arcs[t]){
+  ["up","down"].forEach(sd=>{
+   const p=info[sd],onSel=s.placed[t]===sd;
+   g+='<g class="tap" data-tap="'+sd+'" tabindex="0" role="button" aria-label="'+(sd==="up"?"上側":"下側")+'の交点をちょう点'+t+'にする"><circle class="focusring" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="17" fill="transparent" stroke="transparent"/><circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(onSel?8:6)+'" fill="'+(onSel?"#F4C95D":"#FFFFFF")+'" stroke="#0D1622" stroke-width="2"/></g>';
+  });
+ }
+ [["A",pA],["C",pC]].forEach(pair=>{
+  if(pair[1]&&pair[0]!==t){
+   g+='<circle cx="'+pair[1][0].toFixed(1)+'" cy="'+pair[1][1].toFixed(1)+'" r="7" fill="#5CC8FF" stroke="#0D1622" stroke-width="2"/>';
+  }
+  if(pair[1]){const ly=pair[1][1]<42?pair[1][1]+24:pair[1][1]+(pair[1][1]<140?-16:26);
+   g+='<text x="'+(pair[1][0]-5).toFixed(1)+'" y="'+ly.toFixed(1)+'" font-size="15">'+pair[0]+'</text>';}
+ });
+ g+='<circle cx="'+B[0]+'" cy="'+B[1]+'" r="4" fill="#FFFFFF"/><circle cx="'+D[0]+'" cy="'+D[1]+'" r="4" fill="#FFFFFF"/>';
+ g+='<text x="'+(B[0]-18)+'" y="'+(B[1]+6)+'" font-size="15">B</text><text x="'+(D[0]+8)+'" y="'+(D[1]+6)+'" font-size="15">D</text>';
+ const sideName=v=>v==="up"?"上側":v==="down"?"下側":"まだ";
+ const aria="対角線BDは7cm。ちょう点Aは"+sideName(s.placed.A)+"、ちょう点Cは"+sideName(s.placed.C)+"に決まっている。"+(s.connected?"周を結んだ四角形が出ている。":"まだ周を結んでいない。");
+ return '<svg class="fig" viewBox="0 0 340 294" role="img" aria-label="'+aria+'">'+g+'</svg>';
+}
+function render(){
+ const tabs=["A","C"].map(k=>'<button type="button" class="mini-btn'+(s.target===k?" is-selected":"")+'" data-target="'+k+'" aria-pressed="'+(s.target===k)+'">ちょう点'+k+'を決める</button>').join("");
+ const info=CAND[s.target];
+ const sum='<span class="sumchip">A：'+(s.placed.A?(s.placed.A==="up"?"上側":"下側"):"まだ")+'</span><span class="sumchip">C：'+(s.placed.C?(s.placed.C==="up"?"上側":"下側"):"まだ")+'</span><span class="sumchip">周：'+(s.connected?"結んだ":"まだ")+'</span>';
+ const panel='<div class="panel"><div class="panel-title">対角線BDから四角形ABCDを作ろう</div>'
+  +'<div class="g-note">BD=7cm、AB=4cm、AD=5cm、BC=5cm、CD=6cm。へこんでいない四角形を作ろう。</div>'
+  +'<div class="rowbtns" role="group" aria-label="決めるちょう点をえらぶ">'+tabs+'</div>'
+  +figSvg()
+  +'<div class="rowbtns"><button type="button" class="mini-btn" id="arcBtn">BとDを中心に円の線をかく</button></div>'
+  +'<div class="g-note">ちょう点'+s.target+'は、Bから'+info.rB+'cm、Dから'+info.rD+'cmの場所にあるよ。交点をタップして決めよう。</div>'
+  +'<div class="msg" aria-live="polite">'+s.msg+'</div>'
+  +'<div class="rowbtns"><button type="button" class="mini-btn'+(s.connected?" is-selected":"")+'" id="joinBtn" aria-pressed="'+s.connected+'">A→B→C→Dの順に周を結ぶ</button></div>'
+  +'<div class="sumrow">'+sum+'</div></div>';
+ el.stage.innerHTML=warnWrap(panel,"main");
+ bindData("target",v=>{s.target=v;s.msg="";});
+ on("arcBtn",()=>{s.arcs[s.target]=true;s.msg="白い交点が、ちょう点"+s.target+"のこうほだよ。タップして決めよう。";});
+ on("joinBtn",()=>{
+  if(!s.placed.A||!s.placed.C){s.msg="ちょう点AとCの両方を決めてから、周を結ぼう。";return;}
+  s.connected=true;s.msg="";
+ });
+ bindTaps();
+}
+function check(){
+ const miss=[];
+ if(!s.arcs.A||!s.placed.A)miss.push("ちょう点A");
+ if(!s.arcs.C||!s.placed.C)miss.push("ちょう点C");
+ if(!s.connected)miss.push("周を結ぶこと");
+ if(miss.length)return hint("main","まだ終わっていないところがあるよ："+miss.join("、")+"。");
+ if(s.placed.A!==s.placed.C)
+  return correct("せいかい！AとCを対角線BDの反対側に置くと、AB=4cm、BC=5cm、CD=6cm、DA=5cmの、へこんでいない四角形になるよ。上と下を入れかえても、同じ形だね。対角線で分けると、2つの三角形が反対側にできることが大切だよ。");
+ wrongBulk("結んだ形がへこんでいたり、線が交わっていたりしないか見直そう。AとCの場所を変えてみよう。");
+}
+
+el.checkBtn.onclick=()=>check();
+el.resetBtn.onclick=()=>start();
+el.replayBtn.onclick=()=>start();
+start();
+})();
+</script>
+</body>
+</html>

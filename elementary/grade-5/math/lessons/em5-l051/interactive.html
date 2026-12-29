@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>しょう5 さんすう・だい51じげん さんかくけいの かくの わ</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);--block:#5CC8FF;--accent:#67B7FF;--yellow:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}.controls:empty{display:none}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.mini-btn:disabled{opacity:.45;cursor:default}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer;color:#fff}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.rowbtns .mini-btn{flex:1 1 110px}
+.g-note{text-align:center;font-weight:800;font-size:.92rem}
+.warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
+svg.fig{width:100%;height:auto;display:block}
+svg text{font-family:inherit;font-weight:900;fill:#fff}
+.slot{min-width:64px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
+.slot.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.slot small{font-size:.62rem;display:block;line-height:1.15;font-weight:800}
+.slotrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pad .mini-btn{min-height:48px;font-size:1.15rem;padding-inline:2px}
+.padbar{position:static;background:#16283C;border:2px solid var(--border);border-radius:14px;padding:10px}
+.exprbig{font-weight:900;font-size:clamp(1.15rem,4.5vw,1.5rem);text-align:center;overflow-wrap:break-word}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chips .mini-btn{flex:1 1 84px;min-height:52px;font-size:1.1rem}
+.numcard{flex:1 1 84px;min-height:56px;font-size:1.35rem}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}}
+ruby rt{font-size:.55em;font-weight:700}
+
+.cand{display:flex;flex-direction:column;gap:8px}
+.cand .mini-btn{min-height:52px;font-size:1.05rem}
+.msg{text-align:center;font-weight:900;color:var(--yellow);min-height:1.4em}
+.eqbig{font-weight:900;font-size:clamp(1.2rem,5vw,1.6rem);text-align:center}
+
+input[type=range]{width:100%;min-height:44px;accent-color:var(--yellow);cursor:pointer}
+.flow{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.flowbox{min-width:56px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.flowbox small{font-size:.62rem;font-weight:800}
+.cardslot{min-width:74px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px dashed var(--yellow);background:var(--surface);font-size:1.15rem;font-weight:900;cursor:pointer;color:var(--text)}
+.cardslot.sel{box-shadow:0 0 0 3px rgba(244,201,93,.45)}
+.taggrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.taggrid .mini-btn{min-height:48px;padding-inline:1px;font-size:.95rem}
+@media(max-width:420px){.taggrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card" aria-label="しょう5 さんすう だい51じげん">
+<header class="header">
+<span id="badge" class="badge">しょう5 さんすう・だい51じげん</span>
+<h1 id="question" class="question">三角形の3つの角を合わせると、何度になるかな。形を変えても同じかな。</h1>
+<p id="guide" class="guide">形1と形2の両方で、点Cをこうほ点へ動かし、色分けした角A・角B・角Cの角のかけらを切り取って、共通の点にすき間なくならべよう。</p>
+</header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions">
+<button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+</div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど あそぶ</button></div>
+</section>
+</main>
+<script>
+
+(function(){
+
+const el={stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
+let s;
+function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
+function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function correct(html){setFeedback("correct",html);}
+function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
+function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
+function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
+function slotHtml(id,label){
+ const v=s.vals[id];
+ return '<button type="button" class="slot'+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
+}
+function padHtml(names){
+ let h='<div class="padbar"><div class="g-note">'+(s.selSlot?names[s.selSlot]+"に入れる数字をえらぼう":"□をタップして数字を入れよう")+'</div><div class="pad">';
+ for(let d=1;d<=9;d++)h+='<button type="button" class="mini-btn" data-digit="'+d+'">'+d+'</button>';
+ h+='<button type="button" class="mini-btn" data-digit="0">0</button>';
+ h+='<button type="button" class="mini-btn" data-digit=".">.</button>';
+ h+='<button type="button" class="mini-btn" id="padDel">けす</button></div></div>';
+ return h;
+}
+function bindPad(){
+ document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{s.selSlot=b.dataset.slot;}));
+ document.querySelectorAll("[data-digit]").forEach(b=>b.onclick=upd(()=>{
+  if(!s.selSlot)return;
+  const cur=s.vals[s.selSlot];
+  if(b.dataset.digit==="."&&(cur.includes(".")||cur===""))return;
+  if(cur.length<7)s.vals[s.selSlot]+=b.dataset.digit;
+ }));
+ on("padDel",()=>{if(s.selSlot)s.vals[s.selSlot]=s.vals[s.selSlot].slice(0,-1);});
+}
+function numEq(v,n){return v!==""&&Math.abs(parseFloat(v)-n)<1e-9;}
+function fmt(n){return String(Math.round(n*100)/100);}
+function sliderHtml(id,val,min,max,label){
+ return '<input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="0.5" value="'+val+'" aria-label="'+label+'">';
+}
+function bindSlider(id,setter,figFn,labelId,labelFn){
+ const r=document.getElementById(id);if(!r)return;
+ r.oninput=()=>{setter(parseFloat(r.value));s.warn=null;setFeedback(null,"");
+   const fb=document.getElementById("figBox");if(fb)fb.innerHTML=figFn();
+   const lb=document.getElementById(labelId);if(lb)lb.textContent=labelFn();};
+ r.onchange=()=>render();
+}
+
+
+
+
+const NAMES={sum1:"形1の和",sum2:"形2の和"};
+const CAND=[[[90,42],[172,24],[258,62]],[[62,72],[150,34],[242,48]]];
+const COL={A:"#F48B82",B:"#5CC8FF",C:"#F4C95D"};
+function start(){s={warn:null,shapes:[{cand:null,pieces:[]},{cand:null,pieces:[]}],vals:{sum1:"",sum2:""},selSlot:null};setFeedback(null,"");render();}
+function ang(p,q,r){const v1=[p[0]-q[0],p[1]-q[1]],v2=[r[0]-q[0],r[1]-q[1]];const d=(v1[0]*v2[0]+v1[1]*v2[1])/(Math.hypot(v1[0],v1[1])*Math.hypot(v2[0],v2[1]));return Math.acos(Math.max(-1,Math.min(1,d)))*180/Math.PI;}
+function angles(i){const A=[42,158],B=[302,158],C=CAND[i][s.shapes[i].cand];return{A:ang(B,A,C),B:ang(A,B,C),C:ang(A,C,B)};}
+function sector(cx,cy,r,a1,a2,fill){const p=a=>[cx+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)];const s1=p(a1),s2=p(a2);return '<path d="M'+cx+' '+cy+' L'+s1[0].toFixed(1)+' '+s1[1].toFixed(1)+' A'+r+' '+r+' 0 0 1 '+s2[0].toFixed(1)+' '+s2[1].toFixed(1)+' Z" fill="'+fill+'" stroke="#0D1622" stroke-width="1.5"/>';}
+function dir(p,q){return Math.atan2(q[1]-p[1],q[0]-p[0])*180/Math.PI;}
+function triSvg(i){
+ const A=[42,158],B=[302,158],sh=s.shapes[i];
+ let g='<line x1="42" y1="158" x2="302" y2="158" stroke="#FFFFFF" stroke-width="3"/>';
+ g+='<text x="30" y="182" font-size="17">A</text><text x="304" y="182" font-size="17">B</text>';
+ const kana=["あ","い","う"];
+ CAND[i].forEach((c,j)=>{const sel=sh.cand===j;g+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+(sel?9:7)+'" fill="'+(sel?"#F4C95D":"none")+'" stroke="#F4C95D" stroke-width="2.5" stroke-dasharray="'+(sel?"0":"4 3")+'"/><text x="'+(c[0]+12)+'" y="'+(c[1]+5)+'" font-size="14">'+kana[j]+'</text>';});
+ let desc="形"+(i+1)+"。底の辺ABと、こうほ点あ・い・う。";
+ if(sh.cand!==null){
+  const C=CAND[i][sh.cand];
+  g='<polygon points="'+A+' '+B+' '+C+'" fill="rgba(255,255,255,.07)" stroke="#FFFFFF" stroke-width="3"/>'+g;
+  g+=sector(A[0],A[1],36,dir(A,C),dir(A,B),COL.A);
+  g+=sector(B[0],B[1],36,dir(B,A),dir(B,C),COL.B);
+  let a1=dir(C,A),a2=dir(C,B);g+=sector(C[0],C[1],32,a2,a1,COL.C);
+  g+='<text x="'+(C[0]-26)+'" y="'+(C[1]-12)+'" font-size="17">C</text>';
+  desc+="点Cはこうほ点"+kana[sh.cand]+"にあり、角Aは赤、角Bは青、角Cは黄色に色分けされている。";
+ }else{desc+="点Cはまだ決まっていない。";}
+ return '<svg class="fig" viewBox="0 0 344 192" role="img" aria-label="'+desc+'">'+g+'</svg>';
+}
+function pieceSvg(i){
+ const sh=s.shapes[i],cx=172,cy=104,r=80;
+ let g='<line x1="52" y1="'+cy+'" x2="292" y2="'+cy+'" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="7 5"/>';
+ g+='<circle cx="'+cx+'" cy="'+cy+'" r="5" fill="#FFFFFF"/>';
+ let desc="形"+(i+1)+"の角のかけらを、共通の点にならべる図。";
+ if(sh.cand!==null&&sh.pieces.length){
+  const an=angles(i);let a=180;
+  sh.pieces.forEach(k=>{g+=sector(cx,cy,r,a,a+an[k],COL[k]);
+   const mid=(a+an[k]/2)*Math.PI/180;
+   g+='<text x="'+(cx+48*Math.cos(mid)-6).toFixed(1)+'" y="'+(cy+48*Math.sin(mid)+6).toFixed(1)+'" font-size="17" fill="#0D1622" style="fill:#0D1622">'+k+'</text>';
+   a+=an[k];});
+  desc+="角"+sh.pieces.join("、角")+"の順に、すき間なくならんでいる。";
+  if(sh.pieces.length<3)desc+="まだ置いていない角のかけらがある。";
+ }else{desc+="角のかけらはまだ置かれていない。";}
+ return '<svg class="fig" viewBox="0 0 344 132" role="img" aria-label="'+desc+'">'+g+'</svg>';
+}
+function shapePanel(i){
+ const sh=s.shapes[i],kana=["あ","い","う"];
+ let h='<div class="panel"><div class="panel-title">形'+(i+1)+'</div>'+triSvg(i);
+ h+='<div class="g-note">点Cを、こうほ点へ動かそう</div><div class="rowbtns">';
+ kana.forEach((k,j)=>{h+='<button type="button" class="mini-btn'+(sh.cand===j?" is-selected":"")+'" data-cand="'+i+'-'+j+'" aria-label="形'+(i+1)+'の点Cをこうほ点'+k+'へ動かす">こうほ点 '+k+'</button>';});
+ h+='</div>'+pieceSvg(i);
+ h+='<div class="g-note">角のかけらを切り取って、共通の点にならべよう（順番は自由）</div><div class="rowbtns">';
+ ["A","B","C"].forEach(k=>{const placed=sh.pieces.includes(k);
+  h+='<button type="button" class="mini-btn'+(placed?" is-selected":"")+'" data-piece="'+i+'-'+k+'" '+(placed||sh.cand===null?"disabled":"")+' aria-label="形'+(i+1)+'の角'+k+'の角のかけらを置く">角'+k+'を置く</button>';});
+ h+='<button type="button" class="mini-btn" data-undo="'+i+'" '+(sh.pieces.length?"":"disabled")+' aria-label="形'+(i+1)+'の角のかけらをひとつもどす">ひとつ もどす</button></div></div>';
+ return warnWrap(h,"shape"+i);
+}
+function render(){
+ let h=shapePanel(0)+shapePanel(1);
+ h+='<div class="panel"><div class="panel-title">角の和を入れよう</div>'
+  +'<div class="slotrow"><span>形1</span>'+slotHtml("sum1","形1の和")+'<span>度</span><span>形2</span>'+slotHtml("sum2","形2の和")+'<span>度</span></div></div>';
+ el.stage.innerHTML=h+warnWrap(padHtml(NAMES),"pad");
+ document.querySelectorAll("[data-cand]").forEach(b=>b.onclick=upd(()=>{const p=b.dataset.cand.split("-");s.shapes[+p[0]].cand=+p[1];}));
+ document.querySelectorAll("[data-piece]").forEach(b=>b.onclick=upd(()=>{const p=b.dataset.piece.split("-");s.shapes[+p[0]].pieces.push(p[1]);}));
+ document.querySelectorAll("[data-undo]").forEach(b=>b.onclick=upd(()=>{s.shapes[+b.dataset.undo].pieces.pop();}));
+ bindPad();
+}
+function check(){
+ for(let i=0;i<2;i++){
+  if(s.shapes[i].cand===null)return hint("shape"+i,"形"+(i+1)+"の点Cがまだ動いていないよ。こうほ点をえらぼう。");
+  if(s.shapes[i].pieces.length<3)return hint("shape"+i,"形"+(i+1)+"の角のかけらが、まだ全部ならんでいないよ。残りの角のかけらも置こう。");
+ }
+ if(s.vals.sum1===""||s.vals.sum2==="")return hint("pad","角の和がまだ入っていないよ。□をタップして数字を入れよう。");
+ if(numEq(s.vals.sum1,180)&&numEq(s.vals.sum2,180))return correct("せいかい！どちらの形でも、3つの角のかけらをならべるとまっすぐな線になって、角の和は180度だよ。点Cを動かして形が変わっても、三角形の3つの角の和は180度で変わらないね。");
+ wrongBulk("ならべた角のかけらが作る線の形を見直そう。");
+}
+
+el.checkBtn.onclick=()=>check();
+el.resetBtn.onclick=()=>start();
+el.replayBtn.onclick=()=>start();
+start();
+})();
+</script>
+</body>
+</html>
