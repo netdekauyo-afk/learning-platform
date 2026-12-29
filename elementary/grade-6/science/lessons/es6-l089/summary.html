@@ -5,44 +5,52 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>第89回 センサーで明かりを制御する仕組みを考える｜小学6年理科 要約</title>
   <link rel="stylesheet" href="../../../../../assets/style.css">
-</head>
-<body class="lesson-summary">
-  <main>
-    <nav class="summary-nav" aria-label="ページ移動">
-    <a class="summary-previous" href="../es6-l088/summary.html">← 前の授業へ</a>
-    <a id="summary-back" href="../../">学習一覧に戻る</a>
-    <a class="summary-next" href="../es6-l090/summary.html">次の授業へ →</a>
-    </nav>
-    <h1>第89回 センサーで明かりを制御する仕組みを考える</h1>
+<style> .lesson-summary h1{line-height:1.7;text-wrap:balance}
+.lesson-summary .find{padding:12px;background:var(--color-surface)}
+.find svg{width:100%;max-width:420px;display:block;margin:8px auto}
+p{margin:.65em 0}ruby{white-space:nowrap}
+.look{display:flex;flex-wrap:wrap;gap:6px;margin:1em 0 0}
+.look input{position:absolute;opacity:0;width:1px;height:1px}
+.look label,summary{cursor:pointer;border:1px solid #87aac6;border-radius:16px;padding:8px 10px;text-align:center}
+.look label{flex:1 0 auto}
+.look input:checked+label{background:#11675f;box-shadow:inset 0 0 0 2px #8bf5d8}
+.look input:checked+label:before{content:'✓ '}
+.look input:focus-visible+label,summary:focus-visible{outline:3px solid #ffd28e}
+.scene{order:2;flex-basis:100%;min-width:0;display:none}
+.look input:checked+label+.scene{display:block}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:4px;text-align:center;margin-top:16px}
+.pair svg{max-width:210px}
+.find table{border-collapse:collapse;width:100%;margin:14px 0}
+.find th,.find td{padding:6px 4px;border:1px solid #7397b2;text-align:left}
+.find th{background:#21445c}
+details[open] summary{margin-bottom:12px}
 
-    <section class="goal">
-      <h2>学習のねらい</h2>
-      <p>人感センサーや明るさセンサーを使って必要なときだけ明かりをつける仕組みを、「もし〜なら〜する」という条件分岐の考え方で表せるようになる。</p>
-    </section>
+.lesson-summary h2,.find th,.find td,p{text-wrap:balance}
+.find th:first-child{white-space:nowrap}
+.find td,.find th{padding:6px 3px}
+.find table{line-height:1.65}
+.keep{white-space:nowrap}
+.look label{padding:9px 6px}
+.find svg text{fill:white;text-anchor:middle}
+.find .legend{border-left:3px solid #8cdbbc;padding-left:10px}
 
-    <section class="points">
-      <h2>重要ポイント</h2>
-      <ul>
-      <li>センサーの種類：人感センサー（人の動きや体温を感知）、明るさセンサー（まわりの明るさを感知）、温度センサーなど。</li>
-      <li>動作を順序立てて表す例：「もし暗くて、かつ人が反応したら → LEDをつける」「そうでなければ → LEDを消す」をずっとくり返す。</li>
-      <li>身のまわりの自動ドア・信号機・エアコン・トイレの照明なども、センサーとプログラムで電気を効率よく制御しているよ。</li>
-      </ul>
-    </section>
+main{line-break:strict}
+.find .look{gap:5px}
+.find .scene{width:100%}
+.find td,.find th{text-align:center}
+.find th:first-child{white-space:normal}
+.find table{line-height:1.8}
+.find svg text{paint-order:stroke;stroke:#182939;stroke-width:3px}
 
-    <section class="example">
-      <h2>例題・確認ワーク</h2>
-      <p>【問題】明るさセンサーと人感センサーを使った自動ライトで、「昼間に人が通ったとき」はどう動くように設定すれば節電になるかな？</p>
-      <div class="answer">
-        <p>【答え】昼間は明るいので、人が通っても「明かりをつけない（消したままにする）」ように設定するよ。</p>
-      </div>
-    </section>
-
-    <section class="caution">
-      <h2>間違いやすいポイント</h2>
-      <p>コンピュータは人間が命令したとおりにしか動かないよ。「いつつけて、いつ消すか」の条件をもれなく考えることが大切だね。</p>
-    </section>
-  </main>
-
-<script src="../../../../../assets/summary-return.js?v=20261123-shared"></script>
-</body>
-</html>
+.find svg{max-width:390px}.find svg text{fill:#fff;stroke:#142638;stroke-width:3px}
+.look label{padding:8px 5px}.find th,.find td{padding:5px 2px}
+.find th{vertical-align:middle}.find tr:first-child th{background:#235165}
+.math-line+.math-line{margin-top:16px}.math-line math{margin-block:0}.find td{overflow-wrap:anywhere}</style></head>
+<body class="lesson-summary"><main>
+<nav class="summary-nav" aria-label="ページ移動"><a class="summary-previous" href="../es6-l088/summary.html">← 前の<ruby>授業<rt>じゅぎょう</rt></ruby></a><a id="summary-back" href="../../"><ruby>学習<rt>がくしゅう</rt></ruby><ruby>一覧<rt>いちらん</rt></ruby></a><a class="summary-next" href="../es6-l090/summary.html"><ruby>次<rt>つぎ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby> →</a></nav>
+<h1>第<span class="keep">89回</span>　センサーで明かりを<ruby>制御<rt>せいぎょ</rt></ruby>する<ruby>仕組み<rt>しくみ</rt></ruby>を考える</h1>
+<section class="find"><h2>二つの<ruby>条件<rt>じょうけん</rt></ruby>が<span class="keep">そろう</span>のはいつ？</h2><p><ruby>記録<rt>きろく</rt></ruby>の例。<ruby>玄関<rt>げんかん</rt></ruby>の明るさと人の動きが<ruby>入力<rt>にゅうりょく</rt></ruby>、明かりをつけるか消すかが<ruby>出力<rt>しゅつりょく</rt></ruby>だよ。</p><div class="look"><input type="radio" name="view" id="v0" checked><label for="v0">明るい・動きあり</label><div class="scene"><svg viewBox="0 0 280 217" role="img" aria-label="明るくて動きあり、消灯" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="8" width="125" height="43" fill="#26465c" stroke="#f0f8ff" stroke-width="2" rx="3"/><rect x="151" y="8" width="125" height="43" fill="#26465c" stroke="#f0f8ff" stroke-width="2" rx="3"/><text x="66" y="35">明るい</text><text x="213" y="35">動きあり</text><path d="M66 55 L104 86" fill="none" stroke="#86d6ff" stroke-width="3"/><path d="M104 86 L94 84" fill="none" stroke="#86d6ff" stroke-width="3"/><path d="M104 86 L100 77" fill="none" stroke="#86d6ff" stroke-width="3"/><path d="M213 55 L176 86" fill="none" stroke="#86d6ff" stroke-width="3"/><path d="M176 86 L180 77" fill="none" stroke="#86d6ff" stroke-width="3"/><path d="M176 86 L186 84" fill="none" stroke="#86d6ff" stroke-width="3"/><rect x="62" y="91" width="156" height="35" fill="#26465c" stroke="#f0f8ff" stroke-width="2" rx="3"/><text x="140" y="115">暗くて動きあり？</text><path d="M140 131 L140 152" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M140 152 L135 143" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M140 152 L145 143" fill="none" stroke="#ffcf67" stroke-width="3"/><circle cx="140" cy="184" r="24" fill="#26465c"/><text x="206" y="191">消灯</text></svg><p>動きがあっても明るいので<ruby>消灯<rt>しょうとう</rt></ruby>。</p></div><input type="radio" name="view" id="v1"><label for="v1">暗い・動きなし</label><div class="scene"><svg viewBox="0 0 280 217" role="img" aria-label="暗くて動きなし、消灯" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="8" width="125" height="43" fill="#26465c" stroke="#f0f8ff" stroke-width="2" rx="3"/><rect x="151" y="8" width="125" height="43" fill="#26465c" stroke="#f0f8ff" stroke-width="2" rx="3"/><text x="66" y="35">暗い</text><text x="213" y="35">動きなし</text><path d="M66 55 L104 86" fill="none" stroke="#86d6ff" stroke-width="3"/><path d="M104 86 L94 84" fill="none" stroke="#86d6ff" stroke-width="3"/><path d="M104 86 L100 77" fill="none" stroke="#86d6ff" stroke-width="3"/><path d="M213 55 L176 86" fill="none" stroke="#86d6ff" stroke-width="3"/><path d="M176 86 L180 77" fill="none" stroke="#86d6ff" stroke-width="3"/><path d="M176 86 L186 84" fill="none" stroke="#86d6ff" stroke-width="3"/><rect x="62" y="91" width="156" height="35" fill="#26465c" stroke="#f0f8ff" stroke-width="2" rx="3"/><text x="140" y="115">暗くて動きあり？</text><path d="M140 131 L140 152" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M140 152 L135 143" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M140 152 L145 143" fill="none" stroke="#ffcf67" stroke-width="3"/><circle cx="140" cy="184" r="24" fill="#26465c"/><text x="206" y="191">消灯</text></svg><p>暗くても動きがないので<ruby>消灯<rt>しょうとう</rt></ruby>。</p></div><input type="radio" name="view" id="v2"><label for="v2">暗い・動きあり</label><div class="scene"><svg viewBox="0 0 280 217" role="img" aria-label="暗くて動きあり、点灯" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="8" width="125" height="43" fill="#26465c" stroke="#f0f8ff" stroke-width="2" rx="3"/><rect x="151" y="8" width="125" height="43" fill="#26465c" stroke="#f0f8ff" stroke-width="2" rx="3"/><text x="66" y="35">暗い</text><text x="213" y="35">動きあり</text><path d="M66 55 L104 86" fill="none" stroke="#86d6ff" stroke-width="3"/><path d="M104 86 L94 84" fill="none" stroke="#86d6ff" stroke-width="3"/><path d="M104 86 L100 77" fill="none" stroke="#86d6ff" stroke-width="3"/><path d="M213 55 L176 86" fill="none" stroke="#86d6ff" stroke-width="3"/><path d="M176 86 L180 77" fill="none" stroke="#86d6ff" stroke-width="3"/><path d="M176 86 L186 84" fill="none" stroke="#86d6ff" stroke-width="3"/><rect x="62" y="91" width="156" height="35" fill="#26465c" stroke="#f0f8ff" stroke-width="2" rx="3"/><text x="140" y="115">暗くて動きあり？</text><path d="M140 131 L140 152" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M140 152 L135 143" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M140 152 L145 143" fill="none" stroke="#ffcf67" stroke-width="3"/><circle cx="140" cy="184" r="24" fill="#ffcf67"/><text x="206" y="191">点灯</text></svg><p>暗くて動きがあるので<ruby>点灯<rt>てんとう</rt></ruby>。</p></div><input type="radio" name="view" id="v3"><label for="v3">明るい・動きなし</label><div class="scene"><svg viewBox="0 0 280 217" role="img" aria-label="明るくて動きなし、消灯" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="8" width="125" height="43" fill="#26465c" stroke="#f0f8ff" stroke-width="2" rx="3"/><rect x="151" y="8" width="125" height="43" fill="#26465c" stroke="#f0f8ff" stroke-width="2" rx="3"/><text x="66" y="35">明るい</text><text x="213" y="35">動きなし</text><path d="M66 55 L104 86" fill="none" stroke="#86d6ff" stroke-width="3"/><path d="M104 86 L94 84" fill="none" stroke="#86d6ff" stroke-width="3"/><path d="M104 86 L100 77" fill="none" stroke="#86d6ff" stroke-width="3"/><path d="M213 55 L176 86" fill="none" stroke="#86d6ff" stroke-width="3"/><path d="M176 86 L180 77" fill="none" stroke="#86d6ff" stroke-width="3"/><path d="M176 86 L186 84" fill="none" stroke="#86d6ff" stroke-width="3"/><rect x="62" y="91" width="156" height="35" fill="#26465c" stroke="#f0f8ff" stroke-width="2" rx="3"/><text x="140" y="115">暗くて動きあり？</text><path d="M140 131 L140 152" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M140 152 L135 143" fill="none" stroke="#ffcf67" stroke-width="3"/><path d="M140 152 L145 143" fill="none" stroke="#ffcf67" stroke-width="3"/><circle cx="140" cy="184" r="24" fill="#26465c"/><text x="206" y="191">消灯</text></svg><p>どちらもそろわず<ruby>消灯<rt>しょうとう</rt></ruby>。</p></div></div></section>
+<section class="points"><h2><ruby>入力<rt>にゅうりょく</rt></ruby>を読んで<span class="keep">明かり</span>を<ruby>制御<rt>せいぎょ</rt></ruby>する</h2><p><span class="keep">センサー</span>は周りの様子を<ruby>調べ<rt>しらべ</rt></ruby>る部品だよ。この例では明るさ<span class="keep">センサー</span>で暗さを、<ruby>人感<rt>じんかん</rt></ruby><span class="keep">センサー</span>で人の動きを<ruby>調べ<rt>しらべ</rt></ruby>るよ。</p><p>「暗くて、しかも動きを感じたらつける。それ以外は消す」という手順をくり返すよ。<span class="keep">エアコン</span>では<ruby>温度<rt>おんど</rt></ruby>センサーが使われているね。</p></section>
+<section class="example"><h2>たしかめよう</h2><p>つける手順だけで、消す手順がなければ？</p><details><summary>答えを見る</summary><p>人が去ってもついたままになることがあるよ。<ruby>条件<rt>じょうけん</rt></ruby>がそろわないときの<ruby>動作<rt>どうさ</rt></ruby>も決めておこう。</p></details></section>
+<section class="caution"><h2>ここに気をつけよう</h2><p>「暗い」は時こくではなく、<span class="keep">センサー</span>がとらえた明るさで決まるよ。「動きあり」は人の動きを感じたときだよ。人がじっとしていると、感じ取れないこともあるよ。</p></section>
+</main><script src="../../../../../assets/summary-return.js?v=20261123-shared"></script></body></html>
