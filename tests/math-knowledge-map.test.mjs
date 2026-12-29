@@ -101,7 +101,7 @@ test("中・大項目の集計と、上位項目を端点に持つ必須辺を�
 
 test("現行の未対応項目と子のない中項目は全時限合格でも灰色", () => {
   const states = assess(new Set(Object.keys(map.lessons)));
-  for (const id of ["M186", "M237", "M332", "M333"]) assert.equal(states.get(id), "未習得");
+  for (const id of ["M186", "M332", "M333"]) assert.equal(states.get(id), "未習得");
   for (const id of Object.keys(map.requiredLessons)) assert.equal(states.get(id), "習得済み");
 });
 
@@ -172,4 +172,12 @@ test('全マップを実際の認定履歴から再計算し、旧難易度履�
     values.set(key,JSON.stringify(history));
     assert.equal(read().currentlyPassed,true,id);
   }
+});
+
+test("M237は中3第95・96時限の両方で直接習得", () => {
+  assert.deepEqual(map.requiredLessons.M237, ["m3-l095", "m3-l096"]);
+  for (const id of map.requiredLessons.M237) {
+    assert.notEqual(assess(new Set([id])).get("M237"), "習得済み");
+  }
+  assert.equal(assess(new Set(map.requiredLessons.M237)).get("M237"), "習得済み");
 });
