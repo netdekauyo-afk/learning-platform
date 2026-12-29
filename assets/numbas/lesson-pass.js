@@ -16,13 +16,15 @@ function describeLesson(descriptor) {
   if (!lessonId || pathname.match(lessonPath)?.[1] !== lessonId) {
     return null;
   }
-  const hasThree = Array.isArray(slots) && slots.length === 3;
-  const fixed = hasThree && slots.every((slot) => slot?.level === "basic" &&
+  const required = slots?.length;
+  const twoQuestionMath = required === 2 &&
+    /\/elementary\/grade-([1-6])\/math\/lessons\/em\1-l\d{3}\/questions\.html$/.test(pathname);
+  const fixed = Array.isArray(slots) && (required === 3 || twoQuestionMath) && slots.every((slot) => slot?.level === "basic" &&
     typeof slot.questionId === "string" && slot.questionId.startsWith(lessonId + "-") &&
     /^M[1-9]\d*$/.test(slot.questionId.slice(lessonId.length + 1))) &&
-    new Set(slots.map((slot) => slot.questionId)).size === 3;
+    new Set(slots.map((slot) => slot.questionId)).size === required;
   return {
-    lessonId, pathname, fixed, mains,
+    lessonId, pathname, fixed, mains, required,
     slots: fixed ? slots : null,
     levels: ["basic"],
     key: PASS_PREFIX + pathname.slice(0, -"/questions.html".length),
@@ -125,6 +127,7 @@ export function readLessonPass(descriptor, options = {}) {
   const context = describeLesson(descriptor);
   const allHistories = context ? capture(context, options.storage) : null;
   const count = context?.slots ? countRecognized(context, allHistories, readStartedAt(options), options.storage) : null;
+  const passed = count === null ? null : count === context.required;
   const receipt = context ? readReceipt(context, options.storage, allHistories) : null;
   const persisted = Boolean(receipt && receipt !== UNREADABLE);
   const unknown = receipt === UNREADABLE || (context?.slots && count === null);
@@ -132,8 +135,8 @@ export function readLessonPass(descriptor, options = {}) {
     lessonId: descriptor?.lessonId ?? null,
     status: !context?.slots ? "out-of-scope" : count === null ? "unavailable" : "ok",
     recognizedCount: count,
-    currentlyPassed: count === null ? null : count === 3,
-    hasPassed: persisted || count === 3 ? true : unknown ? null : false,
+    currentlyPassed: passed,
+    hasPassed: persisted || passed ? true : unknown ? null : false,
     firstPassedAt: persisted ? receipt.firstPassedAt : null,
     persisted,
   };
@@ -153,7 +156,7 @@ function firstPassTime(context, before, after, attempt, startedAt, storage) {
   const slot = context.slots.find((slot) => slot.level === level &&
     (slot.questionId === null || slot.questionId === record?.questionId));
   if (!before || !slot || record?.kind !== "correct" || !mainRecord(record, context.lessonId) ||
-      !isIsoUtc(record.at) || countRecognized(context, before, startedAt, storage) !== 2 ||
+      !isIsoUtc(record.at) || countRecognized(context, before, startedAt, storage) !== context.required - 1 ||
       !sameData(before[level], records.slice(0, -1)) || !sameData(after[level], records) ||
       hasEarlierMode(context, before)) return null;
 
@@ -166,7 +169,7 @@ function firstPassTime(context, before, after, attempt, startedAt, storage) {
   }
   const prior = before[level].filter((row) => mainRecord(row, context.lessonId) &&
     (slot.questionId === null || row.questionId === slot.questionId));
-  // The other two slots were recognized already. An earlier recognition of this slot
+  // All other slots were recognized already. An earlier recognition of this slot
   // leaves a prior pass possible, so do not substitute the timestamp of a later attempt.
   for (const [index, row] of prior.entries()) {
     if (row.kind === "correct" && isRecognizedCorrect(prior.slice(0, index + 1), slot.questionId, startedAt)) {
@@ -191,8 +194,8 @@ export function createLessonPassTracker(descriptor, options = {}) {
     // Snapshot synchronously at the call site, then yield to the existing grading and view handlers.
     await Promise.resolve();
     const startedAt = readStartedAt(options);
-    const wasPassed = before && countRecognized(context, before, startedAt, storage) === 3;
-    if (!wasPassed && countRecognized(context, after, startedAt, storage) !== 3) return false;
+    const wasPassed = before && countRecognized(context, before, startedAt, storage) === context.required;
+    if (!wasPassed && countRecognized(context, after, startedAt, storage) !== context.required) return false;
     const evidence = wasPassed ? before : after;
     const canSave = () => {
       const current = snapshot();

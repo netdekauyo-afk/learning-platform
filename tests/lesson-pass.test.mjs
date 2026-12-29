@@ -124,7 +124,7 @@ test("第9時限の認定を0〜3枠まで計算し、3つ目を保存した時�
   assert.equal(f.writes.filter((k) => k === passKey()).length, 1);
 });
 
-test("重複正答や補助だけで別の枠を満たさず、2問・章練習・不正な授業IDは対象外", async () => {
+test("重複正答や補助だけで別の枠を満たさず、中学の2問・章練習・不正な授業IDは対象外", async () => {
   const f = fixture();
   f.put(Array(3).fill(event("correct", 1, ids[0])));
   f.values.set(key() + ":support", JSON.stringify(threeMains()));
@@ -352,4 +352,53 @@ test("授業パス・ブラウザーごとの実績は独立し、学習ホー�
   f.values.delete("classroom-study-home-settings");
   assert.equal(f.read().hasPassed, true);
   assert.equal(f.writes.includes("classroom-study-home-settings"), false);
+});
+
+const pair = {
+  lessonId: "em1-l009",
+  pathname: "/learning-platform/elementary/grade-1/math/lessons/em1-l009/questions.html",
+  slots: ["em1-l009-M1", "em1-l009-M2"].map(questionId => ({ level: "basic", questionId })),
+};
+
+test("小学校算数の2問は両方の○で合格し、再誤答と24時間後の再認定でも初回日時を保持する", async () => {
+  const f = fixture({ descriptor: pair });
+  const [a, b] = pair.slots.map(s => s.questionId);
+  assert.equal(f.read().currentlyPassed, false);
+  await f.submit(event("correct", 1, b));
+  await f.submit(event("correct", 2, b));
+  assert.equal(f.read().recognizedCount, 1);
+  assert.equal(f.record(), null);
+  await f.submit(event("correct", 3, a));
+  assert.equal(f.read().currentlyPassed, true);
+  assert.equal(f.read().firstPassedAt, at(3));
+  await f.submit(event("wrong", 4, b));
+  assert.equal(f.read().currentlyPassed, false);
+  assert.equal(f.read().hasPassed, true);
+  await f.submit(event("correct", wait + 3, b));
+  assert.equal(f.read().currentlyPassed, false);
+  await f.submit(event("correct", wait + 4, b));
+  assert.equal(f.read().currentlyPassed, true);
+  assert.equal(f.read().firstPassedAt, at(3));
+});
+
+test("小学校算数の既存の2問履歴を拡張子なしでも認識し、初回日時を推測しない", async () => {
+  const f = fixture({ descriptor: pair });
+  const rows = pair.slots.map((s, i) => event("correct", i, s.questionId));
+  f.put(rows);
+  assert.equal(f.read({ ...pair, pathname: pair.pathname.slice(0, -5) }).currentlyPassed, true);
+  assert.equal(await f.tracker.restore(), true);
+  assert.equal(f.record().firstPassedAt, null);
+  assert.deepEqual(JSON.parse(f.storage.getItem(key(pair))), rows);
+});
+
+test("小学校の他教科、1問、重複ID、補助問題を2問構成の算数として扱わない", () => {
+  for (const descriptor of [
+    { ...pair, pathname: pair.pathname.replace("/math/", "/science/") },
+    { ...pair, slots: pair.slots.slice(0, 1) },
+    { ...pair, slots: [pair.slots[0], pair.slots[0]] },
+    { ...pair, slots: [pair.slots[0], { level: "basic", questionId: "em1-l009-M1-S1" }] },
+  ]) {
+    assert.equal(readLessonPass(descriptor).status, "out-of-scope");
+    assert.equal(createLessonPassTracker(descriptor), null);
+  }
 });
