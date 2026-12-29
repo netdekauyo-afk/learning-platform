@@ -99,9 +99,9 @@ test("中・大項目の集計と、上位項目を端点に持つ必須辺を�
   assert.equal(all.get("big"), "習得済み");
 });
 
-test("現行の未対応項目と子のない中項目は全時限合格でも灰色", () => {
+test("子のない中項目は全時限合格でも灰色", () => {
   const states = assess(new Set(Object.keys(map.lessons)));
-  for (const id of ["M186", "M332", "M333"]) assert.equal(states.get(id), "未習得");
+  for (const id of ["M332", "M333"]) assert.equal(states.get(id), "未習得");
   for (const id of Object.keys(map.requiredLessons)) assert.equal(states.get(id), "習得済み");
 });
 
@@ -134,6 +134,11 @@ test('全マップを実際の認定履歴から再計算し、旧難易度履�
   }
   const model = curriculum(map, base, { storage });
   assert.deepEqual(model.readMastery(), { states: assess(passed), unreadable: false });
+  const solid = map.lessons['m1-l112'];
+  values.set(key(solid), JSON.stringify([1, 2, 3].map(i => row('m1-l112-M' + i))));
+  assert.equal(model.readMastery().states.get('M186'), '未習得');
+  values.set(key(solid), JSON.stringify(solid.mainIds.map(id => row(id))));
+  assert.equal(model.readMastery().states.get('M186'), '習得済み');
   const lesson = map.lessons['m1-l009'];
   values.set(key(lesson), JSON.stringify(lesson.mainIds.slice(0, 2).map(id => row(id))));
   passed.delete('m1-l009');
@@ -180,4 +185,9 @@ test("M237は中3第95・96時限の両方で直接習得", () => {
     assert.notEqual(assess(new Set([id])).get("M237"), "習得済み");
   }
   assert.equal(assess(new Set(map.requiredLessons.M237)).get("M237"), "習得済み");
+});
+
+test("M186は中1第112時限の合格で習得", () => {
+  assert.deepEqual(map.requiredLessons.M186, ["m1-l112"]);
+  assert.equal(assess(new Set(["m1-l112"])).get("M186"), "習得済み");
 });
