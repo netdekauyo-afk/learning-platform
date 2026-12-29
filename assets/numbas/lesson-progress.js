@@ -173,13 +173,13 @@ function prepareProgress(row) {
         const raw = await response.text();
         const exam = JSON.parse(raw.replace(/^\s*\/\/[^\n]*\r?\n/, ""));
         const questions = examQuestions(exam);
-        // These markers represent two independently marked, single-part questions.
-        if (questions.length !== 2 || questions.some(({ question }) => question.parts?.length !== 1)) return null;
+        // Japanese lessons can have a single check or the earlier two-question sequence.
+        if (![1, 2].includes(questions.length) || questions.some(({ question }) => question.parts?.length !== 1)) return null;
         let set = null;
         try { set = mainQuestionSet(exam); } catch { /* cached pre-unification exam */ }
         if (!set) {
           const ids = await questionIds(questions);
-          return new Set(ids).size === 2 ? { ids, context: null } : null;
+          return new Set(ids).size === questions.length ? { ids, context: null } : null;
         }
         return { ids: set.ids, context: await lessonHistoryContext(exam, set) };
       })().catch((error) => {
@@ -205,10 +205,12 @@ function prepareProgress(row) {
         ? normalizeHistory(records, { ...loaded.context, level: "basic" })
             .filter((record) => record.identified && record.role === "main" && record.level === "basic")
         : records;
-      const count = ids ? questionProgress(judged, ids, recognitionStartedAt) : 0;
+      const single = ids?.length === 1;
+      const count = single ? Number(isRecognizedCorrect(judged, ids[0], recognitionStartedAt))
+        : ids ? questionProgress(judged, ids, recognitionStartedAt) : 0;
       mark.hidden = count === 0;
-      mark.textContent = count === 2 ? marks.both : count === 1 ? marks.oneOfTwo : "";
-      const description = "基礎問題2問中" + count + "問正解";
+      mark.textContent = count === 2 ? marks.both : count === 1 ? (single ? marks.single : marks.oneOfTwo) : "";
+      const description = "基礎問題" + (ids?.length ?? 0) + "問中" + count + "問正解";
       mark.setAttribute("aria-label", description);
       mark.title = description;
     }).catch((error) => {
