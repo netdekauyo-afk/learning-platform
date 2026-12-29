@@ -51,6 +51,8 @@
       "pickingStrategy": "all-ordered",
       "pickQuestions": 0,
       "questionNames": [
+        "",
+        "",
         ""
       ],
       "variable_overrides": [],
@@ -71,7 +73,7 @@
             "description": ""
           },
           "statement": "<p>地震のゆれは、速いP波と、それよりおそいS波によって伝わります。P波が届いてからS波が届くまでの時間を初期微動継続時間といい、震源距離が長いほど長くなります。</p>",
-          "advice": "",
+          "advice": "<p>P波は120÷8＝15秒後、S波は120÷4＝30秒後に到着します。初期微動継続時間は30－15＝15秒です。</p>",
           "rulesets": {},
           "parts": [
             {
@@ -128,6 +130,206 @@
               "precisionMessage": "You have not given your answer to the correct precision.",
               "requirePrecision": false,
               "showPrecisionHint": true
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "all",
+          "maxMarks": 0,
+          "objectives": [],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": []
+        },
+        {
+          "name": "同じ波を二地点で追う",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "活きている地球",
+            "２章 ゆれる大地"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>同じ地震で、P波とS波はそれぞれ一定の速さでまっすぐ進んだとします。</p><table border=\"1\" style=\"width:100%;text-align:center;table-layout:fixed;overflow-wrap:anywhere\"><tr><th scope=\"col\">地点</th><th scope=\"col\">震源距離</th><th scope=\"col\">P波到着</th><th scope=\"col\">S波到着</th></tr><tr><th scope=\"row\">A</th><td>30 km</td><td>5秒後</td><td>10秒後</td></tr><tr><th scope=\"row\">B</th><td>90 km</td><td>15秒後</td><td>？</td></tr></table>",
+          "advice": "<p>Bの震源距離はAの3倍です。同じS波の移動時間も3倍なので、10×3＝30秒後です。</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "s1-l034-M2",
+              "marks": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "stepsPenalty": 0,
+              "steps": [
+                {
+                  "type": "information",
+                  "useCustomName": false,
+                  "customName": "",
+                  "marks": 0,
+                  "showCorrectAnswer": true,
+                  "showFeedbackIcon": true,
+                  "scripts": {},
+                  "variableReplacements": [],
+                  "variableReplacementStrategy": "originalfirst",
+                  "adaptiveMarkingPenalty": 0,
+                  "customMarkingAlgorithm": "",
+                  "extendBaseMarkingAlgorithm": true,
+                  "unitTests": [],
+                  "prompt": "<p>ヒント：AからBで震源距離が何倍になったか、S波の列に当てはめよう。</p>"
+                }
+              ],
+              "scripts": {},
+              "variableReplacements": [],
+              "variableReplacementStrategy": "originalfirst",
+              "adaptiveMarkingPenalty": 0,
+              "customMarkingAlgorithm": "",
+              "extendBaseMarkingAlgorithm": true,
+              "unitTests": [],
+              "prompt": "<p>BにS波が届くのは地震発生の何秒後ですか。1つ選びなさい。</p>",
+              "minMarks": 0,
+              "maxMarks": 1,
+              "shuffleChoices": true,
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "showCellAnswerState": true,
+              "choices": [
+                "30秒後",
+                "20秒後",
+                "15秒後",
+                "45秒後"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "<p>Bの震源距離はAの3倍です。同じS波の移動時間も3倍なので、10×3＝30秒後です。</p>",
+                "<p>20秒はAのS波の時間の2倍です。距離の比を確かめましょう。</p>",
+                "<p>15秒後はBにP波が届く時刻です。</p>",
+                "<p>BのP波到着までの時間をさらに3倍するのではなく、同じ波どうしを比べましょう。</p>"
+              ]
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "all",
+          "maxMarks": 0,
+          "objectives": [],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": []
+        },
+        {
+          "name": "ゆれの記録から距離を推定する",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "活きている地球",
+            "２章 ゆれる大地"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>同じ地震で、震源距離48 kmの地点では初期微動が6秒続きました。別の地点ではP波が9時15分58秒、S波が9時16分07秒に到着しました。初期微動継続時間は震源距離に比例します。</p>",
+          "advice": "<p>初期微動は2＋7＝9秒です。6秒で48 kmなので、48÷6×9＝72 kmです。</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "s1-l034-M3",
+              "marks": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "stepsPenalty": 0,
+              "steps": [
+                {
+                  "type": "information",
+                  "useCustomName": false,
+                  "customName": "",
+                  "marks": 0,
+                  "showCorrectAnswer": true,
+                  "showFeedbackIcon": true,
+                  "scripts": {},
+                  "variableReplacements": [],
+                  "variableReplacementStrategy": "originalfirst",
+                  "adaptiveMarkingPenalty": 0,
+                  "customMarkingAlgorithm": "",
+                  "extendBaseMarkingAlgorithm": true,
+                  "unitTests": [],
+                  "prompt": "<p>ヒント：分が変わるまでの秒数と、その後の秒数を合わせよう。</p>"
+                }
+              ],
+              "scripts": {},
+              "variableReplacements": [],
+              "variableReplacementStrategy": "originalfirst",
+              "adaptiveMarkingPenalty": 0,
+              "customMarkingAlgorithm": "",
+              "extendBaseMarkingAlgorithm": true,
+              "unitTests": [],
+              "prompt": "<p>別の地点の震源距離は何kmですか。1つ選びなさい。</p>",
+              "minMarks": 0,
+              "maxMarks": 1,
+              "shuffleChoices": true,
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "showCellAnswerState": true,
+              "choices": [
+                "56 km",
+                "64 km",
+                "72 km",
+                "120 km"
+              ],
+              "matrix": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "distractors": [
+                "<p>07秒という表示だけでは、前の分から続いている時間を数えられません。</p>",
+                "<p>58秒から次の分の00秒までの長さを確かめましょう。</p>",
+                "<p>初期微動は2＋7＝9秒です。6秒で48 kmなので、48÷6×9＝72 kmです。</p>",
+                "<p>二地点の継続時間を足すと、別の地点だけの距離にはなりません。</p>"
+              ]
             }
           ],
           "preamble": {

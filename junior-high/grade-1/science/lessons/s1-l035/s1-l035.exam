@@ -51,6 +51,8 @@
       "pickingStrategy": "all-ordered",
       "pickQuestions": 0,
       "questionNames": [
+        "",
+        "",
         ""
       ],
       "variable_overrides": [],
@@ -71,7 +73,7 @@
             "description": ""
           },
           "statement": "<p>地震のゆれの大きさを表すには、震度とマグニチュードが使われます。</p>",
-          "advice": "",
+          "advice": "<p>マグニチュードは地震の規模、震度はその場所でのゆれの強さです。震度は距離や地盤の影響を受けます。</p>",
           "rulesets": {},
           "parts": [
             {
@@ -127,10 +129,210 @@
                 0
               ],
               "distractors": [
-                "",
-                "",
-                "",
-                ""
+                "<p>震度は各地点でのゆれを表すので、一つの地震でも値が異なることがあります。</p>",
+                "<p>マグニチュードは地震の規模、震度はその場所でのゆれの強さです。震度は距離や地盤の影響を受けます。</p>",
+                "<p>同じ方法で求めた一つの地震の規模は、観測場所によって変わるものではありません。</p>",
+                "<p>遠くても地盤の影響で強くゆれることがあります。「必ず」と言えるか考えましょう。</p>"
+              ]
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "all",
+          "maxMarks": 0,
+          "objectives": [],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": []
+        },
+        {
+          "name": "地盤の違いを比べる二地点",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "活きている地球",
+            "２章 ゆれる大地"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>一つの地震の観測記録です。</p><table border=\"1\" style=\"width:100%;text-align:center;table-layout:fixed;overflow-wrap:anywhere\"><tr><th scope=\"col\">地点</th><th scope=\"col\">震源距離</th><th scope=\"col\">地盤</th><th scope=\"col\">震度</th></tr><tr><th scope=\"row\">A</th><td>15 km</td><td>硬い</td><td>4</td></tr><tr><th scope=\"row\">B</th><td>30 km</td><td>硬い</td><td>3</td></tr><tr><th scope=\"row\">C</th><td>30 km</td><td>軟らかい</td><td>5弱</td></tr><tr><th scope=\"row\">D</th><td>50 km</td><td>軟らかい</td><td>4</td></tr></table>",
+          "advice": "<p>BとCはともに30 kmで、地盤が異なります。今回は軟らかい地盤のCでより強くゆれました。</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "s1-l035-M2",
+              "marks": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "stepsPenalty": 0,
+              "steps": [
+                {
+                  "type": "information",
+                  "useCustomName": false,
+                  "customName": "",
+                  "marks": 0,
+                  "showCorrectAnswer": true,
+                  "showFeedbackIcon": true,
+                  "scripts": {},
+                  "variableReplacements": [],
+                  "variableReplacementStrategy": "originalfirst",
+                  "adaptiveMarkingPenalty": 0,
+                  "customMarkingAlgorithm": "",
+                  "extendBaseMarkingAlgorithm": true,
+                  "unitTests": [],
+                  "prompt": "<p>ヒント：同じ値にする列と、違う値を選ぶ列を決めよう。</p>"
+                }
+              ],
+              "scripts": {},
+              "variableReplacements": [],
+              "variableReplacementStrategy": "originalfirst",
+              "adaptiveMarkingPenalty": 0,
+              "customMarkingAlgorithm": "",
+              "extendBaseMarkingAlgorithm": true,
+              "unitTests": [],
+              "prompt": "<p>震源距離をそろえ、地盤の違いと震度の関係を調べるにはどの二地点を比べますか。1つ選びなさい。</p>",
+              "minMarks": 0,
+              "maxMarks": 1,
+              "shuffleChoices": true,
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "showCellAnswerState": true,
+              "choices": [
+                "AとB",
+                "AとD",
+                "CとD",
+                "BとC"
+              ],
+              "matrix": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "distractors": [
+                "<p>地盤は同じですが震源距離が違います。</p>",
+                "<p>震度は同じでも震源距離が異なります。</p>",
+                "<p>どちらも軟らかい地盤です。</p>",
+                "<p>BとCはともに30 kmで、地盤が異なります。今回は軟らかい地盤のCでより強くゆれました。</p>"
+              ]
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "all",
+          "maxMarks": 0,
+          "objectives": [],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": []
+        },
+        {
+          "name": "二つの地震のエネルギー",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "活きている地球",
+            "２章 ゆれる大地"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>地震XはM5.0、地震YはM7.0でした。マグニチュードが1増すごとに、放出されるエネルギーは約32倍になります。</p>",
+          "advice": "<p>Mが2増すので、32×32＝1024です。およそ1000倍と見積もれます。</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "s1-l035-M3",
+              "marks": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "stepsPenalty": 0,
+              "steps": [
+                {
+                  "type": "information",
+                  "useCustomName": false,
+                  "customName": "",
+                  "marks": 0,
+                  "showCorrectAnswer": true,
+                  "showFeedbackIcon": true,
+                  "scripts": {},
+                  "variableReplacements": [],
+                  "variableReplacementStrategy": "originalfirst",
+                  "adaptiveMarkingPenalty": 0,
+                  "customMarkingAlgorithm": "",
+                  "extendBaseMarkingAlgorithm": true,
+                  "unitTests": [],
+                  "prompt": "<p>ヒント：5から6、6から7と、一段ずつ倍率を考えよう。</p>"
+                }
+              ],
+              "scripts": {},
+              "variableReplacements": [],
+              "variableReplacementStrategy": "originalfirst",
+              "adaptiveMarkingPenalty": 0,
+              "customMarkingAlgorithm": "",
+              "extendBaseMarkingAlgorithm": true,
+              "unitTests": [],
+              "prompt": "<p>地震Yのエネルギーは地震Xのおよそ何倍ですか。1つ選びなさい。</p>",
+              "minMarks": 0,
+              "maxMarks": 1,
+              "shuffleChoices": true,
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "showCellAnswerState": true,
+              "choices": [
+                "2倍",
+                "32倍",
+                "1000倍",
+                "64倍"
+              ],
+              "matrix": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "distractors": [
+                "<p>2はマグニチュードの差です。エネルギーの倍率とは違います。</p>",
+                "<p>32倍は1段階増えたときの値です。</p>",
+                "<p>Mが2増すので、32×32＝1024です。およそ1000倍と見積もれます。</p>",
+                "<p>すでに増えた量がもう一度32倍になります。倍率を足す計算ではありません。</p>"
               ]
             }
           ],

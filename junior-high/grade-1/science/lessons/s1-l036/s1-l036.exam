@@ -51,6 +51,8 @@
       "pickingStrategy": "all-ordered",
       "pickQuestions": 0,
       "questionNames": [
+        "",
+        "",
         ""
       ],
       "variable_overrides": [],
@@ -71,7 +73,7 @@
             "description": ""
           },
           "statement": "<p>日本列島のまわりでは、海洋プレートが大陸プレートの下へ沈み込んでいます。</p>",
-          "advice": "",
+          "advice": "<p>沈み込みで岩盤が引きずられ、ひずみがたまります。岩盤が急にずれると地震波が出ます。</p>",
           "rulesets": {},
           "parts": [
             {
@@ -127,10 +129,210 @@
                 0
               ],
               "distractors": [
-                "",
-                "",
-                "",
-                ""
+                "<p>日本の海溝付近では、海のプレートは陸側の下に沈み込みます。</p>",
+                "<p>マグマの上昇と関係のない、岩盤のずれによる地震もあります。</p>",
+                "<p>沈み込みで岩盤が引きずられ、ひずみがたまります。岩盤が急にずれると地震波が出ます。</p>",
+                "<p>地震は陸のプレート内部に限らず、プレートの境界や沈み込むプレートの内部でも起こります。</p>"
+              ]
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "all",
+          "maxMarks": 0,
+          "objectives": [],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": []
+        },
+        {
+          "name": "震源の深さから読む傾き",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "活きている地球",
+            "２章 ゆれる大地"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>東北地方の断面で、沈み込むプレートに沿う震源を抜き出した模式的な記録です。</p><table border=\"1\" style=\"width:100%;text-align:center;table-layout:fixed;overflow-wrap:anywhere\"><tr><th scope=\"col\">位置</th><th scope=\"col\">震源の深さ</th></tr><tr><th scope=\"row\">太平洋側の海溝付近</th><td>20 km</td></tr><tr><th scope=\"row\">内陸</th><td>80 km</td></tr><tr><th scope=\"row\">日本海側</th><td>150 km</td></tr></table>",
+          "advice": "<p>太平洋側から日本海側へ20、80、150 kmと深くなり、プレートの傾きを読み取れます。</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "s1-l036-M2",
+              "marks": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "stepsPenalty": 0,
+              "steps": [
+                {
+                  "type": "information",
+                  "useCustomName": false,
+                  "customName": "",
+                  "marks": 0,
+                  "showCorrectAnswer": true,
+                  "showFeedbackIcon": true,
+                  "scripts": {},
+                  "variableReplacements": [],
+                  "variableReplacementStrategy": "originalfirst",
+                  "adaptiveMarkingPenalty": 0,
+                  "customMarkingAlgorithm": "",
+                  "extendBaseMarkingAlgorithm": true,
+                  "unitTests": [],
+                  "prompt": "<p>ヒント：深さは地表から下向きに測ります。値が増える方向をたどろう。</p>"
+                }
+              ],
+              "scripts": {},
+              "variableReplacements": [],
+              "variableReplacementStrategy": "originalfirst",
+              "adaptiveMarkingPenalty": 0,
+              "customMarkingAlgorithm": "",
+              "extendBaseMarkingAlgorithm": true,
+              "unitTests": [],
+              "prompt": "<p>この並びから、プレートはどちらへ傾いて沈み込むと考えられますか。1つ選びなさい。</p>",
+              "minMarks": 0,
+              "maxMarks": 1,
+              "shuffleChoices": true,
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "showCellAnswerState": true,
+              "choices": [
+                "太平洋側から日本海側へ深くなる。",
+                "日本海側から太平洋側へ深くなる。",
+                "どこでも同じ深さを保つ。",
+                "内陸で最も深くなり、日本海側で浅くなる。"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "<p>太平洋側から日本海側へ20、80、150 kmと深くなり、プレートの傾きを読み取れます。</p>",
+                "<p>表を日本海側から読むと、深さの数値はどう変わりますか。</p>",
+                "<p>三地点で深さがそろっているか確認しましょう。</p>",
+                "<p>内陸と日本海側でどちらの値が大きいか比べましょう。</p>"
+              ]
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "all",
+          "maxMarks": 0,
+          "objectives": [],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": []
+        },
+        {
+          "name": "浅い地震が加わったら",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "活きている地球",
+            "２章 ゆれる大地"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>ある内陸の地域では、沈み込んだプレートに沿って深さ90 km付近に震源が並びます。同じ地域の深さ10 kmで陸側の断層がずれたこともわかりました。</p>",
+          "advice": "<p>地表の位置が近くても、ずれた岩盤が違えば深さも異なります。陸側の浅い断層でも地震が起こります。</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "s1-l036-M3",
+              "marks": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "stepsPenalty": 0,
+              "steps": [
+                {
+                  "type": "information",
+                  "useCustomName": false,
+                  "customName": "",
+                  "marks": 0,
+                  "showCorrectAnswer": true,
+                  "showFeedbackIcon": true,
+                  "scripts": {},
+                  "variableReplacements": [],
+                  "variableReplacementStrategy": "originalfirst",
+                  "adaptiveMarkingPenalty": 0,
+                  "customMarkingAlgorithm": "",
+                  "extendBaseMarkingAlgorithm": true,
+                  "unitTests": [],
+                  "prompt": "<p>ヒント：地図で重なって見える点を、横から見た断面に描いてみよう。</p>"
+                }
+              ],
+              "scripts": {},
+              "variableReplacements": [],
+              "variableReplacementStrategy": "originalfirst",
+              "adaptiveMarkingPenalty": 0,
+              "customMarkingAlgorithm": "",
+              "extendBaseMarkingAlgorithm": true,
+              "unitTests": [],
+              "prompt": "<p>両方の記録をどう説明しますか。1つ選びなさい。</p>",
+              "minMarks": 0,
+              "maxMarks": 1,
+              "shuffleChoices": true,
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "showCellAnswerState": true,
+              "choices": [
+                "内陸では深い地震しか起きないので10 kmの記録を除く。",
+                "陸側の浅い断層と、沈み込んだプレートに沿う深い所の両方で地震が起こりうる。",
+                "地表の位置が近ければ震源の深さも等しくなる。",
+                "二つの深さを平均し、すべて深さ50 kmの地震とする。"
+              ],
+              "matrix": [
+                0,
+                1,
+                0,
+                0
+              ],
+              "distractors": [
+                "<p>深い震源の並びは、すべての内陸地震に当てはまる規則でしょうか。</p>",
+                "<p>地表の位置が近くても、ずれた岩盤が違えば深さも異なります。陸側の浅い断層でも地震が起こります。</p>",
+                "<p>震央の位置だけでは震源の深さは決まりません。</p>",
+                "<p>平均すると、二つの異なる深さにある地震の特徴が失われます。</p>"
               ]
             }
           ],

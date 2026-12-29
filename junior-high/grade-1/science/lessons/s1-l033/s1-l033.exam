@@ -51,6 +51,8 @@
       "pickingStrategy": "all-ordered",
       "pickQuestions": 0,
       "questionNames": [
+        "",
+        "",
         ""
       ],
       "variable_overrides": [],
@@ -71,7 +73,7 @@
             "description": ""
           },
           "statement": "<p>地震が起こると、地震計の記録には、はじめに小さいゆれが現れ、そのあとに大きいゆれが現れるという、2段階のゆれが記録されます。</p>",
-          "advice": "",
+          "advice": "<p>震源から同時に出たP波が先に、S波が後に届くため、初期微動に続いて主要動が現れます。</p>",
           "rulesets": {},
           "parts": [
             {
@@ -127,10 +129,210 @@
                 0
               ],
               "distractors": [
-                "",
-                "",
-                "",
-                ""
+                "<p>一つの地震でも、速さの違う波が別の時刻に到着します。</p>",
+                "<p>震源から同時に出たP波が先に、S波が後に届くため、初期微動に続いて主要動が現れます。</p>",
+                "<p>小さなゆれを起こした波が途中で別の波に変わったわけではありません。</p>",
+                "<p>建物がない場所でも、速さの違う地震波は時間差をもって届きます。</p>"
+              ]
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "all",
+          "maxMarks": 0,
+          "objectives": [],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": []
+        },
+        {
+          "name": "小さなゆれは何秒間か",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "活きている地球",
+            "２章 ゆれる大地"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>ある観測点の地震計の記録です。</p><table border=\"1\" style=\"width:100%;text-align:center;table-layout:fixed;overflow-wrap:anywhere\"><tr><th scope=\"col\">出来事</th><th scope=\"col\">時刻</th></tr><tr><th scope=\"row\">地震発生</th><td>10時00分00秒</td></tr><tr><th scope=\"row\">小さなゆれの開始</th><td>10時00分08秒</td></tr><tr><th scope=\"row\">大きなゆれの開始</th><td>10時00分14秒</td></tr></table>",
+          "advice": "<p>地震発生から8秒後にP波、14秒後にS波が届くので、14－8＝6秒です。</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "s1-l033-M2",
+              "marks": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "stepsPenalty": 0,
+              "steps": [
+                {
+                  "type": "information",
+                  "useCustomName": false,
+                  "customName": "",
+                  "marks": 0,
+                  "showCorrectAnswer": true,
+                  "showFeedbackIcon": true,
+                  "scripts": {},
+                  "variableReplacements": [],
+                  "variableReplacementStrategy": "originalfirst",
+                  "adaptiveMarkingPenalty": 0,
+                  "customMarkingAlgorithm": "",
+                  "extendBaseMarkingAlgorithm": true,
+                  "unitTests": [],
+                  "prompt": "<p>ヒント：地震が発生した時刻と、観測点がゆれ始めた時刻を区別しよう。</p>"
+                }
+              ],
+              "scripts": {},
+              "variableReplacements": [],
+              "variableReplacementStrategy": "originalfirst",
+              "adaptiveMarkingPenalty": 0,
+              "customMarkingAlgorithm": "",
+              "extendBaseMarkingAlgorithm": true,
+              "unitTests": [],
+              "prompt": "<p>初期微動継続時間は何秒ですか。1つ選びなさい。</p>",
+              "minMarks": 0,
+              "maxMarks": 1,
+              "shuffleChoices": true,
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "showCellAnswerState": true,
+              "choices": [
+                "8秒",
+                "6秒",
+                "14秒",
+                "22秒"
+              ],
+              "matrix": [
+                0,
+                1,
+                0,
+                0
+              ],
+              "distractors": [
+                "<p>8秒は発生から最初の波が届くまでの時間です。</p>",
+                "<p>地震発生から8秒後にP波、14秒後にS波が届くので、14－8＝6秒です。</p>",
+                "<p>14秒には観測点がまだゆれていなかった時間も含まれます。</p>",
+                "<p>二つの時刻の間の長さを求めるので、足し算ではありません。</p>"
+              ]
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "all",
+          "maxMarks": 0,
+          "objectives": [],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": []
+        },
+        {
+          "name": "地下と地表の二つの点",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "活きている地球",
+            "２章 ゆれる大地"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>断面図で、地下の岩盤が最初にずれた点をX、その真上の地表の点をY、地震計を置いた別の地点をZとしました。</p>",
+          "advice": "<p>波が出発した地下のXが震源、その真上の地表にあるYが震央です。</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "s1-l033-M3",
+              "marks": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "stepsPenalty": 0,
+              "steps": [
+                {
+                  "type": "information",
+                  "useCustomName": false,
+                  "customName": "",
+                  "marks": 0,
+                  "showCorrectAnswer": true,
+                  "showFeedbackIcon": true,
+                  "scripts": {},
+                  "variableReplacements": [],
+                  "variableReplacementStrategy": "originalfirst",
+                  "adaptiveMarkingPenalty": 0,
+                  "customMarkingAlgorithm": "",
+                  "extendBaseMarkingAlgorithm": true,
+                  "unitTests": [],
+                  "prompt": "<p>ヒント：地震計は波を受け取る側です。波が出た深さにも注目しよう。</p>"
+                }
+              ],
+              "scripts": {},
+              "variableReplacements": [],
+              "variableReplacementStrategy": "originalfirst",
+              "adaptiveMarkingPenalty": 0,
+              "customMarkingAlgorithm": "",
+              "extendBaseMarkingAlgorithm": true,
+              "unitTests": [],
+              "prompt": "<p>地震波が出発した点と震央を順に示したものはどれですか。1つ選びなさい。</p>",
+              "minMarks": 0,
+              "maxMarks": 1,
+              "shuffleChoices": true,
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "showCellAnswerState": true,
+              "choices": [
+                "YとX",
+                "ZとY",
+                "XとZ",
+                "XとY"
+              ],
+              "matrix": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "distractors": [
+                "<p>Yは地表です。岩盤がずれ始めた場所は地下にあります。</p>",
+                "<p>Zはゆれを記録した場所です。</p>",
+                "<p>観測点が必ず震源の真上にあるとは限りません。</p>",
+                "<p>波が出発した地下のXが震源、その真上の地表にあるYが震央です。</p>"
               ]
             }
           ],

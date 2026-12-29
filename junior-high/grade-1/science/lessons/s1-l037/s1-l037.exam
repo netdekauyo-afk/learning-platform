@@ -51,6 +51,8 @@
       "pickingStrategy": "all-ordered",
       "pickQuestions": 0,
       "questionNames": [
+        "",
+        "",
         ""
       ],
       "variable_overrides": [],
@@ -70,8 +72,8 @@
             "licence": "None specified",
             "description": ""
           },
-          "statement": "<p>火山の噴火では、溶岩や火山ガスなど、さまざまな噴出物が出てきます。その1つに、粒の直径が2mm以下の細かい粒である火山灰があります。</p>",
-          "advice": "",
+          "statement": "<p>火山の噴火では、溶岩や火山ガスなど、さまざまな噴出物が出てきます。その1つに、粒の直径が2 mm未満の細かい粒である火山灰があります。</p>",
+          "advice": "<p>マグマが細かく砕けると火山灰ができます。火山灰には岩石や鉱物、火山ガラスなどの粒が含まれます。</p>",
           "rulesets": {},
           "parts": [
             {
@@ -127,10 +129,210 @@
                 0
               ],
               "distractors": [
-                "",
-                "",
-                "",
-                ""
+                "<p>名前に灰とあっても、植物の燃えかすではありません。</p>",
+                "<p>気体が固まったものという説明では、岩石や鉱物の破片が含まれることを説明できません。</p>",
+                "<p>マグマが細かく砕けると火山灰ができます。火山灰には岩石や鉱物、火山ガラスなどの粒が含まれます。</p>",
+                "<p>風で運ばれることはありますが、風で運ばれた砂がすべて火山灰になるわけではありません。</p>"
+              ]
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "all",
+          "maxMarks": 0,
+          "objectives": [],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": []
+        },
+        {
+          "name": "火山灰と火山れきの境目",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "活きている地球",
+            "３章 火をふく大地"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>噴火で飛び出した粒の直径を測りました。</p><table border=\"1\" style=\"width:100%;text-align:center;table-layout:fixed;overflow-wrap:anywhere\"><tr><th scope=\"col\">粒</th><th scope=\"col\">直径</th></tr><tr><th scope=\"row\">P</th><td>0.8 mm</td></tr><tr><th scope=\"row\">Q</th><td>2.0 mm</td></tr><tr><th scope=\"row\">R</th><td>12 mm</td></tr><tr><th scope=\"row\">S</th><td>70 mm</td></tr></table>",
+          "advice": "<p>2.0 mmは2 mmと同じで下限を含みます。QとRはどちらも64 mm未満です。</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "s1-l037-M2",
+              "marks": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "stepsPenalty": 0,
+              "steps": [
+                {
+                  "type": "information",
+                  "useCustomName": false,
+                  "customName": "",
+                  "marks": 0,
+                  "showCorrectAnswer": true,
+                  "showFeedbackIcon": true,
+                  "scripts": {},
+                  "variableReplacements": [],
+                  "variableReplacementStrategy": "originalfirst",
+                  "adaptiveMarkingPenalty": 0,
+                  "customMarkingAlgorithm": "",
+                  "extendBaseMarkingAlgorithm": true,
+                  "unitTests": [],
+                  "prompt": "<p>ヒント：「以上」と「未満」では、境目の数を含むのはどちらかな。</p>"
+                }
+              ],
+              "scripts": {},
+              "variableReplacements": [],
+              "variableReplacementStrategy": "originalfirst",
+              "adaptiveMarkingPenalty": 0,
+              "customMarkingAlgorithm": "",
+              "extendBaseMarkingAlgorithm": true,
+              "unitTests": [],
+              "prompt": "<p>直径が2 mm以上、64 mm未満の火山れきにあたる粒をすべて選んだものはどれですか。1つ選びなさい。</p>",
+              "minMarks": 0,
+              "maxMarks": 1,
+              "shuffleChoices": true,
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "showCellAnswerState": true,
+              "choices": [
+                "PとQ",
+                "Rだけ",
+                "QとR",
+                "RとS"
+              ],
+              "matrix": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "distractors": [
+                "<p>Pは下限の2 mmに達していません。</p>",
+                "<p>境目ちょうどのQが「以上」に含まれるか考えましょう。</p>",
+                "<p>2.0 mmは2 mmと同じで下限を含みます。QとRはどちらも64 mm未満です。</p>",
+                "<p>Sは上限の64 mmを超えています。</p>"
+              ]
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "all",
+          "maxMarks": 0,
+          "objectives": [],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": []
+        },
+        {
+          "name": "今は噴火していない火山",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "活きている地球",
+            "３章 火をふく大地"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>三つの火山について、噴火の時期と現在の噴気活動を調べました。</p><table border=\"1\" style=\"width:100%;text-align:center;table-layout:fixed;overflow-wrap:anywhere\"><tr><th scope=\"col\">火山</th><th scope=\"col\">最後の噴火</th><th scope=\"col\">現在の活発な噴気活動</th></tr><tr><th scope=\"row\">A</th><td>3000年前</td><td>なし</td></tr><tr><th scope=\"row\">B</th><td>3万年前</td><td>あり</td></tr><tr><th scope=\"row\">C</th><td>5万年前</td><td>なし</td></tr></table>",
+          "advice": "<p>Aは噴火の時期、Bは現在の噴気活動という別々の条件に当てはまります。どちらか一つで十分です。</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "s1-l037-M3",
+              "marks": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "stepsPenalty": 0,
+              "steps": [
+                {
+                  "type": "information",
+                  "useCustomName": false,
+                  "customName": "",
+                  "marks": 0,
+                  "showCorrectAnswer": true,
+                  "showFeedbackIcon": true,
+                  "scripts": {},
+                  "variableReplacements": [],
+                  "variableReplacementStrategy": "originalfirst",
+                  "adaptiveMarkingPenalty": 0,
+                  "customMarkingAlgorithm": "",
+                  "extendBaseMarkingAlgorithm": true,
+                  "unitTests": [],
+                  "prompt": "<p>ヒント：二つの条件を両方満たす必要があるか、定義を読み直そう。</p>"
+                }
+              ],
+              "scripts": {},
+              "variableReplacements": [],
+              "variableReplacementStrategy": "originalfirst",
+              "adaptiveMarkingPenalty": 0,
+              "customMarkingAlgorithm": "",
+              "extendBaseMarkingAlgorithm": true,
+              "unitTests": [],
+              "prompt": "<p>おおむね過去1万年以内に噴火したか、現在活発な噴気活動があるものを活火山とします。該当するものはどれですか。1つ選びなさい。</p>",
+              "minMarks": 0,
+              "maxMarks": 1,
+              "shuffleChoices": true,
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "showCellAnswerState": true,
+              "choices": [
+                "AとB",
+                "Aだけ",
+                "Bだけ",
+                "BとC"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "<p>Aは噴火の時期、Bは現在の噴気活動という別々の条件に当てはまります。どちらか一つで十分です。</p>",
+                "<p>最後の噴火が古くても、現在の活動から判断できる場合があります。</p>",
+                "<p>今の噴気活動だけでなく、噴火の時期も見ましょう。</p>",
+                "<p>Cはどちらの条件を満たすか、二つの欄を確かめましょう。</p>"
               ]
             }
           ],
