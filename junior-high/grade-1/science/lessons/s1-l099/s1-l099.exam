@@ -70,8 +70,8 @@
             "licence": "None specified",
             "description": ""
           },
-          "statement": "<p>物体にはたらく2つの力がつり合っていると、静止している物体は静止し続け、動いている物体は一定の速さで動き続けます。</p>",
-          "advice": "",
+          "statement": "<p>水平な床で、物体に水平方向にはたらく力は引く力と摩擦力だけとします。物体はまっすぐ進んでいます。</p>",
+          "advice": "<p>水平に一定の速さでまっすぐ進むので、摩擦力は引く力と逆向きで大きさは等しく2.4 Nです。</p>",
           "rulesets": {},
           "parts": [
             {
@@ -111,7 +111,7 @@
                   "customMarkingAlgorithm": "",
                   "extendBaseMarkingAlgorithm": true,
                   "unitTests": [],
-                  "prompt": "<p>ヒント：一定の速さで動いているとき、引く力と摩擦力はつり合っています。つり合う2力の大きさの関係を思い出そう。</p>"
+                  "prompt": "<p>ヒント：速さも向きも変わらないとき、水平方向の二つの力にはどんな関係があるかな。</p>"
                 }
               ],
               "scripts": {},
@@ -128,6 +128,206 @@
               "precisionMessage": "You have not given your answer to the correct precision.",
               "requirePrecision": false,
               "showPrecisionHint": true
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "all",
+          "maxMarks": 0,
+          "objectives": [],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": []
+        },
+        {
+          "name": "静止している箱の摩擦力",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "光・音・力による現象",
+            "３章 力による現象"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>水平な床の箱を右に1 Nで引いても、右に3 Nで引いても、箱は静止し続けました。水平には引く力と摩擦力だけがはたらきます。</p>",
+          "advice": "<p>箱が静止している間は引く力につり合うので、摩擦力は左向きで1 Nから3 Nに増えます。</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "s1-l099-M2",
+              "marks": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "stepsPenalty": 0,
+              "steps": [
+                {
+                  "type": "information",
+                  "useCustomName": false,
+                  "customName": "",
+                  "marks": 0,
+                  "showCorrectAnswer": true,
+                  "showFeedbackIcon": true,
+                  "scripts": {},
+                  "variableReplacements": [],
+                  "variableReplacementStrategy": "originalfirst",
+                  "adaptiveMarkingPenalty": 0,
+                  "customMarkingAlgorithm": "",
+                  "extendBaseMarkingAlgorithm": true,
+                  "unitTests": [],
+                  "prompt": "<p>ヒント：静止している各場面で左右の力を比べよう。</p>"
+                }
+              ],
+              "scripts": {},
+              "variableReplacements": [],
+              "variableReplacementStrategy": "originalfirst",
+              "adaptiveMarkingPenalty": 0,
+              "customMarkingAlgorithm": "",
+              "extendBaseMarkingAlgorithm": true,
+              "unitTests": [],
+              "prompt": "<p>摩擦力はどう変わりましたか。1つ選びなさい。</p>",
+              "minMarks": 0,
+              "maxMarks": 1,
+              "shuffleChoices": true,
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "showCellAnswerState": true,
+              "choices": [
+                "左向き1 Nから左向き3 N",
+                "右向き1 Nから右向き3 N",
+                "左向き3 Nのまま",
+                "どちらも0 N"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "<p>箱が静止している間は引く力につり合うので、摩擦力は左向きで1 Nから3 Nに増えます。</p>",
+                "<p>引く力と同じ向きではつり合いません。</p>",
+                "<p>最初から3 Nでは左向きが大きくなります。</p>",
+                "<p>動き出す前にも摩擦力ははたらきます。</p>"
+              ]
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "all",
+          "maxMarks": 0,
+          "objectives": [],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": []
+        },
+        {
+          "name": "床が箱を支える力",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "光・音・力による現象",
+            "３章 力による現象"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>重さ8 Nの箱を水平な床に置き、手で真上から2 Nの力で押さえました。箱は静止しています。</p>",
+          "advice": "<p>重力8 Nと手の力2 Nがともに下向きなので、床は上向きに10 Nで箱を支えます。</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "s1-l099-M3",
+              "marks": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "stepsPenalty": 0,
+              "steps": [
+                {
+                  "type": "information",
+                  "useCustomName": false,
+                  "customName": "",
+                  "marks": 0,
+                  "showCorrectAnswer": true,
+                  "showFeedbackIcon": true,
+                  "scripts": {},
+                  "variableReplacements": [],
+                  "variableReplacementStrategy": "originalfirst",
+                  "adaptiveMarkingPenalty": 0,
+                  "customMarkingAlgorithm": "",
+                  "extendBaseMarkingAlgorithm": true,
+                  "unitTests": [],
+                  "prompt": "<p>ヒント：箱が下向きに受ける力をすべて数えよう。</p>"
+                }
+              ],
+              "scripts": {},
+              "variableReplacements": [],
+              "variableReplacementStrategy": "originalfirst",
+              "adaptiveMarkingPenalty": 0,
+              "customMarkingAlgorithm": "",
+              "extendBaseMarkingAlgorithm": true,
+              "unitTests": [],
+              "prompt": "<p>床から箱にはたらく垂直抗力はどれですか。1つ選びなさい。</p>",
+              "minMarks": 0,
+              "maxMarks": 1,
+              "shuffleChoices": true,
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "showCellAnswerState": true,
+              "choices": [
+                "上向き10 N",
+                "上向き8 N",
+                "上向き6 N",
+                "下向き10 N"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "<p>重力8 Nと手の力2 Nがともに下向きなので、床は上向きに10 Nで箱を支えます。</p>",
+                "<p>手で押す力も加わります。</p>",
+                "<p>手の力は重力と同じ向きです。</p>",
+                "<p>床が箱を押す向きは上です。</p>"
+              ]
             }
           ],
           "preamble": {
