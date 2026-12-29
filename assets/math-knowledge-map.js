@@ -116,7 +116,7 @@ function parseRoute(hash, model) {
   const nodes = model.data.nodes;
   const valid = path.every((id, index) => {
     const node = nodes[id];
-    return /^M\d{3}$/.test(id) && node?.school === "中" &&
+    return /^[A-Z]\d{1,3}(?:-\d+)?$/.test(id) && node?.school === (model.data.school ?? "中") &&
       (index === 0 ? model.data.domains.includes(node.parentId) : node.parentId === path[index - 1]);
   });
   return valid ? { mode: "cylinder", path } : null;
@@ -171,7 +171,9 @@ function materials(container, id, model) {
     for (const key of lessons) {
       const lesson = data.lessons[key];
       const row = element("li");
-      row.append(element("span", "", "中" + lesson.grade + " 第" + Number(key.split("-l")[1]) + "時限　" + lesson.name));
+      const required = data.school === "小" && data.requiredLessons[id].includes(key);
+      const prefix = required ? (lesson.mainIds ? "判定対象　" : "判定対象（問題公開待ち）　") : "";
+      row.append(element("span", "", prefix + (data.school ?? "中") + lesson.grade + " 第" + Number(key.split("-l")[1]) + "時限　" + lesson.name));
       const links = element("span", "map-links");
       for (const [kind, name] of [["summary", "要約"], ["questions", "問題"], ["lesson", "動画"]]) {
         if (!lesson.materials[kind]) continue;
@@ -190,7 +192,7 @@ function materials(container, id, model) {
     const list = element("ul", "map-cross");
     for (const next of new Set(ids)) {
       const node = data.nodes[next];
-      if (node.school !== "中") {
+      if (node.school !== (data.school ?? "中")) {
         // Elementary prerequisites may only open an existing published resource.
         for (const key of data.materialLessons[next] || []) {
           const href = data.lessons[key].materials.summary;
@@ -208,7 +210,12 @@ function materials(container, id, model) {
     if (list.childElementCount) container.append(element("h3", "", heading), list);
   }
   knowledgeLinks("関連知識", data.related.flatMap(([a, b]) => a === id ? [b] : b === id ? [a] : []));
-  knowledgeLinks("復習", data.prerequisites.filter(([, target]) => target === id).map(([source]) => source));
+  const before = data.prerequisites.filter(([, target]) => target === id);
+  if (data.school === "小") {
+    for (const kind of ["必須", "推奨"]) {
+      knowledgeLinks("復習（" + kind + "）", before.filter(([, , strength]) => strength === kind).map(([source]) => source));
+    }
+  } else knowledgeLinks("復習", before.map(([source]) => source));
 }
 
 function cylinderView(content, route, model) {
@@ -230,7 +237,7 @@ function cylinderView(content, route, model) {
   heading.tabIndex = -1;
   const back = element("div", "map-back");
   back.append(button("一つ上", () => { location.hash = routeFor(path.slice(0, -1)); }),
-    button("4分野へ", () => { location.hash = routeFor([]); }));
+    button(data.domains.length + "分野へ", () => { location.hash = routeFor([]); }));
   content.append(heading, back);
   const ids = data.orderByParent[id];
   if (ids?.length) content.append(cylinder(ids, model, true));
