@@ -99,10 +99,22 @@ test("中・大項目の集計と、上位項目を端点に持つ必須辺を�
   assert.equal(all.get("big"), "習得済み");
 });
 
-test("子のない中項目は全時限合格でも灰色", () => {
-  const states = assess(new Set(Object.keys(map.lessons)));
-  for (const id of ["M332", "M333"]) assert.equal(states.get(id), "未習得");
-  for (const id of Object.keys(map.requiredLessons)) assert.equal(states.get(id), "習得済み");
+test("M332・M333は対応する3時限の全合格で直接習得する", () => {
+  for (const [id, lessons] of Object.entries({
+    M332: ["m1-l002", "m1-l003", "m1-l004"],
+    M333: ["m1-l119", "m1-l124", "m1-l125"]
+  })) {
+    assert.deepEqual(map.requiredLessons[id], lessons);
+    assert.equal(assess(new Set(lessons)).get(id), "習得済み");
+    for (const missing of lessons) {
+      const passed = new Set(Object.keys(map.lessons));
+      passed.delete(missing);
+      const states = assess(passed);
+      for (let at = id; at; at = map.nodes[at].parentId) {
+        assert.equal(states.get(at), "未習得", missing + " / " + at);
+      }
+    }
+  }
 });
 
 import { readPublishedMainIds } from '../scripts/build-math-knowledge-map.mjs';
@@ -134,6 +146,10 @@ test('全マップを実際の認定履歴から再計算し、旧難易度履�
   }
   const model = curriculum(map, base, { storage });
   assert.deepEqual(model.readMastery(), { states: assess(passed), unreadable: false });
+  const allCorrect = model.readMastery();
+  for (const [id, node] of Object.entries(map.nodes)) {
+    if (node.school === "中") assert.equal(allCorrect.states.get(id), "習得済み", id);
+  }
   const solid = map.lessons['m1-l112'];
   values.set(key(solid), JSON.stringify([1, 2, 3].map(i => row('m1-l112-M' + i))));
   assert.equal(model.readMastery().states.get('M186'), '未習得');
