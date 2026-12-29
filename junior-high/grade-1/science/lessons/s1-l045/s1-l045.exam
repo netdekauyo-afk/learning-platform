@@ -51,6 +51,8 @@
       "pickingStrategy": "all-ordered",
       "pickQuestions": 0,
       "questionNames": [
+        "",
+        "",
         ""
       ],
       "variable_overrides": [],
@@ -71,7 +73,7 @@
             "description": ""
           },
           "statement": "<p>堆積岩は、岩石をつくる粒の大きさや成分の違いをもとに分類できます。</p>",
-          "advice": "",
+          "advice": "<p>直径2 mm以上の粒をれきと呼びます。れきが主に集まって固まった堆積岩がれき岩です。</p>",
           "rulesets": {},
           "parts": [
             {
@@ -97,7 +99,7 @@
                   "customMarkingAlgorithm": "",
                   "extendBaseMarkingAlgorithm": true,
                   "unitTests": [],
-                  "prompt": "<p>ヒント：粒の大きさの基準は、2mm以上が「れき」、2mmから16分の1mmが「砂」、それより小さいものが「泥」です。</p>"
+                  "prompt": "<p>ヒント：砂の粒は直径1/16 mm以上、2 mm未満です。砂より大きい粒と小さい粒をそれぞれ何と呼ぶかな。</p>"
                 }
               ],
               "scripts": {},
@@ -127,10 +129,210 @@
                 0
               ],
               "distractors": [
-                "",
-                "",
-                "",
-                ""
+                "<p>砂岩の主な粒は直径2 mm未満です。境目を含むかに注目しましょう。</p>",
+                "<p>直径2 mm以上の粒をれきと呼びます。れきが主に集まって固まった堆積岩がれき岩です。</p>",
+                "<p>泥岩は砂よりも細かな粒が主な材料です。</p>",
+                "<p>凝灰岩は火山灰などが積もって固まった岩石です。</p>"
+              ]
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "all",
+          "maxMarks": 0,
+          "objectives": [],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": []
+        },
+        {
+          "name": "境目の粒を分類する",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "活きている地球",
+            "４章 語る大地"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>主な粒が土砂である堆積岩の記録です。砂の直径は1/16 mm以上、2 mm未満とします。</p><table border=\"1\" style=\"width:100%;text-align:center;table-layout:fixed;overflow-wrap:anywhere\"><tr><th scope=\"col\">標本</th><th scope=\"col\">主な粒の直径</th></tr><tr><th scope=\"row\">A</th><td>1/32 mm</td></tr><tr><th scope=\"row\">B</th><td>1/16 mm</td></tr><tr><th scope=\"row\">C</th><td>1 mm</td></tr><tr><th scope=\"row\">D</th><td>2 mm</td></tr></table>",
+          "advice": "<p>下限の1/16 mmは含み、上限の2 mmは含みません。BとCが砂の範囲に入ります。</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "s1-l045-M2",
+              "marks": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "stepsPenalty": 0,
+              "steps": [
+                {
+                  "type": "information",
+                  "useCustomName": false,
+                  "customName": "",
+                  "marks": 0,
+                  "showCorrectAnswer": true,
+                  "showFeedbackIcon": true,
+                  "scripts": {},
+                  "variableReplacements": [],
+                  "variableReplacementStrategy": "originalfirst",
+                  "adaptiveMarkingPenalty": 0,
+                  "customMarkingAlgorithm": "",
+                  "extendBaseMarkingAlgorithm": true,
+                  "unitTests": [],
+                  "prompt": "<p>ヒント：下限の「以上」と上限の「未満」は、境目を含むかな。</p>"
+                }
+              ],
+              "scripts": {},
+              "variableReplacements": [],
+              "variableReplacementStrategy": "originalfirst",
+              "adaptiveMarkingPenalty": 0,
+              "customMarkingAlgorithm": "",
+              "extendBaseMarkingAlgorithm": true,
+              "unitTests": [],
+              "prompt": "<p>砂岩に分類される標本をすべて選んだものはどれですか。1つ選びなさい。</p>",
+              "minMarks": 0,
+              "maxMarks": 1,
+              "shuffleChoices": true,
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "showCellAnswerState": true,
+              "choices": [
+                "AとB",
+                "BとC",
+                "CとD",
+                "Cだけ"
+              ],
+              "matrix": [
+                0,
+                1,
+                0,
+                0
+              ],
+              "distractors": [
+                "<p>1/32 mmは1/16 mmより小さいので、Aの粒は砂より細かい粒です。</p>",
+                "<p>下限の1/16 mmは含み、上限の2 mmは含みません。BとCが砂の範囲に入ります。</p>",
+                "<p>Dの粒はちょうど2 mmです。上限を含むか確かめましょう。</p>",
+                "<p>下限と等しい粒を「以上」に含めるか考えましょう。</p>"
+              ]
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "all",
+          "maxMarks": 0,
+          "objectives": [],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": []
+        },
+        {
+          "name": "白い岩石の正体",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "活きている地球",
+            "４章 語る大地"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>石灰岩とチャートを一つずつ用意し、先生がうすい塩酸で調べました。白っぽい標本Xは泡が出ず、鉄のくぎでも傷がつきにくく、標本Yは泡が出ました。</p>",
+          "advice": "<p>石灰岩の主成分は炭酸カルシウムです。塩酸との反応で二酸化炭素が発生し、泡が見られます。</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "s1-l045-M3",
+              "marks": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "stepsPenalty": 0,
+              "steps": [
+                {
+                  "type": "information",
+                  "useCustomName": false,
+                  "customName": "",
+                  "marks": 0,
+                  "showCorrectAnswer": true,
+                  "showFeedbackIcon": true,
+                  "scripts": {},
+                  "variableReplacements": [],
+                  "variableReplacementStrategy": "originalfirst",
+                  "adaptiveMarkingPenalty": 0,
+                  "customMarkingAlgorithm": "",
+                  "extendBaseMarkingAlgorithm": true,
+                  "unitTests": [],
+                  "prompt": "<p>ヒント：同じ色でも、二つの岩石をつくる主成分は違います。</p>"
+                }
+              ],
+              "scripts": {},
+              "variableReplacements": [],
+              "variableReplacementStrategy": "originalfirst",
+              "adaptiveMarkingPenalty": 0,
+              "customMarkingAlgorithm": "",
+              "extendBaseMarkingAlgorithm": true,
+              "unitTests": [],
+              "prompt": "<p>Yから泡が出た理由として適切なものはどれですか。1つ選びなさい。</p>",
+              "minMarks": 0,
+              "maxMarks": 1,
+              "shuffleChoices": true,
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "showCellAnswerState": true,
+              "choices": [
+                "チャートの二酸化ケイ素が塩酸と反応した。",
+                "岩石の白い部分はどれも塩酸で泡を出す。",
+                "硬い岩石ほど塩酸に触れると空気を出す。",
+                "石灰岩の炭酸カルシウムが塩酸と反応して二酸化炭素が生じた。"
+              ],
+              "matrix": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "distractors": [
+                "<p>チャートは今回の試験で泡を出さない方の岩石です。</p>",
+                "<p>Xも白っぽいのに泡は出ていません。</p>",
+                "<p>硬さの記録だけでは、気体が発生する理由を説明できません。</p>",
+                "<p>石灰岩の主成分は炭酸カルシウムです。塩酸との反応で二酸化炭素が発生し、泡が見られます。</p>"
               ]
             }
           ],

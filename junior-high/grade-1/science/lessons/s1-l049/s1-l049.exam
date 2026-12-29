@@ -51,6 +51,8 @@
       "pickingStrategy": "all-ordered",
       "pickQuestions": 0,
       "questionNames": [
+        "",
+        "",
         ""
       ],
       "variable_overrides": [],
@@ -70,8 +72,8 @@
             "licence": "None specified",
             "description": ""
           },
-          "statement": "<p>ある地域の地層を調べると、上から順に「砂岩の層、凝灰岩の層、泥岩の層」と重なっていて、泥岩の層からはアンモナイトの化石が見つかりました。</p>",
-          "advice": "",
+          "statement": "<p>ある地域の地層を調べると、上から順に「砂岩の層、凝灰岩の層、泥岩の層」と重なっていて、泥岩の層からはアンモナイトの化石が見つかりました。</p><p>地層の上下は逆転しておらず、この化石は中生代にだけ生息した種類で、古い層からの混入はありません。</p>",
+          "advice": "<p>中生代に生息した種類と確認できた化石が、その層の堆積時代を推測する手がかりになります。</p>",
           "rulesets": {},
           "parts": [
             {
@@ -97,7 +99,7 @@
                   "customMarkingAlgorithm": "",
                   "extendBaseMarkingAlgorithm": true,
                   "unitTests": [],
-                  "prompt": "<p>ヒント：アンモナイトは示準化石です。また、地層は下の層ほど古いこと、凝灰岩が何からできたかもあわせて考えよう。</p>"
+                  "prompt": "<p>ヒント：化石の種類が示す時代と、その化石が見つかった層を結びつけよう。</p>"
                 }
               ],
               "scripts": {},
@@ -127,10 +129,210 @@
                 0
               ],
               "distractors": [
-                "",
-                "",
-                "",
-                ""
+                "<p>中生代に生息した種類と確認できた化石が、その層の堆積時代を推測する手がかりになります。</p>",
+                "<p>上下が逆転していないので、砂岩と泥岩のどちらが下にあるか見直しましょう。</p>",
+                "<p>凝灰岩の主な材料は噴火で出た火山灰などです。</p>",
+                "<p>材料が異なる層が順に重なっており、すべてが一度に積もったと考える根拠はありません。</p>"
+              ]
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "all",
+          "maxMarks": 0,
+          "objectives": [],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": []
+        },
+        {
+          "name": "地震計の二つの記録",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "活きている地球",
+            "４章 語る大地"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>同じ地震の記録です。初期微動継続時間は震源距離に比例するとします。</p><table border=\"1\" style=\"width:100%;text-align:center;table-layout:fixed;overflow-wrap:anywhere\"><tr><th scope=\"col\">地点</th><th scope=\"col\">P波到着</th><th scope=\"col\">S波到着</th><th scope=\"col\">震源距離</th></tr><tr><th scope=\"row\">A</th><td>発生10秒後</td><td>発生18秒後</td><td>60 km</td></tr><tr><th scope=\"row\">B</th><td>発生15秒後</td><td>発生27秒後</td><td>不明</td></tr></table>",
+          "advice": "<p>Aは18－10＝8秒、Bは27－15＝12秒です。距離も12÷8＝1.5倍なので60×1.5＝90 kmです。</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "s1-l049-M2",
+              "marks": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "stepsPenalty": 0,
+              "steps": [
+                {
+                  "type": "information",
+                  "useCustomName": false,
+                  "customName": "",
+                  "marks": 0,
+                  "showCorrectAnswer": true,
+                  "showFeedbackIcon": true,
+                  "scripts": {},
+                  "variableReplacements": [],
+                  "variableReplacementStrategy": "originalfirst",
+                  "adaptiveMarkingPenalty": 0,
+                  "customMarkingAlgorithm": "",
+                  "extendBaseMarkingAlgorithm": true,
+                  "unitTests": [],
+                  "prompt": "<p>ヒント：各地点で二つの波の到着時間の差を出し、BがAの何倍か調べよう。</p>"
+                }
+              ],
+              "scripts": {},
+              "variableReplacements": [],
+              "variableReplacementStrategy": "originalfirst",
+              "adaptiveMarkingPenalty": 0,
+              "customMarkingAlgorithm": "",
+              "extendBaseMarkingAlgorithm": true,
+              "unitTests": [],
+              "prompt": "<p>Bの震源距離は何kmと推定できますか。1つ選びなさい。</p>",
+              "minMarks": 0,
+              "maxMarks": 1,
+              "shuffleChoices": true,
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "showCellAnswerState": true,
+              "choices": [
+                "40 km",
+                "90 km",
+                "120 km",
+                "150 km"
+              ],
+              "matrix": [
+                0,
+                1,
+                0,
+                0
+              ],
+              "distractors": [
+                "<p>Bでは初期微動が長くなっています。Aより近いという結果と合うでしょうか。</p>",
+                "<p>Aは18－10＝8秒、Bは27－15＝12秒です。距離も12÷8＝1.5倍なので60×1.5＝90 kmです。</p>",
+                "<p>距離が2倍なら、時間差もAの2倍になるか確かめましょう。</p>",
+                "<p>二地点の時間差を足すのではなく、比を使います。</p>"
+              ]
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "all",
+          "maxMarks": 0,
+          "objectives": [],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": []
+        },
+        {
+          "name": "岩石と地層から別々の過去を読む",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "活きている地球",
+            "４章 語る大地"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>同じ地域から二つの記録が届きました。標本Xは同じくらいの大きさの結晶が組み合う火成岩です。地層Yには浅い海の貝が生きていた姿勢のまま化石になっています。</p>",
+          "advice": "<p>Xの等粒状組織はゆっくり冷えた手がかりです。Yの貝はその場にすんでいたので、浅い海という堆積環境を推測できます。</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "s1-l049-M3",
+              "marks": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "stepsPenalty": 0,
+              "steps": [
+                {
+                  "type": "information",
+                  "useCustomName": false,
+                  "customName": "",
+                  "marks": 0,
+                  "showCorrectAnswer": true,
+                  "showFeedbackIcon": true,
+                  "scripts": {},
+                  "variableReplacements": [],
+                  "variableReplacementStrategy": "originalfirst",
+                  "adaptiveMarkingPenalty": 0,
+                  "customMarkingAlgorithm": "",
+                  "extendBaseMarkingAlgorithm": true,
+                  "unitTests": [],
+                  "prompt": "<p>ヒント：結晶は冷え方の手がかりです。貝のすみかからわかるのは時代かな、環境かな。</p>"
+                }
+              ],
+              "scripts": {},
+              "variableReplacements": [],
+              "variableReplacementStrategy": "originalfirst",
+              "adaptiveMarkingPenalty": 0,
+              "customMarkingAlgorithm": "",
+              "extendBaseMarkingAlgorithm": true,
+              "unitTests": [],
+              "prompt": "<p>それぞれの記録から推測できることを正しく組み合わせたものはどれですか。1つ選びなさい。</p>",
+              "minMarks": 0,
+              "maxMarks": 1,
+              "shuffleChoices": true,
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "showCellAnswerState": true,
+              "choices": [
+                "Xは急冷した。Yは浅い海でできた。",
+                "Xはゆっくり冷えた。Yは必ず中生代にできた。",
+                "Xは火山灰が積もった。Yは陸上でできた。",
+                "Xは地下深くでゆっくり冷えた。Yは浅い海でできた。"
+              ],
+              "matrix": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "distractors": [
+                "<p>Xでは全体に結晶が育っています。育つ時間は十分にあったでしょうか。</p>",
+                "<p>貝が浅い海にすむという情報だけでは、年代を中生代に限定できません。</p>",
+                "<p>Xはマグマが冷えてできた火成岩です。Yの貝がどこにすんでいたかも確認しましょう。</p>",
+                "<p>Xの等粒状組織はゆっくり冷えた手がかりです。Yの貝はその場にすんでいたので、浅い海という堆積環境を推測できます。</p>"
               ]
             }
           ],

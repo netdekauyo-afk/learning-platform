@@ -51,6 +51,8 @@
       "pickingStrategy": "all-ordered",
       "pickQuestions": 0,
       "questionNames": [
+        "",
+        "",
         ""
       ],
       "variable_overrides": [],
@@ -70,8 +72,8 @@
             "licence": "None specified",
             "description": ""
           },
-          "statement": "<p>東西に離れた2つの地点A（東側）とB（西側）で地層を調べ、柱状図をつくりました。どちらの地点でも同じ火山灰の層（かぎ層）が見つかり、その標高は、地点Aでは120m、地点Bでは100mでした。</p>",
-          "advice": "",
+          "statement": "<p>東西に離れた2つの地点A（東側）とB（西側）で地層を調べ、柱状図をつくりました。どちらの地点でも同じ火山灰の層（かぎ層）が見つかり、その標高は、地点Aでは120m、地点Bでは100mでした。</p><p>標高は同じかぎ層の上面で測り、二地点の間でその面が一直線に続くとします。</p>",
+          "advice": "<p>東のAが120 m、西のBが100 mです。二地点を直線で結ぶと、西へ20 m低くなります。</p>",
           "rulesets": {},
           "parts": [
             {
@@ -97,7 +99,7 @@
                   "customMarkingAlgorithm": "",
                   "extendBaseMarkingAlgorithm": true,
                   "unitTests": [],
-                  "prompt": "<p>ヒント：かぎ層はもともと同じ高さに積もった層です。現在の標高の違いが、地層の傾きについて何を教えてくれるかを考えよう。比べるときは地表からの深さではなく標高で比べます。</p>"
+                  "prompt": "<p>ヒント：同じ噴火の火山灰は、同じ時期を示す目印です。東と西でその層の上面の標高を比べよう。</p>"
                 }
               ],
               "scripts": {},
@@ -127,10 +129,210 @@
                 1
               ],
               "distractors": [
-                "",
-                "",
-                "",
-                ""
+                "<p>東のAと西のBで、標高の数値が小さいのはどちらか確認しましょう。</p>",
+                "<p>水平なら同じ層の上面の標高が二地点で等しくなります。</p>",
+                "<p>同じ噴火による火山灰は同時期の目印です。今の標高の差は年代差を表しません。</p>",
+                "<p>東のAが120 m、西のBが100 mです。二地点を直線で結ぶと、西へ20 m低くなります。</p>"
+              ]
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "all",
+          "maxMarks": 0,
+          "objectives": [],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": []
+        },
+        {
+          "name": "かぎ層の標高を求める",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "活きている地球",
+            "４章 語る大地"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>同じ噴火による火山灰の層を二地点で調べました。</p><table border=\"1\" style=\"width:100%;text-align:center;table-layout:fixed;overflow-wrap:anywhere\"><tr><th scope=\"col\">地点</th><th scope=\"col\">地表の標高</th><th scope=\"col\">層の上面までの深さ</th></tr><tr><th scope=\"row\">P</th><td>42 m</td><td>8 m</td></tr><tr><th scope=\"row\">Q</th><td>39 m</td><td>3 m</td></tr></table>",
+          "advice": "<p>Pは42－8＝34 m、Qは39－3＝36 mです。上面はQの方が2 m高くなります。</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "s1-l044-M2",
+              "marks": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "stepsPenalty": 0,
+              "steps": [
+                {
+                  "type": "information",
+                  "useCustomName": false,
+                  "customName": "",
+                  "marks": 0,
+                  "showCorrectAnswer": true,
+                  "showFeedbackIcon": true,
+                  "scripts": {},
+                  "variableReplacements": [],
+                  "variableReplacementStrategy": "originalfirst",
+                  "adaptiveMarkingPenalty": 0,
+                  "customMarkingAlgorithm": "",
+                  "extendBaseMarkingAlgorithm": true,
+                  "unitTests": [],
+                  "prompt": "<p>ヒント：地表から下へ進むと標高はどうなるかな。両方の上面を同じ基準で表そう。</p>"
+                }
+              ],
+              "scripts": {},
+              "variableReplacements": [],
+              "variableReplacementStrategy": "originalfirst",
+              "adaptiveMarkingPenalty": 0,
+              "customMarkingAlgorithm": "",
+              "extendBaseMarkingAlgorithm": true,
+              "unitTests": [],
+              "prompt": "<p>火山灰の層の上面は、どちらが何m高いですか。1つ選びなさい。</p>",
+              "minMarks": 0,
+              "maxMarks": 1,
+              "shuffleChoices": true,
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "showCellAnswerState": true,
+              "choices": [
+                "Qが2 m高い。",
+                "Pが3 m高い。",
+                "Qが5 m高い。",
+                "Pが8 m高い。"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "<p>Pは42－8＝34 m、Qは39－3＝36 mです。上面はQの方が2 m高くなります。</p>",
+                "<p>3 mは地表どうしの標高差です。地下にある層の位置も考えましょう。</p>",
+                "<p>5 mは深さの差です。地表の標高も違います。</p>",
+                "<p>8 mはPの地表から層までの深さです。二地点の標高差ではありません。</p>"
+              ]
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "all",
+          "maxMarks": 0,
+          "objectives": [],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": []
+        },
+        {
+          "name": "三地点目の深さを予測する",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "活きている地球",
+            "４章 語る大地"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>西と東の二地点で、同じかぎ層の上面の標高はそれぞれ12 mと20 mでした。間では上面が一直線に続くと仮定します。</p>",
+          "advice": "<p>上面の標高は（12＋20）÷2＝16 mです。地表からの深さは25－16＝9 mです。</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "s1-l044-M3",
+              "marks": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "stepsPenalty": 0,
+              "steps": [
+                {
+                  "type": "information",
+                  "useCustomName": false,
+                  "customName": "",
+                  "marks": 0,
+                  "showCorrectAnswer": true,
+                  "showFeedbackIcon": true,
+                  "scripts": {},
+                  "variableReplacements": [],
+                  "variableReplacementStrategy": "originalfirst",
+                  "adaptiveMarkingPenalty": 0,
+                  "customMarkingAlgorithm": "",
+                  "extendBaseMarkingAlgorithm": true,
+                  "unitTests": [],
+                  "prompt": "<p>ヒント：まず中間の標高を求め、地表との間隔を考えよう。</p>"
+                }
+              ],
+              "scripts": {},
+              "variableReplacements": [],
+              "variableReplacementStrategy": "originalfirst",
+              "adaptiveMarkingPenalty": 0,
+              "customMarkingAlgorithm": "",
+              "extendBaseMarkingAlgorithm": true,
+              "unitTests": [],
+              "prompt": "<p>ちょうど中間の地点で地表の標高が25 mなら、地表から上面までの深さは何mですか。1つ選びなさい。</p>",
+              "minMarks": 0,
+              "maxMarks": 1,
+              "shuffleChoices": true,
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "showCellAnswerState": true,
+              "choices": [
+                "4 m",
+                "16 m",
+                "9 m",
+                "13 m"
+              ],
+              "matrix": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "distractors": [
+                "<p>4 mは両端の標高差の半分です。地表からの長さも求めましょう。</p>",
+                "<p>16 mが表す位置の基準は海面です。問題では地表を基準にします。</p>",
+                "<p>上面の標高は（12＋20）÷2＝16 mです。地表からの深さは25－16＝9 mです。</p>",
+                "<p>西端の標高をそのまま使うと、中間までの傾きを考慮できません。</p>"
               ]
             }
           ],
