@@ -71,7 +71,7 @@
             "description": ""
           },
           "statement": "<p>2個の豆電球を直列につなぎ、6Vの電源に接続しました。豆電球Aに加わる電圧をはかると2Vでした。</p>",
-          "advice": "",
+          "advice": "<p>直列では各電圧の和が電源電圧になるので、6－2＝4Vです。</p>",
           "rulesets": {},
           "parts": [
             {
@@ -128,6 +128,206 @@
               "precisionMessage": "You have not given your answer to the correct precision.",
               "requirePrecision": false,
               "showPrecisionHint": true
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "all",
+          "maxMarks": 0,
+          "objectives": [],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": []
+        },
+        {
+          "name": "並列の両端",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "電流とその利用",
+            "１章 電流の性質"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>4.5Vの電源に異なる豆電球AとBを並列につなぎました。Aには0.2A、Bには0.3Aが流れています。導線の抵抗は無視します。</p>",
+          "advice": "<p>両方とも電源と同じ2点につながるので、電流が異なっても各4.5Vです。</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "s2-l100-M2",
+              "marks": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "stepsPenalty": 0,
+              "steps": [
+                {
+                  "type": "information",
+                  "useCustomName": false,
+                  "customName": "",
+                  "marks": 0,
+                  "showCorrectAnswer": true,
+                  "showFeedbackIcon": true,
+                  "scripts": {},
+                  "variableReplacements": [],
+                  "variableReplacementStrategy": "originalfirst",
+                  "adaptiveMarkingPenalty": 0,
+                  "customMarkingAlgorithm": "",
+                  "extendBaseMarkingAlgorithm": true,
+                  "unitTests": [],
+                  "prompt": "<p>ヒント：各枝の両端は電源のどこにつながっていますか。</p>"
+                }
+              ],
+              "scripts": {},
+              "variableReplacements": [],
+              "variableReplacementStrategy": "originalfirst",
+              "adaptiveMarkingPenalty": 0,
+              "customMarkingAlgorithm": "",
+              "extendBaseMarkingAlgorithm": true,
+              "unitTests": [],
+              "prompt": "<p>AとBに加わる電圧は順にどれですか。1つ選びなさい。</p>",
+              "minMarks": 0,
+              "maxMarks": 1,
+              "shuffleChoices": true,
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "showCellAnswerState": true,
+              "choices": [
+                "4.5V・4.5V",
+                "2.25V・2.25V",
+                "1.8V・2.7V",
+                "0.2V・0.3V"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "<p>両方とも電源と同じ2点につながるので、電流が異なっても各4.5Vです。</p>",
+                "<p>並列では電圧を分けません。</p>",
+                "<p>電流の比で電圧を分けません。</p>",
+                "<p>電流の数値は電圧を表しません。</p>"
+              ]
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "all",
+          "maxMarks": 0,
+          "objectives": [],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": []
+        },
+        {
+          "name": "二つの記録から回路を推定する",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "電流とその利用",
+            "１章 電流の性質"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>電源は6Vで、豆電球2個を直列か並列につなぎました。電球の両端の電圧はそれぞれ1.5Vと4.5Vで、1個目には0.30Aが流れています。導線の抵抗は無視します。</p>",
+          "advice": "<p>1.5＋4.5＝6Vで各電圧が異なるので直列です。一本道の電流はどちらも0.30Aです。</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "s2-l100-M3",
+              "marks": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "stepsPenalty": 0,
+              "steps": [
+                {
+                  "type": "information",
+                  "useCustomName": false,
+                  "customName": "",
+                  "marks": 0,
+                  "showCorrectAnswer": true,
+                  "showFeedbackIcon": true,
+                  "scripts": {},
+                  "variableReplacements": [],
+                  "variableReplacementStrategy": "originalfirst",
+                  "adaptiveMarkingPenalty": 0,
+                  "customMarkingAlgorithm": "",
+                  "extendBaseMarkingAlgorithm": true,
+                  "unitTests": [],
+                  "prompt": "<p>ヒント：まず電圧の関係から回路を決めよう。</p>"
+                }
+              ],
+              "scripts": {},
+              "variableReplacements": [],
+              "variableReplacementStrategy": "originalfirst",
+              "adaptiveMarkingPenalty": 0,
+              "customMarkingAlgorithm": "",
+              "extendBaseMarkingAlgorithm": true,
+              "unitTests": [],
+              "prompt": "<p>つなぎ方と2個目の電流はどれですか。1つ選びなさい。</p>",
+              "minMarks": 0,
+              "maxMarks": 1,
+              "shuffleChoices": true,
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "showCellAnswerState": true,
+              "choices": [
+                "直列・0.30A",
+                "直列・0.90A",
+                "並列・0.30A",
+                "並列・0.15A"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "<p>1.5＋4.5＝6Vで各電圧が異なるので直列です。一本道の電流はどちらも0.30Aです。</p>",
+                "<p>電圧が3倍でも直列の電流は等しくなります。</p>",
+                "<p>並列なら両方とも6Vです。</p>",
+                "<p>並列の電圧の規則に合いません。</p>"
+              ]
             }
           ],
           "preamble": {
