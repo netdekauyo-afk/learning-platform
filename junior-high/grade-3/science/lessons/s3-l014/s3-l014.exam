@@ -70,8 +70,8 @@
             "licence": "None specified",
             "description": ""
           },
-          "statement": "<p>顕性形質の純系（AA）と潜性形質の純系（aa）をかけ合わせると、子はすべてAaになります。その子どうしをかけ合わせてできた孫では、遺伝子の組み合わせAA、Aa、aaが1：2：1の割合で現れます。</p>",
-          "advice": "<p>答え：50（孫では遺伝子の組み合わせが1対2対1の割合で現れるという関係から、Aaの占める割合が求められるため）</p>",
+          "statement": "<p>顕性形質の純系（AA）と潜性形質の純系（aa）をかけ合わせると、子はすべてAaになります。その子どうしをかけ合わせてできた孫では、遺伝子の組み合わせAA、Aa、aaが1：2：1の割合で現れると予想されます。</p>",
+          "advice": "<p>予想比1対2対1の合計は4で、Aaはそのうち2です。2÷4×100＝50％です。</p>",
           "rulesets": {},
           "parts": [
             {
@@ -84,7 +84,7 @@
               "allowFractions": false,
               "mustBeReduced": false,
               "mustBeReducedPC": 0,
-              "displayAnswer": "\"50（孫では遺伝子の組み合わせが1対2対1の割合で現れるという関係から、Aaの占める割合が求められるため）\"",
+              "displayAnswer": "50",
               "notationStyles": [
                 "plain",
                 "en",
@@ -121,13 +121,213 @@
               "customMarkingAlgorithm": "",
               "extendBaseMarkingAlgorithm": true,
               "unitTests": [],
-              "prompt": "<p>孫のうち、遺伝子の組み合わせがAaになる個体の割合は何％ですか。数値で答えなさい。</p>",
+              "prompt": "<p>孫のうち、遺伝子の組み合わせがAaになる個体の予想される割合は何％ですか。数値で答えなさい。</p>",
               "precisionType": "none",
               "precision": 0,
               "precisionPartialCredit": 0,
               "precisionMessage": "You have not given your answer to the correct precision.",
               "requirePrecision": false,
               "showPrecisionHint": true
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "all",
+          "maxMarks": 0,
+          "objectives": [],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": []
+        },
+        {
+          "name": "発表用の集計",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "生命の連続性",
+            "２章 遺伝の規則性と遺伝子"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>ある班の記録はAAが11回、Aaが18回、aaが11回です。Aがあれば丸です。</p>",
+          "advice": "<p>丸はAAとAaの合計で11＋18＝29回、しわはaaの11回です。</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "s3-l014-M2",
+              "marks": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "stepsPenalty": 0,
+              "steps": [
+                {
+                  "type": "information",
+                  "useCustomName": false,
+                  "customName": "",
+                  "marks": 0,
+                  "showCorrectAnswer": true,
+                  "showFeedbackIcon": true,
+                  "scripts": {},
+                  "variableReplacements": [],
+                  "variableReplacementStrategy": "originalfirst",
+                  "adaptiveMarkingPenalty": 0,
+                  "customMarkingAlgorithm": "",
+                  "extendBaseMarkingAlgorithm": true,
+                  "unitTests": [],
+                  "prompt": "<p>ヒント：丸になる組み合わせは二つです。</p>"
+                }
+              ],
+              "scripts": {},
+              "variableReplacements": [],
+              "variableReplacementStrategy": "originalfirst",
+              "adaptiveMarkingPenalty": 0,
+              "customMarkingAlgorithm": "",
+              "extendBaseMarkingAlgorithm": true,
+              "unitTests": [],
+              "prompt": "<p>丸としわの回数は順にどれですか。1つ選びなさい。</p>",
+              "minMarks": 0,
+              "maxMarks": 1,
+              "shuffleChoices": true,
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "showCellAnswerState": true,
+              "choices": [
+                "29回、11回",
+                "11回、29回",
+                "18回、22回",
+                "30回、10回"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "<p>丸はAAとAaの合計で11＋18＝29回、しわはaaの11回です。</p>",
+                "<p>Aaをしわに含めていませんか。</p>",
+                "<p>AAも丸に含めます。</p>",
+                "<p>予想比ではなく班の記録を集計します。</p>"
+              ]
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "all",
+          "maxMarks": 0,
+          "objectives": [],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": []
+        },
+        {
+          "name": "二つの比を比べる",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "生命の連続性",
+            "２章 遺伝の規則性と遺伝子"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>40回の試行でAAが8回、Aaが22回、aaが10回でした。AAとAaが丸、aaがしわです。</p>",
+          "advice": "<p>丸としわは30対10です。組の回数は予想の10、20、10と異なります。</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "s3-l014-M3",
+              "marks": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "stepsPenalty": 0,
+              "steps": [
+                {
+                  "type": "information",
+                  "useCustomName": false,
+                  "customName": "",
+                  "marks": 0,
+                  "showCorrectAnswer": true,
+                  "showFeedbackIcon": true,
+                  "scripts": {},
+                  "variableReplacements": [],
+                  "variableReplacementStrategy": "originalfirst",
+                  "adaptiveMarkingPenalty": 0,
+                  "customMarkingAlgorithm": "",
+                  "extendBaseMarkingAlgorithm": true,
+                  "unitTests": [],
+                  "prompt": "<p>ヒント：形の比と遺伝子の組の比を別々に計算します。</p>"
+                }
+              ],
+              "scripts": {},
+              "variableReplacements": [],
+              "variableReplacementStrategy": "originalfirst",
+              "adaptiveMarkingPenalty": 0,
+              "customMarkingAlgorithm": "",
+              "extendBaseMarkingAlgorithm": true,
+              "unitTests": [],
+              "prompt": "<p>予想比と実測値について正しい発表はどれですか。1つ選びなさい。</p>",
+              "minMarks": 0,
+              "maxMarks": 1,
+              "shuffleChoices": true,
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "showCellAnswerState": true,
+              "choices": [
+                "丸としわは3対1だが、AAとAaとaaは1対2対1ではなかった",
+                "両方とも予想比に一致した",
+                "遺伝子の組だけが予想比に一致した",
+                "両方とも予想比と異なった"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "<p>丸としわは30対10です。組の回数は予想の10、20、10と異なります。</p>",
+                "<p>8対22対10は1対2対1になりません。</p>",
+                "<p>予想と一致するのは形の比です。</p>",
+                "<p>丸としわは30対10で一致します。</p>"
+              ]
             }
           ],
           "preamble": {
