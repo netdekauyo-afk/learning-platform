@@ -130,7 +130,7 @@ function bindPad(){
  on("padDel",()=>{if(!s.selSlot)return;s.vals[s.selSlot]=s.vals[s.selSlot].slice(0,-1);});
 }
 function num(id){const v=parseFloat(s.vals[id]);return isFinite(v)?v:NaN;}
-function near(id,target){return Math.round(num(id)*100)===Math.round(target*100);}
+function near(id,target){const v=num(id);return isFinite(v)&&Math.abs(v-target)<1e-9;}
 function frac(n,d){return '<span class="frac" role="img" aria-label="'+d+'分の'+n+'"><span class="fn" aria-hidden="true">'+n+'</span><span class="fd" aria-hidden="true">'+d+'</span></span>';}
 function fmt10(v){return (v/10).toFixed(1);}
 
@@ -139,17 +139,17 @@ const NAMES={d1:"4分後の差",pos2:"弟のいるところ"};
 function start(){s={warn:null,selSlot:null,msg:"",part:0,times:[0,0],vals:{d1:"",pos2:""}};setFeedback(null,"");render();}
 function gx(x){return 42+x*26;}
 function gy(y){return 272-y*0.12;}
-function bike(px,py,color,lab){
+function bike(px,py,color,lab,dy){
  let h='<g stroke="'+color+'" stroke-width="2.5" fill="none">'
   +'<circle cx="'+(px-9)+'" cy="'+(py+13)+'" r="5.5"/><circle cx="'+(px+9)+'" cy="'+(py+13)+'" r="5.5"/>'
   +'<path d="M'+(px-9)+' '+(py+13)+' L'+px+' '+(py+3)+' L'+(px+9)+' '+(py+13)+' M'+px+' '+(py+3)+' L'+(px+2)+' '+(py+13)+'"/></g>'
-  +(px>255?'<text x="'+(px-16)+'" y="'+(py+4)+'" text-anchor="end" fill="'+color+'">'+lab+'</text>'
-           :'<text x="'+(px+16)+'" y="'+(py+4)+'" fill="'+color+'">'+lab+'</text>');
+  +(px>255?'<text x="'+(px-16)+'" y="'+(py+4+(dy||0))+'" text-anchor="end" fill="'+color+'">'+lab+'</text>'
+           :'<text x="'+(px+16)+'" y="'+(py+4+(dy||0))+'" fill="'+color+'">'+lab+'</text>');
  return h;
 }
 function fig103(){
  const t=s.times[s.part],by=200*t,oy=150*t;
- let h='<svg class="fig" viewBox="0 0 320 332" role="img" aria-label="兄と弟のグラフ。よこは時間で0から10分、たては道のりで0から2000メートル。いま'+t+'分で、兄の赤い線が弟の青い線より上にある">';
+ let h='<svg class="fig" viewBox="0 0 320 332" role="img" aria-label="兄と弟のグラフ。よこは時間で0から10分、たては道のりで0から2000メートル。いま'+t+'分で、兄は'+by+'メートル、弟は'+oy+'メートルのところにいる'+(t===0?"。2人は同じところにいる":"。兄が弟より"+(by-oy)+"メートル先にいる")+'">';
  for(let y=0;y<=2000;y+=250){const lab=y%500===0;
   h+='<line x1="'+gx(0)+'" y1="'+gy(y)+'" x2="'+gx(10)+'" y2="'+gy(y)+'" stroke="rgba(255,255,255,'+(lab?".38":".16")+')" stroke-width="1.5"/>';
   if(lab)h+='<text x="'+(gx(0)-5)+'" y="'+(gy(y)+4)+'" text-anchor="end" font-size="11">'+y+'</text>';}
@@ -160,12 +160,12 @@ function fig103(){
  h+='<line x1="'+gx(0)+'" y1="'+gy(0)+'" x2="'+gx(10)+'" y2="'+gy(2000)+'" stroke="#F48B82" stroke-width="4.5" stroke-linecap="round"/>';
  h+='<line x1="'+gx(0)+'" y1="'+gy(0)+'" x2="'+gx(10)+'" y2="'+gy(1500)+'" stroke="#5CC8FF" stroke-width="4.5" stroke-linecap="round"/>';
  if(t>0)h+='<line x1="'+gx(t)+'" y1="'+gy(oy)+'" x2="'+gx(t)+'" y2="'+gy(by)+'" stroke="#F4C95D" stroke-width="11" stroke-linecap="round" opacity=".9"/>';
- h+=bike(gx(t),gy(by),"#F48B82","兄");
- h+=bike(gx(t),gy(oy),"#5CC8FF","弟");
+ h+=bike(gx(t),gy(by),"#F48B82","兄",t<4?-32:0);
+ h+=bike(gx(t),gy(oy),"#5CC8FF","弟",t===0?-5:t<4?6:0);
  h+='<circle cx="'+gx(t)+'" cy="'+gy(by)+'" r="6" fill="#F48B82" stroke="#fff" stroke-width="2.5"/>';
  h+='<circle cx="'+gx(t)+'" cy="'+gy(oy)+'" r="6" fill="#5CC8FF" stroke="#fff" stroke-width="2.5"/>';
  h+='<text x="'+gx(10)+'" y="'+(gy(0)+40)+'" text-anchor="end" font-size="12">時間（分）</text>';
- h+='<text x="4" y="18" font-size="12">道のり（m）</text></svg>';
+ h+='<text x="52" y="18" font-size="12">道のり（m）</text></svg>';
  return h;
 }
 function render(){

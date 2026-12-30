@@ -235,8 +235,9 @@ function fig2(){
 function fig3(){
  const sel=s.sel[2],x0=36,unit=11;
  let h='<svg class="fig" viewBox="0 0 360 140" role="img" aria-label="3.8かける6と3.8かける4を表す帯の図。';
- if(sel===null)h+='長さ6の帯と長さ4の帯が別々に並んでいる。">';
+ if(sel===null)h+='長さ6の帯と長さ4の帯が別々に並んでいる。';
  else{const o=OPTS[2][sel];h+='長さ'+o.len+'の帯'+(o.h===2?"が2段":"")+'にまとめられている。';}
+ h+='">';
  function band(y,len,hh,col,label){
   let b='<rect x="'+x0+'" y="'+y+'" width="'+(len*unit)+'" height="'+hh+'" fill="'+col+'" fill-opacity="0.7" stroke="#0D1622" stroke-width="1.5"/>';
   for(let i=1;i<len;i++)b+='<line x1="'+(x0+i*unit)+'" y1="'+y+'" x2="'+(x0+i*unit)+'" y2="'+(y+hh)+'" stroke="#0D1622" stroke-width="1"/>';

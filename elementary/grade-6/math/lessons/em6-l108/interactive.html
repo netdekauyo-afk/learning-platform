@@ -87,7 +87,7 @@ ruby rt{font-size:.55em;font-weight:700}
 .bigread{text-align:center;font-weight:900;font-size:clamp(1.05rem,4vw,1.3rem)}
 .logwrap{overflow-x:auto}
 .choicecol{display:flex;flex-direction:column;gap:8px}
-.tbl.fixed{table-layout:fixed}.tbl.fixed th:first-child{width:15%}.tbl.fixed .slot{font-size:1rem}.tbl.fixed .slot small{display:none}
+.tbl.fixed{table-layout:fixed}.tbl.fixed th:first-child{width:27%}.tbl.fixed th{white-space:nowrap;font-size:.82rem;padding-inline:2px}.tbl.fixed .slot{font-size:1rem}.tbl.fixed .slot small{display:none}
 .choicecol .mini-btn{min-height:50px;font-size:1rem;text-align:left;padding:8px 12px}
 </style>
 </head>
@@ -150,7 +150,7 @@ function bindPad(onChange,lockedFn){
  on("padDel",()=>{if(!s.selSlot){s.msg="先に□をタップしてね。";return;}if(s.vals[s.selSlot]==="")return;s.vals[s.selSlot]=s.vals[s.selSlot].slice(0,-1);if(onChange)onChange(s.selSlot);});
 }
 function num(id){const v=parseFloat(s.vals[id]);return isFinite(v)?v:NaN;}
-function near(id,target){return Math.round(num(id)*1000)===Math.round(target*1000);}
+function near(id,target){const v=num(id);return isFinite(v)&&Math.abs(v-target)<1e-9;}
 function frac(n,d){return '<span class="frac" role="img" aria-label="'+d+'分の'+n+'"><span class="fn" aria-hidden="true">'+n+'</span><span class="fd" aria-hidden="true">'+d+'</span></span>';}
 function gcd(a,b){return b?gcd(b,a%b):a;}
 function fmtRat(n,d){
@@ -205,9 +205,9 @@ function choiceBtn(val,label){
  return '<button type="button" class="mini-btn'+(s.cmp===val?" is-selected":"")+'" data-cmp="'+val+'" aria-pressed="'+(s.cmp===val)+'">'+label+'</button>';
 }
 function render(){
- let h='<div class="panel"><div class="panel-title">面積12cm²の表を作ろう</div>'
-  +'<table class="tbl fixed"><tr><th>x（cm）</th>'+XS.map(x=>'<th>'+x+'</th>').join("")+'</tr>'
-  +'<tr><th>y（cm）</th>'+XS.map((x,i)=>'<td>'+slotHtml("v"+i,NAMES["v"+i])+'</td>').join("")+'</tr></table></div>';
+ const tbl108=(a,b)=>'<table class="tbl fixed"><tr><th>x（cm）</th>'+XS.slice(a,b).map(x=>'<th>'+x+'</th>').join("")+'</tr>'
+  +'<tr><th>y（cm）</th>'+XS.slice(a,b).map((x,j)=>'<td>'+slotHtml("v"+(a+j),NAMES["v"+(a+j)])+'</td>').join("")+'</tr></table>';
+ let h='<div class="panel"><div class="panel-title">面積12cm²の表を作ろう</div>'+tbl108(0,4)+tbl108(4,8)+'</div>';
  h+='<div class="panel"><div class="panel-title">点の間を調べよう</div>'+graph108()
   +'<div class="bigchoice">'
   +'<button type="button" class="mini-btn'+(s.lineOn?" is-selected":"")+'" id="lineBtn" aria-pressed="'+s.lineOn+'">'+(s.lineOn?"仮の直線を消す":"x=1とx=2の点を仮の直線で結ぶ")+'</button>'
@@ -228,7 +228,7 @@ function render(){
  });
  on("curveBtn",()=>{
   if(!s.curveOn&&XS.some((x,i)=>s.vals["v"+i]==="")){s.msg="先に表のyを全部入れて、点を8つ打とう。";return;}
-  s.curveOn=!s.curveOn;s.msg=s.curveOn?"点は曲線の上にならんでいるね。xが0のところに点はないよ。":"";
+  s.curveOn=!s.curveOn;s.msg=s.curveOn?(XS.every((x,i)=>entered(i)===12/x)?"点は曲線の上にならんでいるね。xが0のところに点はないよ。":"点を曲線で結んだよ。表のyが面積12cm²になっているか、x×yでたしかめよう。"):"";
  });
  document.querySelectorAll("[data-cmp]").forEach(b=>b.onclick=upd(()=>{s.cmp=b.dataset.cmp;}));
 }

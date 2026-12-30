@@ -198,7 +198,8 @@ function tilesHtml(litFn){
  return h+'</div>';
 }
 function divChips(key,cur,opts){
- return '<div class="chips">'+opts.map(d=>'<button type="button" class="mini-btn'+(cur===d?" is-selected":"")+'" data-div="'+key+':'+d+'" aria-pressed="'+(cur===d)+'">'+d+'</button>').join("")+'</div>';
+ const who=key==="p1"?"問題1の割る数":key==="a"?"問題2の1つ目の割る数":"問題2の2つ目の割る数";
+ return '<div class="chips">'+opts.map(d=>'<button type="button" class="mini-btn'+(cur===d?" is-selected":"")+'" data-div="'+key+':'+d+'" aria-pressed="'+(cur===d)+'" aria-label="'+who+'を'+d+'にする">'+d+'</button>').join("")+'</div>';
 }
 function render(){
  let h='<div class="tabs" role="group" aria-label="問題の切りかえ">'

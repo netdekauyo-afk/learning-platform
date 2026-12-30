@@ -185,7 +185,7 @@ function start(){s={warn:null,selSlot:null,msg:"",vals:{p1:"",t1:"",p2:"",t2:"",
  setFeedback(null,"");render();}
 function estPanel(n){
  const d=s.dir[n];
- const chip=(v,lab)=>'<button type="button" class="mini-btn'+(d===v?" is-selected":"")+'" data-dir="'+n+':'+v+'" aria-pressed="'+(d===v)+'">'+lab+'</button>';
+ const chip=(v,lab)=>'<button type="button" class="mini-btn'+(d===v?" is-selected":"")+'" data-dir="'+n+':'+v+'" aria-pressed="'+(d===v)+'" aria-label="見積もり'+(n===1?"A":"B")+'の'+lab+'">'+lab+'</button>';
  const t=num("t"+n), p=num("p"+n);
  const scale=Math.max(7,isFinite(num("t1"))?Math.ceil(num("t1")):0,isFinite(num("t2"))?Math.ceil(num("t2")):0);
  const pct=isFinite(t)?Math.min(100,t/scale*100):0;

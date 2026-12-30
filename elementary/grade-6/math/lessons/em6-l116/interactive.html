@@ -190,9 +190,9 @@ function X(x){return 30+x*25;} function Y(y){return 232-y*25;}
 function pts(a){return a.map(p=>X(p[0])+","+Y(p[1])).join(" ");}
 function fig(){
  const shape=s.mode==="tri"?TRI:TRAP;
- let h='<svg class="fig" viewBox="0 0 360 262" role="img" aria-label="方眼の上の島の図。1マスの1辺は1キロメートル。'
-  +(s.mode==="tri"?"三角形は下の辺の両はしと島のいちばん高い点を結んだ形で、下の辺は12マス分、高さは8マス分。"
-                   :"台形は下の辺の両はしを固定し、高さ6マス分のところに長さ4マス分の上底を中央に置いた形。")
+ let h='<svg class="fig" viewBox="0 0 360 262" role="img" aria-label="方眼の上の島の図。'
+  +(s.mode==="tri"?"三角形は下の辺の両はしと島のいちばん高い点を結んだ形。"
+                   :"台形は下の辺の両はしを固定し、上底を中央に置いた形。")
   +'青緑は島と重なる部分、赤は形が島からはみ出す余りの部分、黄は島のうち形に入らない不足の部分。">';
  h+='<defs><clipPath id="islclip"><polygon points="'+pts(ISL)+'"/></clipPath></defs>';
  for(let i=0;i<=12;i++)h+='<line x1="'+X(i)+'" y1="'+Y(0)+'" x2="'+X(i)+'" y2="'+Y(8)+'" stroke="#466A8C" stroke-width="1"/>';

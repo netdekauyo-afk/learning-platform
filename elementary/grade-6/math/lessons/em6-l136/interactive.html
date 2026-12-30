@@ -216,7 +216,7 @@ const ITEMS=[
  {tab:"給水量と時間",title:"資料4：毎分3Lずつ水を入れる",
   data:"1分で3L、2分で6L、3分で9L、4分で12L。時間と水の量の比例の関係を見たいよ。",
   cats:["1分","2分","3分","4分"],vals:[3,6,9,12],unit:"L",xs:[1,2,3,4],
-  bins:[[0,5],[5,10],[10,15]],binCounts:[2,1,1],
+  bins:[[0,5],[5,10],[10,15]],binCounts:[1,2,1],
   reads:["全体の中でそれぞれがどれだけの割合か","時間が2倍になると量も2倍になる関係","得点がどのあたりに何人いるか"],readOk:1,typeOk:[4]}
 ];
 function start(){
@@ -269,15 +269,16 @@ function preview(it,t){
   });
   h+='<text x="180" y="52" text-anchor="middle" font-size="14">全体を1本の帯で表した図</text>';
  }else if(t===3){
-  const maxC=Math.max.apply(null,it.binCounts)*1.3,n=it.bins.length,bw=272/n;
+  const counts=it.bins.map(b=>it.vals.filter(v=>v>=b[0]&&v<b[1]).length);
+  const maxC=Math.max.apply(null,counts)*1.3,n=it.bins.length,bw=272/n;
   h+='<line x1="46" y1="'+base+'" x2="344" y2="'+base+'" stroke="#fff" stroke-width="2.5"/>';
   h+='<line x1="46" y1="'+base+'" x2="46" y2="'+top+'" stroke="#fff" stroke-width="2.5"/>';
   it.bins.forEach((b,i)=>{
-   const bh=it.binCounts[i]/maxC*(base-top-24),x=58+i*bw;
-   h+='<rect x="'+x+'" y="'+(base-bh)+'" width="'+(bw-8)+'" height="'+bh+'" fill="'+COLORS[i%6]+'" stroke="#fff" stroke-width="2"/>';
-   h+='<text x="'+(x+(bw-8)/2)+'" y="'+(base-bh-8)+'" text-anchor="middle" font-size="14">'+it.binCounts[i]+'</text>';
-   h+='<text x="'+(x+(bw-8)/2)+'" y="'+(base+20)+'" text-anchor="middle" font-size="12">'+b[0]+'以上</text>';
-   h+='<text x="'+(x+(bw-8)/2)+'" y="'+(base+38)+'" text-anchor="middle" font-size="12">'+b[1]+'未満</text>';
+   const bh=counts[i]/maxC*(base-top-24),x=58+i*bw;
+   h+='<rect x="'+x+'" y="'+(base-bh)+'" width="'+bw+'" height="'+bh+'" fill="'+COLORS[i%6]+'" stroke="#fff" stroke-width="2"/>';
+   h+='<text x="'+(x+bw/2)+'" y="'+(base-bh-8)+'" text-anchor="middle" font-size="14">'+counts[i]+'</text>';
+   h+='<text x="'+(x+bw/2)+'" y="'+(base+20)+'" text-anchor="middle" font-size="12">'+b[0]+'以上</text>';
+   h+='<text x="'+(x+bw/2)+'" y="'+(base+38)+'" text-anchor="middle" font-size="12">'+b[1]+'未満</text>';
   });
   h+='<text x="24" y="120" text-anchor="middle" font-size="13">数</text>';
  }

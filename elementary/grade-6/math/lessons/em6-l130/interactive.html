@@ -256,21 +256,24 @@ function figRhombus(){
 function figCircle(){
  const t=s.trans[4];
  let h='<svg class="fig" viewBox="0 0 360 196" role="img" aria-label="半径3センチメートルの円の図。'
-  +(t?"円を細かく切って向きを交えて並べた、近似の形にしてある。正確な長方形ではない。":"")+'">';
+  +(t?"円を24等分して上下交互にすき間なく並べた図。たては半径、横は円周の半分に近い。":"")+'">';
  if(!t){
   h+='<circle cx="180" cy="92" r="66" fill="#5CC8FF" fill-opacity="0.45" stroke="#FFFFFF" stroke-width="3"/>'
    +'<line x1="180" y1="92" x2="246" y2="92" stroke="#F4C95D" stroke-width="3"/>'
    +'<text x="188" y="82">半径 3cm</text>';
  }else{
-  for(let i=0;i<8;i++){
-   const cx=48+i*38,cy=96,r=56,up=i%2===0;
-   const a0=up?-Math.PI/2-Math.PI/8:Math.PI/2-Math.PI/8;
-   const a1=up?-Math.PI/2+Math.PI/8:Math.PI/2+Math.PI/8;
+  const count=24,r=80,half=Math.PI/count,dx=r*Math.sin(half),height=r*Math.cos(half);
+  for(let i=0;i<count;i++){
+   const cx=64+i*dx,up=i%2===0,cy=up?48+height:48;
+   const a0=(up?-Math.PI/2:Math.PI/2)-half;
+   const a1=a0+2*half;
    const x1=(cx+r*Math.cos(a0)).toFixed(1),y1=(cy+r*Math.sin(a0)).toFixed(1);
    const x2=(cx+r*Math.cos(a1)).toFixed(1),y2=(cy+r*Math.sin(a1)).toFixed(1);
    h+='<path d="M'+cx+','+cy+' L'+x1+','+y1+' A'+r+','+r+' 0 0 1 '+x2+','+y2+' Z" fill="'+(up?"#5CC8FF":"#F4C95D")+'" fill-opacity="0.65" stroke="#FFFFFF" stroke-width="2"/>';
   }
-  h+='<text x="96" y="186">近似の形（正確な長方形ではない）</text>';
+  h+='<path d="M54 40 V33 H304 V40 M44 48 H38 V127 H44" fill="none" stroke="#fff" stroke-width="2"/>'
+    +'<text x="179" y="24" text-anchor="middle">円周の半分</text><text x="3" y="93">半径</text>'
+    +'<text x="180" y="164" text-anchor="middle">長方形に近い形</text>';
  }
  return h+'</svg>';
 }

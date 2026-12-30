@@ -207,7 +207,7 @@ function bindPad(onChange,lockedFn){
  on("padDel",()=>{if(!s.selSlot){s.msg="先に□をタップしてね。";return;}if(s.vals[s.selSlot]===""){s.msg="消す数字がないよ。";return;}s.vals[s.selSlot]=s.vals[s.selSlot].slice(0,-1);if(onChange)onChange(s.selSlot);});
 }
 function num(id){const v=parseFloat(s.vals[id]);return isFinite(v)?v:NaN;}
-function near(id,target){return Math.round(num(id)*1000)===Math.round(target*1000);}
+function near(id,target){return num(id)===target;}
 function frac(n,d){return '<span class="frac" role="img" aria-label="'+d+'分の'+n+'"><span class="fn" aria-hidden="true">'+n+'</span><span class="fd" aria-hidden="true">'+d+'</span></span>';}
 function gcd(a,b){return b?gcd(b,a%b):a;}
 function fmtRat(n,d){
@@ -252,9 +252,12 @@ function renderPart1(){
  if(s.selCard)h+='<span class="markerline" style="left:'+(4+s.marker/25*92)+'%"></span>';
  const placedCards=CARDS.filter(c=>s.placed[c.id]!==undefined)
   .sort((a,b)=>s.placed[a.id]-s.placed[b.id]);
+ const tickCount={};
  placedCards.forEach((c,i)=>{
   const left=4+s.placed[c.id]/25*92;
-  h+='<button type="button" class="placed'+(s.selCard===c.id?" is-selected":"")+'" data-placed="'+c.id+'" style="left:'+left+'%;top:'+(i%2===0?2:38)+'px" aria-label="置いたカード'+c.say+'。タップしてえらぶ">'+cardLab(c)+'</button>';
+  const j=tickCount[s.placed[c.id]]||0;tickCount[s.placed[c.id]]=j+1;
+  const off=(left>55?-1:1)*Math.floor(j/2)*48;
+  h+='<button type="button" class="placed'+(s.selCard===c.id?" is-selected":"")+'" data-placed="'+c.id+'" style="left:'+left+'%;margin-left:'+off+'px;top:'+(j%2===0?2:38)+'px" aria-label="置いたカード'+c.say+'。タップしてえらぶ">'+cardLab(c)+'</button>';
  });
  h+='</div>';
  h+='<div class="stepperrow"><button type="button" class="mini-btn" id="mminus" aria-label="目もりを0.05左へ">◀ 0.05</button>'

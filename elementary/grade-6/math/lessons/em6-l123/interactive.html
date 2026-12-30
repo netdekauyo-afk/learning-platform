@@ -153,7 +153,7 @@ ruby rt{font-size:.55em;font-weight:700}
 <section class="card" aria-label="小学6年算数・第123時限">
 <header class="header">
 <span id="badge" class="badge">小学6年算数・第123時限</span>
-<h1 id="question" class="question">1週間のプラスチックごみが、前の週の12kgから今週は9kgに減ったよ。何%減ったかな。また、同じ量ずつ減ることが20週間続くと、合わせて何kg減るかな。</h1>
+<h1 id="question" class="question">1週間のプラスチックごみが、前の週の12kgから今週は9kgに減ったよ。何%減ったかな。今週をふくめて20週間、毎週9kgにおさえると、毎週12kg出す場合とくらべて、合わせて何kg減らせるかな。</h1>
 <p id="guide" class="guide">2つの棒の差を取り出して、割合の目もりを重ねよう。週の数を変えて、差を積み上げよう。</p>
 </header>
 <div id="stage" class="stage"></div>
@@ -207,7 +207,7 @@ function bindPad(onChange,lockedFn){
  on("padDel",()=>{if(!s.selSlot){s.msg="先に□をタップしてね。";return;}if(s.vals[s.selSlot]===""){s.msg="消す数字がないよ。";return;}s.vals[s.selSlot]=s.vals[s.selSlot].slice(0,-1);if(onChange)onChange(s.selSlot);});
 }
 function num(id){const v=parseFloat(s.vals[id]);return isFinite(v)?v:NaN;}
-function near(id,target){return Math.round(num(id)*1000)===Math.round(target*1000);}
+function near(id,target){return num(id)===target;}
 function frac(n,d){return '<span class="frac" role="img" aria-label="'+d+'分の'+n+'"><span class="fn" aria-hidden="true">'+n+'</span><span class="fd" aria-hidden="true">'+d+'</span></span>';}
 function gcd(a,b){return b?gcd(b,a%b):a;}
 function fmtRat(n,d){
@@ -230,9 +230,10 @@ function barRow(lab,kg,cls){
 function pctScale(){
  const baseKg=s.base==="orig"?12:(s.base==="now"?9:3);
  const w=baseKg/12*100;
- let h='<div class="pctscale" style="width:'+w+'%" role="img" aria-label="えらんだ量を100パーセントとした割合の目もり">';
- [0,25,50,75,100].forEach(p=>{
-  h+='<span class="pt" style="left:'+p+'%"></span><span class="pl" style="left:'+p+'%">'+p+'%</span>';
+ const stag=w<50;
+ let h='<div class="pctscale" style="width:'+w+'%'+(stag?';height:48px':'')+'" role="img" aria-label="えらんだ量を100パーセントとした割合の目もり">';
+ [0,25,50,75,100].forEach((p,i)=>{
+  h+='<span class="pt" style="left:'+p+'%"></span><span class="pl" style="left:'+p+'%'+(stag?';top:'+(i%2?30:11)+'px':'')+'">'+p+'%</span>';
  });
  return h+'</div>';
 }
@@ -297,7 +298,7 @@ function check(){
  const ok=s.base==="orig"&&near("diff",3)&&near("pct",25)&&near("total",60);
  if(!ok)return wrongBulk("差の棒と目もりの位置、積み上げた四角の数と入力した数がそろっているか見直そう。");
  return correct("せいかい！減った量は12-9＝3kgだね。減った割合は、前の週の量を100%として、3÷12＝0.25、つまり25%だよ。"
-  +"<br>1週間で3kgずつ減ることが20週間続くと、3×20＝60kg減るね。");
+  +"<br>毎週12kg出す場合とくらべて、毎週9kgなら1週間あたり3kg少ないね。20週間では、3×20＝60kg減らせるよ。");
 }
 
 el.checkBtn.onclick=()=>check();

@@ -271,7 +271,7 @@ function check(){
  if(s.zero===null)miss.push("x＝0のときの選び方");
  if(miss.length)return hint("main","まだできていないところがあるよ。"+miss.join("、")+"をやろう。");
  const fn=num("inum"),fd=num("iden");
- const fracOk=fn!==null&&fd!==null&&fd>0&&Math.abs(fn/fd-0.5)<0.001;
+ const fracOk=fn!==null&&fd!==null&&Number.isInteger(fn)&&Number.isInteger(fd)&&fd>0&&fn>0&&fn*2===fd;
  const ok=s.rx===3&&near("ix",3)&&near("iy",6)&&near("p2",4)&&near("p4",8)&&near("pm",2)
    &&near("i2",9)&&near("i4",4.5)&&fracOk&&s.zero===1;
  if(!ok)return wrongBulk("定規の位置と入れた数が合っているか、x＝2とx＝4のときのyを式で計算して見直そう。");

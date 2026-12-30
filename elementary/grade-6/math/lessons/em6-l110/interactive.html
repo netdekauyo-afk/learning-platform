@@ -150,7 +150,7 @@ function bindPad(onChange,lockedFn){
  on("padDel",()=>{if(!s.selSlot){s.msg="先に□をタップしてね。";return;}if(s.vals[s.selSlot]==="")return;s.vals[s.selSlot]=s.vals[s.selSlot].slice(0,-1);if(onChange)onChange(s.selSlot);});
 }
 function num(id){const v=parseFloat(s.vals[id]);return isFinite(v)?v:NaN;}
-function near(id,target){return Math.round(num(id)*1000)===Math.round(target*1000);}
+function near(id,target){const v=num(id);return isFinite(v)&&Math.abs(v-target)<1e-9;}
 function frac(n,d){return '<span class="frac" role="img" aria-label="'+d+'分の'+n+'"><span class="fn" aria-hidden="true">'+n+'</span><span class="fd" aria-hidden="true">'+d+'</span></span>';}
 function gcd(a,b){return b?gcd(b,a%b):a;}
 function fmtRat(n,d){

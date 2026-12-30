@@ -130,7 +130,7 @@ function bindPad(){
  on("padDel",()=>{if(!s.selSlot)return;s.vals[s.selSlot]=s.vals[s.selSlot].slice(0,-1);});
 }
 function num(id){const v=parseFloat(s.vals[id]);return isFinite(v)?v:NaN;}
-function near(id,target){return Math.round(num(id)*100)===Math.round(target*100);}
+function near(id,target){const v=num(id);return isFinite(v)&&Math.abs(v-target)<1e-9;}
 function frac(n,d){return '<span class="frac" role="img" aria-label="'+d+'分の'+n+'"><span class="fn" aria-hidden="true">'+n+'</span><span class="fd" aria-hidden="true">'+d+'</span></span>';}
 function fmt10(v){return (v/10).toFixed(1);}
 

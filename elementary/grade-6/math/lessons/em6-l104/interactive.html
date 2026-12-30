@@ -130,7 +130,7 @@ function bindPad(){
  on("padDel",()=>{if(!s.selSlot)return;s.vals[s.selSlot]=s.vals[s.selSlot].slice(0,-1);});
 }
 function num(id){const v=parseFloat(s.vals[id]);return isFinite(v)?v:NaN;}
-function near(id,target){return Math.round(num(id)*100)===Math.round(target*100);}
+function near(id,target){const v=num(id);return isFinite(v)&&Math.abs(v-target)<1e-9;}
 function frac(n,d){return '<span class="frac" role="img" aria-label="'+d+'分の'+n+'"><span class="fn" aria-hidden="true">'+n+'</span><span class="fd" aria-hidden="true">'+d+'</span></span>';}
 function fmt10(v){return (v/10).toFixed(1);}
 
@@ -143,7 +143,7 @@ function fig104(){
  const rad=ang*Math.PI/180,cx=160,cy=64,half=118;
  const lx=cx-half*Math.cos(rad),ly=cy-half*Math.sin(rad);
  const rx=cx+half*Math.cos(rad),ry=cy+half*Math.sin(rad);
- let h='<svg class="fig" viewBox="0 0 320 286" role="img" aria-label="天びん。左の皿に10枚の束がのっていて重さは'+left+'グラム。右の皿は全部の画用紙で2400グラム。'
+ let h='<svg class="fig" viewBox="0 0 320 286" role="img" aria-label="天びん。'+(s.bundles===0?"左の皿に束はのっていなくて重さは0グラム":"左の皿に10枚の束が"+s.bundles+"束のっていて重さは"+left+"グラム")+'。右の皿は全部の画用紙で2400グラム。'
   +(left===2400?"つり合っている":left<2400?"右のほうが重く下がっている":"左のほうが重く下がっている")+'">';
  h+='<polygon points="160,64 138,238 182,238" fill="rgba(255,255,255,.14)" stroke="#fff" stroke-width="2.5"/>';
  h+='<line x1="104" y1="242" x2="216" y2="242" stroke="#fff" stroke-width="5" stroke-linecap="round"/>';
@@ -192,6 +192,7 @@ function render(){
   const d=parseInt(b.dataset.bundle);
   const nb=Math.min(40,Math.max(0,s.bundles+d));
   if(nb===s.bundles)s.msg=d>0?"束はこれ以上はのせられないよ。":"下ろす束がないよ。";
+  else if(nb!==s.bundles+d)s.msg=d>0?"上限の40束まで、"+(nb-s.bundles)+"束のせたよ。これ以上はのせられないよ。":"0束まで、"+(s.bundles-nb)+"束下ろしたよ。下ろす束はもうないよ。";
   s.bundles=nb;
  }));
 }

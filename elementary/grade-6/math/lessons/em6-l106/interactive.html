@@ -150,7 +150,7 @@ function bindPad(onChange,lockedFn){
  on("padDel",()=>{if(!s.selSlot){s.msg="先に□をタップしてね。";return;}if(s.vals[s.selSlot]==="")return;s.vals[s.selSlot]=s.vals[s.selSlot].slice(0,-1);if(onChange)onChange(s.selSlot);});
 }
 function num(id){const v=parseFloat(s.vals[id]);return isFinite(v)?v:NaN;}
-function near(id,target){return Math.round(num(id)*1000)===Math.round(target*1000);}
+function near(id,target){const v=num(id);return isFinite(v)&&Math.abs(v-target)<1e-9;}
 function frac(n,d){return '<span class="frac" role="img" aria-label="'+d+'分の'+n+'"><span class="fn" aria-hidden="true">'+n+'</span><span class="fd" aria-hidden="true">'+d+'</span></span>';}
 function gcd(a,b){return b?gcd(b,a%b):a;}
 function fmtRat(n,d){
@@ -166,7 +166,8 @@ const XS=[2,4,6];
 function start(){s={warn:null,selSlot:null,msg:"",vals:{y2:"",y4:"",y6:"",y8:""},lineOn:false,extended:false};
  setFeedback(null,"");render();}
 function entered(x){const v=parseFloat(s.vals["y"+x]);return isFinite(v)?v:null;}
-function offLine(x){const v=entered(x);return v!==null&&Math.abs(v-2.5*x)>0.001;}
+function offLine(x){const v=entered(x);return v!==null&&Math.abs(v-2.5*x)>1e-9;}
+function tableOk106(){return XS.every(x=>entered(x)===2.5*x);}
 function graph106(){
  let ymax=20;XS.concat([8]).forEach(x=>{const v=entered(x);if(v!==null)ymax=Math.max(ymax,Math.ceil(v/5)*5);});
  const gx=x=>42+x*31, gy=y=>262-(y/ymax)*228;
@@ -177,12 +178,12 @@ function graph106(){
  for(let x=0;x<=8;x++){
   h+='<line x1="'+gx(x)+'" y1="'+gy(0)+'" x2="'+gx(x)+'" y2="'+gy(ymax)+'" stroke="rgba(255,255,255,'+(x%2===0?".35":".15")+')" stroke-width="1.5"/>';
   if(x%2===0)h+='<text x="'+gx(x)+'" y="'+(gy(0)+22)+'" text-anchor="middle">'+x+'</text>';}
- if(s.extended){
+ if(s.extended&&tableOk106()){
   h+='<line x1="'+gx(8)+'" y1="'+gy(0)+'" x2="'+gx(8)+'" y2="'+gy(ymax)+'" stroke="#F48B82" stroke-width="2.5" stroke-dasharray="5 5"/>';
   h+='<line x1="'+gx(6)+'" y1="'+gy(15)+'" x2="'+gx(8)+'" y2="'+gy(20)+'" stroke="#F4C95D" stroke-width="4" stroke-dasharray="7 5"/>';
   h+='<circle cx="'+gx(8)+'" cy="'+gy(20)+'" r="7" fill="none" stroke="#F4C95D" stroke-width="3.5"/>';
  }
- if(s.lineOn)h+='<line x1="'+gx(0)+'" y1="'+gy(0)+'" x2="'+gx(6)+'" y2="'+gy(15)+'" stroke="#3E9C87" stroke-width="4"/>';
+ if(s.lineOn&&tableOk106())h+='<line x1="'+gx(0)+'" y1="'+gy(0)+'" x2="'+gx(6)+'" y2="'+gy(15)+'" stroke="#3E9C87" stroke-width="4"/>';
  h+='<circle cx="'+gx(0)+'" cy="'+gy(0)+'" r="5" fill="#fff"/>';
  XS.forEach(x=>{const v=entered(x);if(v===null)return;
   h+='<circle cx="'+gx(x)+'" cy="'+gy(v)+'" r="7" fill="'+(offLine(x)?"#F48B82":"#F4C95D")+'" stroke="#0D1622" stroke-width="2.5"/>';});
@@ -200,19 +201,20 @@ function render(){
   +'<div class="g-note">x=8のマスは、直線を延ばしてから入れるよ。</div></div>';
  h+='<div class="panel"><div class="panel-title">グラフに点が打たれるよ</div>'+graph106()
   +'<div class="bigchoice">'
-  +'<button type="button" class="mini-btn'+(s.lineOn?" is-selected":"")+'" id="lineBtn" aria-pressed="'+s.lineOn+'">'+(s.lineOn?"直線を消す":"点を結んで直線を引く")+'</button>'
+  +'<button type="button" class="mini-btn'+(s.lineOn?" is-selected":"")+'" id="lineBtn" aria-pressed="'+s.lineOn+'">'+(s.lineOn?"直線を消す":"直線を引く")+'</button>'
   +'<button type="button" class="mini-btn'+(s.extended?" is-selected":"")+'" id="extBtn" aria-pressed="'+s.extended+'">'+(s.extended?"延ばした直線をもどす":"直線をx=8まで延ばす")+'</button>'
   +'</div>'+msgHtml()+'</div>';
  el.stage.innerHTML=warnWrap(h,"main");
  el.controls.innerHTML=padHtml(NAMES);
- bindPad(id=>{if(id!=="y8"&&s.extended){s.extended=false;s.msg="表を直したので、直線をもう一度x=8まで延ばそう。";}},
+ bindPad(id=>{if(id!=="y8"&&(s.lineOn||s.extended)){s.lineOn=false;s.extended=false;s.msg="表を直したので、直線をもう一度引いてx=8まで延ばそう。";}},
   id=>id==="y8"&&!s.extended?"先に「直線をx=8まで延ばす」をタップして、直線を延ばそう。":null);
  on("lineBtn",()=>{
   if(!s.lineOn&&XS.some(x=>s.vals["y"+x]==="")){s.msg="先にx=2、4、6のyを表に入れて、点を3つ打とう。";return;}
+  if(!s.lineOn&&!tableOk106()){s.msg="赤いマスがあるよ。表のyを直してから直線を引こう。";return;}
   s.lineOn=!s.lineOn;if(!s.lineOn)s.extended=false;s.msg="";
  });
  on("extBtn",()=>{
-  if(!s.extended&&!s.lineOn){s.msg="先に「点を結んで直線を引く」をタップして、直線を引こう。";return;}
+  if(!s.extended&&!s.lineOn){s.msg="先に「直線を引く」をタップして、直線を引こう。";return;}
   s.extended=!s.extended;s.msg=s.extended?"直線がx=8まで延びたよ。丸のところのyを読んで表に入れよう。":"";
  });
 }

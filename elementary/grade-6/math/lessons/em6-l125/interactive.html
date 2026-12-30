@@ -245,7 +245,7 @@ function start(){s={warn:null,selSlot:null,msg:"",vals:{},sel:null,prog:{},assig
 function decStr(c){
  const p=s.prog[c.id];
  if(p===0)return "まだ進めていないよ";
- return c.n+"÷"+c.d+"＝0."+c.steps.slice(0,p).map(x=>x.dig).join("");
+ return c.n+"÷"+c.d+"＝0."+c.steps.slice(0,p).map(x=>x.dig).join("")+(c.steps[p-1].after!==0?"…":"");
 }
 function render(){
  let h='<div class="panel"><div class="panel-title">カードをえらぼう</div><div class="cards">';

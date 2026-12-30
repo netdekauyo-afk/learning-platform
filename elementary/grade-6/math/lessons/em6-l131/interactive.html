@@ -251,9 +251,9 @@ function figScale(){
    +'<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="#F4C95D" stroke-width="4"/>'
    +'<path d="M'+ax+','+ay+' A34,34 0 0 0 '+bx.toFixed(1)+','+by.toFixed(1)+'" fill="none" stroke="#F4C95D" stroke-width="2.5"/>';
  }
- let h='<svg class="fig" viewBox="0 0 360 236" role="img" aria-label="長さ5センチメートルで、そのはしの角が70度の図と、大きくした図。大きくした図の辺の長さと角の大きさはあき。">';
+ let h='<svg class="fig" viewBox="0 0 360 362" role="img" aria-label="長さ5センチメートルで、そのはしの角が70度の図と、大きくした図。大きくした図の辺の長さと角の大きさはあき。">';
  h+=wedge(36,86,L1)+'<text x="30" y="112">もと 辺5cm・角70°</text>';
- h+=wedge(36,206,L2)+'<text x="30" y="232">大きくした図 辺□cm・角□°</text></svg>';
+ h+=wedge(36,321,L2)+'<text x="30" y="348">大きくした図 辺□cm・角□°</text></svg>';
  return h;
 }
 function render(){
@@ -278,8 +278,8 @@ function render(){
    +(s.sel[s.focus]?"この形を答えから外す":"この形を答えに入れる")+'</button></div>'
    +'<div class="g-note">答えに入れた形：'+(SHAPES.filter((sh,i)=>s.sel[i]).map(sh=>sh.name).join("、")||"まだない")+'</div></div>';
  }else{
-  h+='<div class="panel"><div class="panel-title">2倍に拡大すると</div>'+figScale()
-   +'<div class="g-note">スライダーで倍率を変えて、問題の倍率に合わせよう。いまは '+s.scale+'倍</div>'
+  h+='<div class="panel"><div class="panel-title">2倍に拡大すると</div><div id="scaleFig">'+figScale()+'</div>'
+   +'<div class="g-note" id="scaleNote">スライダーで倍率を変えて、問題の倍率に合わせよう。いまは '+s.scale+'倍</div>'
    +'<input type="range" id="scaleRange" min="1" max="3" step="0.5" value="'+s.scale+'" aria-label="拡大の倍率。いまは'+s.scale+'倍">'
    +'<div class="bigchoice"><button type="button" class="mini-btn" id="scaleMinus">0.5倍ずつ小さく</button>'
    +'<button type="button" class="mini-btn" id="scalePlus">0.5倍ずつ大きく</button></div>'
@@ -297,7 +297,10 @@ function render(){
  on("plainBtn",()=>{if(!s.mode){s.msg="いまはもとの形だよ。";return;}s.mode=null;s.msg="";});
  on("selBtn",()=>{s.sel[s.focus]=!s.sel[s.focus];s.msg="";});
  const rg=document.getElementById("scaleRange");
- if(rg)rg.oninput=upd(()=>{s.scale=parseFloat(rg.value);s.scaleTouched=true;s.msg="";});
+ if(rg)rg.oninput=()=>{s.scale=parseFloat(rg.value);s.scaleTouched=true;s.msg="";s.warn=null;setFeedback(null,"");
+  const f=document.getElementById("scaleFig");if(f)f.innerHTML=figScale();
+  const nt=document.getElementById("scaleNote");if(nt)nt.textContent="スライダーで倍率を変えて、問題の倍率に合わせよう。いまは "+s.scale+"倍";
+  rg.setAttribute("aria-label","拡大の倍率。いまは"+s.scale+"倍");};
  on("scaleMinus",()=>{if(s.scale<=1){s.msg="いちばん小さい倍率だよ。";return;}s.scale-=0.5;s.scaleTouched=true;s.msg="";});
  on("scalePlus",()=>{if(s.scale>=3){s.msg="いちばん大きい倍率だよ。";return;}s.scale+=0.5;s.scaleTouched=true;s.msg="";});
 }

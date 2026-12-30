@@ -150,7 +150,7 @@ function bindPad(onChange,lockedFn){
  on("padDel",()=>{if(!s.selSlot){s.msg="先に□をタップしてね。";return;}if(s.vals[s.selSlot]==="")return;s.vals[s.selSlot]=s.vals[s.selSlot].slice(0,-1);if(onChange)onChange(s.selSlot);});
 }
 function num(id){const v=parseFloat(s.vals[id]);return isFinite(v)?v:NaN;}
-function near(id,target){return Math.round(num(id)*1000)===Math.round(target*1000);}
+function near(id,target){const v=num(id);return isFinite(v)&&Math.abs(v-target)<1e-9;}
 function frac(n,d){return '<span class="frac" role="img" aria-label="'+d+'分の'+n+'"><span class="fn" aria-hidden="true">'+n+'</span><span class="fd" aria-hidden="true">'+d+'</span></span>';}
 function gcd(a,b){return b?gcd(b,a%b):a;}
 function fmtRat(n,d){
@@ -167,8 +167,9 @@ function start(){s={warn:null,selSlot:null,msg:"",vals:{},curX:null,seen:{},cmpM
  XS.forEach(x=>s.vals["v"+x]="");
  setFeedback(null,"");render();}
 function tilesSvg(rows,cols,h,label){
- const unit=Math.min(244/cols,(h-44)/rows);
- const w=unit*cols,hh=unit*rows,x0=48+(244-w)/2,y0=8+((h-44)-hh)/2;
+ const unit=7;
+ const w=unit*cols,hh=unit*rows,x0=48,y0=8;
+ h=hh+44;
  let g='<svg class="fig" viewBox="0 0 320 '+h+'" role="img" aria-label="'+label+'">';
  g+='<rect x="'+x0+'" y="'+y0+'" width="'+w+'" height="'+hh+'" fill="rgba(92,200,255,.55)" stroke="#fff" stroke-width="2.5"/>';
  for(let i=1;i<cols;i++)g+='<line x1="'+(x0+unit*i)+'" y1="'+y0+'" x2="'+(x0+unit*i)+'" y2="'+(y0+hh)+'" stroke="rgba(13,22,34,.55)" stroke-width="1"/>';
@@ -227,8 +228,8 @@ function render(){
  document.querySelectorAll("[data-x]").forEach(b=>b.onclick=upd(()=>{
   s.curX=parseInt(b.dataset.x);s.seen[s.curX]=true;s.msg="";
  }));
- on("cmp2Btn",()=>{s.cmpMode=s.cmpMode==="2"?null:"2";if(s.cmpMode)s.cmp2=true;});
- on("cmp3Btn",()=>{s.cmpMode=s.cmpMode==="3"?null:"3";if(s.cmpMode)s.cmp3=true;});
+ on("cmp2Btn",()=>{if(s.cmpMode==="2"){s.cmpMode=null;s.cmp2=false;}else{s.cmpMode="2";s.cmp2=true;}});
+ on("cmp3Btn",()=>{if(s.cmpMode==="3"){s.cmpMode=null;s.cmp3=false;}else{s.cmpMode="3";s.cmp3=true;}});
  document.querySelectorAll("[data-choice]").forEach(b=>b.onclick=upd(()=>{
   const p=b.dataset.choice.split(":");s[p[0]]=p[1];
  }));
