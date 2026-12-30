@@ -71,7 +71,7 @@
             "description": ""
           },
           "statement": "<p>ある動物では、精子1つの核に染色体が19本入っています。この動物の卵も、精子と同じ数の染色体をもっています。</p>",
-          "advice": "<p>答え：38（精子と卵が合体して受精卵になると、染色体数が親の体細胞と同じ数に戻るため）</p>",
+          "advice": "<p>卵と精子の核にそれぞれ19本あるので、受精卵では19＋19＝38本です。</p>",
           "rulesets": {},
           "parts": [
             {
@@ -84,7 +84,7 @@
               "allowFractions": false,
               "mustBeReduced": false,
               "mustBeReducedPC": 0,
-              "displayAnswer": "\"38（精子と卵が合体して受精卵になると、染色体数が親の体細胞と同じ数に戻るため）\"",
+              "displayAnswer": "38",
               "notationStyles": [
                 "plain",
                 "en",
@@ -128,6 +128,206 @@
               "precisionMessage": "You have not given your answer to the correct precision.",
               "requirePrecision": false,
               "showPrecisionHint": true
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "all",
+          "maxMarks": 0,
+          "objectives": [],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": []
+        },
+        {
+          "name": "分裂の種類を判定する",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "生命の連続性",
+            "１章 生物のふえ方と成長"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>ある動物の体細胞の核には染色体が24本あります。甲では傷が治るときに体細胞が増え、乙では精子ができる過程で染色体数が12本になります。</p>",
+          "advice": "<p>体を補う甲では染色体数を保ち、乙では減数分裂で半分になります。</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "s3-l009-M2",
+              "marks": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "stepsPenalty": 0,
+              "steps": [
+                {
+                  "type": "information",
+                  "useCustomName": false,
+                  "customName": "",
+                  "marks": 0,
+                  "showCorrectAnswer": true,
+                  "showFeedbackIcon": true,
+                  "scripts": {},
+                  "variableReplacements": [],
+                  "variableReplacementStrategy": "originalfirst",
+                  "adaptiveMarkingPenalty": 0,
+                  "customMarkingAlgorithm": "",
+                  "extendBaseMarkingAlgorithm": true,
+                  "unitTests": [],
+                  "prompt": "<p>ヒント：染色体数が半分になるのはどちらですか。</p>"
+                }
+              ],
+              "scripts": {},
+              "variableReplacements": [],
+              "variableReplacementStrategy": "originalfirst",
+              "adaptiveMarkingPenalty": 0,
+              "customMarkingAlgorithm": "",
+              "extendBaseMarkingAlgorithm": true,
+              "unitTests": [],
+              "prompt": "<p>甲と乙で起こる分裂は順にどれですか。1つ選びなさい。</p>",
+              "minMarks": 0,
+              "maxMarks": 1,
+              "shuffleChoices": true,
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "showCellAnswerState": true,
+              "choices": [
+                "体細胞分裂、減数分裂",
+                "減数分裂、体細胞分裂",
+                "どちらも体細胞分裂",
+                "どちらも減数分裂"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "<p>体を補う甲では染色体数を保ち、乙では減数分裂で半分になります。</p>",
+                "<p>半分になるのは乙です。</p>",
+                "<p>体細胞分裂だけでは12本になりません。</p>",
+                "<p>甲では24本が保たれます。</p>"
+              ]
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "all",
+          "maxMarks": 0,
+          "objectives": [],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": []
+        },
+        {
+          "name": "世代をこえて保たれる数",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "生命の連続性",
+            "１章 生物のふえ方と成長"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>ある動物では、卵と精子の染色体数が体細胞の半分です。もし両方とも体細胞と同じ本数のまま受精したと仮定します。</p>",
+          "advice": "<p>同じ本数を二つ足すと2倍です。実際には減数分裂で半分になるため受精で元に戻ります。</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "s3-l009-M3",
+              "marks": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "stepsPenalty": 0,
+              "steps": [
+                {
+                  "type": "information",
+                  "useCustomName": false,
+                  "customName": "",
+                  "marks": 0,
+                  "showCorrectAnswer": true,
+                  "showFeedbackIcon": true,
+                  "scripts": {},
+                  "variableReplacements": [],
+                  "variableReplacementStrategy": "originalfirst",
+                  "adaptiveMarkingPenalty": 0,
+                  "customMarkingAlgorithm": "",
+                  "extendBaseMarkingAlgorithm": true,
+                  "unitTests": [],
+                  "prompt": "<p>ヒント：卵と精子がそれぞれ親の体細胞と同じ本数を持ち寄ります。</p>"
+                }
+              ],
+              "scripts": {},
+              "variableReplacements": [],
+              "variableReplacementStrategy": "originalfirst",
+              "adaptiveMarkingPenalty": 0,
+              "customMarkingAlgorithm": "",
+              "extendBaseMarkingAlgorithm": true,
+              "unitTests": [],
+              "prompt": "<p>受精卵の染色体数は親の体細胞と比べてどうなりますか。1つ選びなさい。</p>",
+              "minMarks": 0,
+              "maxMarks": 1,
+              "shuffleChoices": true,
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "showCellAnswerState": true,
+              "choices": [
+                "2倍になる",
+                "同じになる",
+                "半分になる",
+                "4倍になる"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "<p>同じ本数を二つ足すと2倍です。実際には減数分裂で半分になるため受精で元に戻ります。</p>",
+                "<p>同じになるのは通常の減数分裂を経た場合です。</p>",
+                "<p>受精では二つの核の染色体が集まります。</p>",
+                "<p>持ち寄るのは2組分の体細胞に相当する本数で、4倍にはなりません。</p>"
+              ]
             }
           ],
           "preamble": {
