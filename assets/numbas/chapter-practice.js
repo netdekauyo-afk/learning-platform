@@ -1,5 +1,5 @@
 import { chapterQuestionExam, examQuestions, questionIds, readExamSource, mainQuestionSet,
-  calculationId, initializeRecognitionRule, normalizeQuestionPath } from "./question-progress.js?v=kanji-1";
+  calculationId, initializeRecognitionRule, normalizeQuestionPath } from "./question-progress.js?v=vocab-1";
 import { exerciseSettings } from "./exercise-settings.js?v=continuous-1";
 
 const host = document.getElementById("numbas-host");
@@ -576,7 +576,7 @@ try {
   let store;
   if (calculation) {
     try {
-      const { openCalculation } = await import("./calculation-store.js?v=kanji-1");
+      const { openCalculation } = await import("./calculation-store.js?v=vocab-1");
       store = await openCalculation(pathname, ids, initializeRecognitionRule());
     } catch (error) {
       status.textContent = error.name === "QuotaExceededError" ?

@@ -283,6 +283,8 @@ export function canRecordRepeatedCorrect(records, questionId, startedAt, now = D
 // Training and ordinary chapters use the same runtime. Never opt in by
 // continuous mode alone, or by a title, query parameter or question number.
 export function calculationId(pathname) {
+  const vocabulary = normalizeQuestionPath(pathname).match(/\/junior-high\/grade-(\d+)\/english\/vocabulary-training\/(e\d+-vt\d+)\/questions\.html$/);
+  if (vocabulary && vocabulary[2].startsWith("e" + vocabulary[1] + "-vt")) return vocabulary[2];
   const kanji = normalizeQuestionPath(pathname).match(/\/junior-high\/grade-(\d+)\/japanese\/kanji-training\/(j\d+-kt\d+)\/questions\.html$/);
   if (kanji && kanji[2].startsWith("j" + kanji[1] + "-kt")) return kanji[2];
   const match = normalizeQuestionPath(pathname).match(/\/(elementary|junior-high)\/grade-(\d+)\/calculation-training\/chapters\/(e?m\d+-ct\d+)\/questions\.html$/);
