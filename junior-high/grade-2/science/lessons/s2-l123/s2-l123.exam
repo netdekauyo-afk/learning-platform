@@ -71,7 +71,7 @@
             "description": ""
           },
           "statement": "<p>電磁調理器（IH調理器）は、火を使わずに金属製の鍋を加熱する調理器です。鍋を置く部分の下にはコイルがあり、そこに交流が流れるしくみになっています。</p>",
-          "advice": "",
+          "advice": "<p>交流によって磁界が変化し、金属の鍋底に誘導電流が流れます。鍋底には電気抵抗があるため熱が発生します。</p>",
           "rulesets": {},
           "parts": [
             {
@@ -127,10 +127,210 @@
                 0
               ],
               "distractors": [
-                "",
-                "",
-                "",
-                ""
+                "<p>主に発熱するのは鍋底です。</p>",
+                "<p>交流によって磁界が変化し、金属の鍋底に誘導電流が流れます。鍋底には電気抵抗があるため熱が発生します。</p>",
+                "<p>鍋がこすれなくても加熱できます。</p>",
+                "<p>鍋底に流れる誘導電流が発熱のもとです。</p>"
+              ]
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "all",
+          "maxMarks": 0,
+          "objectives": [],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": []
+        },
+        {
+          "name": "枝分かれする前の電流",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "電流とその利用",
+            "３章 電流と磁界"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>12 Ωと24 Ωの抵抗器を並列につなぎ、全体に6 Vの電圧をかけました。</p>",
+          "advice": "<p>各枝に6 Vがかかります。6÷12＝0.50 Aと6÷24＝0.25 Aを足すと0.75 Aです。</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "s2-l123-M2",
+              "marks": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "stepsPenalty": 0,
+              "steps": [
+                {
+                  "type": "information",
+                  "useCustomName": false,
+                  "customName": "",
+                  "marks": 0,
+                  "showCorrectAnswer": true,
+                  "showFeedbackIcon": true,
+                  "scripts": {},
+                  "variableReplacements": [],
+                  "variableReplacementStrategy": "originalfirst",
+                  "adaptiveMarkingPenalty": 0,
+                  "customMarkingAlgorithm": "",
+                  "extendBaseMarkingAlgorithm": true,
+                  "unitTests": [],
+                  "prompt": "<p>ヒント：各抵抗器にかかる電圧を考え、枝ごとの電流を求めましょう。</p>"
+                }
+              ],
+              "scripts": {},
+              "variableReplacements": [],
+              "variableReplacementStrategy": "originalfirst",
+              "adaptiveMarkingPenalty": 0,
+              "customMarkingAlgorithm": "",
+              "extendBaseMarkingAlgorithm": true,
+              "unitTests": [],
+              "prompt": "<p>枝分かれする前の導線を流れる電流は何Aですか。1つ選びなさい。</p>",
+              "minMarks": 0,
+              "maxMarks": 1,
+              "shuffleChoices": true,
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "showCellAnswerState": true,
+              "choices": [
+                "0.75 A",
+                "0.25 A",
+                "0.50 A",
+                "約0.17 A"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "<p>各枝に6 Vがかかります。6÷12＝0.50 Aと6÷24＝0.25 Aを足すと0.75 Aです。</p>",
+                "<p>24 Ωの枝だけの電流です。</p>",
+                "<p>12 Ωの枝だけの電流です。</p>",
+                "<p>抵抗を足して36 Ωとするのは直列の場合です。</p>"
+              ]
+            }
+          ],
+          "preamble": {
+            "js": "",
+            "css": ""
+          },
+          "variablesTest": {
+            "condition": "",
+            "maxRuns": 100
+          },
+          "partsMode": "all",
+          "maxMarks": 0,
+          "objectives": [],
+          "penalties": [],
+          "showObjectivesNames": "when-active",
+          "showPenaltiesNames": "when-active",
+          "builtin_constants": {
+            "e": true,
+            "pi,π": true,
+            "i": true
+          },
+          "constants": []
+        },
+        {
+          "name": "電熱線の発熱量",
+          "extensions": [],
+          "custom_part_types": [],
+          "variable_groups": [],
+          "variables": {},
+          "ungrouped_variables": [],
+          "tags": [
+            "電流とその利用",
+            "３章 電流と磁界"
+          ],
+          "metadata": {
+            "licence": "None specified",
+            "description": ""
+          },
+          "statement": "<p>電熱線に一定の4 Vをかけると、500 mAの電流が1分間流れました。電熱線で消費した電気エネルギーはすべて熱に変わりました。</p>",
+          "advice": "<p>500 mAは0.5 Aなので電力は4×0.5＝2 Wです。1分は60秒なので発熱量は2×60＝120 Jです。</p>",
+          "rulesets": {},
+          "parts": [
+            {
+              "type": "1_n_2",
+              "useCustomName": true,
+              "customName": "s2-l123-M3",
+              "marks": 1,
+              "showCorrectAnswer": true,
+              "showFeedbackIcon": true,
+              "stepsPenalty": 0,
+              "steps": [
+                {
+                  "type": "information",
+                  "useCustomName": false,
+                  "customName": "",
+                  "marks": 0,
+                  "showCorrectAnswer": true,
+                  "showFeedbackIcon": true,
+                  "scripts": {},
+                  "variableReplacements": [],
+                  "variableReplacementStrategy": "originalfirst",
+                  "adaptiveMarkingPenalty": 0,
+                  "customMarkingAlgorithm": "",
+                  "extendBaseMarkingAlgorithm": true,
+                  "unitTests": [],
+                  "prompt": "<p>ヒント：電流をA、時間を秒に直し、電力に時間をかけましょう。</p>"
+                }
+              ],
+              "scripts": {},
+              "variableReplacements": [],
+              "variableReplacementStrategy": "originalfirst",
+              "adaptiveMarkingPenalty": 0,
+              "customMarkingAlgorithm": "",
+              "extendBaseMarkingAlgorithm": true,
+              "unitTests": [],
+              "prompt": "<p>この間に発生した熱量は何Jですか。1つ選びなさい。</p>",
+              "minMarks": 0,
+              "maxMarks": 1,
+              "shuffleChoices": true,
+              "displayType": "radiogroup",
+              "displayColumns": 1,
+              "showCellAnswerState": true,
+              "choices": [
+                "120 J",
+                "2 J",
+                "30 J",
+                "120000 J"
+              ],
+              "matrix": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "distractors": [
+                "<p>500 mAは0.5 Aなので電力は4×0.5＝2 Wです。1分は60秒なので発熱量は2×60＝120 Jです。</p>",
+                "<p>2 Wは電力です。1分間の熱量には秒数をかけます。</p>",
+                "<p>0.5×60だけでは電圧が計算に入っていません。</p>",
+                "<p>500 mAは500 Aではなく0.5 Aです。</p>"
               ]
             }
           ],
