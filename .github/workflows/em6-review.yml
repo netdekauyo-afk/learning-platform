@@ -1,4 +1,4 @@
-name: One-off EM6 lesson 9 responsive review
+name: One-off EM6 lesson 9 publication verification
 on:
   push:
     branches:
@@ -6,112 +6,31 @@ on:
 permissions:
   contents: read
 jobs:
-  browser-review:
+  verify-published:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 7
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Install Chromium for Playwright
-        run: |
-          python -m pip install playwright==1.62.0
-          python -m playwright install --with-deps chromium
-          sudo apt-get install -y fonts-noto-cjk
-      - name: Operate revised exercises at three widths
+      - name: Compare deployed HTML bytes and tab integration
         run: |
           python - <<'PYTEST'
-          from playwright.sync_api import sync_playwright
-          from pathlib import Path
-          import json, sys, hashlib, re, math
-          D=Path.cwd(); out=D/'em6-review-screens';out.mkdir(exist_ok=True)
-          expected={2:'ee6bc620996ee0846ae1f875a99359f05d1cff4e2bdd9363dee70608811da814',4:'26534da9dafbe5167d294bffd5dda19a883c556df298a46ac63e4c71a699f2a7',9:'e272ed27b0012a4ebc400cd9f447ae84fd87ee55477468f2614a059558dec183'}
-          def lesson(n):return D/f'elementary/grade-6/math/lessons/em6-l{n:03}/interactive.html'
-          def require(ok,msg): 
-           if not ok:raise AssertionError(msg)
-          def run(p,n,w):
-           errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
-           p.goto(lesson(n).as_uri());p.set_default_timeout(5000)
-           require(p.evaluate('innerWidth')==w,f'viewport mismatch {p.evaluate("innerWidth")}')
-           def check_labels():
-            info=p.locator('.shapegrid').evaluate("""g=>{const buttons=[...g.querySelectorAll('button')], errors=[];for(const b of buttons){const range=document.createRange();range.selectNodeContents(b);const r=b.getBoundingClientRect();for(const q of range.getClientRects()){if(q.left<r.left-1||q.right>r.right+1||q.top<r.top-1||q.bottom>r.bottom+1)errors.push(b.textContent+' out of button');}if(b.scrollWidth>b.clientWidth+2)errors.push(b.textContent+' horizontal overflow');}return {errors,cols:getComputedStyle(g).gridTemplateColumns.split(' ').length,labels:buttons.map(b=>b.textContent)};}""")
-            require(not info['errors'],str(info));require(info['cols']==(5 if w==1280 else 3 if w==390 else 2),str(info));require(len(info['labels'])==5,'missing buttons');return info
-           def click(s):
-            e=p.locator(s)
-            if w<600:e.tap()
-            else:e.click()
-            check_labels()
-           def data(k,v):click(f'[data-{k}="{v}"]')
-           def shot(name,el=None):
-            path=str(out/f'{n:02}-{w}-{name}.png')
-            if el: p.locator(el).screenshot(path=path,animations='disabled')
-            else:p.screenshot(path=path,full_page=True,animations='disabled')
-            lay=p.evaluate("""()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,clipped:[...document.querySelectorAll('button,svg')].filter(e=>e.getBoundingClientRect().width&&e.getBoundingClientRect().height).filter(e=>{const r=e.getBoundingClientRect();return r.right>innerWidth+1||r.left< -1}).map(e=>e.textContent.slice(0,50))})""")
-            require(lay['scroll']<=w+1 and not lay['clipped'],f'layout {lay}')
-           def check(kind):
-            click('#checkBtn');cls=p.locator('#feedback').get_attribute('class');require('is-'+kind in cls,f'{kind} -> {cls}: '+p.locator('#feedback').inner_text());shot(kind)
-           def num(k,v):
-            data('slot',k)
-            t=p.locator(f'[data-slot="{k}"]').inner_text().split('\n')[0].replace('□','')
-            for _ in t:click('#padDel')
-            for c in str(v):data('digit',c)
-           check_labels();shot('initial');shot('labels-before','.shapegrid')
-           if n==2:
-            for i,cat in enumerate(['both','line','both','point','both','none']):
-             data('card',i)
-             for op in ['foldLR','foldUD','rotBtn']:
-              click('#'+op)
-              f=p.locator('.focus-fig svg')
-              require(f.count()==1,'focus figure missing')
-              require(f.inner_html()==p.locator(f'[data-card="{i}"] svg').inner_html(),'card/focus mismatch')
-              clipped=f.evaluate("""e=>{const v=e.viewBox.baseVal;return [...e.querySelectorAll('polygon')].some(p=>{const b=p.getBBox(),s=Number(p.getAttribute('stroke-width'))/2;return b.x-s<v.x||b.y-s<v.y||b.x+b.width+s>v.x+v.width||b.y+b.height+s>v.y+v.height})}""")
-              require(not clipped,'polygon clipped')
-              if i==5 and op=='rotBtn':shot('rotated-scalene','.focus-fig')
-             data('cat',cat)
-            check('wrong');data('card',0);click('#foldLR');data('cat','line');check('correct')
-           elif n==4:
-            click('#joinBtn');click('#squareBtn');click('#bandBtn')
-            gap=p.locator('svg.fig text').evaluate_all("""els=>{const e=els.find(e=>e.textContent==='C'),svg=e.ownerSVGElement,axis=svg.querySelector('line[stroke="#F4C95D"][stroke-dasharray]');return e.getBBox().x-Number(axis.getAttribute('x1'))-Number(axis.getAttribute('stroke-width'))/2}""")
-            require(gap>0,'C touches axis');shot('label','svg.fig');data('perp-ad','no');data('perp-be','yes');num('ad',6);num('be',2);check('wrong');data('perp-ad','yes');num('ad',3);check('correct')
-           elif n==9:
-            def polygon_same():
-             return p.locator('svg.fig').evaluate("""e=>{const [a,b]=[...e.querySelectorAll('polygon')].map(p=>[...p.points].map(q=>[q.x,q.y]));return a.every(p=>b.some(q=>Math.hypot(p[0]-q[0],p[1]-q[1])<.2))}""")
-            for sh,steps,axes,point in [('tri',6,[30,90,150],'no'),('sq',8,[0,45,90,135],'yes'),('pen',10,[18,54,90,126,162],'no'),('hex',12,[0,30,60,90,120,150],'yes')]:
-             data('shape',sh);click('#foldBtn')
-             for i in range(steps):
-              a=i*180/steps; require(polygon_same()==(a in axes),f'{sh} fold at {a} incorrect')
-              if sh=='tri' and a in [0,30]:shot('fold-'+str(int(a)),'svg.fig')
-              if a in axes or sh=='tri' and a==0:click('#toggleAxisBtn')
-              if i<steps-1:click('#rotLineBtn')
-             click('#halfBtn')
-             require(polygon_same()==(point=='yes'),f'{sh} half mismatch')
-             require(p.locator('svg.fig polygon').last.get_attribute('stroke')=='#F4C95D','overlay not on top')
-             if sh=='sq':shot('square-half','svg.fig')
-             data('point',point)
-            data('shape','cir');click('#foldBtn');click('#rotLineBtn');click('#halfBtn');require(p.locator('svg.fig circle').nth(1).get_attribute('stroke')=='#F4C95D','circle overlay not on top');data('count','many');data('point','yes');require(all('●' in x for x in check_labels()['labels']),'missing completion dots');shot('labels-done','.shapegrid');check('wrong')
-            data('shape','tri');click('#rotLineBtn');click('#toggleAxisBtn');check('correct')
-           click('#replayBtn');require(not p.locator('#feedback').is_visible(),'reset failed');require(not errors,str(errors))
-           print(json.dumps({'lesson':n,'width':w,'correct_retry':'PASS','figure':'PASS','no_horizontal_overflow':'PASS','button_text_bounds':'PASS','shape_columns':5 if w==1280 else 3 if w==390 else 2,'replay':'PASS','sha256':expected[n]},ensure_ascii=False),flush=True)
-          failed=[]
-          with sync_playwright() as pw:
-           b=pw.chromium.launch(headless=True)
-           print('Chromium',b.version,flush=True)
-           for n in [9]:
-            require(hashlib.sha256(lesson(n).read_bytes()).hexdigest()==expected[n],'Drive hash mismatch')
-            for w in [1280,390,320]:
-             c=b.new_context(viewport={'width':w,'height':900 if w==1280 else 844},is_mobile=w<600,has_touch=w<600,device_scale_factor=1,locale='ja-JP');p=c.new_page()
-             try:run(p,n,w)
-             except Exception as e:failed.append((n,w,repr(e)));p.screenshot(path=str(out/f'{n:02}-{w}-failed.png'),full_page=True);print('FAIL',n,w,repr(e),flush=True)
-             finally:c.close()
-           b.close()
-          print('SUMMARY',3-len(failed),'of 3 passed; failures:',failed,flush=True)
-          sys.exit(bool(failed))
+          import hashlib, urllib.request, time, sys
+          expected='e272ed27b0012a4ebc400cd9f447ae84fd87ee55477468f2614a059558dec183'
+          bases=['https://netdekauyo-afk.github.io/learning-platform','https://learning-platform.netdekauyo.workers.dev']
+          pending=set(bases)
+          for i in range(14):
+           for base in list(pending):
+            p=f'{base}/elementary/grade-6/math/lessons/em6-l009'
+            try:
+             def get(u):
+              with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'EM6-publication-check','Cache-Control':'no-cache'}),timeout=15) as r:return r.read()
+             sha=hashlib.sha256(get(p+'/interactive.html')).hexdigest()
+             page=get(p+'/questions.html').decode('utf-8')
+             if sha==expected and 'data-interactive-src="./interactive.html"' in page:
+              print('PASS',p,sha,'tab source present',flush=True);pending.remove(base)
+             else:print('WAIT',p,sha,'tab source present:', 'data-interactive-src="./interactive.html"' in page,flush=True)
+            except Exception as e:print('WAIT',p,repr(e),flush=True)
+           if not pending:break
+           time.sleep(10)
+          print('SUMMARY',2-len(pending),'of 2 passed',flush=True)
+          sys.exit(bool(pending))
           PYTEST
-      - name: Save observed browser screens
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: em6-l009-review-screens
-          path: em6-review-screens/
-          retention-days: 1
