@@ -447,7 +447,7 @@ function render(){
  h+='</div></div>';
  let p2='<div class="panel"><div class="panel-title">長方形と、1辺が1の正方形をくらべよう</div>'
   +previewHtml()
-  +'<div class="g-note">黄色の点線が、1辺が1の正方形だよ。2枚のカードで長方形の横と縦を決めて、重なり方を見よう</div>'
+  +'<div class="g-note">黄色の点線が、1辺が1の正方形だよ。2枚のカードで長方形の横と縦を決めよう。形がちがっても、正方形と面積が同じになる組を探そう</div>'
   +'<div class="rowbtns"><button type="button" class="mini-btn" id="recordBtn">この組を記録する</button>'
   +'<button type="button" class="mini-btn" id="unrecBtn">記録をはずす</button></div></div>';
  h+=warnWrap(p2,"pairs");
@@ -496,7 +496,7 @@ function check(){
   return hint("pairs","まだ記録していないカードがあるよ："+missing.map(g=>g.label).join("、")+"。相方をえらんで記録しよう。");
  const ok=GIVEN.every(g=>s.pairs[g.id]===PAIR[g.id]);
  if(!ok)
-  return wrongBulk("長方形と、1辺が1の正方形の重なり方を、もう一度くらべ直そう。記録をはずせば、そこから直せるよ。");
+  return wrongBulk("長方形と、1辺が1の正方形の面積をもう一度くらべよう。記録をはずせば、そこから直せるよ。");
  return correct("せいかい！かけて1になる組が全部見つかったね。"
   +"<br>"+fr(3,5)+"×"+fr(5,3)+"＝1、"+fr(7,4)+"×"+fr(4,7)+"＝1、4×"+fr(1,4)+"＝1、"
   +"<br>0.5×2＝1、1"+fr(1,2)+"×"+fr(2,3)+"＝1、0.2×5＝1。"

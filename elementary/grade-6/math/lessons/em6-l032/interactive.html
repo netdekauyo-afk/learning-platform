@@ -351,14 +351,18 @@ function fracState(nId,dId,tn,td){
  const n=num(nId),d=num(dId);
  if(!isFinite(n)||!isFinite(d)||d===0)return "bad";
  if(n*td!==tn*d)return "bad";
- return gcd(n,d)===1?"ok":"unreduced";
+ return "ok";
 }
 function tabsHtml(labels){
  let h='<div class="tabs" role="tablist">';
  labels.forEach((l,i)=>{h+='<button type="button" class="mini-btn'+(s.tab===i?" is-selected":"")+'" data-tab="'+i+'" aria-pressed="'+(s.tab===i)+'">'+l+'</button>';});
  return h+'</div>';
 }
-function bindTabs(){document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.tab=parseInt(b.dataset.tab);s.msg="";}));}
+function switchTab(next){
+ if(s.tab===next)return;
+ s.selSlot=null;s.msg="";s.tab=next;
+}
+function bindTabs(){document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{switchTab(parseInt(b.dataset.tab));s.msg="";}));}
 
 
 
@@ -522,16 +526,20 @@ function render(){
   s.msg=s.q2.each?"それぞれの帯を12本ならべたよ。":"12本の帯を消したよ。";
  });
 }
+const integerHint="分子と分母には正の整数（1、2、3、…）を入れよう。";
+function validTerms(prefix){
+ return ["n","d"].every(k=>Number.isInteger(num(prefix+k))&&num(prefix+k)>0);
+}
 function check(){
  const q1=s.q1,q2=s.q2;
- if(!q1.comb){s.tab=0;return hint("q1a","① そのまま計算する道で、2つのタイルをぬって合わせよう。");}
- if(!q1.join){s.tab=0;return hint("q1b","① 工夫する道で、同じ数をまとめて、2つの分数を合わせよう。");}
- if(s.vals.a1n===""||s.vals.a1d===""){s.tab=0;return hint("q1b","① の答えの分子と分母を入れよう。");}
- if(!q2.times12){s.tab=1;return hint("q2a","② そのまま計算する道で、かっこの中を合わせて帯を12本ならべよう。");}
- if(!q2.each){s.tab=1;return hint("q2b","② 工夫する道で、12を配って、それぞれの帯を12本ならべよう。");}
- if(s.vals.a2===""){s.tab=1;return hint("q2b","② の答えの数を入れよう。");}
+ if(!q1.comb){switchTab(0);return hint("q1a","① そのまま計算する道で、2つのタイルをぬって合わせよう。");}
+ if(!q1.join){switchTab(0);return hint("q1b","① 工夫する道で、同じ数をまとめて、2つの分数を合わせよう。");}
+ if(s.vals.a1n===""||s.vals.a1d===""){switchTab(0);return hint("q1b","① の答えの分子と分母を入れよう。");}
+ if(!q2.times12){switchTab(1);return hint("q2a","② そのまま計算する道で、かっこの中を合わせて帯を12本ならべよう。");}
+ if(!q2.each){switchTab(1);return hint("q2b","② 工夫する道で、12を配って、それぞれの帯を12本ならべよう。");}
+ if(s.vals.a2===""){switchTab(1);return hint("q2b","② の答えの数を入れよう。");}
+ if(!validTerms("a1")){switchTab(0);return hint("q1b","① "+integerHint);}
  const st=fracState("a1n","a1d",2,7);
- if(st==="unreduced"){s.tab=0;return hint("q1b","① の答えは、約分がのこっているよ。約分してからもう一度たしかめよう。");}
  if(st!=="ok"||num("a2")!==11)
   return wrongBulk("2つの道で出てくる量が同じになるはずだよ。帯やますのぬれた分を数え直そう。");
  return correct("せいかい！どちらの道でも、結果は同じだね。"

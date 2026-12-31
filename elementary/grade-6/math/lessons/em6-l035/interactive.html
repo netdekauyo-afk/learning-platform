@@ -358,7 +358,11 @@ function tabsHtml(labels){
  labels.forEach((l,i)=>{h+='<button type="button" class="mini-btn'+(s.tab===i?" is-selected":"")+'" data-tab="'+i+'" aria-pressed="'+(s.tab===i)+'">'+l+'</button>';});
  return h+'</div>';
 }
-function bindTabs(){document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.tab=parseInt(b.dataset.tab);s.msg="";}));}
+function switchTab(next){
+ if(s.tab===next)return;
+ s.selSlot=null;s.msg="";s.tab=next;
+}
+function bindTabs(){document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{switchTab(parseInt(b.dataset.tab));s.msg="";}));}
 
 
 
@@ -378,7 +382,7 @@ function ansState(p,tn,td){
  if(!isFinite(n)||!isFinite(d)||d===0)return "bad";
  if((w*d+n)*td!==tn*d)return "bad";
  if(w>0&&n>=d)return "form";
- if(n>0&&gcd(n,d)!==1)return "unreduced";
+
  return "ok";
 }
 function mixed(w,n,d){return w+fr(n,d);}
@@ -426,13 +430,18 @@ function render(){
   s.pieces[i]--;s.msg="切れはしを1こもどしたよ。";
  });
 }
+const integerHint="分子と分母には正の整数（1、2、3、…）を入れよう。";
+function validTerms(prefix){
+ return ["n","d"].every(k=>Number.isInteger(num(prefix+k))&&num(prefix+k)>0);
+}
 function check(){
  const targets=[[15,4],[8,7]];
  for(let i=0;i<2;i++){
-  if(s.pieces[i]===0){s.tab=i;return hint("str"+i,(i===0?"①":"②")+" 切れはしを1mのわくに入れてみよう。");}
+  if(s.pieces[i]===0){switchTab(i);return hint("str"+i,(i===0?"①":"②")+" 切れはしを1mのわくに入れてみよう。");}
   const st=ansState("a"+i,targets[i][0],targets[i][1]);
-  if(st==="empty"||st==="partial"){s.tab=i;return hint("str"+i,(i===0?"①":"②")+" 1mの重さを入れよう。整数の部分がないときは、分子と分母だけでいいよ。");}
-  if(st==="unreduced"||st==="form"){s.tab=i;return hint("str"+i,(i===0?"①":"②")+" 答えの分数は、約分や形を整えてからもう一度たしかめよう。");}
+  if(st==="empty"||st==="partial"){switchTab(i);return hint("str"+i,(i===0?"①":"②")+" 1mの重さを入れよう。整数の部分がないときは、分子と分母だけでいいよ。");}
+  if(s.vals["a"+i+"n"]!==""&&!validTerms("a"+i)){switchTab(i);return hint("str"+i,(i===0?"① ":"② ")+integerHint);}
+  if(st==="form"){switchTab(i);return hint("str"+i,(i===0?"①":"②")+" 帯分数の分子は分母より小さくしよう。");}
  }
  const ok=s.pieces[0]===5&&s.pieces[1]===4
   &&ansState("a0",15,4)==="ok"&&ansState("a1",8,7)==="ok";

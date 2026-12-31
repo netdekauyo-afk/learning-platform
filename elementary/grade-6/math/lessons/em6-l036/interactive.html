@@ -353,7 +353,7 @@ function fracState(nId,dId,tn,td){
  const n=num(nId),d=num(dId);
  if(!isFinite(n)||!isFinite(d)||d===0||!Number.isInteger(n)||!Number.isInteger(d))return "bad";
  if(n*td!==tn*d)return "bad";
- return gcd(n,d)===1?"ok":"unreduced";
+ return "ok";
 }
 function equivFrac(nId,dId,tn,td){
  const n=num(nId),d=num(dId);
@@ -446,7 +446,6 @@ function check(){
  if(!s.done.B){s.route="B";return hint("fig","「×3 から」の手順も最後までやって、同じになるか見てみよう。");}
  if(s.vals.an===""||s.vals.ad==="")return hint("fig","答えの分子と分母を入れよう。");
  const st=fracState("an","ad",9,10);
- if(st==="unreduced")return setFeedback("wrong","答えの大きさは合っているけれど、約分がのこっているよ。分子と分母を同じ数でわってみよう。");
  if(st!=="ok")return wrongBulk("1列分が何m²で、それが何列分かを見直そう。");
  return correct("せいかい！"+fr(2,3)+"dL分を÷2すると "+fr(1,3)+"dL分で、面積も半分になるよ。"
   +"<br>それを×3すると1dL分になるから、"+fr(3,5)+"÷"+fr(2,3)+"＝"+fr(3,5)+"÷2×3＝"+fr(3,5)+"×"+fr(3,2)+"＝"+fr(9,10)+"m² だよ。"

@@ -364,7 +364,11 @@ function tabsHtml(labels){
  labels.forEach((l,i)=>{h+='<button type="button" class="mini-btn'+(s.tab===i?" is-selected":"")+'" data-tab="'+i+'" aria-pressed="'+(s.tab===i)+'">'+l+'</button>';});
  return h+'</div>';
 }
-function bindTabs(){document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.tab=parseInt(b.dataset.tab);s.msg="";}));}
+function switchTab(next){
+ if(s.tab===next)return;
+ s.selSlot=null;s.selChip=null;s.msg="";s.tab=next;
+}
+function bindTabs(){document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{switchTab(parseInt(b.dataset.tab));s.msg="";}));}
 
 
 const PARTS=[
@@ -391,14 +395,17 @@ PARTS.forEach((p,i)=>{
  NAMES["a"+i+"w"]=p.mark+" 答えの整数の部分";NAMES["a"+i+"dec"]=p.mark+" 答えの小数";
 });
 function freshChips(i){
+ s.selChip=null;
  const p=PARTS[i],cn=num("c"+i+"n"),cd=num("c"+i+"d");
  if(!s.flip[i]||!isFinite(cn)||!isFinite(cd)||cd===0||!Number.isInteger(cn)||!Number.isInteger(cd)){s.chips[i]=null;return;}
+ const key=[cn,cd,s.flip[i]].join("/");
+ if(s.saved[i]?.key===key){s.chips[i]=s.saved[i];return;}
  const b=p.build({n:cn,d:cd},s.flip[i]);
- s.chips[i]={nums:b.nums.slice(),dens:b.dens.slice(),hist:[]};
+ s.saved[i]=s.chips[i]={key,nums:b.nums.slice(),dens:b.dens.slice(),hist:[]};
  s.selChip=null;
 }
 function start(){
- s={warn:null,selSlot:null,msg:"",tab:0,vals:{},flip:[null,null],chips:[null,null],selChip:null,mode:["frac","frac"]};
+ s={warn:null,selSlot:null,msg:"",tab:0,vals:{},flip:[null,null],chips:[null,null],saved:[null,null],selChip:null,mode:["frac","frac"]};
  PARTS.forEach((p,i)=>{["c"+i+"n","c"+i+"d","a"+i+"n","a"+i+"d","a"+i+"w","a"+i+"dec"].forEach(k=>s.vals[k]="");});
  s.onValChange=id=>{
   const m=id.match(/^c(\d)/);
@@ -452,13 +459,13 @@ function render(){
  el.stage.innerHTML=h;
  el.controls.innerHTML=padHtml(NAMES);
  bindTabs();bindPad();
- document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.tab=parseInt(b.dataset.tab);s.selChip=null;s.msg="";}));
+
  document.querySelectorAll("[data-flip]").forEach(b=>b.onclick=upd(()=>{
   s.flip[i]=b.dataset.flip;freshChips(i);
   s.msg="1本の分数の形が変わったよ。";
  }));
  document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=upd(()=>{
-  s.mode[i]=b.dataset.mode;
+  s.selSlot=null;s.mode[i]=b.dataset.mode;
   s.msg="答えの書き方を変えたよ。";
  }));
  document.querySelectorAll("[data-chip]").forEach(b=>b.onclick=upd(()=>{
@@ -504,10 +511,10 @@ function cancellable(i){
 function check(){
  for(let i=0;i<2;i++){
   const p=PARTS[i];
-  if(s.vals["c"+i+"n"]===""||s.vals["c"+i+"d"]===""){s.tab=i;return hint("part"+i,p.mark+" の "+p.dec+" を分数に直して入れよう。");}
-  if(!s.flip[i]){s.tab=i;return hint("part"+i,p.mark+" で、ひっくり返す数をえらぼう。");}
-  if(cancellable(i)){s.tab=i;return hint("part"+i,p.mark+" の1本の分数で、分子と分母でわれる組がまだのこっているよ。");}
-  if(ansState(i)==="empty"){s.tab=i;return hint("part"+i,p.mark+" の答えを入れよう。");}
+  if(s.vals["c"+i+"n"]===""||s.vals["c"+i+"d"]===""){switchTab(i);return hint("part"+i,p.mark+" の "+p.dec+" を分数に直して入れよう。");}
+  if(!s.flip[i]){switchTab(i);return hint("part"+i,p.mark+" で、ひっくり返す数をえらぼう。");}
+  if(cancellable(i)){switchTab(i);return hint("part"+i,p.mark+" の1本の分数で、分子と分母でわれる組がまだのこっているよ。");}
+  if(ansState(i)==="empty"){switchTab(i);return hint("part"+i,p.mark+" の答えを入れよう。");}
  }
  let unreduced=false;
  for(let i=0;i<2;i++){

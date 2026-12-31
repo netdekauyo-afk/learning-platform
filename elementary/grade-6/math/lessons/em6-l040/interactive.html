@@ -353,7 +353,7 @@ function fracState(nId,dId,tn,td){
  const n=num(nId),d=num(dId);
  if(!isFinite(n)||!isFinite(d)||d===0||!Number.isInteger(n)||!Number.isInteger(d))return "bad";
  if(n*td!==tn*d)return "bad";
- return gcd(n,d)===1?"ok":"unreduced";
+ return "ok";
 }
 function equivFrac(nId,dId,tn,td){
  const n=num(nId),d=num(dId);
@@ -364,7 +364,11 @@ function tabsHtml(labels){
  labels.forEach((l,i)=>{h+='<button type="button" class="mini-btn'+(s.tab===i?" is-selected":"")+'" data-tab="'+i+'" aria-pressed="'+(s.tab===i)+'">'+l+'</button>';});
  return h+'</div>';
 }
-function bindTabs(){document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.tab=parseInt(b.dataset.tab);s.msg="";}));}
+function switchTab(next){
+ if(s.tab===next)return;
+ s.selSlot=null;s.msg="";s.tab=next;
+}
+function bindTabs(){document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{switchTab(parseInt(b.dataset.tab));s.msg="";}));}
 
 
 const PARTS=[
@@ -400,8 +404,8 @@ function render(){
  let q='<div class="panel"><div class="panel-title">'+p.mark+' '+origHtml(p)+' をかけ算の式に直そう</div>'
   +'<div class="g-note">記号はどうするかな</div>'
   +'<div class="rowbtns">'
-  +'<button type="button" class="mini-btn'+(s.op[i]==="×"?" is-selected":"")+'" data-op="×" aria-pressed="'+(s.op[i]==="×")+'">× にする</button>'
-  +'<button type="button" class="mini-btn'+(s.op[i]==="÷"?" is-selected":"")+'" data-op="÷" aria-pressed="'+(s.op[i]==="÷")+'">÷ のまま</button>'
+  +'<button type="button" class="mini-btn'+(s.op[i]==="×"?" is-selected":"")+'" data-op="×" aria-pressed="'+(s.op[i]==="×")+'">'+(p.op0==="×"?"× のまま":"× にする")+'</button>'
+  +'<button type="button" class="mini-btn'+(s.op[i]==="÷"?" is-selected":"")+'" data-op="÷" aria-pressed="'+(s.op[i]==="÷")+'">'+(p.op0==="×"?"÷ にする":"÷ のまま")+'</button>'
   +'</div>'
   +'<div class="g-note">ひっくり返すのはどっちかな</div>'
   +'<div class="rowbtns">'
@@ -431,20 +435,17 @@ function render(){
 function check(){
  for(let i=0;i<4;i++){
   const p=PARTS[i];
-  if(!s.op[i]){s.tab=i;return hint("part"+i,p.mark+" の記号をどうするかえらぼう。");}
-  if(!s.flip[i]){s.tab=i;return hint("part"+i,p.mark+" で、ひっくり返す方をえらぼう。");}
-  if(s.vals["a"+i+"n"]===""||s.vals["a"+i+"d"]===""){s.tab=i;return hint("part"+i,p.mark+" の答えの分子と分母を入れよう。");}
+  if(!s.op[i]){switchTab(i);return hint("part"+i,p.mark+" の記号をどうするかえらぼう。");}
+  if(!s.flip[i]){switchTab(i);return hint("part"+i,p.mark+" で、ひっくり返す方をえらぼう。");}
+  if(s.vals["a"+i+"n"]===""||s.vals["a"+i+"d"]===""){switchTab(i);return hint("part"+i,p.mark+" の答えの分子と分母を入れよう。");}
  }
- let unreduced=false;
  for(let i=0;i<4;i++){
   const p=PARTS[i];
   if(s.op[i]!=="×"||s.flip[i]!==p.flipOk)
    return wrongBulk("もとの式がかけ算かわり算かと、わる数がどちらかを見直そう。");
   const st=fracState("a"+i+"n","a"+i+"d",p.ansN,p.ansD);
   if(st==="bad")return wrongBulk("直した式の分子どうし、分母どうしをかけて見直そう。");
-  if(st==="unreduced")unreduced=true;
  }
- if(unreduced)return setFeedback("wrong","答えの大きさは合っているけれど、約分がのこっているものがあるよ。");
  return correct("せいかい！<br>"+PARTS.map(p=>p.why).join("<br>")
   +"<br>わり算では、わる数（右）だけを逆数にしてかけ算に直すんだね。");
 }

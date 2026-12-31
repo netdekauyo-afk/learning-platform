@@ -283,7 +283,7 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--yellow);cursor:p
 .recrow{display:flex;gap:8px;align-items:center}
 .recrow .recmain{flex:1 1 auto;text-align:left;min-height:50px}
 .axislabels{position:relative;height:34px;margin:0 2px}
-.axislabels span{position:absolute;transform:translateX(-50%);font-weight:900;font-size:.85rem;white-space:nowrap}
+.axislabels > span{position:absolute;transform:translateX(-50%);font-weight:900;font-size:.85rem;white-space:nowrap}
 .bar .cell{display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.85rem;color:#fff;overflow:hidden}
 .tagrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;min-height:52px;align-items:center}
 .wtag{border:2px solid var(--yellow);background:rgba(244,201,93,.16);border-radius:10px;padding:6px 12px;font-weight:900;font-size:1.05rem}
@@ -378,7 +378,7 @@ function ansState(p,tn,td){
  if(!isFinite(n)||!isFinite(d)||d===0)return "bad";
  if((w*d+n)*td!==tn*d)return "bad";
  if(w>0&&n>=d)return "form";
- if(n>0&&gcd(n,d)!==1)return "unreduced";
+
  return "ok";
 }
 function mixed(w,n,d){return w+fr(n,d);}
@@ -438,12 +438,17 @@ function render(){
   s.msg="式をえらんだよ。札のならびと合っているか見直そう。";
  }));
 }
+const integerHint="分子と分母には正の整数（1、2、3、…）を入れよう。";
+function validTerms(prefix){
+ return ["n","d"].every(k=>Number.isInteger(num(prefix+k))&&num(prefix+k)>0);
+}
 function check(){
  if(s.tiles===0)return hint("tiles",fr(1,3)+"dL分の札をならべて、1dLのところまで進めてみよう。");
  if(!s.expr)return hint("expr","1dLでぬれる広さを求める式をえらぼう。");
  const st=ansState("a",6,5);
  if(st==="empty"||st==="partial")return hint("expr","答えを入れよう。整数の部分がないときは、分子と分母だけでいいよ。");
- if(st==="unreduced"||st==="form")return hint("expr","答えの分数は、約分や形を整えてからもう一度たしかめよう。");
+ if(s.vals.an!==""&&!validTerms("a"))return hint("expr",integerHint);
+ if(st==="form")return hint("expr","帯分数の分子は分母より小さくしよう。");
  if(s.tiles!==3||s.expr!=="div"||st!=="ok")
   return wrongBulk("札が1dLのところまで来ているか、式が「1dL分」を求める形になっているか見直そう。");
  return correct("せいかい！"+fr(1,3)+"dL分が3枚で1dLになるね。"
