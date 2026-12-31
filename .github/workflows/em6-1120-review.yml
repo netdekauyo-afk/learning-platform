@@ -16,12 +16,13 @@ jobs:
           import urllib.request as u,time,concurrent.futures,pathlib
           def verify(pair):
             base,p=pair
-            for i in range(10):
+            for i in range(3):
               try:
-                data=u.urlopen(base+p+'?v=0e241a59f',timeout=12).read()
+                data=u.urlopen(base+p+'?v='+str(time.time_ns()),timeout=12).read()
                 if data==pathlib.Path(p).read_bytes():
                   print('OK',base+p,flush=True)
                   return True
+              print('Mismatch',base,p,len(data),data[:30],flush=True)
               except Exception as e: print(str(e),flush=True)
               time.sleep(10)
             print('FAILED',base+p)
