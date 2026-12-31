@@ -428,7 +428,7 @@ function previewHtml(){
  h+='<rect x="'+ox+'" y="'+(oy-U)+'" width="'+U+'" height="'+U+'" fill="rgba(244,201,93,.14)" stroke="#F4C95D" stroke-width="3" stroke-dasharray="6 4"></rect>';
  h+='<text x="'+(ox+U/2)+'" y="'+(oy-U/2+6)+'" text-anchor="middle" font-size="15">1</text>';
  h+='<text x="'+(ox-8)+'" y="'+(oy+16)+'" text-anchor="end" font-size="13">0</text>';
- if(g)h+='<text x="'+Math.max(ox+16,ox+g.v*U/2)+'" y="218" text-anchor="middle" font-size="15">横 '+g.label+'</text>';
+ if(g)h+='<text x="'+Math.max(ox+36,ox+g.v*U/2)+'" y="218" text-anchor="middle" font-size="15">横 '+g.label+'</text>';
  if(p)h+='<text x="'+(ox-6)+'" y="'+(oy-p.v*U/2+5)+'" text-anchor="end" font-size="14">'+p.label+'</text>';
  h+='</svg>';
  return h;
@@ -464,7 +464,7 @@ function render(){
  el.controls.innerHTML="";
  document.querySelectorAll("[data-given]").forEach(b=>b.onclick=upd(()=>{
   s.selG=b.dataset.given;
-  if(s.pairs[s.selG])s.selP=s.pairs[s.selG];
+  s.selP=s.pairs[s.selG]||null;
   const g=GIVEN.find(x=>x.id===s.selG);
   s.msg=g.label+" のカードをえらんだよ。相方をえらんで長方形を見よう。";
  }));
@@ -484,7 +484,7 @@ function render(){
  const unrec=gid=>{
   if(!gid){s.msg="まず、もとのカードをえらぼう。";return;}
   if(!s.pairs[gid]){s.msg="このカードは、まだ記録していないよ。";return;}
-  s.pairs[gid]=null;s.selG=gid;
+  s.pairs[gid]=null;s.selG=gid;s.selP=null;
   s.msg="記録をはずしたよ。相方をえらび直そう。";
  };
  on("unrecBtn",()=>unrec(s.selG));
