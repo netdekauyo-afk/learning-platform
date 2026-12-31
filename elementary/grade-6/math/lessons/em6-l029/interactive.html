@@ -331,6 +331,8 @@ function bindPad(){
 function num(id){const v=parseFloat(s.vals[id]);return isFinite(v)?v:NaN;}
 function fr(n,d){return '<span class="frac"><span class="fn">'+n+'</span><span class="fd">'+d+'</span></span>';}
 function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;}
+function validTerms(...ids){return ids.every(id=>Number.isInteger(num(id))&&num(id)>0);}
+const integerHint="分子と分母には正の整数（1、2、3、…）を入れよう。";
 function fracState(nId,dId,tn,td){
  const n=num(nId),d=num(dId);
  if(!isFinite(n)||!isFinite(d)||d===0)return "bad";
@@ -342,7 +344,8 @@ function tabsHtml(labels){
  labels.forEach((l,i)=>{h+='<button type="button" class="mini-btn'+(s.tab===i?" is-selected":"")+'" data-tab="'+i+'" aria-pressed="'+(s.tab===i)+'">'+l+'</button>';});
  return h+'</div>';
 }
-function bindTabs(){document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.tab=parseInt(b.dataset.tab);s.msg="";}));}
+function switchTab(next){if(next!==s.tab){s.selSlot=null;s.msg="";}s.tab=next;}
+function bindTabs(){document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{switchTab(parseInt(b.dataset.tab));s.msg="";}));}
 
 
 const NAMES={an:"面積の分子",ad:"面積の分母",bn:"体積の分子",bd:"体積の分母"};
@@ -378,7 +381,7 @@ function render(){
    +'<div class="g-note">たて '+fr(1,2)+'m、横 '+fr(2,3)+'m の底の分だけぬろう</div>'
    +'<div class="axislab">横から見た図（横を3等分、高さを4等分）</div>'
    +gridHtml(s.side,3,4,"side","横から見た図","on2")
-   +'<div class="g-note">高さ '+fr(3,4)+'m の分まで、下から積み上げた形にぬろう</div>'
+   +'<div class="g-note">上から見た図と同じ横の位置に、下から高さ '+fr(3,4)+'m の分までぬろう</div>'
    +'<div class="slotrow"><span>体積</span><span class="ansfrac">'+slotHtml("bn","分子")
    +'<span class="barline"></span>'+slotHtml("bd","分母")+'</span><span>m³</span></div>'
    +'<div class="g-note">いちばん小さな分数で入れよう</div></div>';
@@ -404,15 +407,18 @@ function rectInfo(cells,cols){
  return {rows:r1-r0+1,cols:c1-c0+1,r0:r0,c0:c0,filled:filled,count:idx.length};
 }
 function check(){
- if(!s.gridA.some(Boolean)){s.tab=0;return hint("area","① の図で、長方形の分だけますをぬろう。");}
- if(s.vals.an===""||s.vals.ad===""){s.tab=0;return hint("area","① の面積の分子と分母を入れよう。");}
- if(num("ad")===0){s.tab=0;return hint("area","① の分母に0は入れられないよ。直そう。");}
- if(!s.top.some(Boolean)||!s.side.some(Boolean)){s.tab=1;return hint("vol","② は、上から見た図と横から見た図の両方をぬろう。");}
- if(s.vals.bn===""||s.vals.bd===""){s.tab=1;return hint("vol","② の体積の分子と分母を入れよう。");}
- if(num("bd")===0){s.tab=1;return hint("vol","② の分母に0は入れられないよ。直そう。");}
+ if(!s.gridA.some(Boolean)){switchTab(0);return hint("area","① の図で、長方形の分だけますをぬろう。");}
+ if(s.vals.an===""||s.vals.ad===""){switchTab(0);return hint("area","① の面積の分子と分母を入れよう。");}
+ if(!validTerms("an","ad")){switchTab(0);return hint("area",integerHint);}
+ if(!s.top.some(Boolean)||!s.side.some(Boolean)){switchTab(1);return hint("vol","② は、上から見た図と横から見た図の両方をぬろう。");}
+ if(s.vals.bn===""||s.vals.bd===""){switchTab(1);return hint("vol","② の体積の分子と分母を入れよう。");}
+ if(!validTerms("bn","bd")){switchTab(1);return hint("vol",integerHint);}
  const A=rectInfo(s.gridA,5),T=rectInfo(s.top,3),S=rectInfo(s.side,3);
  const aOk=A&&A.filled&&A.rows===3&&A.cols===2;
  const bOk=T&&S&&T.filled&&S.filled&&T.rows===1&&T.cols===2&&S.rows===3&&S.cols===2&&S.r0===1&&T.c0===S.c0;
+ if(T&&S&&T.filled&&S.filled&&(T.c0!==S.c0||S.r0!==1)&&S.rows===3&&T.cols===2&&S.cols===2){
+  switchTab(1);return hint("vol","横から見た図は、上から見た図と同じ横の位置に、いちばん下からぬろう。");
+ }
  const af=fracState("an","ad",3,10),bf=fracState("bn","bd",1,4);
  if(!aOk||!bOk||af==="bad"||bf==="bad")
   return wrongBulk("たて・横・高さが、それぞれ何等分の何こ分か、図のぬった形と答えを見直そう。");

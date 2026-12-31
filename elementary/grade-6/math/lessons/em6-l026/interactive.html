@@ -272,6 +272,7 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--yellow);cursor:p
 .wedge:focus{outline:none;stroke:#F4C95D;stroke-width:4}
 .cardpool{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .anscard{border:2px solid var(--border);border-radius:14px;padding:12px 10px;display:flex;flex-direction:column;gap:10px;background:rgba(255,255,255,.03)}
+.strip button.sc.on{background:#5CC8FF}
 </style>
 </head>
 <body>
@@ -331,6 +332,8 @@ function bindPad(){
 function num(id){const v=parseFloat(s.vals[id]);return isFinite(v)?v:NaN;}
 function fr(n,d){return '<span class="frac"><span class="fn">'+n+'</span><span class="fd">'+d+'</span></span>';}
 function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;}
+function validTerms(...ids){return ids.every(id=>Number.isInteger(num(id))&&num(id)>0);}
+const integerHint="分子と分母には正の整数（1、2、3、…）を入れよう。";
 function fracState(nId,dId,tn,td){
  const n=num(nId),d=num(dId);
  if(!isFinite(n)||!isFinite(d)||d===0)return "bad";
@@ -342,7 +345,8 @@ function tabsHtml(labels){
  labels.forEach((l,i)=>{h+='<button type="button" class="mini-btn'+(s.tab===i?" is-selected":"")+'" data-tab="'+i+'" aria-pressed="'+(s.tab===i)+'">'+l+'</button>';});
  return h+'</div>';
 }
-function bindTabs(){document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.tab=parseInt(b.dataset.tab);s.msg="";}));}
+function switchTab(next){if(next!==s.tab){s.selSlot=null;s.msg="";}s.tab=next;}
+function bindTabs(){document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{switchTab(parseInt(b.dataset.tab));s.msg="";}));}
 
 
 const PARTS=[
@@ -357,10 +361,7 @@ function start(){
  s={warn:null,selSlot:null,msg:"",tab:0,
   vals:{p0n:"",p0d:"",p0pn:"",p0pd:"",p1n:"",p1d:"",p1pn:"",p1pd:""},
   parts:PARTS.map(()=>({exchanged:false,cells:Array(10).fill(false),cur:null,selNum:null,cancelled:0}))};
- s.onValChange=id=>{
-  const m=id.match(/^p(\d)(n|d)$/);
-  if(m){const p=s.parts[+m[1]];p.cur=null;p.selNum=null;p.cancelled=0;}
- };
+
  setFeedback(null,"");render();
 }
 function conv(i){const n=num("p"+i+"n"),d=num("p"+i+"d");
@@ -368,7 +369,11 @@ function conv(i){const n=num("p"+i+"n"),d=num("p"+i+"d");
 function curChips(i){
  const c=conv(i);if(!c)return null;
  const p=s.parts[i];
- if(!p.cur)p.cur={nums:PARTS[i].baseNums(c),dens:PARTS[i].baseDens(c)};
+ const key=c.join("/");
+ if(!p.cur||p.cur.key!==key){
+  p.selNum=null;p.cancelled=0;
+  p.cur={key,nums:PARTS[i].baseNums(c),dens:PARTS[i].baseDens(c)};
+ }
  return p.cur;
 }
 function render(){
@@ -442,12 +447,12 @@ function render(){
 function check(){
  for(let i=0;i<2;i++){
   const p=s.parts[i],mark=i===0?"①":"②";
-  if(!p.exchanged){s.tab=i;return hint("conv",mark+" の小数の札を、10等分の帯とこうかんしよう。");}
-  if(!p.cells.some(Boolean)){s.tab=i;return hint("conv",mark+" の帯に、"+PARTS[i].dec+" の分だけ色をぬろう。");}
-  if(s.vals["p"+i+"n"]===""||s.vals["p"+i+"d"]===""){s.tab=i;return hint("conv",mark+" の小数を直した分数の分子と分母を入れよう。");}
-  if(num("p"+i+"d")===0){s.tab=i;return hint("conv",mark+" の分母に0は入れられないよ。直そう。");}
-  if(s.vals["p"+i+"pn"]===""||s.vals["p"+i+"pd"]===""){s.tab=i;return hint("prod",mark+" の積の分子と分母を入れよう。");}
-  if(num("p"+i+"pd")===0){s.tab=i;return hint("prod",mark+" の積の分母に0は入れられないよ。直そう。");}
+  if(!p.exchanged){switchTab(i);return hint("conv",mark+" の小数の札を、10等分の帯とこうかんしよう。");}
+  if(!p.cells.some(Boolean)){switchTab(i);return hint("conv",mark+" の帯に、"+PARTS[i].dec+" の分だけ色をぬろう。");}
+  if(s.vals["p"+i+"n"]===""||s.vals["p"+i+"d"]===""){switchTab(i);return hint("conv",mark+" の小数を直した分数の分子と分母を入れよう。");}
+  if(!validTerms("p"+i+"n","p"+i+"d")){switchTab(i);return hint("conv",mark+" "+integerHint);}
+  if(s.vals["p"+i+"pn"]===""||s.vals["p"+i+"pd"]===""){switchTab(i);return hint("prod",mark+" の積の分子と分母を入れよう。");}
+  if(!validTerms("p"+i+"pn","p"+i+"pd")){switchTab(i);return hint("prod",mark+" "+integerHint);}
  }
  let unreduced=false;
  for(let i=0;i<2;i++){
@@ -459,7 +464,7 @@ function check(){
   let coprime=!!cur&&p.cancelled>0;
   if(cur)for(const a of cur.nums)for(const c of cur.dens)if(gcd(a,c)>1)coprime=false;
   if(cnt!==P.shade||cs==="bad"||ps==="bad")return wrongBulk("帯のぬった分、小数を直した分数、積を見直そう。");
-  if(!coprime){s.tab=i;return hint("cancel",(i===0?"①":"②")+" で、分子と分母で同じ数でわれる組がまだのこっているよ。けしてからたしかめよう。");}
+  if(!coprime){switchTab(i);return hint("cancel",(i===0?"①":"②")+" で、分子と分母で同じ数でわれる組がまだのこっているよ。けしてからたしかめよう。");}
   if(cs==="unreduced"||ps==="unreduced")unreduced=true;
  }
  if(unreduced)return wrongBulk("値は合っている分数があるけれど、約分がのこっているよ。いちばん小さな分数に直そう。");

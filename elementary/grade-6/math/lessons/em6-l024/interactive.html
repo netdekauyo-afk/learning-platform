@@ -354,8 +354,7 @@ const PAIRS=[
 function start(){s={warn:null,selSlot:null,msg:"",
  A:{colSplit:false,rowSplit:false,marked:[]},
  B:{colSplit:false,rowSplit:false,pairs:[]},
- vals:{totA:"",ovA:"",nA:"",dA:"",nB:"",dB:""},
- onValChange:function(id){if(id.endsWith("A")){s.B.colSplit=false;s.B.rowSplit=false;}}};
+ vals:{totA:"",ovA:"",nA:"",dA:"",nB:"",dB:""}};
  setFeedback(null,"");render();}
 function gridHtml(cols,colN,rows,rowN,st,key,tappable){
  const C=st.colSplit?cols:1,R=st.rowSplit?rows:1;
@@ -408,14 +407,13 @@ function render(){
  if(s.msg)h+='<div class="msg">'+s.msg+'</div>';
  el.stage.innerHTML=h;
  el.controls.innerHTML=padHtml(NAMES);
- on("colBtnA",()=>{A.colSplit=!A.colSplit;A.marked=[];B.colSplit=false;B.rowSplit=false;s.msg="1つ目：縦の分け方を"+(A.colSplit?"したよ。":"もどしたよ。");});
- on("rowBtnA",()=>{A.rowSplit=!A.rowSplit;A.marked=[];B.colSplit=false;B.rowSplit=false;s.msg="1つ目：横の分け方を"+(A.rowSplit?"したよ。重なりに印をつけよう。":"もどしたよ。");});
+ on("colBtnA",()=>{A.colSplit=!A.colSplit;A.marked=[];s.msg="1つ目：縦の分け方を"+(A.colSplit?"したよ。":"もどしたよ。");});
+ on("rowBtnA",()=>{A.rowSplit=!A.rowSplit;A.marked=[];s.msg="1つ目：横の分け方を"+(A.rowSplit?"したよ。重なりに印をつけよう。":"もどしたよ。");});
  on("colBtnB",()=>{B.colSplit=!B.colSplit;s.msg="2つ目：縦の分け方を"+(B.colSplit?"したよ。":"もどしたよ。");});
  on("rowBtnB",()=>{B.rowSplit=!B.rowSplit;s.msg="2つ目：横の分け方を"+(B.rowSplit?"したよ。":"もどしたよ。");});
  document.querySelectorAll("[data-cell]").forEach(b=>b.onclick=upd(()=>{
   const id=b.dataset.cell;
   A.marked=A.marked.includes(id)?A.marked.filter(v=>v!==id):[...A.marked,id];
-  B.colSplit=false;B.rowSplit=false;
   s.msg="1つ目：いま"+A.marked.length+"マスに印がついているよ。";
  }));
  document.querySelectorAll("[data-pair]").forEach(b=>b.onclick=upd(()=>{
@@ -442,7 +440,7 @@ function check(){
  if(s.vals.dB==="")return hint("probB","2つ目：答えの分母の数字を入れよう。");
  if(intVal("dB")===0)return hint("probB","2つ目：分母に0は入れられないよ。");
  const markOk=A.marked.length===6&&A.marked.every(id=>{const [r,c]=id.split(",").map(Number);return r<2&&c<3;});
- const aFig=markOk&&intVal("totA")===20&&intVal("ovA")===6;
+ const aFig=markOk&&num("totA")===20&&num("ovA")===6;
  const aVal=fracEq("nA","dA",3,10), aRed=fracReduced("nA","dA");
  const pairsOk=B.pairs.length===2&&B.pairs.includes("p510")&&B.pairs.includes("p36");
  const bVal=fracEq("nB","dB",1,4), bRed=fracReduced("nB","dB");

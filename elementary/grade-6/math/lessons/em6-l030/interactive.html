@@ -272,6 +272,7 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--yellow);cursor:p
 .wedge:focus{outline:none;stroke:#F4C95D;stroke-width:4}
 .cardpool{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .anscard{border:2px solid var(--border);border-radius:14px;padding:12px 10px;display:flex;flex-direction:column;gap:10px;background:rgba(255,255,255,.03)}
+.strip button.sc.on{background:#5CC8FF}
 </style>
 </head>
 <body>
@@ -342,7 +343,8 @@ function tabsHtml(labels){
  labels.forEach((l,i)=>{h+='<button type="button" class="mini-btn'+(s.tab===i?" is-selected":"")+'" data-tab="'+i+'" aria-pressed="'+(s.tab===i)+'">'+l+'</button>';});
  return h+'</div>';
 }
-function bindTabs(){document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.tab=parseInt(b.dataset.tab);s.msg="";}));}
+function switchTab(next){if(next!==s.tab){s.selSlot=null;s.msg="";}s.tab=next;}
+function bindTabs(){document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{switchTab(parseInt(b.dataset.tab));s.msg="";}));}
 
 
 const NAMES={m1:"① 分の数",m2:"② 分の数",km:"③ 道のりの数"};
@@ -428,16 +430,16 @@ function check(){
  const need=[{div:3,take:2,id:"m1",mark:"①"},{div:4,take:3,id:"m2",mark:"②"}];
  for(let i=0;i<2;i++){
   const ck=s.clocks[i];
-  if(!ck.div){s.tab=i;return hint("clock"+i,need[i].mark+" の時計を何等分するかえらぼう。");}
-  if(!ck.sec.some(Boolean)){s.tab=i;return hint("clock"+i,need[i].mark+" の時計で、必要な分だけますをぬろう。");}
-  if(s.vals[need[i].id]===""){s.tab=i;return hint("clock"+i,need[i].mark+" の分の数を入れよう。");}
+  if(!ck.div){switchTab(i);return hint("clock"+i,need[i].mark+" の時計を何等分するかえらぼう。");}
+  if(!ck.sec.some(Boolean)){switchTab(i);return hint("clock"+i,need[i].mark+" の時計で、必要な分だけますをぬろう。");}
+  if(s.vals[need[i].id]===""){switchTab(i);return hint("clock"+i,need[i].mark+" の分の数を入れよう。");}
  }
- if(!s.band.div){s.tab=2;return hint("band","③ の帯を何等分するかえらぼう。");}
- if(!s.band.sec.some(Boolean)){s.tab=2;return hint("band","③ の帯で、必要な分だけタップして取ろう。");}
- if(s.vals.km===""){s.tab=2;return hint("band","③ の道のりの数を入れよう。");}
- const ok1=s.clocks[0].div===3&&s.clocks[0].sec.filter(Boolean).length===2&&num("m1")===40;
+ if(!s.band.div){switchTab(2);return hint("band","③ の帯を何等分するかえらぼう。");}
+ if(!s.band.sec.some(Boolean)){switchTab(2);return hint("band","③ の帯で、必要な分だけタップして取ろう。");}
+ if(s.vals.km===""){switchTab(2);return hint("band","③ の道のりの数を入れよう。");}
+ const ok1=s.clocks[0].sec.filter(Boolean).length*3===s.clocks[0].div*2&&num("m1")===40;
  const ok2=s.clocks[1].div===4&&s.clocks[1].sec.filter(Boolean).length===3&&num("m2")===45;
- const ok3=s.band.div===3&&s.band.sec.filter(Boolean).length===2&&Math.abs(num("km")-3)<1e-9;
+ const ok3=s.band.sec.filter(Boolean).length*3===s.band.div*2&&Math.abs(num("km")-3)<1e-9;
  if(!(ok1&&ok2&&ok3))
   return wrongBulk("60分を何等分して何こ分か、1時間の道のりを何等分して何こ分かを見直そう。");
  return correct("せいかい！① 60分を3等分した1こ分は20分で、2こ分は40分だね。"

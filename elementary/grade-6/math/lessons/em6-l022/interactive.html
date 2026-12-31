@@ -277,6 +277,7 @@ button.acell{cursor:pointer}
 .areacard.used{opacity:.35}
 svg .zone{cursor:pointer}
 svg .zone:focus{outline:none}
+.numline{margin:22px 10px 16px}.numline .mklab{top:auto;bottom:calc(100% - 18px)}.numline .tklab{top:49px}
 </style>
 </head>
 <body>
@@ -419,7 +420,7 @@ function render(){
  el.controls.innerHTML="";
  const setIdx=i=>{
   i=Math.max(0,Math.min(5,i));
-  if(i!==s.idx){s.idx=i;s.moved=true;s.split=false;s.marked=[];s.msg="ペンキを"+STEPS[i].plain+"デシリットルにしたよ。下の印の位置を見よう。";}
+  if(i!==s.idx){s.idx=i;s.moved=true;s.msg="ペンキを"+STEPS[i].plain+"デシリットルにしたよ。下の印の位置を見よう。";}
  };
  const sl=document.getElementById("slider");
  sl.oninput=upd(()=>setIdx(+sl.value));
@@ -440,8 +441,7 @@ function check(){
  if(s.marked.length===0)return hint("area","面積の図で、求める大きさのマスに○印をつけよう。");
  if(!s.expr)return hint("expr","広さを求める式をえらぼう。");
  if(!s.mean)return hint("mean","式の意味をえらぼう。");
- const rows=[0,1,2].map(r=>[0,1,2,3].map(c=>r+","+c));
- const markOk=rows.some(row=>row.every(id=>s.marked.includes(id)))&&s.marked.length===4;
+ const markOk=s.marked.length===4&&s.marked.every(id=>Number(id.split(",")[1])<4);
  if(Math.abs(STEPS[s.idx].v-1/3)<1e-9&&markOk&&s.expr==="mul"&&s.mean==="third")
   return correct("せいかい！ペンキが"+fr(1,3)+"dLになると、ぬれる広さも1dLのときの"+fr(1,3)+"の大きさになるね。"
    +"<br>だから式は "+fr(4,5)+"×"+fr(1,3)+" で、「"+fr(4,5)+"m²の"+fr(1,3)+"の大きさ」を求める式だよ。"

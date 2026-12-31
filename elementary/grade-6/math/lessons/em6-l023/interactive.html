@@ -351,8 +351,7 @@ const PROBS={
 };
 function start(){s={warn:null,selSlot:null,msg:"",
  A:{colSplit:false,rowSplit:false,marked:[]},B:{colSplit:false,rowSplit:false,marked:[]},
- vals:{totA:"",ovA:"",nA:"",dA:"",totB:"",ovB:"",nB:"",dB:""},
- onValChange:function(id){if(id.endsWith("A")){s.B.colSplit=false;s.B.rowSplit=false;s.B.marked=[];}}};
+ vals:{totA:"",ovA:"",nA:"",dA:"",totB:"",ovB:"",nB:"",dB:""}};
  setFeedback(null,"");render();}
 function probPanel(key){
  const p=PROBS[key],st=s[key];
@@ -394,17 +393,14 @@ function render(){
  ["A","B"].forEach(key=>{
   const p=PROBS[key];
   on("colBtn"+key,()=>{s[key].colSplit=!s[key].colSplit;s[key].marked=[];
-   if(key==="A"){s.B.colSplit=false;s.B.rowSplit=false;s.B.marked=[];}
    s.msg=p.label+(s[key].colSplit?"：縦に分けて色をつけたよ。":"：縦の分け方をもどしたよ。");});
   on("rowBtn"+key,()=>{s[key].rowSplit=!s[key].rowSplit;s[key].marked=[];
-   if(key==="A"){s.B.colSplit=false;s.B.rowSplit=false;s.B.marked=[];}
    s.msg=p.label+(s[key].rowSplit?"：横に分けて色をつけたよ。重なりに印をつけよう。":"：横の分け方をもどしたよ。");});
  });
  document.querySelectorAll("[data-cell]").forEach(b=>b.onclick=upd(()=>{
   const [key,id]=b.dataset.cell.split(":");
   const st=s[key];
   st.marked=st.marked.includes(id)?st.marked.filter(v=>v!==id):[...st.marked,id];
-  if(key==="A"){s.B.colSplit=false;s.B.rowSplit=false;s.B.marked=[];}
   s.msg=PROBS[key].label+"：いま"+st.marked.length+"マスに印がついているよ。";
  }));
  bindPad();
@@ -426,8 +422,8 @@ function check(){
   if(s.vals["d"+key]==="")return hint("prob"+key,p.label+"：答えの分母の数字を入れよう。");
   if(intVal("d"+key)===0)return hint("prob"+key,p.label+"：分母に0は入れられないよ。");
  }
- const okA=markOk("A")&&intVal("totA")===15&&intVal("ovA")===4&&fracEq("nA","dA",4,15);
- const okB=markOk("B")&&intVal("totB")===20&&intVal("ovB")===3&&fracEq("nB","dB",3,20);
+ const okA=markOk("A")&&num("totA")===15&&num("ovA")===4&&fracEq("nA","dA",4,15);
+ const okB=markOk("B")&&num("totB")===20&&num("ovB")===3&&fracEq("nB","dB",3,20);
  if(okA&&okB)
   return correct("せいかい！1つ目は、全マスが5×3＝15マス、重なりが4×1＝4マスで、答えは"+fr(4,15)+"m²。"
    +"<br>2つ目は、全マスが4×5＝20マス、重なりが3×1＝3マスで、答えは"+fr(3,20)+"m²。"
