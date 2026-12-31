@@ -18,11 +18,11 @@ jobs:
             base,p=pair
             for i in range(3):
               try:
-                data=u.urlopen(base+p+'?v='+str(time.time_ns()),timeout=12).read()
+                data=u.urlopen(u.Request(base+(p[:-5] if 'workers.dev' in base else p)+'?v='+str(time.time_ns()),headers={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36'}),timeout=12).read()
                 if data==pathlib.Path(p).read_bytes():
                   print('OK',base+p,flush=True)
                   return True
-              print('Mismatch',base,p,len(data),data[:30],flush=True)
+                print('Mismatch',base,p,len(data),data[:30],flush=True)
               except Exception as e: print(str(e),flush=True)
               time.sleep(10)
             print('FAILED',base+p)
