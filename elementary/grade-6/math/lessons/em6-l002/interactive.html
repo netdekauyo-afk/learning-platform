@@ -232,6 +232,7 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--yellow);cursor:p
 .shapecard{border:2.5px solid var(--border);border-radius:14px;background:var(--surface);cursor:pointer;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:900;color:var(--text);min-width:0}
 .shapecard.sel{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(244,201,93,.4)}
 .shapecard .sname{font-size:1rem}
+.focus-fig{width:100%;max-width:320px;margin-inline:auto;background:var(--surface);border:1.5px solid var(--border);border-radius:12px}
 .shapecard .mark{font-size:.85rem;color:var(--yellow);min-height:1.3em}
 .shapecard .seen{font-size:.72rem;color:var(--text);opacity:.85}
 .gridtap{cursor:pointer}
@@ -319,7 +320,7 @@ function start(){s={warn:null,selSlot:null,msg:"",sel:0,cats:[null,null,null,nul
 function ptsStr(pts){return pts.map(p=>p[0]+","+p[1]).join(" ");}
 function cardFig(i){
  const sh=SHAPES[i],ov=s.overlay[i];
- let h='<svg class="fig" viewBox="0 0 100 84" role="img" aria-label="'+sh.name+'の図'+(ov?"。重ねた黄色のまわりの線が出ている":"")+'">';
+ let h='<svg class="fig" viewBox="-12 -10 124 104" role="img" aria-label="'+sh.name+'の図'+(ov?"。重ねた黄色のまわりの線が出ている":"")+'">';
  h+='<polygon points="'+ptsStr(sh.pts)+'" fill="rgba(92,200,255,.32)" stroke="#5CC8FF" stroke-width="3" stroke-linejoin="round"/>';
  if(ov){
   const tp=sh.pts.map(p=>[ov==="lr"?2*sh.cx-p[0]:ov==="rot"?2*sh.cx-p[0]:p[0],ov==="ud"?2*sh.cy-p[1]:ov==="rot"?2*sh.cy-p[1]:p[1]]);
@@ -342,6 +343,7 @@ function render(){
  h=warnWrap(h,"cards");
  const sh=SHAPES[s.sel];
  let h2='<div class="panel"><div class="panel-title">'+sh.name+'を調べよう</div>'
+  +'<div class="focus-fig">'+cardFig(s.sel)+'</div>'
   +'<div class="g-note">黄色のまわりの線が、もとの図形にぴったり重なるか見よう</div>'
   +'<div class="rowbtns">'
   +'<button type="button" class="mini-btn" id="foldLR">左右に折る</button>'
