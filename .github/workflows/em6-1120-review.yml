@@ -1,0 +1,197 @@
+name: One-off EM6 fixes verification
+on:
+  push:
+    branches:
+      - codex/em6-l011-l020-fix-verification-20261231
+permissions:
+  contents: read
+jobs:
+  browser-review:
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [1280, 390, 320]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      WIDTH: ${{ matrix.width }}
+      EXPECTED: '{"11":"e2c4c1202380aa6c4a3bfb9b9ffe313ed9f2c0ed79c038c428a79dd5d64cf258","12":"cfb1b791dba544a4b6fc663b3c70b4c9c2f0a8afec6d3eadd889f61c9682647c","13":"fe62e3b2866fe3853afd457eaf8aa5186e882afb0b36ad3ed1828efa89378983","14":"29d5e31e0eef1721f07348ebd053095388a9afc8b195e4672c1d642b125b9fd1","16":"464a0684c0ec0bebed97d3542225cd5ac152474987e7c76d4ab0d6343eb0f8d9","17":"43b28352601771d206a81153f590ce9f54032c213665e02d9f1895e1ed907976","19":"09831770e2e7557c56baeb3131bb3cb92887cfba2706cf834d3fde5cef2b274a","20":"f2500b76f000611d5cb5d1d186a126f731c7e65cd336d5fa96b0c7e34c6859f5"}'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Chromium and Japanese fonts
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+          sudo apt-get install -y fonts-noto-cjk
+      - name: Operate exercises via browser controls
+        run: |
+          python - <<'PYTEST'
+          from playwright.sync_api import sync_playwright
+          from pathlib import Path
+          import hashlib, json, os, sys
+          D=Path.cwd(); W=int(os.environ.get('WIDTH','1280')); O=D/f'review-{W}'; O.mkdir(exist_ok=True)
+          EX=json.loads(os.environ['EXPECTED'])
+          def require(ok,msg):
+           if not ok: raise AssertionError(msg)
+          def run(p,n):
+           errs=[]; p.on('pageerror',lambda e:errs.append(str(e)))
+           f=D/f'elementary/grade-6/math/lessons/em6-l{n:03}/interactive.html'
+           require(hashlib.sha256(f.read_bytes()).hexdigest()==EX[str(n)],'revision hash mismatch')
+           p.goto(f.as_uri());p.set_default_timeout(5500)
+           require(p.evaluate('innerWidth')==W,'width mismatch')
+           observations=[]
+           def click(q,count=1):
+            for _ in range(count):
+             e=p.locator(q)
+             if W<600:e.tap()
+             else:e.click()
+           def data(k,v,count=1):click(f'[data-{k}="{v}"]',count)
+           def slot(k,v):
+            q=f'[data-slot="{k}"]';click(q)
+            s=p.locator(q).evaluate("e=>e.firstChild.textContent").strip()
+            for _ in s if s!='□' else '':click('#padDel')
+            for d in str(v): data('digit',d)
+           def expr(tokens):
+            for i,t in enumerate(tokens):data('expr',i);data('card',t)
+           def scan(label):
+            v=p.evaluate("""()=>{const scroll=document.documentElement.scrollWidth,issues=[];
+              for(const b of document.querySelectorAll('button')){const r=b.getBoundingClientRect();if(r.width===0||r.height===0)continue;
+               if(r.left< -1||r.right>innerWidth+1)issues.push('button outside:'+b.textContent);
+               if(b.scrollWidth>b.clientWidth+2)issues.push('button internal overflow:'+b.textContent);
+               const range=document.createRange();range.selectNodeContents(b);for(const q of range.getClientRects())if(q.left<r.left-1||q.right>r.right+1){issues.push('button text outside:'+b.textContent);break;}
+              }
+              for(const svg of document.querySelectorAll('svg')){const v=svg.viewBox.baseVal;for(const g of svg.querySelectorAll('text,polygon,circle,rect,line')){const b=g.getBBox();if(b.x<v.x-1||b.y<v.y-1||b.x+b.width>v.x+v.width+1||b.y+b.height>v.y+v.height+1)issues.push('SVG outside:'+g.tagName+' '+g.textContent+' '+JSON.stringify([b.x,b.y,b.width,b.height]));}}
+              return {scroll,issues};}""")
+            if v['scroll']>W+1 or v['issues']:observations.append({'layout':label,**v})
+           def shot(label):
+            p.screenshot(path=str(O/f'{n:02}-{label}.png'),full_page=True,animations='disabled');scan(label)
+           def check(label,expected=None,save=False):
+            click('#checkBtn'); e=p.locator('#feedback'); cls=e.get_attribute('class');actual='correct' if 'is-correct' in cls else 'wrong' if 'is-wrong' in cls else 'none'
+            result={'check':label,'actual':actual,'text':e.inner_text()}; observations.append(result)
+            if save:shot(label)
+            if expected:require(actual==expected,repr(result))
+            return actual
+           def slider(end): p.locator('#xSlider').press(end)
+           def assign(card,scene):data('card',card);data('scene',scene)
+           def match(scene,card):data('scene',scene);data('exprcard',card)
+           def blocks(order):
+            for i,b in enumerate(order):data('block',b);data('slotidx',i)
+           def correct_then_replay():
+            require(p.locator('#replayBtn').is_visible(),'correct replay absent')
+            click('#replayBtn');require(not p.locator('#feedback').is_visible(),'replay feedback not cleared')
+           shot('initial')
+           check('initial-empty','wrong')
+           if n==11:
+            click('#subBtn');shot('zero');click('#addBtn',10);shot('max');click('#subBtn',2);shot('at-96')
+            expr(['12','+','x','y']);slot('y5','60');slot('x96','8.1');check('wrong','wrong',True)
+            expr(['x','×','12','y']);slot('y5','60.0');slot('x96','8.0');check('correct','correct',True)
+            click('#subBtn',7);check('observed-then-1','correct',True)
+            click('#addBtn');check('restore','correct')
+           elif n==12:
+            click('#addBtn',8);shot('max');click('#subBtn',2);shot('six')
+            expr(['150','×','x','+','80','y']);slot('y4','600');slot('y6','980');check('wrong','wrong',True)
+            expr(['80','+','x','×','150','y']);slot('y4','680.0');slot('y6','980.0');check('correct','correct',True)
+            click('#subBtn',6);check('observed-then-empty','correct',True);click('#addBtn');check('restore','correct')
+           elif n==13:
+            click('#cutSub',5);shot('cut05');click('#cutAdd',10);shot('cut15');click('#cutAdd',9);shot('cut24')
+            data('tag','0,1,1',5);data('tag','1,0,1');data('tag','1,1,1',5);data('tag','2,0,1',2);data('tag','2,1,1',3)
+            expr(['180','×','x','y']);slot('p05','90');slot('p15','270');slot('p24','420');check('wrong','wrong',True)
+            data('tag','2,1,1');slot('p24','432.0');check('correct','correct',True)
+            data('tag','1,0,-1');data('tag','1,1,1',10);check('alternate-tag','correct')
+            click('#cutAdd');check('observed-then-moved','correct',True);click('#cutSub');check('restore','correct')
+           elif n==14:
+            click('#subBtn');shot('substituted')
+            match('mul','x+6');match('add','x×6');match('div','x÷6');match('sub','x-6')
+            for k,v in [('mul','72'),('add','18'),('div','2'),('sub','6')]:slot(k,v)
+            check('wrong','wrong',True)
+            match('mul','x×6');match('add','x+6');slot('mul','72.0');slot('add','18.0');check('correct','correct',True)
+            click('#subBtn');check('closed-observation','correct',True);click('#subBtn');check('restore','correct')
+           elif n==15:
+            data('count','juice,1',2);data('count','bread,1',3);click('#recBtn');shot('under')
+            data('count','bread,1');click('#recBtn');shot('at-600');click('#recBtn')
+            require(p.locator('.recrow').count()==2,'duplicate record')
+            data('count','bread,-1',4);data('count','juice,1',3);click('#recBtn');shot('other-600')
+            check('wrong','wrong',True);data('del',0);check('correct','correct',True)
+            data('count','juice,1');data('count','bread,1',8);shot('over-maximum');check('record-preserved','correct')
+           elif n==16:
+            click('#copyBtn');slider('End');shot('max');slider('Home');shot('min');click('#xPlus',4);shot('at-48');click('#tryBtn')
+            blocks(['a','c','b']);slot('ans','7');check('wrong','wrong',True)
+            data('slotidx',1);data('slotidx',2);data('block','b');data('slotidx',1);data('block','c');data('slotidx',2);slot('ans','6.0');check('correct','correct',True)
+            click('#copyBtn');check('closed-copy','correct',True);click('#copyBtn')
+            click('#xPlus');check('observed-then-moved','correct',True);click('#tryBtn');check('restore','correct')
+           elif n==17:
+            slider('End');shot('max')
+            require(p.locator('svg[aria-label^="辺を1本ずつ共有して"] line').count()==13,'x6 should use 13 sticks')
+            slider('Home');shot('min')
+            require(p.locator('svg[aria-label^="辺を1本ずつ共有して"] line').count()==3,'x1 should use 3 sticks')
+            click('#xPlus',3);shot('x4')
+            require(p.locator('svg[aria-label^="辺を1本ずつ共有して"] line').count()==9,'x4 should use 9 sticks')
+            click('#tryBtn')
+            assign('shop','stick');assign('stick','shop');assign('speed','speed');assign('tri','tri')
+            for k,v in [('stick','12'),('shop','330'),('speed','200'),('tri','12')]:slot(k,v)
+            check('wrong','wrong',True)
+            data('scene','stick');data('scene','shop');assign('stick','stick');assign('shop','shop')
+            check('diagram-count-12','wrong',True);slot('stick','9.0');check('correct','correct',True)
+            click('#xPlus');check('observed-then-moved','correct',True);click('#tryBtn');check('restore','correct')
+           elif n==18:
+            click('#useBtn',3);shot('painted')
+            data('expr','both');slot('num','6');slot('den','21');check('wrong','wrong',True)
+            data('expr','mul');slot('num','6');slot('den','0');check('zero-denominator','wrong')
+            slot('den','7');check('correct','correct',True)
+            slot('num','12');slot('den','14');check('equivalent','correct',True)
+            click('#backBtn');check('observed-then-undo',None,True);click('#useBtn');check('restore','correct')
+           elif n==19:
+            click('#divBtn');shot('divide')
+            before=p.locator('.unit-strip .sc').first.bounding_box()['width']
+            click('#joinBtn')
+            after=p.locator('.strip').last.locator('.sc').first.bounding_box()['width']
+            require(abs(before-after)<0.2,f'unit scale {before} vs {after}')
+            observations.append({'scale-cell-before':before,'scale-cell-after':after})
+            click('#groupBtn');shot('group')
+            slot('num','5');slot('den','12');check('wrong','wrong',True)
+            slot('num','20');slot('den','12');check('equivalent-unreduced','correct',True)
+            slot('int','1');slot('num','8');slot('den','12');check('equivalent-mixed','correct',True)
+            slot('int','');slot('num','5');slot('den','3');check('correct-improper','correct',True)
+            slot('int','1');slot('num','2');slot('den','3');check('correct-mixed','correct',True)
+            click('#divBtn');check('closed-divide','correct',True);click('#divBtn')
+            click('#groupBtn');check('closed-group','correct',True);click('#joinBtn');check('closed-join','correct',True);click('#divBtn');check('all-closed','correct',True);click('#divBtn');click('#joinBtn');click('#groupBtn');check('restore','correct')
+           elif n==20:
+            click('#div2Btn');click('#div3Btn');shot('divided')
+            require('全体のマスの数と、1人分のマスの数を数えよう' in p.locator('#stage').inner_text(),'count guidance not shown')
+            require('容器全体が15マス' not in p.locator('#stage').inner_text(),'answer exposed')
+            slot('n2','2');slot('d2','5');slot('n3','4');slot('d3','5');check('wrong','wrong',True)
+            slot('d3','0');check('zero-denominator','wrong')
+            slot('d3','15');check('correct','correct',True)
+            slot('n2','4');slot('d2','10');slot('n3','8');slot('d3','30');check('equivalent','correct',True)
+            click('#div2Btn');check('closed-two','correct',True);click('#div2Btn');click('#div3Btn');check('closed-three','correct',True);click('#div2Btn');check('both-closed','correct',True);click('#div3Btn');click('#div2Btn');check('restore','correct')
+           correct_then_replay()
+           check('reset-clears-observation','wrong')
+           require(not any('layout' in v for v in observations),repr([v for v in observations if 'layout' in v]))
+           require(not errs,repr(errs))
+           return observations
+          failed=[];results=[]
+          with sync_playwright() as pw:
+           b=pw.chromium.launch(headless=True)
+           print('Chromium',b.version,'WIDTH',W,flush=True)
+           for n in [11,12,13,14,16,17,19,20]:
+            c=b.new_context(viewport={'width':W,'height':900 if W==1280 else 844},is_mobile=W<600,has_touch=W<600,device_scale_factor=1,locale='ja-JP');p=c.new_page()
+            try:
+             obs=run(p,n);results.append({'lesson':n,'width':W,'operated':True,'observations':obs});print('TEST',json.dumps(results[-1],ensure_ascii=False),flush=True)
+            except Exception as e:
+             failed.append((n,repr(e)));p.screenshot(path=str(O/f'{n:02}-failed.png'),full_page=True);print('FAIL',n,W,repr(e),flush=True)
+            finally:c.close()
+           b.close()
+          (O/'results.json').write_text(json.dumps({'width':W,'results':results,'failed':failed},ensure_ascii=False,indent=2))
+          print('SUMMARY',8-len(failed),'of 8 operation scenarios executed; exceptions:',failed,flush=True)
+          sys.exit(bool(failed))
+          PYTEST
+      - name: Save browser screenshots and observations
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: em6-1120-review-${{ matrix.width }}
+          path: review-${{ matrix.width }}/
+          retention-days: 1
