@@ -340,11 +340,17 @@ function trial(id){
 function sceneFig(id){
  let h='';
  if(id==="stick"){
-  const w=44,x0=(340-w*s.x)/2;
-  h='<svg class="fig" viewBox="0 0 340 104" role="img" aria-label="三角形を横に'+s.x+'こつないだ図">';
+  const step=32,x0=(340-step*(s.x+1))/2;
+  const pts=Array.from({length:s.x+2},(_,i)=>[x0+step*i,i%2===0?84:28]);
+  const pt=p=>p.join(",");
+  h='<svg class="fig" viewBox="0 0 340 104" role="img" aria-label="辺を1本ずつ共有して三角形を横に'+s.x+'こつないだ図">';
   for(let i=0;i<s.x;i++){
-   h+='<polygon points="'+(x0+w*i)+',84 '+(x0+w*i+w/2)+',26 '+(x0+w*(i+1))+',84" fill="rgba(92,200,255,.30)" stroke="#5CC8FF" stroke-width="4" stroke-linejoin="round"/>';
+   h+='<polygon points="'+[pts[i],pts[i+1],pts[i+2]].map(pt).join(" ")+'" fill="rgba(92,200,255,.30)"/>';
   }
+  const stick=(a,b)=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="#5CC8FF" stroke-width="4" stroke-linecap="round"/>';
+  for(let i=0;i<s.x+1;i++)h+=stick(pts[i],pts[i+1]);
+  for(let i=0;i<s.x;i++)h+=stick(pts[i],pts[i+2]);
+  for(const p of pts)h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2.7" fill="#E6F7FF"/>';
   h+='</svg>';
  }else if(id==="shop"){
   const w=40,x0=(340-(w*s.x+54))/2;
@@ -409,10 +415,10 @@ function render(){
  if(s.msg)h+='<div class="msg">'+s.msg+'</div>';
  el.stage.innerHTML=h;
  el.controls.innerHTML=padHtml(NAMES);
- on("xMinus",()=>{if(s.x>1){s.x--;s.moved=true;s.tried=null;s.msg="xを小さくしたよ。4つの場面を見よう。";}else s.msg="xはこれ以上小さくできないよ。";});
- on("xPlus",()=>{if(s.x<6){s.x++;s.moved=true;s.tried=null;s.msg="xを大きくしたよ。4つの場面を見よう。";}else s.msg="xはこれ以上大きくできないよ。";});
+ on("xMinus",()=>{if(s.x>1){s.x--;s.moved=true;s.msg="xを小さくしたよ。4つの場面を見よう。";}else s.msg="xはこれ以上小さくできないよ。";});
+ on("xPlus",()=>{if(s.x<6){s.x++;s.moved=true;s.msg="xを大きくしたよ。4つの場面を見よう。";}else s.msg="xはこれ以上大きくできないよ。";});
  const sl=document.getElementById("xSlider");
- sl.oninput=()=>{if(+sl.value!==s.x)s.moved=true;s.x=+sl.value;s.tried=null;s.warn=null;setFeedback(null,"");render();const n=document.getElementById("xSlider");if(n)n.focus();};
+ sl.oninput=()=>{if(+sl.value!==s.x)s.moved=true;s.x=+sl.value;s.warn=null;setFeedback(null,"");render();const n=document.getElementById("xSlider");if(n)n.focus();};
  on("tryBtn",()=>{if(!s.moved){s.msg="まずxを変えて、4つの場面の変わりかたを見よう。";return;}s.tried=s.x;s.msg="x＝"+s.x+"で4つの場面を試したよ。";});
  document.querySelectorAll("[data-card]").forEach(b=>b.onclick=upd(()=>{
   const id=b.dataset.card;

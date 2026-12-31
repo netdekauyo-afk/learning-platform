@@ -230,6 +230,7 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--yellow);cursor:p
 
 .exprrow{display:flex;gap:5px;align-items:center;justify-content:center;flex-wrap:nowrap;font-weight:900;font-size:1.15rem}
 .exprslot{flex:1 1 0;max-width:72px;min-width:0;padding:4px 2px;font-size:1.05rem}
+@media(max-width:360px){.exprrow{gap:2px;font-size:1rem}.exprslot{padding-inline:0;font-size:.9rem;max-width:none}}
 .cardrow{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 .cardrow .mini-btn{flex:1 1 64px;min-height:50px;font-size:1.05rem}
 .cardrow .mini-btn.used{opacity:.55;border-style:dashed}
@@ -367,9 +368,9 @@ function exprMissing(){
 }
 
 const NAMES={y4:"x=4のときのy",y6:"x=6のときのy"};
-function start(){s={warn:null,selSlot:"y4",msg:(typeof s!=="undefined"&&s)?"最初にもどしたよ。":"",count:0,expr:["","","","","",""],selExpr:0,vals:{y4:"",y6:""}};setFeedback(null,"");render();}
+function start(){s={warn:null,selSlot:"y4",msg:(typeof s!=="undefined"&&s)?"最初にもどしたよ。":"",count:0,observed:false,expr:["","","","","",""],selExpr:0,vals:{y4:"",y6:""}};setFeedback(null,"");render();}
 function fig(){
- let h='<svg class="fig" viewBox="0 0 360 160" role="img" aria-label="はこの中にりんごが'+s.count+'こ入っている図。">';
+ let h='<svg class="fig" viewBox="0 0 360 178" role="img" aria-label="はこの中にりんごが'+s.count+'こ入っている図。">';
  h+='<rect x="60" y="42" width="240" height="92" fill="rgba(244,201,93,.10)" stroke="#F4C95D" stroke-width="4" rx="10"/>';
  h+='<line x1="48" y1="42" x2="312" y2="42" stroke="#F4C95D" stroke-width="6"/>';
  if(s.count===0)h+='<text x="180" y="94" font-size="15" text-anchor="middle">空のはこ</text>';
@@ -377,7 +378,7 @@ function fig(){
   const cx=102+(i%4)*52,cy=76+Math.floor(i/4)*40;
   h+='<circle cx="'+cx+'" cy="'+cy+'" r="17" fill="#F48B82" stroke="#fff" stroke-width="2.5"/><path d="M'+cx+' '+(cy-17)+' q4 -9 12 -9" fill="none" stroke="#3E9C87" stroke-width="3.5"/>';
  }
- h+='<text x="180" y="146" font-size="14" text-anchor="middle">はこの中のりんご '+s.count+'こ</text></svg>';
+ h+='<text x="180" y="159" font-size="14" text-anchor="middle">はこの中のりんご '+s.count+'こ</text></svg>';
  return h;
 }
 function band(){
@@ -403,13 +404,13 @@ function render(){
  if(s.msg)h+='<div class="msg">'+s.msg+'</div>';
  el.stage.innerHTML=h;
  el.controls.innerHTML=padHtml(NAMES);
- on("addBtn",()=>{if(s.count>=8){s.msg="りんごは8こまで入るよ。";return;}s.count++;s.msg="りんごを入れて"+s.count+"こになったよ。バーの赤い分がふえたね。";});
+ on("addBtn",()=>{if(s.count>=8){s.msg="りんごは8こまで入るよ。";return;}s.count++;s.observed=true;s.msg="りんごを入れて"+s.count+"こになったよ。バーの赤い分がふえたね。";});
  on("subBtn",()=>{if(s.count<=0){s.msg="出すりんごはもうないよ。はこだけが残っているね。";return;}s.count--;s.msg="りんごを出して"+s.count+"こになったよ。";});
  bindExpr(["term","op","term","op","term","term"]);
  bindPad();
 }
 function check(){
- if(s.count<1)return hint("fig","空のはこにりんごを入れて、バーがどう変わるか見よう。");
+ if(!s.observed)return hint("fig","空のはこにりんごを入れて、バーがどう変わるか見よう。");
  if(exprMissing())return;
  if(s.vals.y4==="")return hint("ans","x=4のときのyの数字を入れよう。");
  if(s.vals.y6==="")return hint("ans","x=6のときのyの数字を入れよう。");
