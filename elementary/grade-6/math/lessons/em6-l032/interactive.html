@@ -391,7 +391,7 @@ function mixed(w,n,d){return w+fr(n,d);}
 const NAMES={a1n:"① 分子",a1d:"① 分母",a2:"② 答えの数"};
 function start(){
  s={warn:null,selSlot:null,msg:"",tab:0,vals:{a1n:"",a1d:"",a2:""},
-  q1:{a1:false,a2:false,comb:false,merge:false,join:false},
+  seen:{},q1:{a1:false,a2:false,comb:false,merge:false,join:false},
   q2:{in12:false,times12:false,dist:false,each:false}};
  setFeedback(null,"");render();
 }
@@ -422,17 +422,17 @@ function render(){
  let h=tabsHtml(["① "+fr(3,5)+"×"+fr(2,7)+"＋"+fr(2,5)+"×"+fr(2,7),"② ("+fr(3,4)+"＋"+fr(1,6)+")×12"]);
  if(s.tab===0){
   const q=s.q1;
-  const shA=q.a1?[0,1,2,7,8,9]:[],shB=q.a2?[3,4,10,11]:[];
+  const shA=q.a1?[0,1,7,8,14,15]:[],shB=q.a2?[21,22,28,29]:[];
   let pa='<div class="panel"><div class="panel-title">そのまま計算する道</div>'
    +'<div class="two"><div><div class="g-note">'+fr(3,5)+"×"+fr(2,7)+'</div>'
-   +tileGrid(7,5,q.a1?[0,1,2,7,8,9]:[],[],"7列5行のます。1つ目の積の分がぬれているかどうかを表す図")
+   +tileGrid(7,5,q.a1?[0,1,7,8,14,15]:[],[],"7列5行のます。1つ目の積の分がぬれているかどうかを表す図")
    +'</div><div><div class="g-note">'+fr(2,5)+"×"+fr(2,7)+'</div>'
    +tileGrid(7,5,[],q.a2?[0,1,7,8]:[],"7列5行のます。2つ目の積の分がぬれているかどうかを表す図")
    +'</div></div>'
    +'<div class="rowbtns"><button type="button" class="mini-btn" id="q1a1" aria-pressed="'+q.a1+'">1つ目のタイルを'+(q.a1?"消す":"ぬる")+'</button>'
    +'<button type="button" class="mini-btn" id="q1a2" aria-pressed="'+q.a2+'">2つ目のタイルを'+(q.a2?"消す":"ぬる")+'</button></div>'
    +'<div class="rowbtns"><button type="button" class="mini-btn" id="q1comb" aria-pressed="'+q.comb+'">2つを1つのますに合わせる'+(q.comb?"（もどす）":"")+'</button></div>';
-  if(q.comb)pa+='<div class="g-note">合わせたます</div>'+tileGrid(7,5,shA,shB,"2つの積を合わせたます。青と黄色の部分がならんでいる");
+  if(q.comb)pa+='<div class="g-note">合わせたます</div>'+tileGrid(7,5,shA,shB,"2つの積を合わせたます。左2列の上3行が青、下2行が黄色");
   pa+='</div>';
   h+=warnWrap(pa,"q1a");
   let pb='<div class="panel"><div class="panel-title">きまりを使って工夫する道</div>';
@@ -453,8 +453,8 @@ function render(){
   pb+='<div class="rowbtns"><button type="button" class="mini-btn" id="q1merge" aria-pressed="'+q.merge+'">同じ '+fr(2,7)+' をまとめる'+(q.merge?"（もどす）":"")+'</button>'
    +'<button type="button" class="mini-btn" id="q1join" aria-pressed="'+q.join+'">'+fr(3,5)+"と"+fr(2,5)+'を合わせる'+(q.join?"（もどす）":"")+'</button></div></div>';
   h+=warnWrap(pb,"q1b");
-  h+='<div class="panel"><div class="panel-title">① の答え</div>'
-   +'<div class="slotrow"><span class="ansfrac">'+slotHtml("a1n","分子")+'<span class="barline"></span>'+slotHtml("a1d","分母")+'</span></div></div>';
+  h+=warnWrap('<div class="panel"><div class="panel-title">① の答え</div>'
+   +'<div class="slotrow"><span class="ansfrac">'+slotHtml("a1n","分子")+'<span class="barline"></span>'+slotHtml("a1d","分母")+'</span></div></div>',"ans1");
  }else{
   const q=s.q2;
   let pa='<div class="panel"><div class="panel-title">そのまま計算する道</div>'
@@ -485,8 +485,8 @@ function render(){
   }
   pb+='</div>';
   h+=warnWrap(pb,"q2b");
-  h+='<div class="panel"><div class="panel-title">② の答え</div>'
-   +'<div class="slotrow">'+slotHtml("a2","答えの数")+'</div></div>';
+  h+=warnWrap('<div class="panel"><div class="panel-title">② の答え</div>'
+   +'<div class="slotrow">'+slotHtml("a2","答えの数")+'</div></div>',"ans2");
  }
  if(s.msg)h+='<div class="msg">'+s.msg+'</div>';
  el.stage.innerHTML=h;
@@ -497,6 +497,7 @@ function render(){
  on("q1comb",()=>{
   if(!s.q1.a1||!s.q1.a2){s.msg="先に、2つのタイルを両方ぬろう。";return;}
   s.q1.comb=!s.q1.comb;
+  if(s.q1.comb)s.seen.comb=true;
   s.msg=s.q1.comb?"2つを1つのますに合わせたよ。ぬれた分を数えてみよう。":"合わせたますをもどしたよ。";
  });
  on("q1merge",()=>{
@@ -507,12 +508,14 @@ function render(){
  on("q1join",()=>{
   if(!s.q1.merge){s.msg="先に、同じ数をまとめよう。";return;}
   s.q1.join=!s.q1.join;
+  if(s.q1.join)s.seen.join=true;
   s.msg=s.q1.join?"2つの分数を合わせたよ。帯はどうなったかな。":"合わせる前にもどしたよ。";
  });
  on("q2in",()=>{s.q2.in12=!s.q2.in12;if(!s.q2.in12)s.q2.times12=false;s.msg=s.q2.in12?"かっこの中を帯で合わせたよ。":"帯の色を消したよ。";});
  on("q2times",()=>{
   if(!s.q2.in12){s.msg="先に、かっこの中を帯で合わせよう。";return;}
   s.q2.times12=!s.q2.times12;
+  if(s.q2.times12)s.seen.times12=true;
   s.msg=s.q2.times12?"合わせた帯を12本ならべたよ。":"12本の帯を消したよ。";
  });
  on("q2dist",()=>{
@@ -523,6 +526,7 @@ function render(){
  on("q2each",()=>{
   if(!s.q2.dist){s.msg="先に、12をそれぞれに配ろう。";return;}
   s.q2.each=!s.q2.each;
+  if(s.q2.each)s.seen.each=true;
   s.msg=s.q2.each?"それぞれの帯を12本ならべたよ。":"12本の帯を消したよ。";
  });
 }
@@ -531,14 +535,14 @@ function validTerms(prefix){
  return ["n","d"].every(k=>Number.isInteger(num(prefix+k))&&num(prefix+k)>0);
 }
 function check(){
- const q1=s.q1,q2=s.q2;
- if(!q1.comb){switchTab(0);return hint("q1a","① そのまま計算する道で、2つのタイルをぬって合わせよう。");}
- if(!q1.join){switchTab(0);return hint("q1b","① 工夫する道で、同じ数をまとめて、2つの分数を合わせよう。");}
- if(s.vals.a1n===""||s.vals.a1d===""){switchTab(0);return hint("q1b","① の答えの分子と分母を入れよう。");}
- if(!q2.times12){switchTab(1);return hint("q2a","② そのまま計算する道で、かっこの中を合わせて帯を12本ならべよう。");}
- if(!q2.each){switchTab(1);return hint("q2b","② 工夫する道で、12を配って、それぞれの帯を12本ならべよう。");}
- if(s.vals.a2===""){switchTab(1);return hint("q2b","② の答えの数を入れよう。");}
- if(!validTerms("a1")){switchTab(0);return hint("q1b","① "+integerHint);}
+
+ if(!s.seen.comb){switchTab(0);return hint("q1a","① そのまま計算する道で、2つのタイルをぬって合わせよう。");}
+ if(!s.seen.join){switchTab(0);return hint("q1b","① 工夫する道で、同じ数をまとめて、2つの分数を合わせよう。");}
+ if(s.vals.a1n===""||s.vals.a1d===""){switchTab(0);return hint("ans1","① の答えの分子と分母を入れよう。");}
+ if(!s.seen.times12){switchTab(1);return hint("q2a","② そのまま計算する道で、かっこの中を合わせて帯を12本ならべよう。");}
+ if(!s.seen.each){switchTab(1);return hint("q2b","② 工夫する道で、12を配って、それぞれの帯を12本ならべよう。");}
+ if(s.vals.a2===""){switchTab(1);return hint("ans2","② の答えの数を入れよう。");}
+ if(!validTerms("a1")){switchTab(0);return hint("ans1","① "+integerHint);}
  const st=fracState("a1n","a1d",2,7);
  if(st!=="ok"||num("a2")!==11)
   return wrongBulk("2つの道で出てくる量が同じになるはずだよ。帯やますのぬれた分を数え直そう。");
