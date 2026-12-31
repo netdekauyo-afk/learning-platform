@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中学1年数学・第10時限 同符号・異符号の加法の計算</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);--block:#5CC8FF;--accent:#67B7FF;--yellow:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}.controls:empty{display:none}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer;color:#fff}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.g-note{text-align:center;font-weight:800;font-size:.92rem}
+.warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
+svg.fig{width:100%;height:auto;display:block}
+svg text{font-family:inherit;font-weight:900;fill:#fff;font-size:14px}
+.slot{min-width:64px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
+.slot.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.slot small{font-size:.62rem;display:block;line-height:1.15;font-weight:800}
+.slotrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pad .mini-btn{min-height:48px;font-size:1.15rem;padding-inline:2px}
+.padbar{background:#16283C;border:2px solid var(--border);border-radius:14px;padding:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chips .mini-btn{flex:1 1 84px;min-height:52px;font-size:1.05rem}
+.bigchoice{display:flex;gap:8px;flex-wrap:wrap}
+.bigchoice .mini-btn{flex:1 1 120px;min-height:52px;font-size:1.02rem}
+.msg{text-align:center;font-weight:900;color:var(--yellow);min-height:1.4em}
+.eqbig{font-weight:900;font-size:clamp(1.2rem,5vw,1.6rem);text-align:center}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--yellow);cursor:pointer}
+.stepperrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900}
+.stepperrow .mini-btn{min-width:52px;min-height:50px;font-size:1.2rem}
+.stepperrow .val{min-width:110px;text-align:center;font-size:1.15rem}
+.tbl{width:100%;border-collapse:collapse;text-align:center;font-weight:900;font-size:.98rem}
+.tbl th,.tbl td{border:1.5px solid var(--border);padding:6px 3px}
+.tbl .cur{background:rgba(244,201,93,.30)}
+.tbl.wide1{table-layout:fixed}.tbl.wide1 th:first-child{width:36%}
+.tbl .slot{min-width:0;width:100%;min-height:48px;font-size:1.15rem;padding:2px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.18;font-weight:900}
+.frac .fn{border-bottom:2.5px solid currentColor;padding:0 .22em}
+.frac .fd{padding:0 .22em}
+.arrowrows{display:flex;flex-direction:column;gap:4px;font-weight:900;font-size:1.05rem;text-align:center}
+.barwrap{display:flex;flex-direction:column;gap:3px;min-width:0}
+.barlab{font-weight:800;font-size:.88rem}
+.bar{position:relative;width:100%;height:30px;border:2.5px solid #fff;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.06)}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:#5CC8FF;display:block}
+.bar i.over{background:repeating-linear-gradient(45deg,#F48B82 0 6px,rgba(244,139,130,.35) 6px 12px)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-weight:800;font-size:.88rem;justify-content:center}
+.legend i{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:4px;border:1.5px solid #fff}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}}
+ruby rt{font-size:.55em;font-weight:700}
+
+.cell-red{background:rgba(244,139,130,.45)!important;box-shadow:inset 0 0 0 2.5px var(--wrong)}
+.slot.locked{opacity:.55;border-style:dashed}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mini-panel{border:1.5px solid var(--border);border-radius:12px;padding:8px 6px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:6px;min-width:0;text-align:center;font-weight:900}
+.mini-panel .slot{min-width:0;width:100%}
+.animals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.animal{min-height:86px;border-radius:12px;border:2px solid var(--border);background:var(--card);cursor:pointer;padding:4px 2px;font-weight:900;font-size:.9rem;display:flex;flex-direction:column;align-items:center;gap:2px}
+.animal:active{transform:scale(.96)}
+.animal svg{width:100%;max-width:64px;height:auto;display:block}
+.bigread{text-align:center;font-weight:900;font-size:clamp(1.05rem,4vw,1.3rem)}
+.logwrap{overflow-x:auto}
+.choicecol{display:flex;flex-direction:column;gap:8px}
+.tbl.fixed{table-layout:fixed}.tbl.fixed th:first-child{width:15%}.tbl.fixed .slot{font-size:1rem}.tbl.fixed .slot small{display:none}
+.choicecol .mini-btn{min-height:50px;font-size:1rem;text-align:left;padding:8px 12px}
+
+.tabs{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.tabs .mini-btn{flex:1 1 84px;min-height:48px;font-size:.98rem}
+.eqrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.15rem;text-align:center}
+.fracslot{display:inline-flex;flex-direction:column;align-items:center;gap:3px;vertical-align:middle}
+.fracslot .slot{min-width:58px;min-height:46px;font-size:1.15rem}
+.fracslot .fbar{width:64px;border-top:3px solid #fff}
+.tokrow{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.tokrow .mini-btn{flex:0 1 56px;min-height:50px;font-size:1.15rem}
+.exprbox{border:2.5px dashed var(--yellow);border-radius:12px;padding:10px;min-height:58px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.3rem;overflow-wrap:anywhere;text-align:center}
+.numchip{min-width:52px;min-height:48px;padding:4px 10px;border-radius:10px;border:2.5px solid var(--border);background:var(--card);font-size:1.25rem;font-weight:900;cursor:pointer}
+.numchip.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.45)}
+.fraccard{min-width:96px;min-height:104px;border-radius:14px;border:2.5px solid var(--border);background:var(--card);cursor:pointer;font-weight:900;font-size:1.25rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px}
+.fraccard.on{border-color:var(--yellow);background:#27486B}
+.fraccard small{font-size:.8rem}
+.signbtn{min-width:60px;min-height:60px;border-radius:12px;border:2.5px solid var(--yellow);background:rgba(244,201,93,.12);font-size:1.5rem;font-weight:900;cursor:pointer}
+.pricegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pricecard{border:2px solid var(--border);border-radius:12px;padding:8px 5px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;font-weight:900;min-width:0}
+.pricecard .amt{font-size:1.12rem}
+.pricecard .mini-btn{width:100%;min-height:46px;font-size:.88rem;padding:4px 2px}
+@media(max-width:420px){.pricegrid{gap:5px}.pricecard .amt{font-size:1rem}}
+
+.shapegrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.shapegrid .mini-btn{min-height:50px;padding:4px 2px;font-size:.92rem}
+@media(max-width:420px){.shapegrid .mini-btn{font-size:.82rem}}
+.signrow{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;width:100%;max-width:360px;margin:0 auto}
+.signrow .mini-btn{flex:1 1 70px;max-width:100px;min-height:46px;font-size:1.05rem;white-space:nowrap;padding-inline:2px}
+.signlab{font-weight:900;flex:1 1 100%;text-align:center}
+.tilerow{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.tile{width:46px;height:52px;border-radius:10px;border:2.5px solid #fff;font-size:1.35rem;font-weight:900;cursor:pointer;color:#fff;position:relative;padding:0}
+.tile.plus{background:#2B6CB0}.tile.minus{background:#B03A2E}
+.tile.sel{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(244,201,93,.55)}
+.tile.paired{opacity:.32;border-style:dashed}
+.tile.paired::after{content:"×";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.7rem;color:#fff}
+.tilelab{font-weight:900;text-align:center}
+.ansrow{display:flex;flex-direction:column;gap:8px;align-items:center}
+.ruleq{display:flex;flex-direction:column;gap:8px}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card" aria-label="中学1年数学・第10時限">
+<header class="header">
+<span id="badge" class="badge">中学1年数学・第10時限</span>
+<h1 id="question" class="question">正負のタイルを使って、①(−3)+(−4) ②(+7)+(−4) ③(−7)+(+4) ④(+5)+(−5) を計算しよう。最後に符号の決まりも確かめよう。</h1>
+<p id="guide" class="guide">プラスのタイルとマイナスのタイルを1枚ずつタップすると組になるよ。組になったタイルをタップすると組を解けるよ。小問を切りかえても操作と入力は残るよ。</p>
+</header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions">
+<button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+</div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど やる</button></div>
+</section>
+</main>
+<script>
+(function(){
+const el={stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
+let s;
+function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
+function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function correct(html){setFeedback("correct",html);}
+function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。タイルの図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
+function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
+function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
+function slotHtml(id,label){
+ const v=s.vals[id];
+ return '<button type="button" class="slot'+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
+}
+function signHtml(id,label){
+ const cur=s.signs[id];
+ const opts=[["+","+"],["-","−"],["none","符号なし"]];
+ let h='<div class="signrow"><span class="signlab">'+label+'の符号</span>';
+ opts.forEach(o=>{h+='<button type="button" class="mini-btn'+(cur===o[0]?" is-selected":"")+'" data-signbtn="'+id+'|'+o[0]+'" aria-pressed="'+(cur===o[0])+'" aria-label="'+label+'の符号を'+(o[0]==="+"?"プラス":o[0]==="-"?"マイナス":"符号なし")+'にする">'+o[1]+'</button>';});
+ return h+'</div>';
+}
+function padHtml(names){
+ let h='<div class="padbar"><div class="g-note">'+(s.selSlot?names[s.selSlot]+"に入れる数字をえらぼう":"□をタップして数字を入れよう")+'</div><div class="pad">';
+ for(let d=1;d<=9;d++)h+='<button type="button" class="mini-btn" data-digit="'+d+'">'+d+'</button>';
+ h+='<button type="button" class="mini-btn" data-digit="0">0</button>';
+ h+='<button type="button" class="mini-btn" id="padDot" aria-label="小数点。ここでは使わない">.</button>';
+ h+='<button type="button" class="mini-btn" id="padDel">けす</button></div></div>';
+ return h;
+}
+function normalizeZero(id){
+ if(id==="ans3"&&s.vals[id]!==""&&parseFloat(s.vals[id])===0){s.vals[id]="0";s.signs[id]="none";}
+}
+function bindPad(){
+ document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{s.selSlot=b.dataset.slot;s.msg="";}));
+ document.querySelectorAll("[data-signbtn]").forEach(b=>b.onclick=upd(()=>{const p=b.dataset.signbtn.split("|");s.signs[p[0]]=p[1];normalizeZero(p[0]);s.msg="";}));
+ document.querySelectorAll("[data-digit]").forEach(b=>b.onclick=upd(()=>{
+  if(!s.selSlot){s.msg="先に□をタップしてね。";return;}
+  if(s.vals[s.selSlot].length<3)s.vals[s.selSlot]+=b.dataset.digit;else{s.msg="数字は3けたまでだよ。";return;}
+  normalizeZero(s.selSlot);
+  s.msg="";
+ }));
+ on("padDot",()=>{s.msg="ここは整数を入れよう。";});
+ on("padDel",()=>{if(!s.selSlot){s.msg="先に□をタップしてね。";return;}s.vals[s.selSlot]=s.vals[s.selSlot].slice(0,-1);s.msg="";});
+}
+function msgHtml(){return s.msg?'<div class="msg" role="status">'+s.msg+'</div>':"";}
+function signedMissing(id,label){
+ if(s.vals[id]==="")return label;
+ const m=parseFloat(s.vals[id]);
+ if(m!==0&&!s.signs[id])return label+"の符号";
+ return null;
+}
+function signedOk(id,target){
+ const m=parseFloat(s.vals[id]);
+ if(!isFinite(m))return false;
+ if(target===0)return m===0;
+ const want=target>0?"+":"-";
+ return s.signs[id]===want&&Math.abs(m-Math.abs(target))<1e-9;
+}
+
+const PROBS=[{a:-3,b:-4,ans:-7},{a:7,b:-4,ans:3},{a:-7,b:4,ans:-3},{a:5,b:-5,ans:0}];
+const NAMES={ans0:"①の答え",ans1:"②の答え",ans2:"③の答え",ans3:"④の答え"};
+const RULE_A=["絶対値の差に、共通の符号をつける","絶対値の和に、共通の符号をつける","絶対値の和に、つねに+の符号をつける","絶対値の差に、絶対値の大きい方の符号をつける"];
+const RULE_B=["絶対値の和に、絶対値の大きい方の符号をつける","絶対値の差に、絶対値の小さい方の符号をつける","絶対値の差に、絶対値の大きい方の符号をつける","絶対値の和に、つねに−の符号をつける"];
+function fmtSigned(n){return (n>0?"+"+n:""+n).replace("-","−");}
+function tilesOf(pr){
+ const t=[];
+ for(let k=0;k<Math.abs(pr.a);k++)t.push({id:"a"+k,sign:Math.sign(pr.a),which:"1つ目の数",num:k+1});
+ for(let k=0;k<Math.abs(pr.b);k++)t.push({id:"b"+k,sign:Math.sign(pr.b),which:"2つ目の数",num:k+1});
+ return t;
+}
+function start(){
+ s={warn:null,selSlot:null,msg:"",cur:0,
+  probs:PROBS.map(()=>({pairs:[],sel:null,declared:false})),
+  vals:{ans0:"",ans1:"",ans2:"",ans3:""},
+  signs:{ans0:null,ans1:null,ans2:null,ans3:null},
+  ruleA:null,ruleB:null};
+ setFeedback(null,"");render();
+}
+function isPaired(p,id){return p.pairs.some(pr=>pr[0]===id||pr[1]===id);}
+function tileRow(pr,p,which){
+ const tiles=tilesOf(pr).filter(t=>t.which===which);
+ let h='<div class="tilelab">'+which+' ('+fmtSigned(which==="1つ目の数"?pr.a:pr.b)+') のタイル</div><div class="tilerow">';
+ tiles.forEach(t=>{
+  const paired=isPaired(p,t.id);
+  h+='<button type="button" class="tile '+(t.sign>0?"plus":"minus")+(p.sel===t.id?" sel":"")+(paired?" paired":"")+'" data-tile="'+t.id+'" aria-pressed="'+(p.sel===t.id)+'" aria-label="'+t.which+'の'+(t.sign>0?"プラス":"マイナス")+'タイル'+t.num+'枚目。'+(paired?"相殺の組になっている。タップすると組を解く":"まだ相殺していない")+'">'+(t.sign>0?"+":"−")+'</button>';
+ });
+ return h+'</div>';
+}
+function render(){
+ let h='<div class="panel"><div class="panel-title">小問を切りかえよう（入力は残るよ）</div><div class="tabs">';
+ PROBS.forEach((pr,k)=>{h+='<button type="button" class="mini-btn'+(s.cur===k?" is-selected":"")+'" data-tab="'+k+'" aria-pressed="'+(s.cur===k)+'">'+["①","②","③","④"][k]+'('+fmtSigned(pr.a)+')+('+fmtSigned(pr.b)+')</button>';});
+ h+='<button type="button" class="mini-btn'+(s.cur===4?" is-selected":"")+'" data-tab="4" aria-pressed="'+(s.cur===4)+'">⑤符号の決まり</button>';
+ h+='</div>'+msgHtml()+'</div>';
+ if(s.cur<4){
+  const i=s.cur,pr=PROBS[i],p=s.probs[i];
+  h+='<div class="panel"><div class="panel-title">'+["①","②","③","④"][i]+' ('+fmtSigned(pr.a)+')+('+fmtSigned(pr.b)+')</div>'
+   +tileRow(pr,p,"1つ目の数")+tileRow(pr,p,"2つ目の数")
+   +'<div class="legend"><span><i style="background:#2B6CB0"></i>プラスのタイル</span><span><i style="background:#B03A2E"></i>マイナスのタイル</span></div>'
+   +'<div class="g-note">相殺の組は'+p.pairs.length+'組できているよ。プラスとマイナスを1枚ずつタップして組にしよう。</div>'
+   +'<div class="bigchoice"><button type="button" class="mini-btn'+(p.declared?" is-selected":"")+'" id="declareBtn" aria-pressed="'+p.declared+'">'+(p.declared?"相殺は終わり（取り消す）":"相殺はこれで終わり")+'</button></div>'
+   +'<div class="ansrow">'+signHtml("ans"+i,"答え")
+   +'<div class="slotrow"><span>答えは</span>'+slotHtml("ans"+i,"答えの絶対値")+'</div></div></div>';
+ }else{
+  h+='<div class="panel"><div class="panel-title">⑤符号の決まり</div>'
+   +'<div class="ruleq"><div class="g-note">同符号の2数の和は、どう求める？</div><div class="choicecol">';
+  RULE_A.forEach((o,k)=>{h+='<button type="button" class="mini-btn'+(s.ruleA===k?" is-selected":"")+'" data-rulea="'+k+'" aria-pressed="'+(s.ruleA===k)+'">'+o+'</button>';});
+  h+='</div></div><div class="ruleq"><div class="g-note">異符号の2数の和は、どう求める？</div><div class="choicecol">';
+  RULE_B.forEach((o,k)=>{h+='<button type="button" class="mini-btn'+(s.ruleB===k?" is-selected":"")+'" data-ruleb="'+k+'" aria-pressed="'+(s.ruleB===k)+'">'+o+'</button>';});
+  h+='</div></div></div>';
+ }
+ el.stage.innerHTML=warnWrap(h,"main");
+ el.controls.innerHTML=padHtml(NAMES);
+ bindPad();
+ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.cur=parseInt(b.dataset.tab);s.selSlot=null;s.msg="";}));
+ document.querySelectorAll("[data-tile]").forEach(b=>b.onclick=upd(()=>{
+  const p=s.probs[s.cur],pr=PROBS[s.cur];
+  const id=b.dataset.tile;
+  const pairIdx=p.pairs.findIndex(x=>x[0]===id||x[1]===id);
+  if(pairIdx>=0){p.pairs.splice(pairIdx,1);p.sel=null;p.declared=false;s.msg="組を解いたよ。";return;}
+  const tiles=tilesOf(pr);
+  const me=tiles.find(t=>t.id===id);
+  if(!p.sel){p.sel=id;s.msg="";return;}
+  if(p.sel===id){p.sel=null;s.msg="";return;}
+  const other=tiles.find(t=>t.id===p.sel);
+  if(other.sign!==me.sign){p.pairs.push([p.sel,id]);p.sel=null;p.declared=false;s.msg="";return;}
+  p.sel=id;s.msg="";
+ }));
+ on("declareBtn",()=>{const p=s.probs[s.cur];p.declared=!p.declared;s.msg="";});
+ document.querySelectorAll("[data-rulea]").forEach(b=>b.onclick=upd(()=>{s.ruleA=parseInt(b.dataset.rulea);s.msg="";}));
+ document.querySelectorAll("[data-ruleb]").forEach(b=>b.onclick=upd(()=>{s.ruleB=parseInt(b.dataset.ruleb);s.msg="";}));
+}
+function pairsRemain(i){
+ const pr=PROBS[i],p=s.probs[i];
+ const rest=tilesOf(pr).filter(t=>!isPaired(p,t.id));
+ return rest.some(t=>t.sign>0)&&rest.some(t=>t.sign<0);
+}
+function check(){
+ const miss=[];
+ PROBS.forEach((pr,i)=>{
+  if(!s.probs[i].declared)miss.push(["①","②","③","④"][i]+"相殺の操作を終えること");
+  const m=signedMissing("ans"+i,NAMES["ans"+i]);if(m)miss.push(m);
+ });
+ if(s.ruleA===null)miss.push("⑤同符号の決まりの選択");
+ if(s.ruleB===null)miss.push("⑤異符号の決まりの選択");
+ if(miss.length)return hint("main","まだできていないところがあるよ。"+miss.join("、")+"をやろう。");
+ let ok=s.ruleA===1&&s.ruleB===2;
+ PROBS.forEach((pr,i)=>{if(pairsRemain(i))ok=false;if(!signedOk("ans"+i,pr.ans))ok=false;});
+ if(!ok)return wrongBulk("残ったタイルの符号と枚数、それに符号の決まりの選択を見直そう。");
+ return correct("せいかい！①マイナスのタイルが3枚と4枚で、合わせて7枚残るから−7だよ。"
+  +"<br>②プラス7枚とマイナス4枚は4組相殺して、プラスが3枚残るから+3だよ。"
+  +"<br>③マイナス7枚とプラス4枚は4組相殺して、マイナスが3枚残るから−3だよ。"
+  +"<br>④プラス5枚とマイナス5枚はすべて相殺して、残りは0だよ。"
+  +"<br>同符号の和は絶対値の和に共通の符号をつけ、異符号の和は絶対値の差に、絶対値の大きい方の符号をつけるんだね。");
+}
+el.checkBtn.onclick=()=>check();
+el.resetBtn.onclick=()=>start();
+el.replayBtn.onclick=()=>start();
+start();
+})();
+</script>
+</body>
+</html>

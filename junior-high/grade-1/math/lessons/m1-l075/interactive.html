@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中学1年数学・第75時限 反比例の式を求める</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);--block:#5CC8FF;--accent:#67B7FF;--yellow:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}.controls:empty{display:none}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer;color:#fff}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.g-note{text-align:center;font-weight:800;font-size:.92rem}
+.warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
+svg.fig{width:100%;height:auto;display:block}
+svg text{font-family:inherit;font-weight:900;fill:#fff;font-size:14px}
+.slot{min-width:64px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
+.slot.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.slot small{font-size:.62rem;display:block;line-height:1.15;font-weight:800}
+.slotrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pad .mini-btn{min-height:48px;font-size:1.15rem;padding-inline:2px}
+.padbar{background:#16283C;border:2px solid var(--border);border-radius:14px;padding:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chips .mini-btn{flex:1 1 84px;min-height:52px;font-size:1.05rem}
+.bigchoice{display:flex;gap:8px;flex-wrap:wrap}
+.bigchoice .mini-btn{flex:1 1 120px;min-height:52px;font-size:1.02rem}
+.msg{text-align:center;font-weight:900;color:var(--yellow);min-height:1.4em}
+.eqbig{font-weight:900;font-size:clamp(1.2rem,5vw,1.6rem);text-align:center}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--yellow);cursor:pointer}
+.stepperrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900}
+.stepperrow .mini-btn{min-width:52px;min-height:50px;font-size:1.2rem}
+.stepperrow .val{min-width:110px;text-align:center;font-size:1.15rem}
+.tbl{width:100%;border-collapse:collapse;text-align:center;font-weight:900;font-size:.98rem}
+.tbl th,.tbl td{border:1.5px solid var(--border);padding:6px 3px}
+.tbl .cur{background:rgba(244,201,93,.30)}
+.tbl.wide1{table-layout:fixed}.tbl.wide1 th:first-child{width:36%}
+.tbl .slot{min-width:0;width:100%;min-height:48px;font-size:1.15rem;padding:2px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.18;font-weight:900}
+.frac .fn{border-bottom:2.5px solid currentColor;padding:0 .22em}
+.frac .fd{padding:0 .22em}
+.arrowrows{display:flex;flex-direction:column;gap:4px;font-weight:900;font-size:1.05rem;text-align:center}
+.barwrap{display:flex;flex-direction:column;gap:3px;min-width:0}
+.barlab{font-weight:800;font-size:.88rem}
+.bar{position:relative;width:100%;height:30px;border:2.5px solid #fff;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.06)}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:#5CC8FF;display:block}
+.bar i.over{background:repeating-linear-gradient(45deg,#F48B82 0 6px,rgba(244,139,130,.35) 6px 12px)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-weight:800;font-size:.88rem;justify-content:center}
+.legend i{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:4px;border:1.5px solid #fff}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}}
+ruby rt{font-size:.55em;font-weight:700}
+
+.cell-red{background:rgba(244,139,130,.45)!important;box-shadow:inset 0 0 0 2.5px var(--wrong)}
+.slot.locked{opacity:.55;border-style:dashed}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mini-panel{border:1.5px solid var(--border);border-radius:12px;padding:8px 6px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:6px;min-width:0;text-align:center;font-weight:900}
+.mini-panel .slot{min-width:0;width:100%}
+.animals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.animal{min-height:86px;border-radius:12px;border:2px solid var(--border);background:var(--card);cursor:pointer;padding:4px 2px;font-weight:900;font-size:.9rem;display:flex;flex-direction:column;align-items:center;gap:2px}
+.animal:active{transform:scale(.96)}
+.animal svg{width:100%;max-width:64px;height:auto;display:block}
+.bigread{text-align:center;font-weight:900;font-size:clamp(1.05rem,4vw,1.3rem)}
+.logwrap{overflow-x:auto}
+.choicecol{display:flex;flex-direction:column;gap:8px}
+.tbl.fixed{table-layout:fixed}.tbl.fixed th:first-child{width:15%}.tbl.fixed .slot{font-size:1rem}.tbl.fixed .slot small{display:none}
+.choicecol .mini-btn{min-height:50px;font-size:1rem;text-align:left;padding:8px 12px}
+
+.tabs{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.tabs .mini-btn{flex:1 1 84px;min-height:48px;font-size:.98rem}
+.eqrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.15rem;text-align:center}
+.fracslot{display:inline-flex;flex-direction:column;align-items:center;gap:3px;vertical-align:middle}
+.fracslot .slot{min-width:58px;min-height:46px;font-size:1.15rem}
+.fracslot .fbar{width:64px;border-top:3px solid #fff}
+.tokrow{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.tokrow .mini-btn{flex:0 1 56px;min-height:50px;font-size:1.15rem}
+.exprbox{border:2.5px dashed var(--yellow);border-radius:12px;padding:10px;min-height:58px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.3rem;overflow-wrap:anywhere;text-align:center}
+.numchip{min-width:52px;min-height:48px;padding:4px 10px;border-radius:10px;border:2.5px solid var(--border);background:var(--card);font-size:1.25rem;font-weight:900;cursor:pointer}
+.numchip.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.45)}
+.fraccard{min-width:96px;min-height:104px;border-radius:14px;border:2.5px solid var(--border);background:var(--card);cursor:pointer;font-weight:900;font-size:1.25rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px}
+.fraccard.on{border-color:var(--yellow);background:#27486B}
+.fraccard small{font-size:.8rem}
+.signbtn{min-width:60px;min-height:60px;border-radius:12px;border:2.5px solid var(--yellow);background:rgba(244,201,93,.12);font-size:1.5rem;font-weight:900;cursor:pointer}
+.pricegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pricecard{border:2px solid var(--border);border-radius:12px;padding:8px 5px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;font-weight:900;min-width:0}
+.pricecard .amt{font-size:1.12rem}
+.pricecard .mini-btn{width:100%;min-height:46px;font-size:.88rem;padding:4px 2px}
+@media(max-width:420px){.pricegrid{gap:5px}.pricecard .amt{font-size:1rem}}
+
+.shapegrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.shapegrid .mini-btn{min-height:50px;padding:4px 2px;font-size:.92rem}
+@media(max-width:420px){.shapegrid .mini-btn{font-size:.82rem}}
+.signrow{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;width:100%;max-width:360px;margin:0 auto}
+.signrow .mini-btn{flex:1 1 70px;max-width:100px;min-height:46px;font-size:1.05rem;white-space:nowrap;padding-inline:2px}
+.signlab{font-weight:900;flex:1 1 100%;text-align:center}
+.ctlrow{display:flex;gap:7px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900}
+.ctlrow .mini-btn{flex:1 1 110px;min-height:48px}
+.ansrow{display:flex;flex-direction:column;gap:8px;align-items:center}
+.exprrow{display:flex;gap:5px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.3rem}
+.toggleslot{min-width:56px;min-height:56px;border-radius:12px;border:2.5px solid var(--yellow);background:rgba(244,201,93,.12);font-size:1.5rem;font-weight:900;cursor:pointer;color:#fff;padding:2px 4px}
+.toggleslot small{display:block;font-size:.58rem;line-height:1.15}
+.fracans{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900}
+
+.cardrow{display:flex;gap:7px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.25rem}
+.factorcard{min-width:58px;min-height:58px;padding:6px 8px;border-radius:12px;border:2.5px solid var(--border);background:var(--card);font-size:1.25rem;font-weight:900;cursor:pointer;color:#fff}
+.factorcard.sel{border-color:var(--yellow);background:#27486B;box-shadow:0 0 0 2px rgba(244,201,93,.45)}
+.factorcard small{display:block;font-size:.62rem;line-height:1.15}
+.partbtn{min-height:58px;padding:6px 10px;border-radius:12px;border:2.5px solid var(--border);background:var(--card);font-size:1.22rem;font-weight:900;cursor:pointer;color:#fff;min-width:0}
+.partbtn.sel{border-color:var(--yellow);background:#27486B;box-shadow:0 0 0 2px rgba(244,201,93,.45)}
+.partbtn.folded{border-style:solid;border-color:var(--block);background:#17324A}
+.partbtn small{display:block;font-size:.62rem;line-height:1.15;font-weight:800}
+.tokbtn{min-width:44px;min-height:56px;padding:4px 6px;border-radius:10px;border:2.5px solid var(--border);background:var(--card);font-size:1.3rem;font-weight:900;cursor:pointer;color:#fff}
+.tokbtn.in{border-color:var(--yellow);background:#27486B;box-shadow:inset 0 0 0 2px rgba(244,201,93,.5)}
+.tokbtn small{display:block;font-size:.58rem;line-height:1.15}
+sup{font-size:.62em}
+
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.factorcard.on{border-color:var(--yellow);background:#27486B;box-shadow:0 0 0 2px rgba(244,201,93,.45)}
+.segbar{display:flex;height:36px;border:2.5px solid #fff;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.06)}
+.segbar i{display:block;height:100%}
+.seglabels{display:flex;font-weight:800;font-size:.85rem;text-align:center}
+.seglabels span{overflow:hidden;white-space:nowrap}
+.fracbuild{display:flex;flex-direction:column;align-items:center;gap:4px}
+.fracbuild .fbar{width:min(320px,90%);border-top:3.5px solid #fff}
+.zone{min-height:58px;width:min(320px,90%);border:2.5px dashed var(--border);border-radius:12px;display:flex;gap:4px;align-items:center;justify-content:center;padding:5px;flex-wrap:wrap;cursor:pointer;background:rgba(255,255,255,.04);color:#fff;font-weight:900;font-size:1.25rem}
+.zone.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.zone .zlab{font-size:.72rem;font-weight:800;width:100%;text-align:center}
+.placedtok{min-width:42px;min-height:48px;padding:3px 7px;border-radius:9px;border:2px solid var(--block);background:#17324A;font-size:1.25rem;font-weight:900;cursor:pointer;color:#fff}
+.traytok{min-width:52px;min-height:52px;padding:4px 9px;border-radius:11px;border:2.5px solid var(--border);background:var(--card);font-size:1.25rem;font-weight:900;cursor:pointer;color:#fff}
+.traytok.used{opacity:.35;border-style:dashed}
+.exprbuild{border:2.5px dashed var(--yellow);border-radius:12px;padding:9px;min-height:68px;display:flex;gap:4px;align-items:center;justify-content:center;flex-wrap:wrap}
+.letterslot{min-width:58px;min-height:58px;border-radius:12px;border:2.5px solid var(--border);background:var(--surface);font-size:1.45rem;font-weight:900;cursor:pointer;color:#fff}
+.letterslot.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.45)}
+.letterslot small{display:block;font-size:.58rem;line-height:1.15}
+
+.cutrow{display:flex;gap:2px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.45rem}
+.cutgap{min-width:30px;min-height:56px;border-radius:8px;border:2px dashed rgba(255,255,255,.35);background:transparent;color:var(--yellow);font-size:1.3rem;font-weight:900;cursor:pointer;padding:0}
+.cutgap.on{border-color:var(--yellow);background:rgba(244,201,93,.15)}
+.boxgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sortbox{border:2.5px dashed var(--border);border-radius:12px;padding:8px;min-height:110px;display:flex;flex-direction:column;gap:6px;align-items:center;background:rgba(255,255,255,.04);font-weight:900;min-width:0}
+.sortbox.sel{border-color:var(--yellow)}
+.sheet{border:2.5px dashed var(--block);background:rgba(92,200,255,.13);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.signchoice{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.2rem}
+.signchoice .mini-btn{min-width:56px;min-height:50px;font-size:1.25rem}
+.colgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;text-align:center;font-weight:900}
+.colgrid .colhead{border-bottom:2.5px solid var(--border);padding-bottom:3px}
+.colgrid .cell{font-size:1.2rem;min-height:34px;display:flex;align-items:center;justify-content:center}
+.reachwrap{display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:900;font-size:1.3rem;text-align:center}
+.reach{border-bottom:3.5px solid var(--yellow);padding-bottom:2px}
+.arrowbtnrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.arrowbtnrow .mini-btn{flex:1 1 130px;min-height:50px}
+@media(max-width:420px){.boxgrid{gap:6px}.cutrow{font-size:1.25rem}.cutgap{min-width:26px}}
+
+.scopebox{display:inline-block;border:2.5px solid var(--yellow);border-radius:8px;padding:0 .18em;background:rgba(244,201,93,.14)}
+.termbox{display:inline-flex;flex-direction:column;align-items:center;gap:2px;border:2px solid var(--border);border-radius:10px;padding:6px 10px;background:rgba(255,255,255,.04);font-weight:900}
+.termbox .stamp{font-size:.78rem;color:var(--yellow);min-height:1.2em}
+.termbox.on{border-color:var(--yellow);background:rgba(244,201,93,.12)}
+button.termbox{cursor:pointer;color:#fff;font-family:inherit;font-size:1.15rem;min-height:64px}
+.sidegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sidebox{border:2px solid var(--border);border-radius:12px;padding:10px 6px;text-align:center;font-weight:900;min-width:0;background:rgba(255,255,255,.04)}
+.sidebox .sideval{font-size:clamp(1.1rem,4.5vw,1.45rem);overflow-wrap:anywhere}
+.neg{color:var(--wrong)}
+.hist{text-align:center;font-weight:800;font-size:.95rem}
+.diffbar{position:relative;height:34px;border:2.5px solid #fff;border-radius:8px;background:rgba(255,255,255,.06);margin:0 4px}
+.diffbar .zero{position:absolute;left:50%;top:0;bottom:0;width:2.5px;background:#fff}
+.diffbar .mark{position:absolute;top:3px;width:22px;height:22px;border-radius:50%;background:var(--yellow);border:2.5px solid #fff;transform:translateX(-50%)}
+.arrowline{text-align:center;font-weight:900;font-size:1.15rem;min-height:1.5em}
+.eqcompare{display:flex;flex-direction:column;gap:6px}
+.eqcompare .rowlab{font-size:.85rem;font-weight:800;text-align:center}
+@media(max-width:420px){.sidegrid{gap:6px}}
+
+.pairrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.pairbtn{min-width:64px;min-height:58px;border-radius:12px;border:2.5px solid var(--border);background:var(--card);font-size:1.3rem;font-weight:900;cursor:pointer;color:#fff;padding:4px}
+.pairbtn small{display:block;font-size:.68rem}
+.pairbtn.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.45)}
+.pairbtn.paired{border-color:var(--block);background:#17324A}
+.band{display:flex;height:52px;border:2.5px solid #fff;border-radius:10px;overflow:hidden;background:rgba(255,255,255,.06);font-weight:900}
+.band>div{display:flex;align-items:center;justify-content:center;text-align:center;padding:2px;min-width:0;overflow:hidden}
+.band .fixedseg{background:rgba(244,201,93,.45);border-right:2.5px solid #fff}
+.band .propseg{background:rgba(92,200,255,.35);flex:1}
+.band .wholeseg{background:rgba(244,139,130,.30);flex:1}
+.tickgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:6px}
+.tickgrid .mini-btn{min-height:48px;padding:4px 2px}
+.receipt{border:2px dashed var(--border);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px;font-weight:900;text-align:center}
+.statusline{text-align:center;font-weight:900}
+@media(max-width:420px){.pairbtn{min-width:56px}}
+
+.ptchips{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.ptchips .mini-btn{flex:1 1 92px;min-height:50px;font-size:.98rem}
+.nudgerow{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
+.nudgerow .mini-btn{min-width:56px;min-height:50px;font-size:1.15rem}
+svg.fig [data-plane]{cursor:pointer}
+input[type=range].vslider{width:100%}
+.eqinput{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.3rem}
+
+.tbl .slot{min-width:0}
+.rowbtn{min-width:64px;min-height:48px}
+.rectwrap{background:rgba(255,255,255,.04);border:1.5px solid var(--border);border-radius:12px;padding:6px}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card" aria-label="中学1年数学・第75時限">
+<header class="header">
+<span id="badge" class="badge">中学1年数学・第75時限</span>
+<h1 id="question" class="question">yはxに反比例する。①x = 4のときy = 5、②x = −3のときy = 6について、それぞれ積aと式を求め、x = 10のときのyを答えよう。</h1>
+<p id="guide" class="guide">長方形の横と縦の符号を見て、積a、式の分子、x = 10のときのyを入れよう。式の形はどちらでもよいよ。小問を切りかえても入力は残るよ。</p>
+</header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions">
+<button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+</div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど やる</button></div>
+</section>
+</main>
+<script>
+(function(){
+const NAMES={"a0": "①の積a", "n0": "①の式の分子", "v0": "①でxが10のときのy", "v0n": "①でxが10のときのyの分子", "v0d": "①でxが10のときのyの分母", "a1": "②の積a", "n1": "②の式の分子", "v1": "②でxが10のときのy", "v1n": "②でxが10のときのyの分子", "v1d": "②でxが10のときのyの分母"};
+const DOT_OK={"a0": false, "n0": false, "v0": true, "v0n": false, "v0d": false, "a1": false, "n1": false, "v1": true, "v1n": false, "v1d": false};
+
+function fracMissAllowNone(id,label){
+ const mode=s.fmode[id]||"dec";
+ if(mode==="dec")return missSigned(id,label,true);
+ if(s.vals[id+"n"]==="")return label+"の分子";
+ if(s.vals[id+"d"]==="")return label+"の分母";
+ return null;
+}
+
+const CASES=[{x:4,y:5,a:20,vy:2,lab:"①"},{x:-3,y:6,a:-18,vy:-1.8,lab:"②"}];
+const PL={xmin:-6,xmax:6,ymin:-2,ymax:8,h:330,xstep:2,ystep:2,gridstep:1};
+function start(){
+ const vals={};CASES.forEach((c,k)=>{vals["a"+k]="";vals["n"+k]="";vals["v"+k]="";vals["v"+k+"n"]="";vals["v"+k+"d"]="";});
+ s={warn:null,selSlot:null,msg:"",cur:0,vals:vals,signs:{},fmode:{},form:[null,null]};
+ setFeedback(null,"");render();
+}
+function rectHtml(k){
+ const c=CASES[k];
+ const aEnt=fmtEnt("a"+k);
+ return plane(Object.assign({},PL,{
+  rects:[{x1:0,y1:0,x2:c.x,y2:c.y}],
+  points:[{x:c.x,y:c.y,color:"#F4C95D",label:"("+fmtNum(c.x)+", "+fmtNum(c.y)+")"}],
+  aria:"座標平面。原点と点("+fmtNum(c.x)+", "+fmtNum(c.y)+")を向かい合う角とする長方形。横の長さの符号つきの値は"+fmtNum(c.x)+"、縦は"+fmtNum(c.y)+"。符号つきの面積xyは"+(aEnt==="□"?"まだ入れていない":aEnt)+"と入れてある"}));
+}
+function render(){
+ let h=tabsHtml(["① x = 4、y = 5","② x = −3、y = 6"],
+  ["小問1、xが4でyが5の反比例","小問2、xがマイナス3でyが6の反比例"]);
+ const k=s.cur,c=CASES[k];
+ h+='<div class="panel"><div class="eqbig">yはxに反比例し、x = '+fmtNum(c.x)+' のとき y = '+fmtNum(c.y)+'</div>'
+  +'<div class="panel"><div class="panel-title">長方形で符号を見よう（横x、縦y）</div>'+rectHtml(k)
+  +'<div class="statusline">符号つきの面積 xy = '+fmtEnt("a"+k)+'</div></div>'
+  +'<div class="panel"><div class="panel-title">積 a = xy を入れよう（符号も選ぼう）</div>'
+  +'<div class="eqrow"><span>a =</span>'+sslot("a"+k,c.lab+"の積a")+'</div></div>'
+  +'<div class="panel"><div class="panel-title">式の形を選んで、分子を入れよう（符号も選ぼう）</div>'
+  +'<div class="chips">'
+  +'<button type="button" class="mini-btn'+(s.form[k]==="div"?" is-selected":"")+'" data-form="div" aria-pressed="'+(s.form[k]==="div")+'" aria-label="式の形を、分子わるxにする">y = □/x</button>'
+  +'<button type="button" class="mini-btn'+(s.form[k]==="mul"?" is-selected":"")+'" data-form="mul" aria-pressed="'+(s.form[k]==="mul")+'" aria-label="式の形を、分子かけるx分の1にする">y = □×(1/x)</button></div>'
+  +'<div class="eqrow"><span>y =</span>'+sslot("n"+k,c.lab+"の式の分子")
+  +'<span>'+(s.form[k]==="mul"?"×(1/x)":"/ x")+'</span></div></div>'
+  +fracAnsHtml("v"+k,c.lab+"でx = 10のときのy")
+  +'</div>';
+ el.stage.innerHTML=warnWrap(h,"main");el.controls.innerHTML=padHtml();
+ bindPad();bindTabs();
+ document.querySelectorAll("[data-form]").forEach(b=>b.onclick=upd(()=>{s.form[s.cur]=b.dataset.form;s.msg="";}));
+}
+function check(){
+ const miss=[];
+ CASES.forEach((c,k)=>{
+  const m1=missSigned("a"+k,c.lab+"の積a",true);if(m1)miss.push(m1);
+  if(!s.form[k])miss.push(c.lab+"の式の形の選択");
+  const m2=missSigned("n"+k,c.lab+"の式の分子",true);if(m2)miss.push(m2);
+  const m3=fracMissAllowNone("v"+k,c.lab+"でxが10のときのy");if(m3)miss.push(m3);
+ });
+ if(miss.length)return hint("main","まだできていないところがあるよ。"+miss.join("、")+"をやろう。");
+ let ok=true;
+ CASES.forEach((c,k)=>{
+  if(!near(numOf("a"+k),c.a))ok=false;
+  if(!near(numOf("n"+k),c.a))ok=false;
+  if(!near(fracVal("v"+k),c.vy))ok=false;
+ });
+ if(!ok)return wrongBulk("長方形の横と縦の符号を見て、積aの符号から見直そう。式にx = 10を代入した計算も確かめよう。");
+ return correct("せいかい！"
+  +"<br>①は a = 4×5 = 20 で、式は y = 20/x。x = 10のとき y = 2だよ。"
+  +"<br>②は a = (−3)×6 = −18 で、式は y = −18/x。x = 10のとき y = −1.8（−9/5）だよ。"
+  +"<br>長方形が左上にあると、横と縦の符号が反対なので、積aは負になるよ。");
+}
+
+
+const el={stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
+let s;
+function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
+function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function correct(html){setFeedback("correct",html);}
+function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。操作と入力を見直して、直してからもう一度たしかめよう。"+(extra||""));}
+function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
+function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
+function slotHtml(id,label){
+ const v=s.vals[id];
+ return '<button type="button" class="slot'+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
+}
+function signToggle(id,label){
+ const cur=s.signs[id];
+ const txt=cur==="+"?"+":cur==="-"?"−":cur==="none"?"なし":"□";
+ const aria=cur==="+"?"プラス":cur==="-"?"マイナス":cur==="none"?"符号なし":"未選択";
+ return '<button type="button" class="toggleslot" data-signtoggle="'+id+'" aria-label="'+label+'の符号。いまは'+aria+'。タップで変える">'+txt+'<small>符号</small></button>';
+}
+function sslot(id,label,unit){return signToggle(id+"s",label)+slotHtml(id,label)+(unit?'<span>'+unit+'</span>':"");}
+function padHtml(){
+ let h='<div class="padbar"><div class="g-note">'+(s.selSlot?NAMES[s.selSlot]+"に入れる数字をえらぼう":"□をタップして数字を入れよう")+'</div><div class="pad">';
+ for(let d=1;d<=9;d++)h+='<button type="button" class="mini-btn" data-digit="'+d+'">'+d+'</button>';
+ h+='<button type="button" class="mini-btn" data-digit="0">0</button>';
+ h+='<button type="button" class="mini-btn" data-digit="." aria-label="小数点">.</button>';
+ h+='<button type="button" class="mini-btn" id="padDel">けす</button></div></div>';
+ return h;
+}
+function zeroUnify(slotId){
+ const sg=slotId+"s";
+ if(s.vals[slotId]!==""&&parseFloat(s.vals[slotId])===0&&s.signs[sg]&&s.signs[sg]!=="none"){
+  s.signs[sg]="none";s.msg="0には符号をつけず、0と書くよ。";
+ }
+}
+function bindPad(){
+ document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{s.selSlot=b.dataset.slot;s.msg="";}));
+ document.querySelectorAll("[data-signtoggle]").forEach(b=>b.onclick=upd(()=>{
+  const id=b.dataset.signtoggle, slotId=id.slice(0,-1);
+  const cur=s.signs[id]||null;let next=cur===null?"+":cur==="+"?"-":cur==="-"?"none":"+";
+  if(s.vals[slotId]!==undefined&&s.vals[slotId]!==""&&parseFloat(s.vals[slotId])===0&&(next==="+"||next==="-")){
+   next="none";s.msg="0には符号をつけず、0と書くよ。";
+  }else s.msg="";
+  s.signs[id]=next;
+ }));
+ document.querySelectorAll("[data-digit]").forEach(b=>b.onclick=upd(()=>{
+  if(!s.selSlot){s.msg="先に□をタップしてね。";return;}
+  const d=b.dataset.digit,before=s.vals[s.selSlot];
+  if(d==="."&&!DOT_OK[s.selSlot]){s.msg="ここは整数を入れよう。分数で入れたいときは分数の入力に切りかえてね。";return;}
+  if(d==="."&&before.includes("."))return;
+  if(d==="."&&before==="")s.vals[s.selSlot]="0.";
+  else if(before==="0"&&d!==".")s.vals[s.selSlot]=d;
+  else if(before.length<6)s.vals[s.selSlot]+=d;
+  else{s.msg="数字は6けたまでだよ。";return;}
+  s.msg="";zeroUnify(s.selSlot);
+ }));
+ on("padDel",()=>{if(!s.selSlot){s.msg="先に□をタップしてね。";return;}s.vals[s.selSlot]=s.vals[s.selSlot].slice(0,-1);s.msg="";});
+ document.querySelectorAll("[data-fmode]").forEach(b=>b.onclick=upd(()=>{
+  const p=b.dataset.fmode.split("|");s.fmode[p[0]]=p[1];s.selSlot=null;s.msg="";
+ }));
+}
+function msgHtml(){return s.msg?'<div class="msg" role="status">'+s.msg+'</div>':"";}
+function numOf(v){const m=parseFloat(s.vals[v]);if(!isFinite(m))return null;if(m===0)return 0;return s.signs[v+"s"]==="-"?-m:m;}
+function missSigned(v,label,allowNone){if(s.vals[v]==="")return label;const m=parseFloat(s.vals[v]);if(m!==0&&!allowNone&&(!s.signs[v+"s"]||s.signs[v+"s"]==="none"))return label+"の符号";return null;}
+function missAll(list){const miss=[];let m;list.forEach(it=>{if(m=missSigned(it[0],it[1],true))miss.push(m);});return miss;}
+function fmtEnt(id){
+ if(s.vals[id]==="")return "□";
+ const m=parseFloat(s.vals[id]);if(m===0)return "0";
+ return (s.signs[id+"s"]==="-"?"−":s.signs[id+"s"]==="+"?"+":"")+s.vals[id];
+}
+function near(a,b){return a!==null&&a!==undefined&&isFinite(a)&&Math.abs(a-b)<1e-9;}
+function fmtNum(v){if(v===0)return "0";const a=Math.abs(v);const t=Number.isInteger(a)?""+a:(""+Math.round(a*1000)/1000);return v<0?"−"+t:t;}
+function fmtPt(p){return "("+fmtNum(p.x)+", "+fmtNum(p.y)+")";}
+function tabsHtml(labels,arias){
+ let h='<div class="panel"><div class="panel-title">小問を切りかえよう（操作と入力は残るよ）</div><div class="tabs">';
+ labels.forEach((t,k)=>{h+='<button type="button" class="mini-btn'+(s.cur===k?" is-selected":"")+'" data-tab="'+k+'" aria-pressed="'+(s.cur===k)+'"'+(arias&&arias[k]?' aria-label="'+arias[k]+'"':"")+'>'+t+'</button>';});
+ return h+'</div>'+msgHtml()+'</div>';
+}
+function bindTabs(onSwitch){
+ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.cur=parseInt(b.dataset.tab);s.selSlot=null;s.msg="";if(onSwitch)onSwitch();}));
+}
+function choicePanel(key,current,label,opts){
+ let r='<div class="panel"><div class="panel-title">'+label+'</div><div class="choicecol">';
+ opts.forEach(o=>{r+='<button type="button" class="mini-btn'+(current===o[0]?" is-selected":"")+'" data-choice="'+key+'|'+o[0]+'" aria-pressed="'+(current===o[0])+'">'+o[1]+'</button>';});
+ return r+'</div></div>';
+}
+function bindChoices(setter){
+ document.querySelectorAll("[data-choice]").forEach(b=>b.onclick=upd(()=>{
+  const p=b.dataset.choice.split("|");setter(p[0],p[1]);s.msg="";
+ }));
+}
+/* fraction-or-decimal answer: ids id (decimal), id+n, id+d, sign id+s, mode s.fmode[id] */
+function fracAnsHtml(id,label){
+ const mode=s.fmode[id]||"dec";
+ let h='<div class="panel"><div class="panel-title">'+label+'（小数でも分数でもよいよ）</div>'
+  +'<div class="chips">'
+  +'<button type="button" class="mini-btn'+(mode==="dec"?" is-selected":"")+'" data-fmode="'+id+'|dec" aria-pressed="'+(mode==="dec")+'">小数で入れる</button>'
+  +'<button type="button" class="mini-btn'+(mode==="frac"?" is-selected":"")+'" data-fmode="'+id+'|frac" aria-pressed="'+(mode==="frac")+'">分数で入れる</button></div>';
+ if(mode==="dec"){
+  h+='<div class="eqrow">'+sslot(id,label)+'</div>';
+ }else{
+  h+='<div class="eqrow">'+signToggle(id+"s",label)
+   +'<span class="fracslot">'+slotHtml(id+"n",label+"の分子")+'<span class="fbar" aria-hidden="true"></span>'+slotHtml(id+"d",label+"の分母")+'</span></div>';
+ }
+ return h+'</div>';
+}
+function fracVal(id){
+ const mode=s.fmode[id]||"dec";
+ if(mode==="dec")return numOf(id);
+ const n=parseFloat(s.vals[id+"n"]),d=parseFloat(s.vals[id+"d"]);
+ if(!isFinite(n)||!isFinite(d)||d===0)return null;
+ if(n===0)return 0;
+ const v=n/d;return s.signs[id+"s"]==="-"?-v:v;
+}
+function fracMiss(id,label){
+ const mode=s.fmode[id]||"dec";
+ if(mode==="dec")return missSigned(id,label,true);
+ if(s.vals[id+"n"]==="")return label+"の分子";
+ if(s.vals[id+"d"]==="")return label+"の分母";
+ const n=parseFloat(s.vals[id+"n"]);
+ if(n!==0&&(!s.signs[id+"s"]||s.signs[id+"s"]==="none"))return label+"の符号";
+ return null;
+}
+function fracDisp(id){
+ const mode=s.fmode[id]||"dec";
+ if(mode==="dec")return fmtEnt(id);
+ if(s.vals[id+"n"]===""||s.vals[id+"d"]==="")return "□";
+ const n=parseFloat(s.vals[id+"n"]);if(n===0)return "0";
+ return (s.signs[id+"s"]==="-"?"−":s.signs[id+"s"]==="+"?"+":"")+s.vals[id+"n"]+"/"+s.vals[id+"d"];
+}
+const _renderOrig=render;
+render=function(){
+ const ae=document.activeElement;let sel=null;
+ if(ae&&ae!==document.body){
+  if(ae.id)sel="#"+CSS.escape(ae.id);
+  else if(ae.dataset&&Object.keys(ae.dataset).length){
+   sel=ae.tagName.toLowerCase()+Object.keys(ae.dataset).map(k=>{
+    const attr="data-"+k.replace(/[A-Z]/g,c=>"-"+c.toLowerCase());
+    return "["+attr+'="'+CSS.escape(ae.dataset[k])+'"]';
+   }).join("");
+  }
+ }
+ _renderOrig();
+ if(sel){const next=document.querySelector(sel);if(next&&document.activeElement!==next)next.focus({preventScroll:true});}
+};
+/* coordinate plane: margins L34 R14 T14 B30; extra: rects, arrows (out-of-range), gridstep */
+function plane(o){
+ const W=o.w||340,H=o.h||320,L=34,R=14,T=14,B=30;
+ const X=v=>L+(v-o.xmin)/(o.xmax-o.xmin)*(W-L-R);
+ const Y=v=>T+(o.ymax-v)/(o.ymax-o.ymin)*(H-T-B);
+ const gs=o.gridstep||1;
+ let g='<svg class="fig" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+o.aria+'">';
+ g+='<rect x="'+L+'" y="'+T+'" width="'+(W-L-R)+'" height="'+(H-T-B)+'" fill="rgba(255,255,255,.03)"/>';
+ for(let v=Math.ceil(o.xmin/gs)*gs;v<=o.xmax+1e-9;v+=gs)g+='<line x1="'+X(v)+'" y1="'+T+'" x2="'+X(v)+'" y2="'+(H-B)+'" stroke="rgba(255,255,255,.22)" stroke-width="1"/>';
+ for(let v=Math.ceil(o.ymin/gs)*gs;v<=o.ymax+1e-9;v+=gs)g+='<line x1="'+L+'" y1="'+Y(v)+'" x2="'+(W-R)+'" y2="'+Y(v)+'" stroke="rgba(255,255,255,.22)" stroke-width="1"/>';
+ (o.rects||[]).forEach(rc=>{
+  const x1=X(Math.min(rc.x1,rc.x2)),x2=X(Math.max(rc.x1,rc.x2)),y1=Y(Math.max(rc.y1,rc.y2)),y2=Y(Math.min(rc.y1,rc.y2));
+  g+='<rect x="'+x1+'" y="'+y1+'" width="'+(x2-x1)+'" height="'+(y2-y1)+'" fill="'+(rc.fill||"rgba(92,200,255,.28)")+'" stroke="'+(rc.color||"#5CC8FF")+'" stroke-width="2.5"/>';
+ });
+ (o.paths||[]).forEach(p=>{
+  if(p.pts.length<2)return;
+  g+='<polyline points="'+p.pts.map(q=>X(q.x)+","+Y(q.y)).join(" ")+'" fill="none" stroke="'+(p.color||"#F4C95D")+'" stroke-width="'+(p.width||3.5)+'" stroke-linejoin="round" stroke-linecap="round"/>';
+ });
+ if(o.ymin<=0&&o.ymax>=0)g+='<line x1="'+L+'" y1="'+Y(0)+'" x2="'+(W-R)+'" y2="'+Y(0)+'" stroke="#fff" stroke-width="2.5"/>';
+ if(o.xmin<=0&&o.xmax>=0)g+='<line x1="'+X(0)+'" y1="'+T+'" x2="'+X(0)+'" y2="'+(H-B)+'" stroke="#fff" stroke-width="2.5"/>';
+ const xs=o.xstep||1,ys=o.ystep||1;
+ for(let v=Math.ceil(o.xmin/xs)*xs;v<=o.xmax+1e-9;v+=xs){
+  if(Math.abs(v)<1e-9)continue;
+  g+='<text x="'+X(v)+'" y="'+(H-B+18)+'" text-anchor="middle" font-size="11.5">'+fmtNum(v)+'</text>';
+ }
+ for(let v=Math.ceil(o.ymin/ys)*ys;v<=o.ymax+1e-9;v+=ys){
+  if(Math.abs(v)<1e-9)continue;
+  g+='<text x="'+(L-5)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="11.5">'+fmtNum(v)+'</text>';
+ }
+ g+='<text x="'+(W-R-2)+'" y="'+(o.ymin<=0&&o.ymax>=0?Y(0)-7:H-B+18)+'" text-anchor="end" font-size="14">x</text>';
+ g+='<text x="'+(o.xmin<=0&&o.xmax>=0?X(0)+8:L+4)+'" y="'+(T+13)+'" font-size="14">y</text>';
+ if(o.xmin<=0&&o.xmax>=0&&o.ymin<=0&&o.ymax>=0)g+='<text x="'+(X(0)-7)+'" y="'+(Y(0)+17)+'" text-anchor="end" font-size="12.5">O</text>';
+ (o.points||[]).forEach(p=>{
+  if(p.ring)g+='<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="12" fill="none" stroke="'+(p.color||"#F4C95D")+'" stroke-width="2.5" stroke-dasharray="4 3"/>';
+  g+='<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="'+(p.r||7)+'" fill="'+(p.fill||p.color||"#5CC8FF")+'" stroke="#fff" stroke-width="2.5"/>';
+  if(p.label){
+   const right=p.x<o.xmax-1.2;
+   g+='<text x="'+(X(p.x)+(right?11:-11))+'" y="'+(Y(p.y)-9)+'" text-anchor="'+(right?"start":"end")+'" font-size="14">'+p.label+'</text>';
+  }
+ });
+ (o.arrows||[]).forEach(a=>{
+  const cx=clamp(X(a.x),L+12,W-R-12),cy=clamp(Y(a.y),T+12,H-B-12);
+  const dx=a.dx||0,dy=a.dy||0;
+  const tipx=cx+dx*11,tipy=cy+dy*11;
+  const px=-dy,py=dx;
+  g+='<polygon points="'+tipx+','+tipy+' '+(cx+px*8-dx*4)+','+(cy+py*8-dy*4)+' '+(cx-px*8-dx*4)+','+(cy-py*8-dy*4)+'" fill="#F4C95D" stroke="#fff" stroke-width="2"/>';
+  const anchor=cx<L+70?"start":cx>W-R-70?"end":"middle";
+  const lx=anchor==="start"?L+2:anchor==="end"?W-R-2:cx;
+  const ly=dy<0?cy+26:dy>0?cy-16:cy-14;
+  g+='<text x="'+lx+'" y="'+clamp(ly,T+12,H-B-4)+'" text-anchor="'+anchor+'" style="font-size:11.5px;paint-order:stroke;stroke:#132030;stroke-width:3px">'+a.label+'</text>';
+ });
+ if(o.extra)g+=o.extra(X,Y);
+ g+='<rect data-plane="'+(o.id||"plane")+'" x="'+L+'" y="'+T+'" width="'+(W-L-R)+'" height="'+(H-T-B)+'" fill="transparent" aria-hidden="true"/>';
+ return g+'</svg>';
+}
+function bindPlane(id,o,cb){
+ const r=document.querySelector('[data-plane="'+id+'"]');if(!r)return;
+ const W=o.w||340,H=o.h||320,L=34,R=14,T=14,B=30;
+ r.onclick=e=>{
+  const b=r.ownerSVGElement.getBoundingClientRect();
+  const px=(e.clientX-b.left)/b.width*W, py=(e.clientY-b.top)/b.height*H;
+  const x=o.xmin+(px-L)/(W-L-R)*(o.xmax-o.xmin);
+  const y=o.ymax-(py-T)/(H-T-B)*(o.ymax-o.ymin);
+  s.warn=null;setFeedback(null,"");cb(x,y);render();
+ };
+}
+function snap(v,step){const r=Math.round(v/step)*step;return r===0?0:Math.round(r*100)/100;}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function outArrow(p,o,label){
+ /* arrow for a point outside view o; null if inside. Never clamps onto an axis. */
+ if(p.x>=o.xmin&&p.x<=o.xmax&&p.y>=o.ymin&&p.y<=o.ymax)return null;
+ return {x:p.x,y:p.y,dx:p.x<o.xmin?-1:p.x>o.xmax?1:0,dy:p.y>o.ymax?-1:p.y<o.ymin?1:0,label:label};
+}
+function nudgeHtml(){
+ return '<div class="nudgerow">'
+  +'<button type="button" class="mini-btn" data-nudge="-1,0" aria-label="選んだ点を左へ1動かす">←</button>'
+  +'<button type="button" class="mini-btn" data-nudge="0,1" aria-label="選んだ点を上へ1動かす">↑</button>'
+  +'<button type="button" class="mini-btn" data-nudge="0,-1" aria-label="選んだ点を下へ1動かす">↓</button>'
+  +'<button type="button" class="mini-btn" data-nudge="1,0" aria-label="選んだ点を右へ1動かす">→</button></div>';
+}
+
+el.checkBtn.onclick=()=>check();
+el.resetBtn.onclick=()=>start();
+el.replayBtn.onclick=()=>start();
+start();
+})();
+</script>
+</body>
+</html>

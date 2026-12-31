@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中学1年数学・第102時限 角錐と円錐の面</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);--block:#5CC8FF;--accent:#67B7FF;--yellow:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}.controls:empty{display:none}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer;color:#fff}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.g-note{text-align:center;font-weight:800;font-size:.92rem}
+.warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
+svg.fig{width:100%;height:auto;display:block}
+svg text{font-family:inherit;font-weight:900;fill:#fff;font-size:14px}
+.slot{min-width:64px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
+.slot.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.slot small{font-size:.62rem;display:block;line-height:1.15;font-weight:800}
+.slotrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pad .mini-btn{min-height:48px;font-size:1.15rem;padding-inline:2px}
+.padbar{background:#16283C;border:2px solid var(--border);border-radius:14px;padding:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chips .mini-btn{flex:1 1 84px;min-height:52px;font-size:1.05rem}
+.bigchoice{display:flex;gap:8px;flex-wrap:wrap}
+.bigchoice .mini-btn{flex:1 1 120px;min-height:52px;font-size:1.02rem}
+.msg{text-align:center;font-weight:900;color:var(--yellow);min-height:1.4em}
+.eqbig{font-weight:900;font-size:clamp(1.2rem,5vw,1.6rem);text-align:center}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--yellow);cursor:pointer}
+.stepperrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900}
+.stepperrow .mini-btn{min-width:52px;min-height:50px;font-size:1.2rem}
+.stepperrow .val{min-width:110px;text-align:center;font-size:1.15rem}
+.tbl{width:100%;border-collapse:collapse;text-align:center;font-weight:900;font-size:.98rem}
+.tbl th,.tbl td{border:1.5px solid var(--border);padding:6px 3px}
+.tbl .cur{background:rgba(244,201,93,.30)}
+.tbl.wide1{table-layout:fixed}.tbl.wide1 th:first-child{width:36%}
+.tbl .slot{min-width:0;width:100%;min-height:48px;font-size:1.15rem;padding:2px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.18;font-weight:900}
+.frac .fn{border-bottom:2.5px solid currentColor;padding:0 .22em}
+.frac .fd{padding:0 .22em}
+.arrowrows{display:flex;flex-direction:column;gap:4px;font-weight:900;font-size:1.05rem;text-align:center}
+.barwrap{display:flex;flex-direction:column;gap:3px;min-width:0}
+.barlab{font-weight:800;font-size:.88rem}
+.bar{position:relative;width:100%;height:30px;border:2.5px solid #fff;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.06)}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:#5CC8FF;display:block}
+.bar i.over{background:repeating-linear-gradient(45deg,#F48B82 0 6px,rgba(244,139,130,.35) 6px 12px)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-weight:800;font-size:.88rem;justify-content:center}
+.legend i{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:4px;border:1.5px solid #fff}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}}
+ruby rt{font-size:.55em;font-weight:700}
+
+.cell-red{background:rgba(244,139,130,.45)!important;box-shadow:inset 0 0 0 2.5px var(--wrong)}
+.slot.locked{opacity:.55;border-style:dashed}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mini-panel{border:1.5px solid var(--border);border-radius:12px;padding:8px 6px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:6px;min-width:0;text-align:center;font-weight:900}
+.mini-panel .slot{min-width:0;width:100%}
+.animals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.animal{min-height:86px;border-radius:12px;border:2px solid var(--border);background:var(--card);cursor:pointer;padding:4px 2px;font-weight:900;font-size:.9rem;display:flex;flex-direction:column;align-items:center;gap:2px}
+.animal:active{transform:scale(.96)}
+.animal svg{width:100%;max-width:64px;height:auto;display:block}
+.bigread{text-align:center;font-weight:900;font-size:clamp(1.05rem,4vw,1.3rem)}
+.logwrap{overflow-x:auto}
+.choicecol{display:flex;flex-direction:column;gap:8px}
+.tbl.fixed{table-layout:fixed}.tbl.fixed th:first-child{width:15%}.tbl.fixed .slot{font-size:1rem}.tbl.fixed .slot small{display:none}
+.choicecol .mini-btn{min-height:50px;font-size:1rem;text-align:left;padding:8px 12px}
+
+.tabs{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.tabs .mini-btn{flex:1 1 84px;min-height:48px;font-size:.98rem}
+.eqrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.15rem;text-align:center}
+.fracslot{display:inline-flex;flex-direction:column;align-items:center;gap:3px;vertical-align:middle}
+.fracslot .slot{min-width:58px;min-height:46px;font-size:1.15rem}
+.fracslot .fbar{width:64px;border-top:3px solid #fff}
+.tokrow{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.tokrow .mini-btn{flex:0 1 56px;min-height:50px;font-size:1.15rem}
+.exprbox{border:2.5px dashed var(--yellow);border-radius:12px;padding:10px;min-height:58px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.3rem;overflow-wrap:anywhere;text-align:center}
+.numchip{min-width:52px;min-height:48px;padding:4px 10px;border-radius:10px;border:2.5px solid var(--border);background:var(--card);font-size:1.25rem;font-weight:900;cursor:pointer}
+.numchip.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.45)}
+.fraccard{min-width:96px;min-height:104px;border-radius:14px;border:2.5px solid var(--border);background:var(--card);cursor:pointer;font-weight:900;font-size:1.25rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px}
+.fraccard.on{border-color:var(--yellow);background:#27486B}
+.fraccard small{font-size:.8rem}
+.signbtn{min-width:60px;min-height:60px;border-radius:12px;border:2.5px solid var(--yellow);background:rgba(244,201,93,.12);font-size:1.5rem;font-weight:900;cursor:pointer}
+.pricegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pricecard{border:2px solid var(--border);border-radius:12px;padding:8px 5px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;font-weight:900;min-width:0}
+.pricecard .amt{font-size:1.12rem}
+.pricecard .mini-btn{width:100%;min-height:46px;font-size:.88rem;padding:4px 2px}
+@media(max-width:420px){.pricegrid{gap:5px}.pricecard .amt{font-size:1rem}}
+
+.shapegrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.shapegrid .mini-btn{min-height:50px;padding:4px 2px;font-size:.92rem}
+@media(max-width:420px){.shapegrid .mini-btn{font-size:.82rem}}
+.signrow{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;width:100%;max-width:360px;margin:0 auto}
+.signrow .mini-btn{flex:1 1 70px;max-width:100px;min-height:46px;font-size:1.05rem;white-space:nowrap;padding-inline:2px}
+.signlab{font-weight:900;flex:1 1 100%;text-align:center}
+.ctlrow{display:flex;gap:7px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900}
+.ctlrow .mini-btn{flex:1 1 110px;min-height:48px}
+.ansrow{display:flex;flex-direction:column;gap:8px;align-items:center}
+.exprrow{display:flex;gap:5px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.3rem}
+.toggleslot{min-width:56px;min-height:56px;border-radius:12px;border:2.5px solid var(--yellow);background:rgba(244,201,93,.12);font-size:1.5rem;font-weight:900;cursor:pointer;color:#fff;padding:2px 4px}
+.toggleslot small{display:block;font-size:.58rem;line-height:1.15}
+.fracans{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900}
+
+.cardrow{display:flex;gap:7px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.25rem}
+.factorcard{min-width:58px;min-height:58px;padding:6px 8px;border-radius:12px;border:2.5px solid var(--border);background:var(--card);font-size:1.25rem;font-weight:900;cursor:pointer;color:#fff}
+.factorcard.sel{border-color:var(--yellow);background:#27486B;box-shadow:0 0 0 2px rgba(244,201,93,.45)}
+.factorcard small{display:block;font-size:.62rem;line-height:1.15}
+.partbtn{min-height:58px;padding:6px 10px;border-radius:12px;border:2.5px solid var(--border);background:var(--card);font-size:1.22rem;font-weight:900;cursor:pointer;color:#fff;min-width:0}
+.partbtn.sel{border-color:var(--yellow);background:#27486B;box-shadow:0 0 0 2px rgba(244,201,93,.45)}
+.partbtn.folded{border-style:solid;border-color:var(--block);background:#17324A}
+.partbtn small{display:block;font-size:.62rem;line-height:1.15;font-weight:800}
+.tokbtn{min-width:44px;min-height:56px;padding:4px 6px;border-radius:10px;border:2.5px solid var(--border);background:var(--card);font-size:1.3rem;font-weight:900;cursor:pointer;color:#fff}
+.tokbtn.in{border-color:var(--yellow);background:#27486B;box-shadow:inset 0 0 0 2px rgba(244,201,93,.5)}
+.tokbtn small{display:block;font-size:.58rem;line-height:1.15}
+sup{font-size:.62em}
+
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.factorcard.on{border-color:var(--yellow);background:#27486B;box-shadow:0 0 0 2px rgba(244,201,93,.45)}
+.segbar{display:flex;height:36px;border:2.5px solid #fff;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.06)}
+.segbar i{display:block;height:100%}
+.seglabels{display:flex;font-weight:800;font-size:.85rem;text-align:center}
+.seglabels span{overflow:hidden;white-space:nowrap}
+.fracbuild{display:flex;flex-direction:column;align-items:center;gap:4px}
+.fracbuild .fbar{width:min(320px,90%);border-top:3.5px solid #fff}
+.zone{min-height:58px;width:min(320px,90%);border:2.5px dashed var(--border);border-radius:12px;display:flex;gap:4px;align-items:center;justify-content:center;padding:5px;flex-wrap:wrap;cursor:pointer;background:rgba(255,255,255,.04);color:#fff;font-weight:900;font-size:1.25rem}
+.zone.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.zone .zlab{font-size:.72rem;font-weight:800;width:100%;text-align:center}
+.placedtok{min-width:42px;min-height:48px;padding:3px 7px;border-radius:9px;border:2px solid var(--block);background:#17324A;font-size:1.25rem;font-weight:900;cursor:pointer;color:#fff}
+.traytok{min-width:52px;min-height:52px;padding:4px 9px;border-radius:11px;border:2.5px solid var(--border);background:var(--card);font-size:1.25rem;font-weight:900;cursor:pointer;color:#fff}
+.traytok.used{opacity:.35;border-style:dashed}
+.exprbuild{border:2.5px dashed var(--yellow);border-radius:12px;padding:9px;min-height:68px;display:flex;gap:4px;align-items:center;justify-content:center;flex-wrap:wrap}
+.letterslot{min-width:58px;min-height:58px;border-radius:12px;border:2.5px solid var(--border);background:var(--surface);font-size:1.45rem;font-weight:900;cursor:pointer;color:#fff}
+.letterslot.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.45)}
+.letterslot small{display:block;font-size:.58rem;line-height:1.15}
+
+.cutrow{display:flex;gap:2px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.45rem}
+.cutgap{min-width:30px;min-height:56px;border-radius:8px;border:2px dashed rgba(255,255,255,.35);background:transparent;color:var(--yellow);font-size:1.3rem;font-weight:900;cursor:pointer;padding:0}
+.cutgap.on{border-color:var(--yellow);background:rgba(244,201,93,.15)}
+.boxgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sortbox{border:2.5px dashed var(--border);border-radius:12px;padding:8px;min-height:110px;display:flex;flex-direction:column;gap:6px;align-items:center;background:rgba(255,255,255,.04);font-weight:900;min-width:0}
+.sortbox.sel{border-color:var(--yellow)}
+.sheet{border:2.5px dashed var(--block);background:rgba(92,200,255,.13);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.signchoice{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.2rem}
+.signchoice .mini-btn{min-width:56px;min-height:50px;font-size:1.25rem}
+.colgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;text-align:center;font-weight:900}
+.colgrid .colhead{border-bottom:2.5px solid var(--border);padding-bottom:3px}
+.colgrid .cell{font-size:1.2rem;min-height:34px;display:flex;align-items:center;justify-content:center}
+.reachwrap{display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:900;font-size:1.3rem;text-align:center}
+.reach{border-bottom:3.5px solid var(--yellow);padding-bottom:2px}
+.arrowbtnrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.arrowbtnrow .mini-btn{flex:1 1 130px;min-height:50px}
+@media(max-width:420px){.boxgrid{gap:6px}.cutrow{font-size:1.25rem}.cutgap{min-width:26px}}
+
+.scopebox{display:inline-block;border:2.5px solid var(--yellow);border-radius:8px;padding:0 .18em;background:rgba(244,201,93,.14)}
+.termbox{display:inline-flex;flex-direction:column;align-items:center;gap:2px;border:2px solid var(--border);border-radius:10px;padding:6px 10px;background:rgba(255,255,255,.04);font-weight:900}
+.termbox .stamp{font-size:.78rem;color:var(--yellow);min-height:1.2em}
+.termbox.on{border-color:var(--yellow);background:rgba(244,201,93,.12)}
+button.termbox{cursor:pointer;color:#fff;font-family:inherit;font-size:1.15rem;min-height:64px}
+.sidegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sidebox{border:2px solid var(--border);border-radius:12px;padding:10px 6px;text-align:center;font-weight:900;min-width:0;background:rgba(255,255,255,.04)}
+.sidebox .sideval{font-size:clamp(1.1rem,4.5vw,1.45rem);overflow-wrap:anywhere}
+.neg{color:var(--wrong)}
+.hist{text-align:center;font-weight:800;font-size:.95rem}
+.diffbar{position:relative;height:34px;border:2.5px solid #fff;border-radius:8px;background:rgba(255,255,255,.06);margin:0 4px}
+.diffbar .zero{position:absolute;left:50%;top:0;bottom:0;width:2.5px;background:#fff}
+.diffbar .mark{position:absolute;top:3px;width:22px;height:22px;border-radius:50%;background:var(--yellow);border:2.5px solid #fff;transform:translateX(-50%)}
+.arrowline{text-align:center;font-weight:900;font-size:1.15rem;min-height:1.5em}
+.eqcompare{display:flex;flex-direction:column;gap:6px}
+.eqcompare .rowlab{font-size:.85rem;font-weight:800;text-align:center}
+@media(max-width:420px){.sidegrid{gap:6px}}
+
+.pairrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.pairbtn{min-width:64px;min-height:58px;border-radius:12px;border:2.5px solid var(--border);background:var(--card);font-size:1.3rem;font-weight:900;cursor:pointer;color:#fff;padding:4px}
+.pairbtn small{display:block;font-size:.68rem}
+.pairbtn.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.45)}
+.pairbtn.paired{border-color:var(--block);background:#17324A}
+.band{display:flex;height:52px;border:2.5px solid #fff;border-radius:10px;overflow:hidden;background:rgba(255,255,255,.06);font-weight:900}
+.band>div{display:flex;align-items:center;justify-content:center;text-align:center;padding:2px;min-width:0;overflow:hidden}
+.band .fixedseg{background:rgba(244,201,93,.45);border-right:2.5px solid #fff}
+.band .propseg{background:rgba(92,200,255,.35);flex:1}
+.band .wholeseg{background:rgba(244,139,130,.30);flex:1}
+.tickgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:6px}
+.tickgrid .mini-btn{min-height:48px;padding:4px 2px}
+.receipt{border:2px dashed var(--border);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px;font-weight:900;text-align:center}
+.statusline{text-align:center;font-weight:900}
+@media(max-width:420px){.pairbtn{min-width:56px}}
+
+.ptchips{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.ptchips .mini-btn{flex:1 1 92px;min-height:50px;font-size:.98rem}
+.nudgerow{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
+.nudgerow .mini-btn{min-width:56px;min-height:50px;font-size:1.15rem}
+svg.fig [data-plane]{cursor:pointer}
+input[type=range].vslider{width:100%}
+.eqinput{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.3rem}
+
+.queue{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+.qchip{min-width:44px;min-height:54px;border:2px solid var(--border);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:.78rem;background:rgba(255,255,255,.04);padding:2px}
+.qchip.me{border-color:var(--yellow);background:rgba(244,201,93,.15)}
+.exchgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.exchgrid .mini-btn{min-height:66px;padding:4px 2px;font-size:.85rem;line-height:1.3}
+.exchgrid .mini-btn small{display:block;font-size:.68rem;font-weight:800}
+@media(max-width:420px){.exchgrid{gap:4px}.exchgrid .mini-btn{font-size:.78rem}}
+.segbar i{font-style:normal}
+
+.coordrow{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.15rem}
+.coordrow .slot{min-width:52px;min-height:50px;font-size:1.15rem;padding:2px 4px}
+.coordrow .toggleslot{min-width:46px;min-height:50px;font-size:1.2rem}
+.steptitle{font-weight:900;text-align:left}
+
+.tbl.small{font-size:.8rem;table-layout:fixed}
+.tbl.small th,.tbl.small td{padding:5px 2px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card" aria-label="中学1年数学・第102時限">
+<header class="header">
+<span id="badge" class="badge">中学1年数学・第102時限</span>
+<h1 id="question" class="question">三角錐、四角錐、五角錐、六角錐の側面を開いて、側面の数と面の合計を数えよう。円錐の面のつくりと、多面体といえるかどうかも考えよう。</h1>
+<p id="guide" class="guide">立体を切りかえて側面をいちばん開いたところまで開こう。操作と入力は残るよ。</p>
+</header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions">
+<button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+</div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もういちど やる</button></div>
+</section>
+</main>
+<script>
+(function(){
+const NAMES={"side3":"三角錐の側面の数","tot3":"三角錐の面の合計","side4":"四角錐の側面の数","tot4":"四角錐の面の合計","side5":"五角錐の側面の数","tot5":"五角錐の面の合計","side6":"六角錐の側面の数","tot6":"六角錐の面の合計"};
+const DOT_OK={};Object.keys(NAMES).forEach(k=>DOT_OK[k]=false);
+
+function valOf(id){
+ const v=s.vals[id];if(v==="")return null;
+ let m;
+ if(v.includes("/")){const p=v.split("/");if(p.length!==2)return NaN;
+  const d=parseFloat(p[1]);if(!d)return NaN;m=parseFloat(p[0])/d;}
+ else m=parseFloat(v);
+ if(!isFinite(m))return NaN;
+ if(m===0)return 0;
+ return s.signs[id+"s"]==="-"?-m:m;
+}
+function missVal(id,label){
+ const v=s.vals[id];
+ if(v===""||v.endsWith("/"))return label;
+ if(v.includes("/")&&parseFloat(v.split("/")[1])===0)return label+"（分母は0以外）";
+ return null;
+}
+function missVals(list){const m=[];list.forEach(it=>{const r=missVal(it[0],it[1]);if(r)m.push(r);});return m;}
+function fracKeyHtml(){
+ return '<div class="padbar" style="margin-top:8px"><div class="g-note">分数で入れたいときは、数字のあいだに / を入れよう（例：3/2）</div>'
+ +'<div class="pad"><button type="button" class="mini-btn" id="fracKey" aria-label="分数の横線を入れる">/</button></div></div>';
+}
+function bindFrac(){
+ on("fracKey",()=>{
+  if(!s.selSlot){s.msg="先に□をタップしてね。";return;}
+  const v=s.vals[s.selSlot];
+  if(v===""||v.includes("/")||v.includes(".")){s.msg="分数は、数字のあとに / を入れてね。";return;}
+  if(v.length<4)s.vals[s.selSlot]=v+"/";else s.msg="数字は5けたまでだよ。";
+ });
+}
+function choiceHtml(key,options,arias){
+ let h='<div class="choicecol">';
+ options.forEach((t,k)=>{
+  h+='<button type="button" class="mini-btn'+(s.choices[key]===k?" is-selected":"")+'" data-choice="'+key+":"+k
+   +'" aria-pressed="'+(s.choices[key]===k)+'"'+(arias&&arias[k]?' aria-label="'+arias[k]+'"':"")+'>'+t+'</button>';
+ });
+ return h+'</div>';
+}
+function bindChoices(){
+ document.querySelectorAll("[data-choice]").forEach(b=>b.onclick=upd(()=>{
+  const p=b.dataset.choice.split(":");s.choices[p[0]]=parseInt(p[1]);s.msg="";
+ }));
+}
+
+
+
+
+const LINE_OPTS=[
+ "点Aと、半径5cmのときの上の交点を結ぶ直線をかく",
+ "半径5cmのときの2つの交点を結ぶ直線をかく",
+ "点Aと点Bを結ぶ直線をかく"
+];
+const LINE_DEF=[
+ {bx:2,by:1.5,dx:0.8,dy:0.6},
+ {bx:4,by:0,dx:0,dy:1},
+ {bx:4,by:0,dx:1,dy:0}
+];
+
+
+const ITEMS=[
+ {name:"三角錐",n:3},{name:"四角錐",n:4},{name:"五角錐",n:5},{name:"六角錐",n:6},{name:"円錐",n:0}
+];
+function start(){
+ s={warn:null,selSlot:null,msg:"",cur:0,stage:[0,0,0,0,0],maxStage:[0,0,0,0,0],
+  vals:{side3:"",tot3:"",side4:"",tot4:"",side5:"",tot5:"",side6:"",tot6:""},
+  signs:{},choices:{}};
+ setFeedback(null,"");render();
+}
+function fig102(i){
+ const st=s.stage[i];
+ let b="";
+ if(ITEMS[i].n>0){
+  const n=ITEMS[i].n,cx=170,cy=138,R=48,pts=[];
+  for(let k=0;k<n;k++){const a=(-90+k*360/n)*Math.PI/180;pts.push([cx+R*Math.cos(a),cy+R*Math.sin(a)]);}
+  for(let k=0;k<n;k++){
+   const p=pts[k],q=pts[(k+1)%n];
+   const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2;
+   let dx=mx-cx,dy=my-cy;const L=Math.hypot(dx,dy);dx/=L;dy/=L;
+   const d=16+st*24,ax=mx+dx*d,ay=my+dy*d;
+   b+='<polygon points="'+p[0].toFixed(1)+','+p[1].toFixed(1)+' '+q[0].toFixed(1)+','+q[1].toFixed(1)+' '+ax.toFixed(1)+','+ay.toFixed(1)
+     +'" fill="rgba(244,201,93,.32)" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>';
+  }
+  b+='<polygon points="'+pts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")
+    +'" fill="rgba(92,200,255,.45)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>'
+    +'<text x="'+cx+'" y="'+(cy+5)+'" text-anchor="middle" font-size="13">底面</text>';
+ }else{
+  const spread=(50+st*38),cx=128,cy=138,r=92;
+  const a0=(-90-spread/2)*Math.PI/180,a1=(-90+spread/2)*Math.PI/180;
+  const p0=[cx+r*Math.cos(a0),cy+r*Math.sin(a0)],p1=[cx+r*Math.cos(a1),cy+r*Math.sin(a1)];
+  b+='<path d="M '+cx+' '+cy+' L '+p0[0].toFixed(1)+' '+p0[1].toFixed(1)
+    +' A '+r+' '+r+' 0 0 1 '+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+' Z" fill="rgba(244,201,93,.32)" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>'
+    +'<text x="'+cx+'" y="'+(cy-34)+'" text-anchor="middle" font-size="13">側面</text>';
+  const bx=238+st*13;
+  b+='<circle cx="'+bx+'" cy="'+cy+'" r="36" fill="rgba(92,200,255,.45)" stroke="#fff" stroke-width="3"/>'
+    +'<text x="'+bx+'" y="'+(cy+5)+'" text-anchor="middle" font-size="13">底面</text>';
+ }
+ return '<svg class="fig" viewBox="0 0 340 276" role="img" aria-label="'+ITEMS[i].name+'の側面を開く図。開きぐあいは'+st+'段階目">'+b+'</svg>';
+}
+function render(){
+ const i=s.cur;
+ let h='<div class="panel"><div class="panel-title">立体を切りかえて、側面を開いてみよう（操作と入力は残るよ）</div><div class="tabs">';
+ ITEMS.forEach((v,k)=>{
+  h+='<button type="button" class="mini-btn'+(i===k?" is-selected":"")+'" data-item="'+k+'" aria-pressed="'+(i===k)+'">'+v.name+'</button>';
+ });
+ h+='</div>'+fig102(i)
+  +'<div class="g-note">'+ITEMS[i].name+'の側面を開いているよ。いちばん開いたところまで開いて、面の数を数えよう。</div>'
+  +'<div class="stepperrow"><button type="button" class="mini-btn" id="closeBtn" aria-label="側面を閉じる">閉じる</button>'
+  +'<span class="val">開きぐあい '+s.stage[i]+' / 3</span>'
+  +'<button type="button" class="mini-btn" id="openBtn" aria-label="側面を開く">開く</button></div></div>';
+ h+='<div class="panel"><div class="panel-title">角錐の面の数を入れよう</div>';
+ [3,4,5,6].forEach(n=>{
+  const nm=ITEMS[n-3].name;
+  h+='<div class="coordrow"><span>'+nm+'：側面</span>'+slotHtml("side"+n,nm+"の側面の数")
+    +'<span>面、合計</span>'+slotHtml("tot"+n,nm+"の面の合計")+'<span>面</span></div>';
+ });
+ h+='<div class="steptitle">角錐は多面体といえる？</div>'
+  +choiceHtml("pyr",["平面だけで囲まれているので、多面体である","頂点が1つなので、多面体ではない"])
+  +'<div class="steptitle">円錐の面はどうなっていて、多面体といえる？</div>'
+  +choiceHtml("cone",["平面2つでできていて、多面体である",
+                     "曲面だけでできていて、多面体である",
+                     "底面1つと曲面1つでできていて、曲面があるので多面体ではない"])
+  +msgHtml()+'</div>';
+ el.stage.innerHTML=warnWrap(h,"main");
+ el.controls.innerHTML=padHtml();
+ bindPad();bindChoices();
+ document.querySelectorAll("[data-item]").forEach(b=>b.onclick=upd(()=>{s.cur=parseInt(b.dataset.item);s.selSlot=null;s.msg="";}));
+ on("openBtn",()=>{s.stage[i]=Math.min(3,s.stage[i]+1);s.maxStage[i]=Math.max(s.maxStage[i],s.stage[i]);s.msg="";});
+ on("closeBtn",()=>{s.stage[i]=Math.max(0,s.stage[i]-1);s.msg="";});
+}
+function check(){
+ const miss=[];
+ ITEMS.forEach((v,k)=>{if(s.maxStage[k]<3)miss.push(v.name+"の側面をいちばん開く操作");});
+ const list=[];
+ [3,4,5,6].forEach(n=>{list.push(["side"+n,ITEMS[n-3].name+"の側面の数"],["tot"+n,ITEMS[n-3].name+"の面の合計"]);});
+ miss.push.apply(miss,missVals(list));
+ if(s.choices.pyr===undefined)miss.push("角錐が多面体かどうかの選択");
+ if(s.choices.cone===undefined)miss.push("円錐の面と多面体かどうかの選択");
+ if(miss.length)return hint("main","まだできていないところがあるよ。"+miss.join("、")+"をやろう。");
+ let ok=s.choices.pyr===0&&s.choices.cone===2;
+ [3,4,5,6].forEach(n=>{ok=ok&&near(valOf("side"+n),n)&&near(valOf("tot"+n),n+1);});
+ if(!ok)return wrongBulk("開いた図で、底面の辺の数と側面の数の関係を見直そう。");
+ return correct("せいかい！"
+  +"<br>角錐の側面の数は底面の辺の数と等しく、面の合計は底面を合わせて、三角錐4面、四角錐5面、五角錐6面、六角錐7面だよ。平面だけで囲まれているので、角錐は多面体だね。"
+  +"<br>円錐は底面1つと曲面1つでできていて、曲面があるので多面体ではないよ。");
+}
+
+const el={stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
+let s;
+function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
+function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function correct(html){setFeedback("correct",html);}
+function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。操作と入力を見直して、直してからもう一度たしかめよう。"+(extra||""));}
+function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
+function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
+function frac(n,d,ctx){return '<span class="frac" role="img" aria-label="'+(ctx?ctx+" ":"")+d+'分の'+n+'"><span class="fn" aria-hidden="true">'+n+'</span><span class="fd" aria-hidden="true">'+d+'</span></span>';}
+function slotHtml(id,label){
+ const v=s.vals[id];
+ return '<button type="button" class="slot'+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
+}
+function signToggle(id,label){
+ const cur=s.signs[id];
+ const txt=cur==="+"?"+":cur==="-"?"−":cur==="none"?"なし":"□";
+ const aria=cur==="+"?"プラス":cur==="-"?"マイナス":cur==="none"?"符号なし":"未選択";
+ return '<button type="button" class="toggleslot" data-signtoggle="'+id+'" aria-label="'+label+'の符号。いまは'+aria+'。タップで変える">'+txt+'<small>符号</small></button>';
+}
+function sslot(id,label,unit){return signToggle(id+"s",label)+slotHtml(id,label)+(unit?'<span>'+unit+'</span>':"");}
+function padHtml(){
+ let h='<div class="padbar"><div class="g-note">'+(s.selSlot?NAMES[s.selSlot]+"に入れる数字をえらぼう":"□をタップして数字を入れよう")+'</div><div class="pad">';
+ for(let d=1;d<=9;d++)h+='<button type="button" class="mini-btn" data-digit="'+d+'">'+d+'</button>';
+ h+='<button type="button" class="mini-btn" data-digit="0">0</button>';
+ h+='<button type="button" class="mini-btn" data-digit="." aria-label="小数点">.</button>';
+ h+='<button type="button" class="mini-btn" id="padDel">けす</button></div></div>';
+ return h;
+}
+function zeroUnify(slotId){
+ const sg=slotId+"s";
+ if(s.vals[slotId]!==""&&parseFloat(s.vals[slotId])===0&&s.signs[sg]&&s.signs[sg]!=="none"){
+  s.signs[sg]="none";s.msg="0には符号をつけず、0と書くよ。";
+ }
+}
+function bindPad(){
+ document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{s.selSlot=b.dataset.slot;s.msg="";}));
+ document.querySelectorAll("[data-signtoggle]").forEach(b=>b.onclick=upd(()=>{
+  const id=b.dataset.signtoggle, slotId=id.slice(0,-1);
+  const cur=s.signs[id]||null;let next=cur===null?"+":cur==="+"?"-":cur==="-"?"none":"+";
+  if(s.vals[slotId]!==""&&parseFloat(s.vals[slotId])===0&&(next==="+"||next==="-")){
+   next="none";s.msg="0には符号をつけず、0と書くよ。";
+  }else s.msg="";
+  s.signs[id]=next;
+ }));
+ document.querySelectorAll("[data-digit]").forEach(b=>b.onclick=upd(()=>{
+  if(!s.selSlot){s.msg="先に□をタップしてね。";return;}
+  const d=b.dataset.digit,before=s.vals[s.selSlot];
+  if(d==="."&&!DOT_OK[s.selSlot]){s.msg="ここは整数を入れよう。";return;}
+  if(d==="."&&before.includes("."))return;
+  if(d==="."&&before==="")s.vals[s.selSlot]="0.";
+  else if(before==="0"&&d!==".")s.vals[s.selSlot]=d;
+  else if(before.length<5)s.vals[s.selSlot]+=d;
+  else{s.msg="数字は5けたまでだよ。";return;}
+  s.msg="";zeroUnify(s.selSlot);
+ }));
+ on("padDel",()=>{if(!s.selSlot){s.msg="先に□をタップしてね。";return;}s.vals[s.selSlot]=s.vals[s.selSlot].slice(0,-1);s.msg="";});
+}
+function msgHtml(){return s.msg?'<div class="msg" role="status">'+s.msg+'</div>':"";}
+function numOf(v){const m=parseFloat(s.vals[v]);if(!isFinite(m))return null;if(m===0)return 0;return s.signs[v+"s"]==="-"?-m:m;}
+function missSigned(v,label,allowNone){if(s.vals[v]==="")return label;const m=parseFloat(s.vals[v]);if(m!==0&&!allowNone&&(!s.signs[v+"s"]||s.signs[v+"s"]==="none"))return label+"の符号";return null;}
+function missAll(list){const miss=[];let m;list.forEach(it=>{if(m=missSigned(it[0],it[1],true))miss.push(m);});return miss;}
+function fmtEnt(id){
+ if(s.vals[id]==="")return "□";
+ const m=parseFloat(s.vals[id]);if(m===0)return "0";
+ return (s.signs[id+"s"]==="-"?"−":s.signs[id+"s"]==="+"?"+":"")+s.vals[id];
+}
+function near(a,b){return a!==null&&isFinite(a)&&Math.abs(a-b)<1e-9;}
+function fmtNum(v){if(v===0)return "0";const a=Math.abs(v);const t=Number.isInteger(a)?""+a:(""+a);return v<0?"−"+t:t;}
+function fmtPt(p){return "("+fmtNum(p.x)+", "+fmtNum(p.y)+")";}
+function tabsHtml(labels,arias){
+ let h='<div class="panel"><div class="panel-title">小問を切りかえよう（操作と入力は残るよ）</div><div class="tabs">';
+ labels.forEach((t,k)=>{h+='<button type="button" class="mini-btn'+(s.cur===k?" is-selected":"")+'" data-tab="'+k+'" aria-pressed="'+(s.cur===k)+'"'+(arias&&arias[k]?' aria-label="'+arias[k]+'"':"")+'>'+t+'</button>';});
+ return h+'</div>'+msgHtml()+'</div>';
+}
+function bindTabs(onSwitch){
+ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.cur=parseInt(b.dataset.tab);s.selSlot=null;s.msg="";if(onSwitch)onSwitch();}));
+}
+const _renderOrig=render;
+render=function(){
+ const ae=document.activeElement;let sel=null;
+ if(ae&&ae!==document.body){
+  if(ae.id)sel="#"+CSS.escape(ae.id);
+  else if(ae.dataset&&Object.keys(ae.dataset).length){
+   sel=ae.tagName.toLowerCase()+Object.keys(ae.dataset).map(k=>{
+    const attr="data-"+k.replace(/[A-Z]/g,c=>"-"+c.toLowerCase());
+    return "["+attr+'="'+CSS.escape(ae.dataset[k])+'"]';
+   }).join("");
+  }
+ }
+ _renderOrig();
+ if(sel){const next=document.querySelector(sel);if(next&&document.activeElement!==next)next.focus({preventScroll:true});}
+};
+/* coordinate plane: margins L34 R14 T14 B30 */
+function plane(o){
+ const W=o.w||340,H=o.h||320,L=34,R=14,T=14,B=30;
+ const X=v=>L+(v-o.xmin)/(o.xmax-o.xmin)*(W-L-R);
+ const Y=v=>T+(o.ymax-v)/(o.ymax-o.ymin)*(H-T-B);
+ let g='<svg class="fig" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+o.aria+'">';
+ g+='<rect x="'+L+'" y="'+T+'" width="'+(W-L-R)+'" height="'+(H-T-B)+'" fill="rgba(255,255,255,.03)"/>';
+ if(o.minor){
+  for(let v=Math.ceil(o.xmin*2)/2;v<=o.xmax+1e-9;v+=0.5)if(Math.abs(v-Math.round(v))>1e-9)g+='<line x1="'+X(v)+'" y1="'+T+'" x2="'+X(v)+'" y2="'+(H-B)+'" stroke="rgba(255,255,255,.13)" stroke-width="1"/>';
+  for(let v=Math.ceil(o.ymin*2)/2;v<=o.ymax+1e-9;v+=0.5)if(Math.abs(v-Math.round(v))>1e-9)g+='<line x1="'+L+'" y1="'+Y(v)+'" x2="'+(W-R)+'" y2="'+Y(v)+'" stroke="rgba(255,255,255,.13)" stroke-width="1"/>';
+ }
+ for(let v=Math.ceil(o.xmin);v<=o.xmax;v++)g+='<line x1="'+X(v)+'" y1="'+T+'" x2="'+X(v)+'" y2="'+(H-B)+'" stroke="rgba(255,255,255,.28)" stroke-width="1"/>';
+ for(let v=Math.ceil(o.ymin);v<=o.ymax;v++)g+='<line x1="'+L+'" y1="'+Y(v)+'" x2="'+(W-R)+'" y2="'+Y(v)+'" stroke="rgba(255,255,255,.28)" stroke-width="1"/>';
+ (o.lines||[]).forEach(ln=>{
+  g+='<line x1="'+X(ln.x1)+'" y1="'+Y(ln.y1)+'" x2="'+X(ln.x2)+'" y2="'+Y(ln.y2)+'" stroke="'+(ln.color||"#F4C95D")+'" stroke-width="'+(ln.width||3.5)+'"'+(ln.dash?' stroke-dasharray="6 5"':"")+' stroke-linecap="round"/>';
+  if(ln.label)g+='<text x="'+X(ln.lx)+'" y="'+Y(ln.ly)+'" text-anchor="'+(ln.anchor||"middle")+'" font-size="13" fill="'+(ln.color||"#F4C95D")+'">'+ln.label+'</text>';
+ });
+ (o.paths||[]).forEach(p=>{
+  if(p.pts.length<2)return;
+  g+='<polyline points="'+p.pts.map(q=>X(q.x)+","+Y(q.y)).join(" ")+'" fill="none" stroke="'+(p.color||"#F4C95D")+'" stroke-width="'+(p.width||3.5)+'" stroke-linejoin="round" stroke-linecap="round"/>';
+ });
+ if(o.ymin<=0&&o.ymax>=0)g+='<line x1="'+L+'" y1="'+Y(0)+'" x2="'+(W-R)+'" y2="'+Y(0)+'" stroke="#fff" stroke-width="2.5"/>';
+ if(o.xmin<=0&&o.xmax>=0)g+='<line x1="'+X(0)+'" y1="'+T+'" x2="'+X(0)+'" y2="'+(H-B)+'" stroke="#fff" stroke-width="2.5"/>';
+ const xs=o.xstep||1,ys=o.ystep||1;
+ for(let v=Math.ceil(o.xmin/xs)*xs;v<=o.xmax+1e-9;v+=xs){
+  if(v===0)continue;
+  g+='<text x="'+X(v)+'" y="'+(H-B+18)+'" text-anchor="middle" font-size="11.5">'+fmtNum(v)+'</text>';
+ }
+ for(let v=Math.ceil(o.ymin/ys)*ys;v<=o.ymax+1e-9;v+=ys){
+  if(v===0)continue;
+  g+='<text x="'+(L-5)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="11.5">'+fmtNum(v)+'</text>';
+ }
+ g+='<text x="'+(W-R-2)+'" y="'+(o.ymin<=0&&o.ymax>=0?Y(0)-7:H-B+18)+'" text-anchor="end" font-size="14">x</text>';
+ g+='<text x="'+(o.xmin<=0&&o.xmax>=0?X(0)+8:L+4)+'" y="'+(T+13)+'" font-size="14">y</text>';
+ if(o.xmin<=0&&o.xmax>=0&&o.ymin<=0&&o.ymax>=0)g+='<text x="'+(X(0)-7)+'" y="'+(Y(0)+17)+'" text-anchor="end" font-size="12.5">O</text>';
+ (o.points||[]).forEach(p=>{
+  if(p.ring)g+='<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="12" fill="none" stroke="'+(p.color||"#F4C95D")+'" stroke-width="2.5" stroke-dasharray="4 3"/>';
+  g+='<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="'+(p.r||7)+'" fill="'+(p.fill||p.color||"#5CC8FF")+'" stroke="#fff" stroke-width="2.5"/>';
+  if(p.label){
+   const right=p.x<o.xmax-1.2;
+   g+='<text x="'+(X(p.x)+(right?11:-11))+'" y="'+(Y(p.y)-9)+'" text-anchor="'+(right?"start":"end")+'" font-size="14">'+p.label+'</text>';
+  }
+ });
+ g+='<rect data-plane="'+(o.id||"plane")+'" x="'+L+'" y="'+T+'" width="'+(W-L-R)+'" height="'+(H-T-B)+'" fill="transparent" aria-hidden="true"/>';
+ return g+'</svg>';
+}
+function bindPlane(id,o,cb){
+ const r=document.querySelector('[data-plane="'+id+'"]');if(!r)return;
+ const W=o.w||340,H=o.h||320,L=34,R=14,T=14,B=30;
+ r.onclick=e=>{
+  const b=r.ownerSVGElement.getBoundingClientRect();
+  const px=(e.clientX-b.left)/b.width*W, py=(e.clientY-b.top)/b.height*H;
+  const x=o.xmin+(px-L)/(W-L-R)*(o.xmax-o.xmin);
+  const y=o.ymax-(py-T)/(H-T-B)*(o.ymax-o.ymin);
+  s.warn=null;setFeedback(null,"");cb(x,y);render();
+ };
+}
+function snap(v,step){const r=Math.round(v/step)*step;return r===0?0:Math.round(r*100)/100;}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function clipLine(x1,y1,x2,y2,o){
+ /* segment through two points extended to box; returns null if degenerate */
+ const dx=x2-x1,dy=y2-y1;if(dx===0&&dy===0)return null;
+ let t0=-1e9,t1=1e9;
+ const slabs=[[dx,o.xmin-x1,o.xmax-x1],[dy,o.ymin-y1,o.ymax-y1]];
+ for(const [d,lo,hi] of slabs){
+  if(d===0){if(lo>0||hi<0)return null;}
+  else{let a=lo/d,b=hi/d;if(a>b)[a,b]=[b,a];t0=Math.max(t0,a);t1=Math.min(t1,b);}
+ }
+ if(t0>t1)return null;
+ return {x1:x1+dx*t0,y1:y1+dy*t0,x2:x1+dx*t1,y2:y1+dy*t1};
+}
+
+
+
+el.checkBtn.onclick=()=>check();
+el.resetBtn.onclick=()=>start();
+el.replayBtn.onclick=()=>start();
+start();
+})();
+</script>
+</body>
+</html>

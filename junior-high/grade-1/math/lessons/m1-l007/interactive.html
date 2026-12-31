@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中学1年数学・第7時限 数直線と正負の数の大小</title>
+<style>
+:root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);--block:#5CC8FF;--accent:#67B7FF;--yellow:#F4C95D}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:880px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.header{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;background:var(--surface);border:1.5px solid var(--border);color:var(--text);font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.question{margin:0;font-size:clamp(1.08rem,3.6vw,1.42rem);font-weight:800;letter-spacing:.02em}
+.guide{margin:0;color:var(--text);font-size:clamp(.9rem,2.8vw,1rem)}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;gap:12px}
+.controls{display:flex;flex-direction:column;gap:10px}.controls:empty{display:none}
+button{font-family:inherit;color:var(--text);touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mini-btn{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-size:.92rem;font-weight:800;cursor:pointer;min-width:0}
+.mini-btn:hover{background:#223852}.mini-btn:active{transform:scale(.96)}
+.mini-btn.is-selected{background:#27486B;border-color:var(--block);box-shadow:0 0 0 2px rgba(92,200,255,.35)}
+.feedback{border-radius:12px;padding:12px 14px;border:2px solid transparent;display:none;font-size:clamp(.95rem,2.9vw,1.06rem);font-weight:700;overflow-wrap:break-word}
+.feedback.is-visible{display:block}
+.feedback.is-correct{background:var(--correct-bg);border-color:var(--correct)}
+.feedback.is-wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{flex:1 1 140px;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);font-size:clamp(.98rem,3.2vw,1.1rem);font-weight:800;cursor:pointer;color:#fff}
+.action-btn:active{transform:scale(.97)}
+.btn-primary{background:var(--correct);border-color:var(--correct)}
+.btn-secondary{background:var(--surface)}
+.replay-box{display:none;background:rgba(62,156,135,.12);border:2px solid var(--correct);border-radius:12px;padding:12px}
+.replay-box.is-visible{display:block}
+.replay-box .action-btn{width:100%}
+.panel{border:2px solid var(--border);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel-title{font-weight:900;text-align:center}
+.g-note{text-align:center;font-weight:800;font-size:.92rem}
+.warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
+svg.fig{width:100%;height:auto;display:block}
+svg text{font-family:inherit;font-weight:900;fill:#fff;font-size:14px}
+.slot{min-width:64px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
+.slot.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
+.slot small{font-size:.62rem;display:block;line-height:1.15;font-weight:800}
+.slotrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pad .mini-btn{min-height:48px;font-size:1.15rem;padding-inline:2px}
+.padbar{background:#16283C;border:2px solid var(--border);border-radius:14px;padding:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chips .mini-btn{flex:1 1 84px;min-height:52px;font-size:1.05rem}
+.bigchoice{display:flex;gap:8px;flex-wrap:wrap}
+.bigchoice .mini-btn{flex:1 1 120px;min-height:52px;font-size:1.02rem}
+.msg{text-align:center;font-weight:900;color:var(--yellow);min-height:1.4em}
+.eqbig{font-weight:900;font-size:clamp(1.2rem,5vw,1.6rem);text-align:center}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--yellow);cursor:pointer}
+.stepperrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900}
+.stepperrow .mini-btn{min-width:52px;min-height:50px;font-size:1.2rem}
+.stepperrow .val{min-width:110px;text-align:center;font-size:1.15rem}
+.tbl{width:100%;border-collapse:collapse;text-align:center;font-weight:900;font-size:.98rem}
+.tbl th,.tbl td{border:1.5px solid var(--border);padding:6px 3px}
+.tbl .cur{background:rgba(244,201,93,.30)}
+.tbl.wide1{table-layout:fixed}.tbl.wide1 th:first-child{width:36%}
+.tbl .slot{min-width:0;width:100%;min-height:48px;font-size:1.15rem;padding:2px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.18;font-weight:900}
+.frac .fn{border-bottom:2.5px solid currentColor;padding:0 .22em}
+.frac .fd{padding:0 .22em}
+.arrowrows{display:flex;flex-direction:column;gap:4px;font-weight:900;font-size:1.05rem;text-align:center}
+.barwrap{display:flex;flex-direction:column;gap:3px;min-width:0}
+.barlab{font-weight:800;font-size:.88rem}
+.bar{position:relative;width:100%;height:30px;border:2.5px solid #fff;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.06)}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:#5CC8FF;display:block}
+.bar i.over{background:repeating-linear-gradient(45deg,#F48B82 0 6px,rgba(244,139,130,.35) 6px 12px)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-weight:800;font-size:.88rem;justify-content:center}
+.legend i{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:4px;border:1.5px solid #fff}
+@media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}}
+
+
+.cell-red{background:rgba(244,139,130,.45)!important;box-shadow:inset 0 0 0 2.5px var(--wrong)}
+.slot.locked{opacity:.55;border-style:dashed}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mini-panel{border:1.5px solid var(--border);border-radius:12px;padding:8px 6px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:6px;min-width:0;text-align:center;font-weight:900}
+.mini-panel .slot{min-width:0;width:100%}
+.animals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.animal{min-height:86px;border-radius:12px;border:2px solid var(--border);background:var(--card);cursor:pointer;padding:4px 2px;font-weight:900;font-size:.9rem;display:flex;flex-direction:column;align-items:center;gap:2px}
+.animal:active{transform:scale(.96)}
+.animal svg{width:100%;max-width:64px;height:auto;display:block}
+.bigread{text-align:center;font-weight:900;font-size:clamp(1.05rem,4vw,1.3rem)}
+.logwrap{overflow-x:auto}
+.choicecol{display:flex;flex-direction:column;gap:8px}
+.tbl.fixed{table-layout:fixed}.tbl.fixed th:first-child{width:15%}.tbl.fixed .slot{font-size:1rem}.tbl.fixed .slot small{display:none}
+.choicecol .mini-btn{min-height:50px;font-size:1rem;text-align:left;padding:8px 12px}
+
+.tabs{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.tabs .mini-btn{flex:1 1 84px;min-height:48px;font-size:.98rem}
+.eqrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.15rem;text-align:center}
+.fracslot{display:inline-flex;flex-direction:column;align-items:center;gap:3px;vertical-align:middle}
+.fracslot .slot{min-width:58px;min-height:46px;font-size:1.15rem}
+.fracslot .fbar{width:64px;border-top:3px solid #fff}
+.tokrow{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.tokrow .mini-btn{flex:0 1 56px;min-height:50px;font-size:1.15rem}
+.exprbox{border:2.5px dashed var(--yellow);border-radius:12px;padding:10px;min-height:58px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.3rem;overflow-wrap:anywhere;text-align:center}
+.numchip{min-width:52px;min-height:48px;padding:4px 10px;border-radius:10px;border:2.5px solid var(--border);background:var(--card);font-size:1.25rem;font-weight:900;cursor:pointer}
+.numchip.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.45)}
+.fraccard{min-width:96px;min-height:104px;border-radius:14px;border:2.5px solid var(--border);background:var(--card);cursor:pointer;font-weight:900;font-size:1.25rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px}
+.fraccard.on{border-color:var(--yellow);background:#27486B}
+.fraccard small{font-size:.8rem}
+.signbtn{min-width:60px;min-height:60px;border-radius:12px;border:2.5px solid var(--yellow);background:rgba(244,201,93,.12);font-size:1.5rem;font-weight:900;cursor:pointer}
+.pricegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pricecard{border:2px solid var(--border);border-radius:12px;padding:8px 5px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;font-weight:900;min-width:0}
+.pricecard .amt{font-size:1.12rem}
+.pricecard .mini-btn{width:100%;min-height:46px;font-size:.88rem;padding:4px 2px}
+@media(max-width:420px){.pricegrid{gap:5px}.pricecard .amt{font-size:1rem}}
+
+.shapegrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.shapegrid .mini-btn{min-height:50px;padding:4px 2px;font-size:.92rem}
+@media(max-width:420px){.shapegrid .mini-btn{font-size:.82rem}}
+
+.shelf{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:6px;align-items:stretch}
+.shelf .hd{display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.86rem;text-align:center;padding:4px 2px}
+.shelf .cell{min-height:56px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);font-size:1.3rem;font-weight:900;cursor:pointer;color:var(--text)}
+.shelf .cell.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.45);background:#27486B}
+.tile{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:10px;font-size:1.3rem;font-weight:900;border:2.5px solid #fff;margin:3px}
+.tile.t2{background:#2B6CB0}.tile.t3{background:#2F855A}
+.tickgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.tickgrid .mini-btn{min-height:52px;font-size:1.02rem;padding:4px 2px}
+.tickgrid .mini-btn small{display:block;font-size:.78rem;color:var(--yellow)}
+.candgrid{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.candgrid .mini-btn{flex:1 1 64px;min-height:56px;font-size:1.2rem}
+.inputrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:1.05rem}
+.inputrow .lab{min-width:118px;text-align:right}
+.stepperrow{flex-wrap:nowrap}.stepperrow .val{min-width:64px}.stepperrow .mini-btn{min-width:48px}
+.tabs .mini-btn{font-size:.9rem}
+.mini-panel .bigchoice .mini-btn{flex:1 1 68px;font-size:.92rem;padding-inline:2px}
+@media(max-width:420px){.inputrow .lab{min-width:104px;font-size:.98rem}.shelf .hd{font-size:.78rem}}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card" aria-label="中学1年数学・第7時限">
+<header class="header">
+<span id="badge" class="badge">中学1年数学・第7時限</span>
+<h1 id="question" class="question">−7、−4、0、−1、+2の5枚の札を数直線の目盛りに置き、小さい順に不等号でつなぐ式も組み立てよう。</h1>
+<p id="guide" class="guide">札を選んで目盛りをタップすると置ける。置き直しや入れ替えもできる。位置と式の両方を答えよう。</p>
+</header>
+<div id="stage" class="stage"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="controls" class="controls"></div>
+<div class="actions">
+<button id="checkBtn" type="button" class="action-btn btn-primary">たしかめる</button>
+<button id="resetBtn" type="button" class="action-btn btn-secondary">やりなおす</button>
+</div>
+<div id="replayBox" class="replay-box"><button id="replayBtn" type="button" class="action-btn btn-primary">もう一度挑戦する</button></div>
+</section>
+</main>
+<script>
+(function(){
+const el={stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),replayBtn:document.getElementById("replayBtn")};
+function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
+let s;
+function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
+function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function correct(html){setFeedback("correct",html);}
+function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
+function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
+function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
+function msgHtml(){return s.msg?'<div class="msg" role="status">'+s.msg+'</div>':"";}
+function frac(n,d){return '<span class="frac" role="img" aria-label="'+d+'分の'+n+'"><span class="fn" aria-hidden="true">'+n+'</span><span class="fd" aria-hidden="true">'+d+'</span></span>';}
+function fmtS(v){return v>0?"+"+v:(v<0?"−"+(-v):"0");}
+function slotHtml(id,label,short){
+ const v=s.vals[id];
+ return '<button type="button" class="slot'+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+(short||label)+'</small></button>';
+}
+function padHtml(names,signed){
+ let h='<div class="padbar"><div class="g-note">'+(s.selSlot?names[s.selSlot]+"に入れる数を選ぼう":"□をタップして数を入れよう")+'</div><div class="pad">';
+ if(signed)h+='<button type="button" class="mini-btn" data-digit="+">+</button><button type="button" class="mini-btn" data-digit="−">−</button>';
+ for(let d=1;d<=9;d++)h+='<button type="button" class="mini-btn" data-digit="'+d+'">'+d+'</button>';
+ h+='<button type="button" class="mini-btn" data-digit="0">0</button>';
+ h+='<button type="button" class="mini-btn" id="padDel">けす</button></div></div>';
+ return h;
+}
+function bindPad(maxlen){
+ document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{s.selSlot=b.dataset.slot;s.msg="";if(s.onSlot)s.onSlot(b.dataset.slot);}));
+ document.querySelectorAll("[data-digit]").forEach(b=>b.onclick=upd(()=>{
+  if(!s.selSlot){s.msg="先に□をタップしてね。";return;}
+  const d=b.dataset.digit,before=s.vals[s.selSlot];
+  if(d==="+"||d==="−"){
+   s.vals[s.selSlot]=d+before.replace(/^[+−]/,"");
+  }else if(before.replace(/^[+−]/,"").length<(maxlen||2)){
+   s.vals[s.selSlot]=before+d;
+  }else{s.msg="これ以上は入れられないよ。けしてから入れ直そう。";return;}
+  s.msg="";
+ }));
+ on("padDel",()=>{if(!s.selSlot){s.msg="先に□をタップしてね。";return;}s.vals[s.selSlot]=s.vals[s.selSlot].slice(0,-1);s.msg="";});
+}
+function tabsHtml(labels){
+ let h='<div class="panel"><div class="panel-title">小問を切り替えよう（操作と入力は残る）</div><div class="tabs">';
+ labels.forEach((t,i)=>{h+='<button type="button" class="mini-btn'+(s.cur===i?" is-selected":"")+'" data-tab="'+i+'" aria-pressed="'+(s.cur===i)+'">'+t+'</button>';});
+ return h+'</div>'+msgHtml()+'</div>';
+}
+function bindTabs(){
+ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.cur=parseInt(b.dataset.tab);s.selSlot=null;s.msg="";}));
+}
+// 符号付き入力の不足・形式チェック。不足の文言を配列で返す
+function signedMiss(id,label){
+ const v=s.vals[id];
+ if(v==="")return [label];
+ if(!/^[+−]?\d+$/.test(v))return [label+"（符号と数字の両方）"];
+ const n=parseInt(v.replace("−","-"),10);
+ if(n===0&&/^[+−]/.test(v))return [label+"の0には符号をつけないこと"];
+ if(n!==0&&!/^[+−]/.test(v))return [label+"に符号をつけること"];
+ return [];
+}
+function signedVal(id){return parseInt(s.vals[id].replace("−","-"),10);}
+
+
+const TABS=["①数直線に置く","②小さい順の式"];
+const CARDS=[-7,-4,0,-1,2];
+const TRAY=[2,4,1,0,3];
+const CHIPS=[3,4,0,2,1];
+function start(){s={warn:null,selSlot:null,msg:"",cur:0,placed:[null,null,null,null,null],
+ selCard:null,ineq:[null,null,null,null,null],selIneq:0,vals:{}};
+ setFeedback(null,"");render();}
+function figLine(){
+ const x=t=>24+(t+8)*(312/11),y=96;
+ let h='<svg class="fig" viewBox="0 0 360 150" role="img" aria-label="−8から+3までの数直線。札を置いた目盛りの上に札が表示される。いま置かれている札は'+CARDS.filter((v,i)=>s.placed[i]!==null).length+'枚。">';
+ h+='<line x1="14" y1="'+y+'" x2="346" y2="'+y+'" stroke="#FFFFFF" stroke-width="3"/>';
+ h+='<polygon points="346,'+(y-7)+' 346,'+(y+7)+' 358,'+y+'" fill="#FFFFFF"/>';
+ for(let t=-8;t<=3;t++){
+  h+='<line x1="'+x(t)+'" y1="'+(y-8)+'" x2="'+x(t)+'" y2="'+(y+8)+'" stroke="'+(t===0?"#F4C95D":"#FFFFFF")+'" stroke-width="'+(t===0?3.5:2)+'"/>';
+  h+='<text x="'+(x(t)-(t<0?10:5))+'" y="'+(y+32)+'" font-size="15" fill="'+(t===0?"#F4C95D":"#FFFFFF")+'">'+fmtS(t)+'</text>';
+ }
+ CARDS.forEach((v,i)=>{
+  if(s.placed[i]===null)return;
+  const cx=x(s.placed[i]);
+  h+='<rect x="'+(cx-13)+'" y="'+(y-52)+'" width="26" height="34" rx="8" fill="'+(s.selCard===i?"#8A6D1F":"#27486B")+'" stroke="'+(s.selCard===i?"#F4C95D":"#5CC8FF")+'" stroke-width="2.5"/>';
+  h+='<text x="'+cx+'" y="'+(y-29)+'" font-size="15" text-anchor="middle">'+fmtS(v)+'</text>';
+  h+='<line x1="'+cx+'" y1="'+(y-18)+'" x2="'+cx+'" y2="'+(y-8)+'" stroke="#5CC8FF" stroke-width="2.5"/>';
+ });
+ h+='</svg>';
+ return h;
+}
+function render(){
+ let h=tabsHtml(TABS);
+ if(s.cur===0){
+  h+='<div class="panel"><div class="panel-title">札を選んで、目盛りに置こう</div>'
+   +'<div class="candgrid">';
+  TRAY.forEach(i=>{
+   h+='<button type="button" class="mini-btn'+(s.selCard===i?" is-selected":"")+'" data-card="'+i+'" aria-pressed="'+(s.selCard===i)+'" aria-label="札'+fmtS(CARDS[i])+'。'+(s.placed[i]===null?"まだ置いていない":"目盛り"+fmtS(s.placed[i])+"に置いてある")+'">'+fmtS(CARDS[i])+'<small style="display:block;font-size:.75rem">'+(s.placed[i]===null?"まだ":"置き済み")+'</small></button>';
+  });
+  h+='</div>'+figLine()
+   +'<div class="g-note">'+(s.selCard===null?"札をタップして選ぼう。置いた札をタップすると選び直せる。":"札"+fmtS(CARDS[s.selCard])+"を選んでいる。置く目盛りをタップしよう。札のある目盛りをタップすると入れ替わる。")+'</div>'
+   +'<div class="tickgrid">';
+  for(let t=-8;t<=3;t++){
+   const occ=CARDS.findIndex((v,i)=>s.placed[i]===t);
+   h+='<button type="button" class="mini-btn" data-tick="'+t+'" aria-label="目盛り'+fmtS(t)+(occ>=0?"。札"+fmtS(CARDS[occ])+"が置いてある":"。あいている")+'">'+fmtS(t)+(occ>=0?"<small>札 "+fmtS(CARDS[occ])+"</small>":"<small>あき</small>")+'</button>';
+  }
+  h+='</div><div class="bigchoice"><button type="button" class="mini-btn" id="takeBack">選んだ札をもどす</button></div></div>';
+ }else{
+  h+='<div class="panel"><div class="panel-title">小さい順に不等号でつなごう</div>'
+   +'<div class="g-note">□を選んでから、下の数をタップして入れよう。入れた数を別の□で選ぶと入れ替わる。</div>'
+   +'<div class="slotrow">';
+  for(let i=0;i<5;i++){
+   if(i>0)h+='<span aria-hidden="true">＜</span>';
+   const v=s.ineq[i];
+   h+='<button type="button" class="slot'+(s.selIneq===i?" sel":"")+'" data-ineq="'+i+'" aria-label="左から'+(i+1)+'番目の場所。いまは'+(v===null?"空":fmtS(CARDS[v]))+'">'+(v===null?"□":fmtS(CARDS[v]))+'<small>'+(i+1)+'番目</small></button>';
+  }
+  h+='</div><div class="candgrid">';
+  CHIPS.forEach(i=>{
+   const used=s.ineq.includes(i);
+   h+='<button type="button" class="mini-btn" data-chip="'+i+'" aria-label="数'+fmtS(CARDS[i])+'を'+(s.selIneq+1)+'番目に入れる'+(used?"。いまは別の場所に入っている":"")+'">'+fmtS(CARDS[i])+'</button>';
+  });
+  h+='</div><div class="bigchoice"><button type="button" class="mini-btn" id="clearIneq">選んだ場所を空にする</button></div></div>';
+ }
+ el.stage.innerHTML=warnWrap(h,"main");
+ el.controls.innerHTML="";
+ bindTabs();
+ document.querySelectorAll("[data-card]").forEach(b=>b.onclick=upd(()=>{s.selCard=parseInt(b.dataset.card);s.msg="";}));
+ document.querySelectorAll("[data-tick]").forEach(b=>b.onclick=upd(()=>{
+  const t=parseInt(b.dataset.tick);
+  const occ=CARDS.findIndex((v,i)=>s.placed[i]===t);
+  if(s.selCard===null){
+   if(occ>=0){s.selCard=occ;s.msg="札"+fmtS(CARDS[occ])+"を選んだ。置き直す目盛りをタップしよう。";}
+   else s.msg="先に札をタップして選んでね。";
+   return;
+  }
+  if(occ===s.selCard){s.msg="その札はもうその目盛りにあるよ。";return;}
+  if(occ>=0)s.placed[occ]=s.placed[s.selCard];
+  s.placed[s.selCard]=t;s.msg="";
+ }));
+ on("takeBack",()=>{
+  if(s.selCard===null){s.msg="先に札を選んでね。";return;}
+  if(s.placed[s.selCard]===null){s.msg="その札はまだ置いていないよ。";return;}
+  s.placed[s.selCard]=null;s.msg="";
+ });
+ document.querySelectorAll("[data-ineq]").forEach(b=>b.onclick=upd(()=>{s.selIneq=parseInt(b.dataset.ineq);s.msg="";}));
+ document.querySelectorAll("[data-chip]").forEach(b=>b.onclick=upd(()=>{
+  const i=parseInt(b.dataset.chip),at=s.ineq.indexOf(i);
+  if(at===s.selIneq){s.msg="その数はもう選んだ場所に入っているよ。";return;}
+  if(at>=0)s.ineq[at]=s.ineq[s.selIneq];
+  s.ineq[s.selIneq]=i;s.msg="";
+  const next=s.ineq.indexOf(null);if(next>=0)s.selIneq=next;
+ }));
+ on("clearIneq",()=>{
+  if(s.ineq[s.selIneq]===null){s.msg="選んだ場所はもう空だよ。";return;}
+  s.ineq[s.selIneq]=null;s.msg="";
+ });
+}
+function check(){
+ const miss=[];
+ CARDS.forEach((v,i)=>{if(s.placed[i]===null)miss.push("札"+fmtS(v)+"を数直線に置くこと");});
+ s.ineq.forEach((v,i)=>{if(v===null)miss.push("式の左から"+(i+1)+"番目");});
+ if(miss.length)return hint("main","まだできていないところがあるよ。"+miss.join("、")+"をやろう。");
+ const placedOk=CARDS.every((v,i)=>s.placed[i]===v);
+ const sorted=[-7,-4,-1,0,2];
+ const ineqOk=s.ineq.every((ci,i)=>CARDS[ci]===sorted[i]);
+ if(!placedOk||!ineqOk)return wrongBulk("数直線では右にある数ほど大きく、左にある数ほど小さい。札の位置と式の順番を見直そう。");
+ return correct("正解！数直線の左から順に−7、−4、−1、0、+2と並ぶ。"
+  +"<br>小さい順の式は −7＜−4＜−1＜0＜+2。負の数は、0から離れているほど小さいね。");
+}
+
+el.checkBtn.onclick=()=>check();
+el.resetBtn.onclick=()=>start();
+el.replayBtn.onclick=()=>start();
+start();
+})();
+</script>
+</body>
+</html>
