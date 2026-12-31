@@ -369,7 +369,7 @@ function exprMissing(){
 
 const NAMES={p05:"0.5mの値段",p15:"1.5mの値段",p24:"2.4mの値段"};
 const LENS=[0.5,1.5,2.4];
-function start(){s={warn:null,selSlot:"p05",msg:(typeof s!=="undefined"&&s)?"最初にもどしたよ。":"",cut:1.0,expr:["","","",""],selExpr:0,tags:[[0,0],[0,0],[0,0]],vals:{p05:"",p15:"",p24:""}};setFeedback(null,"");render();}
+function start(){s={warn:null,selSlot:"p05",msg:(typeof s!=="undefined"&&s)?"最初にもどしたよ。":"",cut:1.0,observed:false,expr:["","","",""],selExpr:0,tags:[[0,0],[0,0],[0,0]],vals:{p05:"",p15:"",p24:""}};setFeedback(null,"");render();}
 function fig(){
  const x0=25,sc=100,cx=x0+s.cut*sc;
  let h='<svg class="fig" viewBox="0 0 360 150" role="img" aria-label="0mから3mのものさし。ひもは'+s.cut.toFixed(1)+'mの所で切るようになっている。">';
@@ -423,8 +423,8 @@ function render(){
  if(s.msg)h+='<div class="msg">'+s.msg+'</div>';
  el.stage.innerHTML=h;
  el.controls.innerHTML=padHtml(NAMES);
- on("cutAdd",()=>{if(s.cut>=3){s.msg="ものさしは3mまでだよ。";return;}s.cut=Math.round((s.cut+0.1)*10)/10;s.msg="切る所を"+s.cut.toFixed(1)+"mに動かしたよ。";});
- on("cutSub",()=>{if(s.cut<=0.1){s.msg="これ以上短くは切れないよ。";return;}s.cut=Math.round((s.cut-0.1)*10)/10;s.msg="切る所を"+s.cut.toFixed(1)+"mに動かしたよ。";});
+ on("cutAdd",()=>{if(s.cut>=3){s.msg="ものさしは3mまでだよ。";return;}s.cut=Math.round((s.cut+0.1)*10)/10;if(LENS.includes(s.cut))s.observed=true;s.msg="切る所を"+s.cut.toFixed(1)+"mに動かしたよ。";});
+ on("cutSub",()=>{if(s.cut<=0.1){s.msg="これ以上短くは切れないよ。";return;}s.cut=Math.round((s.cut-0.1)*10)/10;if(LENS.includes(s.cut))s.observed=true;s.msg="切る所を"+s.cut.toFixed(1)+"mに動かしたよ。";});
  document.querySelectorAll("[data-tag]").forEach(b=>b.onclick=upd(()=>{
   const p=b.dataset.tag.split(",").map(Number),i=p[0],t=p[1],d=p[2];
   const max=t===0?3:24;
@@ -437,7 +437,7 @@ function render(){
  bindPad();
 }
 function check(){
- if(!LENS.some(v=>Math.abs(s.cut-v)<1e-9))return hint("cut","切る長さを、調べる長さのどれかに合わせてみよう。");
+ if(!s.observed)return hint("cut","切る長さを、調べる長さのどれかに合わせてみよう。");
  if(exprMissing())return;
  for(let i=0;i<3;i++)
   if(s.tags[i][0]+s.tags[i][1]===0)return hint("tags",LENS[i]+"m分の札を組み合わせてみよう。");

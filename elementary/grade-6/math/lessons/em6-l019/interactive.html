@@ -149,12 +149,13 @@ button.cell{cursor:pointer;min-height:44px}
 .wholebar{position:relative;height:34px;border:2.5px solid #fff;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.05)}
 .wholebar i{position:absolute;left:0;top:0;bottom:0;background:#5CC8FF;display:block}
 .strip{position:relative;display:flex;width:100%;height:34px;border:2.5px solid #fff;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.05)}
-.strip .sc{flex:1 1 0;min-width:0;border-right:1.5px solid rgba(13,22,34,.55);padding:0}
-.strip .sc:last-child{border-right:none}
+.strip.unit-strip{width:calc(50% + 2.5px)}
+.strip .sc{flex:1 1 0;min-width:0;border-right:none;box-shadow:inset -1.5px 0 rgba(13,22,34,.55);padding:0}
+.strip .sc:last-child{box-shadow:none}
 .sc.on{background:#5CC8FF}.sc.off{background:rgba(255,255,255,.05)}
 .sc.hatch{background:repeating-linear-gradient(45deg,#F48B82 0 6px,rgba(244,139,130,.25) 6px 12px)}
-.sc.plate-edge{border-right:3.5px solid #fff}
-.sc.bundle-edge{border-right:3px solid #F4C95D}
+.strip .sc.plate-edge{box-shadow:inset -3.5px 0 #fff}
+.strip .sc.bundle-edge{box-shadow:inset -3px 0 #F4C95D}
 button.sc{cursor:pointer;min-height:44px}
 .strip .stripfill{position:absolute;left:0;top:0;bottom:0;background:rgba(92,200,255,.55);display:block}
 .strip button.sc{position:relative;z-index:1;background:transparent}
@@ -318,9 +319,9 @@ function fr(n,d){return '<span class="frac"><span class="fn">'+n+'</span><span c
 function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;}
 
 const NAMES={int:"整数の部分",num:"答えの分子",den:"答えの分母"};
-function start(){s={warn:null,selSlot:null,msg:"",divided:false,joined:false,grouped:false,vals:{int:"",num:"",den:""}};setFeedback(null,"");render();}
+function start(){s={warn:null,selSlot:null,msg:"",divided:false,joined:false,grouped:false,divideObserved:false,joinObserved:false,groupObserved:false,vals:{int:"",num:"",den:""}};setFeedback(null,"");render();}
 function strip(cells,colored,label,group){
- let h='<div class="strip" role="img" aria-label="'+label+'">';
+ let h='<div class="strip'+(cells===12?" unit-strip":"")+'" role="img" aria-label="'+label+'">';
  for(let i=0;i<cells;i++){
   let cls=i<colored?"sc on":"sc off";
   if(group&&(i+1)%4===0&&i<cells-1)cls+=" bundle-edge";
@@ -374,15 +375,15 @@ function render(){
  if(s.msg)h+='<div class="msg">'+s.msg+'</div>';
  el.stage.innerHTML=h;
  el.controls.innerHTML=padHtml(NAMES);
- on("divBtn",()=>{s.divided=!s.divided;s.msg=s.divided?"12と4を4で割ったよ。前と後の長さを比べよう。":"割る前にもどしたよ。";});
- on("joinBtn",()=>{s.joined=!s.joined;if(!s.joined)s.grouped=false;s.msg=s.joined?"4本をつないだよ。"+fr(1,12)+"が何こ分か数えよう。":"つなぐ前にもどしたよ。";});
- on("groupBtn",()=>{s.grouped=!s.grouped;s.msg=s.grouped?"4マスずつ組にしたよ。組の数を数えよう。":"組をほどいたよ。";});
+ on("divBtn",()=>{s.divided=!s.divided;if(s.divided)s.divideObserved=true;s.msg=s.divided?"12と4を4で割ったよ。前と後の長さを比べよう。":"割る前にもどしたよ。";});
+ on("joinBtn",()=>{s.joined=!s.joined;if(s.joined)s.joinObserved=true;else s.grouped=false;s.msg=s.joined?"4本をつないだよ。"+fr(1,12)+"が何こ分か数えよう。":"つなぐ前にもどしたよ。";});
+ on("groupBtn",()=>{s.grouped=!s.grouped;if(s.grouped)s.groupObserved=true;s.msg=s.grouped?"4マスずつ組にしたよ。組の数を数えよう。":"組をほどいたよ。";});
  bindPad();
 }
 function check(){
- if(!s.divided)return hint("divide","先に12と4を4で割って、前と後の長さを比べよう。");
- if(!s.joined)return hint("join",fr(5,12)+"を4本つないでみよう。");
- if(!s.grouped)return hint("join","つないだ長さを4マスずつ組にしてみよう。");
+ if(!s.divideObserved)return hint("divide","先に12と4を4で割って、前と後の長さを比べよう。");
+ if(!s.joinObserved)return hint("join",fr(5,12)+"を4本つないでみよう。");
+ if(!s.groupObserved)return hint("join","つないだ長さを4マスずつ組にしてみよう。");
  if(s.vals.num==="")return hint("ans","答えの分子の数字を入れよう。");
  if(s.vals.den==="")return hint("ans","答えの分母の数字を入れよう。");
  if(num("den")===0)return hint("ans","分母に0は入れられないよ。分母の数字を直そう。");
@@ -390,8 +391,6 @@ function check(){
  const intv=s.vals.int===""?0:num("int"),n=num("num"),d=num("den");
  const total=intv*d+n;
  if(total*3===5*d){
-  if(gcd(n,d)>1||(intv>0&&n>=d))
-   return hint("ans","大きさは合っているよ。まだ約分できるか、帯分数の形を整えて、もう一度入れよう。");
   return correct("せいかい！"+fr(5,12)+"×4は、"+fr(1,12)+"が5×4＝20こ分で"+fr(20,12)+"だね。"
    +"<br>4マス1組の"+fr(1,3)+"が5組あるから"+fr(5,3)+"、帯分数では1と"+fr(2,3)+"だよ。"
    +"<br>先に12と4を4で割っても、長さは同じままだね。");

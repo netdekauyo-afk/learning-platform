@@ -319,7 +319,7 @@ function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}retu
 
 const NAMES={ans:"xの長さ"};
 const BLOCKS=[{id:"e",t:"×6"},{id:"c",t:"−10"},{id:"a",t:"48×2"},{id:"d",t:"÷2"},{id:"b",t:"÷6"}];
-function start(){s={warn:null,selSlot:null,msg:"",x:4,tried:null,moved:false,copy:false,slots:[null,null,null],selBlock:null,vals:{ans:""}};setFeedback(null,"");render();}
+function start(){s={warn:null,selSlot:null,msg:"",x:4,tried:null,moved:false,copy:false,copyObserved:false,slots:[null,null,null],selBlock:null,vals:{ans:""}};setFeedback(null,"");render();}
 function area(){return (s.x+10)*6/2;}
 function fig(){
  const sc=13,topY=44,botY=122,botW=130,topW=s.x*sc,off=(botW-topW)/2;
@@ -377,11 +377,11 @@ function render(){
  if(s.msg)h+='<div class="msg">'+s.msg+'</div>';
  el.stage.innerHTML=h;
  el.controls.innerHTML=padHtml(NAMES);
- on("copyBtn",()=>{s.copy=!s.copy;s.msg=s.copy?"台形を半回転させてつないだよ。できた平行四辺形の底辺を見よう。":"つないだ台形をはずしたよ。";});
- on("xMinus",()=>{if(s.x>2){s.x--;s.moved=true;s.tried=null;s.msg="xを小さくしたよ。面積の帯を見よう。";}else s.msg="xはこれ以上小さくできないよ。";});
- on("xPlus",()=>{if(s.x<12){s.x++;s.moved=true;s.tried=null;s.msg="xを大きくしたよ。面積の帯を見よう。";}else s.msg="xはこれ以上大きくできないよ。";});
+ on("copyBtn",()=>{s.copy=!s.copy;if(s.copy)s.copyObserved=true;s.msg=s.copy?"台形を半回転させてつないだよ。できた平行四辺形の底辺を見よう。":"つないだ台形をはずしたよ。";});
+ on("xMinus",()=>{if(s.x>2){s.x--;s.moved=true;s.msg="xを小さくしたよ。面積の帯を見よう。";}else s.msg="xはこれ以上小さくできないよ。";});
+ on("xPlus",()=>{if(s.x<12){s.x++;s.moved=true;s.msg="xを大きくしたよ。面積の帯を見よう。";}else s.msg="xはこれ以上大きくできないよ。";});
  const sl=document.getElementById("xSlider");
- sl.oninput=()=>{if(+sl.value!==s.x)s.moved=true;s.x=+sl.value;s.tried=null;s.warn=null;setFeedback(null,"");render();const n=document.getElementById("xSlider");if(n)n.focus();};
+ sl.oninput=()=>{if(+sl.value!==s.x)s.moved=true;s.x=+sl.value;s.warn=null;setFeedback(null,"");render();const n=document.getElementById("xSlider");if(n)n.focus();};
  on("tryBtn",()=>{if(!s.moved){s.msg="まずxを変えて、面積の帯の変わりかたを見よう。";return;}s.tried=s.x;s.msg="x＝"+s.x+"で試したよ。面積は"+rel+"だね。";});
  document.querySelectorAll("[data-block]").forEach(b=>b.onclick=upd(()=>{
   const id=b.dataset.block;
@@ -398,7 +398,7 @@ function render(){
  bindPad();
 }
 function check(){
- if(!s.copy)return hint("fig","台形をもう1つ作って、半回転させてつないでみよう。");
+ if(!s.copyObserved)return hint("fig","台形をもう1つ作って、半回転させてつないでみよう。");
  if(s.tried===null)return hint("try",s.moved?"「x＝"+s.x+"で試したことにする」をおそう。":"xを変えて、面積の帯の変わりかたを見よう。");
  for(let i=0;i<3;i++)if(!s.slots[i])return hint("blocks","逆算の手順の"+(i+1)+"番目の場所にブロックを入れよう。");
  if(s.vals.ans==="")return hint("ans","xの長さの数字を入れよう。");

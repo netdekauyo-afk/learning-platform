@@ -318,13 +318,13 @@ function fr(n,d){return '<span class="frac"><span class="fn">'+n+'</span><span c
 function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;}
 
 const NAMES={n2:"2人のときの分子",d2:"2人のときの分母",n3:"3人のときの分子",d3:"3人のときの分母"};
-function start(){s={warn:null,selSlot:null,msg:"",div2:false,div3:false,vals:{n2:"",d2:"",n3:"",d3:""}};setFeedback(null,"");render();}
+function start(){s={warn:null,selSlot:null,msg:"",div2:false,div3:false,twoObserved:false,threeObserved:false,vals:{n2:"",d2:"",n3:"",d3:""}};setFeedback(null,"");render();}
 function ansRow(nid,did,label){
  return '<div class="slotrow"><span>'+label+' 1人分</span>'
   +'<span class="ansfrac">'+slotHtml(nid,"分子")+'<span class="barline"></span>'+slotHtml(did,"分母")+'</span><span>L</span></div>';
 }
 function render(){
- let bar='<div class="bar" role="img" aria-label="1リットルの容器を5等分して4つ分にジュースが入っている図。'+(s.div2?"2人で分けて、2つ分ずつ色が分かれている":"まだ分けていない")+'">';
+ let bar='<div class="bar" role="img" aria-label="1リットルの容器を5等分して4つ分にジュースが入っている図。'+(s.div2?"2人分が色で分かれている":"まだ分けていない")+'">';
  for(let i=0;i<5;i++){
   let cls="off";
   if(i<4)cls=s.div2?(i<2?"cA":"cB"):"cA";
@@ -335,13 +335,13 @@ function render(){
   +'<div class="g-note">1Lを5等分した容器に、'+fr(4,5)+'L入っているよ</div>'+bar;
  if(s.div2){
   h+='<div class="underlab"><span style="flex:2 1 0">1人目</span><span style="flex:2 1 0">2人目</span><span style="flex:1 1 0"></span></div>'
-   +'<div class="g-note">'+fr(1,5)+'Lが2こ分ずつに分かれたね</div>';
+   +'<div class="g-note">全体の何マス分が1人分になるかな？</div>';
  }
  h+='<div class="rowbtns"><button type="button" class="mini-btn" id="div2Btn">'+(s.div2?"分ける前にもどす":"2人で分ける")+'</button></div>'
   +ansRow("n2","d2","2人のとき")+'</div>';
  h=warnWrap(h,"two");
  const rowCols=["cA","cB","cC"];
- let grid='<div class="grid53" role="img" aria-label="1リットルの容器を横に5等分、たてに3等分した図。'+(s.div3?"3人で分けて、1人分は横1行の4マス":"まだ分けていない")+'">';
+ let grid='<div class="grid53" role="img" aria-label="1リットルの容器を横に5等分、たてに3等分した図。'+(s.div3?"3人分が1行ずつ色で分かれている":"まだ分けていない")+'">';
  for(let r=0;r<3;r++)for(let c=0;c<5;c++){
   let cls="gcell";
   if(c<4)cls+=" "+(s.div3?rowCols[r]:"cA");
@@ -352,7 +352,7 @@ function render(){
   +'<div class="g-note">同じ'+fr(4,5)+'Lを、今度は3人で分けよう</div>'+grid;
  if(s.div3){
   h2+='<div class="legend"><span><i style="background:#5CC8FF"></i>1人目</span><span><i style="background:#F4C95D"></i>2人目</span><span><i style="background:#F48B82"></i>3人目</span></div>'
-   +'<div class="g-note">容器全体が15マスになって、1人分は横1行の4マスだね</div>';
+   +'<div class="g-note">全体のマスの数と、1人分のマスの数を数えよう</div>';
  }
  h2+='<div class="rowbtns"><button type="button" class="mini-btn" id="div3Btn">'+(s.div3?"分ける前にもどす":"3人で分ける")+'</button></div>'
   +ansRow("n3","d3","3人のとき")+'</div>';
@@ -360,16 +360,16 @@ function render(){
  if(s.msg)h+='<div class="msg">'+s.msg+'</div>';
  el.stage.innerHTML=h;
  el.controls.innerHTML=padHtml(NAMES);
- on("div2Btn",()=>{s.div2=!s.div2;s.msg=s.div2?"2人で分けたよ。1人分が何こ分か見よう。":"分ける前にもどしたよ。";});
- on("div3Btn",()=>{s.div3=!s.div3;s.msg=s.div3?"3人で分けたよ。1人分のマスの数を見よう。":"分ける前にもどしたよ。";});
+ on("div2Btn",()=>{s.div2=!s.div2;if(s.div2)s.twoObserved=true;s.msg=s.div2?"2人で分けたよ。1人分が何こ分か見よう。":"分ける前にもどしたよ。";});
+ on("div3Btn",()=>{s.div3=!s.div3;if(s.div3)s.threeObserved=true;s.msg=s.div3?"3人で分けたよ。1人分のマスの数を見よう。":"分ける前にもどしたよ。";});
  bindPad();
 }
 function check(){
- if(!s.div2)return hint("two","2人で分ける操作をしてみよう。");
+ if(!s.twoObserved)return hint("two","2人で分ける操作をしてみよう。");
  if(s.vals.n2==="")return hint("two","2人のときの分子の数字を入れよう。");
  if(s.vals.d2==="")return hint("two","2人のときの分母の数字を入れよう。");
  if(num("d2")===0)return hint("two","分母に0は入れられないよ。2人のときの分母を直そう。");
- if(!s.div3)return hint("three","3人で分ける操作をしてみよう。");
+ if(!s.threeObserved)return hint("three","3人で分ける操作をしてみよう。");
  if(s.vals.n3==="")return hint("three","3人のときの分子の数字を入れよう。");
  if(s.vals.d3==="")return hint("three","3人のときの分母の数字を入れよう。");
  if(num("d3")===0)return hint("three","分母に0は入れられないよ。3人のときの分母を直そう。");

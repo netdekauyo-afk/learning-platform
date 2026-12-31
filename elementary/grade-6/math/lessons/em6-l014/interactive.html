@@ -374,7 +374,7 @@ const SCENES=[
 ];
 const CARDS=["x÷6","x+6","x×6","x-6"];
 const NAMES={mul:"ふくろの場面の数",add:"もらう場面の数",div:"分ける場面の数",sub:"わたす場面の数"};
-function start(){s={warn:null,selSlot:"mul",msg:(typeof s!=="undefined"&&s)?"最初にもどしたよ。":"",sel:"mul",sub12:false,match:{mul:null,add:null,div:null,sub:null},vals:{mul:"",add:"",div:"",sub:""}};setFeedback(null,"");render();}
+function start(){s={warn:null,selSlot:"mul",msg:(typeof s!=="undefined"&&s)?"最初にもどしたよ。":"",sel:"mul",sub12:false,observed:false,match:{mul:null,add:null,div:null,sub:null},vals:{mul:"",add:"",div:"",sub:""}};setFeedback(null,"");render();}
 function dots(n,cx,cy,r,col,cols,gap){
  let h="";
  for(let i=0;i<n;i++)h+='<circle cx="'+(cx+(i%cols)*gap)+'" cy="'+(cy+Math.floor(i/cols)*gap)+'" r="'+r+'" fill="'+col+'" stroke="#fff" stroke-width="1.5"/>';
@@ -438,7 +438,7 @@ function render(){
  if(s.msg)h+='<div class="msg">'+s.msg+'</div>';
  el.stage.innerHTML=h;
  el.controls.innerHTML=padHtml(NAMES);
- on("subBtn",()=>{s.sub12=!s.sub12;s.msg=s.sub12?"xに12を入れた絵にしたよ。場面ごとに比べよう。":"xのままの絵にもどしたよ。";});
+ on("subBtn",()=>{s.sub12=!s.sub12;if(s.sub12)s.observed=true;s.msg=s.sub12?"xに12を入れた絵にしたよ。場面ごとに比べよう。":"xのままの絵にもどしたよ。";});
  document.querySelectorAll("[data-scene]").forEach(b=>b.onclick=upd(()=>{
   s.sel=b.dataset.scene;
   s.msg=SCENES.find(q=>q.id===s.sel).name+"をえらんだよ。式のカードをタップしよう。";
@@ -455,7 +455,7 @@ function render(){
  bindPad();
 }
 function check(){
- if(!s.sub12)return hint("sub","xに12を入れて、絵で比べてみよう。");
+ if(!s.observed)return hint("sub","xに12を入れて、絵で比べてみよう。");
  for(const sc of SCENES)if(!s.match[sc.id])return hint("scenes",sc.name+"に式のカードを結ぼう。");
  for(const sc of SCENES)if(s.vals[sc.id]==="")return hint("scenes",sc.name+"の、x=12のときの数を入れよう。");
  if(SCENES.every(sc=>s.match[sc.id]===sc.ans&&eq(sc.id,sc.val)))

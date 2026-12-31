@@ -367,7 +367,7 @@ function exprMissing(){
 }
 
 const NAMES={y5:"x=5のときのy",x96:"y=96のときのx"};
-function start(){s={warn:null,selSlot:"y5",msg:(typeof s!=="undefined"&&s)?"最初にもどしたよ。":"",count:1,expr:["","","",""],selExpr:0,vals:{y5:"",x96:""}};setFeedback(null,"");render();}
+function start(){s={warn:null,selSlot:"y5",msg:(typeof s!=="undefined"&&s)?"最初にもどしたよ。":"",count:1,observed:false,expr:["","","",""],selExpr:0,vals:{y5:"",x96:""}};setFeedback(null,"");render();}
 function fig(){
  const x0=20,w=30,tx=x0+8*w;
  const rel=s.count<8?"目印より手前で終わっている":s.count===8?"右はしが目印と同じ所にある":"目印をこえている";
@@ -403,13 +403,13 @@ function render(){
  if(s.msg)h+='<div class="msg">'+s.msg+'</div>';
  el.stage.innerHTML=h;
  el.controls.innerHTML=padHtml(NAMES);
- on("addBtn",()=>{if(s.count>=10){s.msg="リボンは10本までつなげるよ。";return;}s.count++;s.msg="リボンをつないで"+s.count+"本になったよ。";});
+ on("addBtn",()=>{if(s.count>=10){s.msg="リボンは10本までつなげるよ。";return;}s.count++;if(s.count>=2)s.observed=true;s.msg="リボンをつないで"+s.count+"本になったよ。";});
  on("subBtn",()=>{if(s.count<=0){s.msg="はずすリボンはもうないよ。";return;}s.count--;s.msg="リボンをはずして"+s.count+"本になったよ。";});
  bindExpr(["term","op","term","term"]);
  bindPad();
 }
 function check(){
- if(s.count<2)return hint("fig","リボンを2本以上つないで、長さのふえかたを見よう。");
+ if(!s.observed)return hint("fig","リボンを2本以上つないで、長さのふえかたを見よう。");
  if(exprMissing())return;
  if(s.vals.y5==="")return hint("ans","x=5のときのyの数字を入れよう。");
  if(s.vals.x96==="")return hint("ans","y=96のときのxの数字を入れよう。");
