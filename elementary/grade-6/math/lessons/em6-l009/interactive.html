@@ -245,7 +245,7 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--yellow);cursor:p
 <header class="header">
 <span id="badge" class="badge">しょう6 さんすう・だい9じげん</span>
 <h1 id="question" class="question">正三角形・正方形・正五角形・正六角形・円について、<ruby>対称の軸<rt>たいしょうのじく</rt></ruby>の本数と、半回転して重なるかどうかを調べよう。</h1>
-<p id="guide" class="guide">形をえらんで、線を回したり半回転を試したりしよう。</p>
+<p id="guide" class="guide">形をえらんで、線を回して折り返したり、半回転を試したりしよう。</p>
 </header>
 <div id="stage" class="stage"></div>
 <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
@@ -282,12 +282,14 @@ const SHAPES=[
  {id:"hex",name:"正六角形",n:6,axes:[0,30,60,90,120,150],point:true},
  {id:"cir",name:"円",n:0,axes:null,point:true}
 ];
-function polyPts(n,rotDeg){const cx=180,cy=150,R=108;let a=[];for(let i=0;i<n;i++){let t;
+function polyPts(n,rotDeg,foldAngle=null){const cx=180,cy=150,R=108;let a=[];for(let i=0;i<n;i++){let t;
  if(n===4)t=(45+90*i+rotDeg)*Math.PI/180; else if(n===6)t=(0+60*i+rotDeg)*Math.PI/180; else t=(-90+360/n*i+rotDeg)*Math.PI/180;
- a.push((cx+R*Math.cos(t)).toFixed(1)+","+(cy+R*Math.sin(t)).toFixed(1));}return a.join(" ");}
+ let x=R*Math.cos(t),y=R*Math.sin(t);
+ if(foldAngle!==null){const a2=2*foldAngle*Math.PI/180,c=Math.cos(a2),v=Math.sin(a2);[x,y]=[c*x+v*y,v*x-c*y];}
+ a.push((cx+x).toFixed(1)+","+(cy+y).toFixed(1));}return a.join(" ");}
 function linePts(deg,len){const t=deg*Math.PI/180,cx=180,cy=150;return [cx-len*Math.cos(t),cy-len*Math.sin(t),cx+len*Math.cos(t),cy+len*Math.sin(t)];}
 function start(){s={warn:null,cur:"tri",msg:"",st:{}};
- SHAPES.forEach(sh=>{s.st[sh.id]={angle:0,sel:[],tried:false,point:null,count:null};});
+ SHAPES.forEach(sh=>{s.st[sh.id]={angle:0,sel:[],tried:false,folded:false,point:null,count:null};});
  setFeedback(null,"");render();}
 function stepOf(sh){return sh.n?180/(2*sh.n):30;}
 function render(){
@@ -299,34 +301,37 @@ function render(){
  let aria=sh.name+"の図。";
  if(sh.n)aria+="入れたたいしょうのじくの線が"+st.sel.length+"本ある。";
  else aria+="直径の線が引いてある。";
- if(st.tried)aria+="半回転したうすい形が重なっている。";
+ if(st.folded)aria+="白い破線で折り返した形が重なっている。";
+ else if(st.tried)aria+="半回転したうすい形が重なっている。";
  h+='<svg class="fig" viewBox="0 0 360 300" role="img" aria-label="'+aria+'">';
  if(sh.n){
-  if(st.tried)h+='<polygon points="'+polyPts(sh.n,180)+'" fill="rgba(244,201,93,.28)" stroke="#F4C95D" stroke-width="4" stroke-dasharray="9 6" stroke-linejoin="round"/>';
   h+='<polygon points="'+polyPts(sh.n,0)+'" fill="rgba(92,200,255,.40)" stroke="#5CC8FF" stroke-width="4.5" stroke-linejoin="round"/>';
+  if(st.folded||st.tried)h+='<polygon points="'+(st.folded?polyPts(sh.n,0,st.angle):polyPts(sh.n,180))+'" fill="rgba(244,201,93,.28)" stroke="#F4C95D" stroke-width="4" stroke-dasharray="9 6" stroke-linejoin="round"/>';
   st.sel.forEach(a=>{const L=linePts(a,128);h+='<line x1="'+L[0]+'" y1="'+L[1]+'" x2="'+L[2]+'" y2="'+L[3]+'" stroke="#F4C95D" stroke-width="4.5"/>';});
  }else{
-  if(st.tried)h+='<circle cx="180" cy="150" r="108" fill="rgba(244,201,93,.28)" stroke="#F4C95D" stroke-width="4" stroke-dasharray="9 6"/>';
   h+='<circle cx="180" cy="150" r="108" fill="rgba(92,200,255,.40)" stroke="#5CC8FF" stroke-width="4.5"/>';
+  if(st.folded||st.tried)h+='<circle cx="180" cy="150" r="108" fill="rgba(244,201,93,.28)" stroke="#F4C95D" stroke-width="4" stroke-dasharray="9 6"/>';
  }
  const C=linePts(st.angle,sh.n?128:108);
  h+='<line x1="'+C[0]+'" y1="'+C[1]+'" x2="'+C[2]+'" y2="'+C[3]+'" stroke="#fff" stroke-width="3" stroke-dasharray="7 6"/>';
  h+='<circle cx="180" cy="150" r="6" fill="#fff"/></svg>';
+ if(st.folded||st.tried)h+='<div class="g-note">黄色の破線は'+(st.folded?'折り返した形':'半回転した形')+'。青い輪郭と重なるか見よう。</div>';
  if(sh.n){
   const inside=st.sel.includes(st.angle);
-  h+='<div class="g-note">白い破線を回して、<ruby>対称の軸<rt>たいしょうのじく</rt></ruby>だと思う線を入れよう</div>'
+  h+='<div class="g-note">白い破線を回して折り返し、<ruby>対称の軸<rt>たいしょうのじく</rt></ruby>だと思う線を入れよう</div>'
    +'<div class="rowbtns"><button type="button" class="mini-btn" id="rotLineBtn">線を少し回す</button>'
+   +'<button type="button" class="mini-btn'+(st.folded?" is-selected":"")+'" id="foldBtn" aria-pressed="'+st.folded+'">白い破線で折り返す</button>'
    +'<button type="button" class="mini-btn'+(inside?" is-selected":"")+'" id="toggleAxisBtn" aria-pressed="'+inside+'">'+(inside?"この線を外す":"この線を入れる")+'</button></div>'
    +'<div class="g-note">入れた線：'+st.sel.length+'本</div>';
  }else{
   h+='<div class="g-note">直径の線を回して見よう</div>'
-   +'<div class="rowbtns"><button type="button" class="mini-btn" id="rotLineBtn">直径を回す</button></div>'
+   +'<div class="rowbtns"><button type="button" class="mini-btn" id="rotLineBtn">直径を回す</button><button type="button" class="mini-btn'+(st.folded?" is-selected":"")+'" id="foldBtn" aria-pressed="'+st.folded+'">白い破線で折り返す</button></div>'
    +'<div class="g-note"><ruby>対称の軸<rt>たいしょうのじく</rt></ruby>は何本あるかな</div><div class="rowbtns">';
   [["1","1本"],["2","2本"],["3","3本"],["many","数えきれないほど多い"]].forEach(c=>{
    h+='<button type="button" class="mini-btn'+(st.count===c[0]?" is-selected":"")+'" data-count="'+c[0]+'" aria-pressed="'+(st.count===c[0])+'">'+c[1]+'</button>';});
   h+='</div>';
  }
- h+='<div class="rowbtns"><button type="button" class="mini-btn'+(st.tried?" is-selected":"")+'" id="halfBtn" aria-pressed="'+st.tried+'">うすく写して半回転を試す</button></div>'
+ h+='<div class="rowbtns"><button type="button" class="mini-btn'+(st.tried&&!st.folded?" is-selected":"")+'" id="halfBtn" aria-pressed="'+(st.tried&&!st.folded)+'">うすく写して半回転を試す</button></div>'
   +'<div class="g-note">半回転すると元の形に重なるかな</div><div class="rowbtns">'
   +'<button type="button" class="mini-btn'+(st.point===true?" is-selected":"")+'" data-point="yes" aria-pressed="'+(st.point===true)+'">重なる</button>'
   +'<button type="button" class="mini-btn'+(st.point===false?" is-selected":"")+'" data-point="no" aria-pressed="'+(st.point===false)+'">重ならない</button>'
@@ -338,7 +343,8 @@ function render(){
  on("toggleAxisBtn",()=>{const i=st.sel.indexOf(st.angle);
   if(i>=0){st.sel.splice(i,1);s.msg="この線を外したよ。";}else{st.sel.push(st.angle);s.msg="この線を入れたよ。";}});
  document.querySelectorAll("[data-count]").forEach(b=>b.onclick=upd(()=>{st.count=b.dataset.count;s.msg="本数をえらんだよ。";}));
- on("halfBtn",()=>{st.tried=!st.tried;s.msg=st.tried?"うすく写した形を半回転したよ。重なるか見よう。":"うすく写した形を外したよ。";});
+ on("foldBtn",()=>{st.folded=!st.folded;s.msg=st.folded?"白い破線で折り返したよ。黄色の輪郭と青い輪郭を比べよう。":"折り返した形を外したよ。";});
+ on("halfBtn",()=>{const showing=st.tried&&!st.folded;st.folded=false;st.tried=!showing;s.msg=st.tried?"うすく写した形を半回転したよ。重なるか見よう。":"うすく写した形を外したよ。";});
  document.querySelectorAll("[data-point]").forEach(b=>b.onclick=upd(()=>{st.point=b.dataset.point==="yes";s.msg="半回転の答えをえらんだよ。";}));
 }
 function check(){
