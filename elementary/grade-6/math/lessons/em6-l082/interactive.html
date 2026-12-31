@@ -562,15 +562,15 @@ function render(){
   if(u2.a.n%k===0&&u2.b.n%k===0){u2.hist.push("÷"+k);u2.a=divF(u2.a,k);u2.b=divF(u2.b,k);u2.ops++;s.msg="両方を"+k+"でわったよ。";}
   else s.msg="÷"+k+" では、両方ともわりきれないよ。別の数をためそう。";
  }));
- on("undoBtn",()=>{const u2=s.subs[s.tab];if(!u2.hist.length)return;u2.hist.pop();
+ on("undoBtn",()=>{const u2=s.subs[s.tab];if(!u2.hist.length)return;u2.hist.pop();u2.ops=u2.hist.length;
   // recompute from start by replaying remaining ops
   u2.a={...SUBS[s.tab].a0};u2.b={...SUBS[s.tab].b0};
   u2.hist.forEach(x=>{const k=parseInt(x.slice(1));if(x[0]==="×"){u2.a=mulF(u2.a,k);u2.b=mulF(u2.b,k);}else{u2.a=divF(u2.a,k);u2.b=divF(u2.b,k);}});
   s.msg="1つ前にもどしたよ。";});
- on("backBtn",()=>{const u2=s.subs[s.tab];u2.a={...SUBS[s.tab].a0};u2.b={...SUBS[s.tab].b0};u2.hist=[];s.msg="はじめの比にもどしたよ。";});
+ on("backBtn",()=>{const u2=s.subs[s.tab];u2.a={...SUBS[s.tab].a0};u2.b={...SUBS[s.tab].b0};u2.hist=[];u2.ops=0;s.msg="はじめの比にもどしたよ。";});
 }
 function check(){
- const notYet=SUBS.filter((d,i)=>s.subs[i].ops===0).map((d,i)=>i===0?"①":"②");
+ const notYet=["①","②"].filter((label,i)=>s.subs[i].ops===0);
  if(notYet.length)return hint("op",notYet.join(" と ")+" がまだ操作できていないよ。タブを切りかえて進めよう。");
  const notInt=s.subs.some(u=>u.a.d!==1||u.b.d!==1);
  if(notInt)return hint("op","まだ整数の比になっていないものがあるよ。両方に同じ数をかけて、整数に直そう。");

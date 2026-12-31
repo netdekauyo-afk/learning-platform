@@ -523,7 +523,7 @@ function missHint(key,miss){
 const NAMES={base:"縮図の底辺（cm）",meas:"測った縦の長さ（cm）",
  above:"目の高さより上の部分（m）",total:"木の高さ（m）"};
 function start(){s={warn:null,selSlot:null,msg:"",pred:null,angle:30,touchedAngle:false,
- ruler:false,vals:{base:"",meas:"",above:"",total:""}};setFeedback(null,"");render();}
+ measured:false,ruler:false,vals:{base:"",meas:"",above:"",total:""}};setFeedback(null,"");render();}
 function fig95(){
  const ex=52,ey=214,tx=182,gy=234,cell=26;
  const rad=s.angle*Math.PI/180;
@@ -576,21 +576,21 @@ function render(){
  bindPred();bindPad();
  document.querySelectorAll("[data-ang]").forEach(b=>b.onclick=upd(()=>{
   s.angle=Math.min(55,Math.max(15,s.angle+parseInt(b.dataset.ang)));
-  s.touchedAngle=true;
+  s.touchedAngle=true;if(s.ruler&&s.angle===45)s.measured=true;
  }));
- on("rulerBtn",()=>{s.ruler=!s.ruler;});
+ on("rulerBtn",()=>{s.ruler=!s.ruler;if(s.ruler&&s.angle===45)s.measured=true;});
 }
 function check(){
  const miss=[];
  if(s.pred===null)miss.push("予想をえらぶこと");
  if(!s.touchedAngle)miss.push("角度の線を調節すること");
- if(!s.ruler)miss.push("ものさしを当てること");
+ if(!s.measured&&!s.ruler)miss.push("ものさしを当てること");
  if(s.vals.base==="")miss.push("縮図の底辺を入れること");
  if(s.vals.meas==="")miss.push("測った縦の長さを入れること");
  if(s.vals.above==="")miss.push("目の高さより上の部分を入れること");
  if(s.vals.total==="")miss.push("木の高さを入れること");
  if(miss.length)return missHint("main",miss);
- if(!(s.angle===45&&near("base",5)&&near("meas",5)&&near("above",10)&&near("total",11.5)))
+ if(!(s.angle===45&&near("base",5)&&Math.abs(num("meas")-5)<=0.10000001&&[10,2*num("meas")].some(v=>Math.abs(num("above")-v)<1e-8&&Math.abs(num("total")-(v+1.5))<1e-8)))
   return wrongBulk("縮尺で底辺が何cmになるか、角度の線と縦の長さ、最後に目の高さをどうするかを見直そう。");
  return correct("せいかい！10m＝1000cmで、縮尺の分母200で割ると底辺は5cmだね。"
   +"<br>角度45°の線を引いて縦を測ると5cmで、5×200＝1000cm＝10m。これが目の高さより上の部分だから、1.5mをたして木の高さは11.5mだよ。");

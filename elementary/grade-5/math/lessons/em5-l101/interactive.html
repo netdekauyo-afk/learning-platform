@@ -290,7 +290,7 @@ function check(){
  if(s.copies!==12)return hint("main","帯がいま"+(s.copies*10)+"歩分だよ。120歩分になるまで、ふやしたりへらしたりしよう。");
  if(s.vals.one===""){s.selSlot="one";return hint("main","1歩の平均が空だよ。7.2mを10歩で分けて考えよう。");}
  if(s.vals.total===""){s.selSlot="total";return hint("main","120歩のきょりが空だよ。数字を入れよう。");}
- if(Math.abs(parseFloat(s.vals.one)-0.72)<1e-9&&Math.abs(parseFloat(s.vals.total)-86.4)<1e-9)
+ if(Math.abs(parseFloat(s.vals.one)-0.72)<1e-9&&(parseFloat(s.vals.total)===86||Math.round(parseFloat(s.vals.total)*10)===864))
   return correct("せいかい！1歩の平均は 7.2÷10＝0.72m だね。"
    +"<br>120歩では 0.72×120＝86.4 で、およそ86.4mと見積もれるよ。"
    +"<br>一部の平均を使うと、全部を測らなくても全体を見積もれるんだね。");

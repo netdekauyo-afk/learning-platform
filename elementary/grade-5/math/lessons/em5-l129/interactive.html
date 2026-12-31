@@ -345,7 +345,7 @@ function check(){
   if(s.theta[d]<360)return hint("d"+d,"直径"+d+"cmの円を、印が地面にもどるまで転がそう。");
  }
  if(s.vals.ratio===""){s.selSlot="ratio";return hint("main","何倍かが空だよ。数字を入れよう。");}
- if(parseFloat(s.vals.ratio)===3.14)
+ if(Math.round(parseFloat(s.vals.ratio)*100)===314)
   return correct("せいかい！どの円も、円周は直径の約3.14倍だよ。"
    +"<br>帯は直径3つ分と、少しのあまりになるね。この約3.14を円周率というよ。");
  wrongBulk("帯が直径何こ分と、どれくらいのあまりになるかを見直そう。");

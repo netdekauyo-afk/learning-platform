@@ -228,8 +228,8 @@ function render(){
  document.querySelectorAll("[data-x]").forEach(b=>b.onclick=upd(()=>{
   s.curX=parseInt(b.dataset.x);s.seen[s.curX]=true;s.msg="";
  }));
- on("cmp2Btn",()=>{if(s.cmpMode==="2"){s.cmpMode=null;s.cmp2=false;}else{s.cmpMode="2";s.cmp2=true;}});
- on("cmp3Btn",()=>{if(s.cmpMode==="3"){s.cmpMode=null;s.cmp3=false;}else{s.cmpMode="3";s.cmp3=true;}});
+ on("cmp2Btn",()=>{if(s.cmpMode==="2"){s.cmpMode=null;}else{s.cmpMode="2";s.cmp2=true;}});
+ on("cmp3Btn",()=>{if(s.cmpMode==="3"){s.cmpMode=null;}else{s.cmpMode="3";s.cmp3=true;}});
  document.querySelectorAll("[data-choice]").forEach(b=>b.onclick=upd(()=>{
   const p=b.dataset.choice.split(":");s[p[0]]=p[1];
  }));

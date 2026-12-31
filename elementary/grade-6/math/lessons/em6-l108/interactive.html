@@ -145,9 +145,9 @@ function bindPad(onChange,lockedFn){
   if(b.dataset.digit==="."&&before===""){s.vals[s.selSlot]="0.";}
   else if(before.length<6)s.vals[s.selSlot]+=b.dataset.digit;
   else return;
-  if(onChange)onChange(s.selSlot);
+  if(onChange&&Number(before)!==Number(s.vals[s.selSlot]))onChange(s.selSlot);
  }));
- on("padDel",()=>{if(!s.selSlot){s.msg="先に□をタップしてね。";return;}if(s.vals[s.selSlot]==="")return;s.vals[s.selSlot]=s.vals[s.selSlot].slice(0,-1);if(onChange)onChange(s.selSlot);});
+ on("padDel",()=>{if(!s.selSlot){s.msg="先に□をタップしてね。";return;}if(s.vals[s.selSlot]==="")return;const before=s.vals[s.selSlot];s.vals[s.selSlot]=before.slice(0,-1);if(onChange&&Number(before)!==Number(s.vals[s.selSlot]))onChange(s.selSlot);});
 }
 function num(id){const v=parseFloat(s.vals[id]);return isFinite(v)?v:NaN;}
 function near(id,target){const v=num(id);return isFinite(v)&&Math.abs(v-target)<1e-9;}
@@ -163,7 +163,7 @@ function msgHtml(){return s.msg?'<div class="msg" role="status">'+s.msg+'</div>'
 
 const XS=[0.5,1,1.5,2,3,4,6,12];
 const NAMES={};XS.forEach((x,i)=>NAMES["v"+i]="x="+x+"のy");
-function start(){s={warn:null,selSlot:null,msg:"",vals:{coef:""},lineOn:false,curveOn:false,cmp:null};
+function start(){s={warn:null,selSlot:null,msg:"",vals:{coef:""},lineSeen:false,curveSeen:false,lineOn:false,curveOn:false,cmp:null};
  XS.forEach((x,i)=>s.vals["v"+i]="");
  setFeedback(null,"");render();}
 function entered(i){const v=parseFloat(s.vals["v"+i]);return isFinite(v)?v:null;}
@@ -221,14 +221,14 @@ function render(){
   +'<div class="g-note">□に数字を入れて、y=□÷x の式にしよう。</div></div>';
  el.stage.innerHTML=warnWrap(h,"main");
  el.controls.innerHTML=padHtml(Object.assign({},NAMES,{coef:"式の数"}));
- bindPad(id=>{if(id!=="coef"&&(s.lineOn||s.curveOn)){s.lineOn=false;s.curveOn=false;s.msg="表を直したので、仮の直線と曲線をもう一度引こう。";}});
+ bindPad(id=>{if(id!=="coef"&&(s.lineSeen||s.curveSeen)){s.lineSeen=s.curveSeen=false;s.lineOn=false;s.curveOn=false;s.msg="表を直したので、仮の直線と曲線をもう一度引こう。";}});
  on("lineBtn",()=>{
   if(!s.lineOn&&(s.vals.v1===""||s.vals.v2===""||s.vals.v3==="")){s.msg="先にx=1、1.5、2のyを表に入れよう。";return;}
-  s.lineOn=!s.lineOn;s.msg=s.lineOn?"赤い点線が仮の直線だよ。x=1.5の点と丸のところをくらべよう。":"";
+  s.lineOn=!s.lineOn;if(s.lineOn)s.lineSeen=true;s.msg=s.lineOn?"赤い点線が仮の直線だよ。x=1.5の点と丸のところをくらべよう。":"";
  });
  on("curveBtn",()=>{
   if(!s.curveOn&&XS.some((x,i)=>s.vals["v"+i]==="")){s.msg="先に表のyを全部入れて、点を8つ打とう。";return;}
-  s.curveOn=!s.curveOn;s.msg=s.curveOn?(XS.every((x,i)=>entered(i)===12/x)?"点は曲線の上にならんでいるね。xが0のところに点はないよ。":"点を曲線で結んだよ。表のyが面積12cm²になっているか、x×yでたしかめよう。"):"";
+  s.curveOn=!s.curveOn;if(s.curveOn)s.curveSeen=true;s.msg=s.curveOn?(XS.every((x,i)=>entered(i)===12/x)?"点は曲線の上にならんでいるね。xが0のところに点はないよ。":"点を曲線で結んだよ。表のyが面積12cm²になっているか、x×yでたしかめよう。"):"";
  });
  document.querySelectorAll("[data-cmp]").forEach(b=>b.onclick=upd(()=>{s.cmp=b.dataset.cmp;}));
 }
@@ -236,8 +236,8 @@ function check(){
  const miss=[];
  const blanks=XS.filter((x,i)=>s.vals["v"+i]==="");
  if(blanks.length)miss.push("x="+blanks.join("、")+"のy");
- if(!s.lineOn)miss.push("仮の直線を引く操作");
- if(!s.curveOn)miss.push("曲線を引く操作");
+ if(!s.lineSeen)miss.push("仮の直線を引く操作");
+ if(!s.curveSeen)miss.push("曲線を引く操作");
  if(!s.cmp)miss.push("x=1.5の点の位置のえらび");
  if(s.vals.coef==="")miss.push("式の数");
  if(miss.length)return hint("main","まだできていないところがあるよ。"+miss.join("、")+"をやろう。");

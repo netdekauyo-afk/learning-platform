@@ -145,9 +145,9 @@ function bindPad(onChange,lockedFn){
   if(b.dataset.digit==="."&&before===""){s.vals[s.selSlot]="0.";}
   else if(before.length<6)s.vals[s.selSlot]+=b.dataset.digit;
   else return;
-  if(onChange)onChange(s.selSlot);
+  if(onChange&&Number(before)!==Number(s.vals[s.selSlot]))onChange(s.selSlot);
  }));
- on("padDel",()=>{if(!s.selSlot){s.msg="先に□をタップしてね。";return;}if(s.vals[s.selSlot]==="")return;s.vals[s.selSlot]=s.vals[s.selSlot].slice(0,-1);if(onChange)onChange(s.selSlot);});
+ on("padDel",()=>{if(!s.selSlot){s.msg="先に□をタップしてね。";return;}if(s.vals[s.selSlot]==="")return;const before=s.vals[s.selSlot];s.vals[s.selSlot]=before.slice(0,-1);if(onChange&&Number(before)!==Number(s.vals[s.selSlot]))onChange(s.selSlot);});
 }
 function num(id){const v=parseFloat(s.vals[id]);return isFinite(v)?v:NaN;}
 function near(id,target){const v=num(id);return isFinite(v)&&Math.abs(v-target)<1e-9;}
@@ -211,11 +211,11 @@ function render(){
  on("lineBtn",()=>{
   if(!s.lineOn&&XS.some(x=>s.vals["y"+x]==="")){s.msg="先にx=2、4、6のyを表に入れて、点を3つ打とう。";return;}
   if(!s.lineOn&&!tableOk106()){s.msg="赤いマスがあるよ。表のyを直してから直線を引こう。";return;}
-  s.lineOn=!s.lineOn;if(!s.lineOn)s.extended=false;s.msg="";
+  s.lineOn=!s.lineOn;if(!s.lineOn){s.extended=false;if(s.selSlot==="y8")s.selSlot=null;}s.msg="";
  });
  on("extBtn",()=>{
   if(!s.extended&&!s.lineOn){s.msg="先に「直線を引く」をタップして、直線を引こう。";return;}
-  s.extended=!s.extended;s.msg=s.extended?"直線がx=8まで延びたよ。丸のところのyを読んで表に入れよう。":"";
+  s.extended=!s.extended;if(!s.extended&&s.selSlot==="y8")s.selSlot=null;s.msg=s.extended?"直線がx=8まで延びたよ。丸のところのyを読んで表に入れよう。":"";
  });
 }
 function check(){

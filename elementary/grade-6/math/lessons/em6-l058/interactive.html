@@ -497,7 +497,7 @@ function check(){
  const INNER=[9,9,9,9,8,8,7,6,4,0],CROSS=[10,10,10,10,10,9,8,8,6,5];
  const endsOk=s.innerEnd.every((v,j)=>v===INNER[j])&&s.crossEnd.every((v,j)=>v===CROSS[j]);
  const full=num("full");
- if(!(endsOk&&near("inCnt",69)&&near("crossCnt",17)&&near("quarter",77.5)&&full>=308&&full<=314))
+ if(!(endsOk&&near("inCnt",69)&&near("crossCnt",17)&&num("quarter")>=77&&num("quarter")<=78.5&&full>=308&&full<=314))
   return wrongBulk("段ごとのはしと、数えた数をもう一度見直そう。点だけでふれているマスのあつかいにも気をつけよう。");
  return correct("せいかい！内側のマスは69こ、またぐマスは17こだよ。"
   +"<br>またぐマスを半分として数えると、69＋17÷2＝77.5で、四分円の面積は約77.5cm²だね。"
