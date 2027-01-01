@@ -349,14 +349,14 @@ function padHtml(names){
 function bindPad(){
  document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{s.selSlot=b.dataset.slot;}));
  document.querySelectorAll("[data-digit]").forEach(b=>b.onclick=upd(()=>{
-  if(!s.selSlot)return;
+  if(!s.selSlot||!el.stage.querySelector('[data-slot="'+s.selSlot+'"]'))return;
   const before=s.vals[s.selSlot];
   if(b.dataset.digit==="."&&before.includes("."))return;
   if(b.dataset.digit==="."&&before===""){s.vals[s.selSlot]="0.";}
   else if(before.length<7)s.vals[s.selSlot]+=b.dataset.digit;
   if(s.vals[s.selSlot]!==before&&s.onValChange)s.onValChange(s.selSlot);
  }));
- on("padDel",()=>{if(!s.selSlot)return;const before=s.vals[s.selSlot];s.vals[s.selSlot]=before.slice(0,-1);if(s.vals[s.selSlot]!==before&&s.onValChange)s.onValChange(s.selSlot);});
+ on("padDel",()=>{if(!s.selSlot||!el.stage.querySelector('[data-slot="'+s.selSlot+'"]'))return;const before=s.vals[s.selSlot];s.vals[s.selSlot]=before.slice(0,-1);if(s.vals[s.selSlot]!==before&&s.onValChange)s.onValChange(s.selSlot);});
 }
 function num(id){const v=parseFloat(s.vals[id]);return isFinite(v)?v:NaN;}
 function fr(n,d){return '<span class="frac" role="img" aria-label="'+d+'分の'+n+'"><span class="fn" aria-hidden="true">'+n+'</span><span class="fd" aria-hidden="true">'+d+'</span></span>';}
@@ -369,7 +369,7 @@ function tabsHtml(labels){
  labels.forEach((l,i)=>{h+='<button type="button" class="mini-btn'+(s.tab===i?" is-selected":"")+'" data-tab="'+i+'" aria-pressed="'+(s.tab===i)+'">'+l+'</button>';});
  return h+'</div>';
 }
-function bindTabs(){document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.tab=parseInt(b.dataset.tab);s.msg="";}));}
+function bindTabs(){document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.selSlot=null;s.tab=parseInt(b.dataset.tab);s.msg="";}));}
 
 
 const NAMES={a1n:"分子",a1d:"分母",a2:"答え",a3:"答え"};
@@ -386,7 +386,7 @@ const QS=[
 ];
 function start(){
  s={warn:null,selSlot:null,msg:"",tab:0,vals:{a1n:"",a1d:"",a2:"",a3:""},
-    op:[false,false,false],expr:[null,null,null]};
+    seen:[false,false,false],op:[false,false,false],expr:[null,null,null]};
  setFeedback(null,"");render();
 }
 function tapeHtml(i){
@@ -435,9 +435,9 @@ function render(){
   +'</div>'
   +warnWrap('<div class="panel"><div class="panel-title">式をえらぼう</div>'
   +'<div class="cand">'
-  +q.exprs.map(e=>'<button type="button" class="mini-btn'+(s.expr[i]===e.id?" is-selected":"")+'" data-expr="'+e.id+'" aria-pressed="'+(s.expr[i]===e.id)+'"'+(s.op[i]?"":" disabled")+'>'+e.html+'</button>').join("")
+  +q.exprs.map(e=>'<button type="button" class="mini-btn'+(s.expr[i]===e.id?" is-selected":"")+'" data-expr="'+e.id+'" aria-pressed="'+(s.expr[i]===e.id)+'"'+(s.seen[i]?"":" disabled")+'>'+e.html+'</button>').join("")
   +'</div>'
-  +(s.op[i]?"":'<div class="g-note">先にテープを分けて見よう</div>')
+  +(s.seen[i]?"":'<div class="g-note">先にテープを分けて見よう</div>')
   +ansHtml(i)+'</div>',"ans");
  if(s.msg)h+='<div class="msg">'+s.msg+'</div>';
  el.stage.innerHTML=h;
@@ -445,13 +445,8 @@ function render(){
  bindPad();bindTabs();
  on("opBtn",()=>{
   s.op[i]=!s.op[i];
-  if(!s.op[i]){
-   s.expr[i]=null;
-   if(i===0){s.vals.a1n="";s.vals.a1d="";}
-   if(i===1)s.vals.a2="";
-   if(i===2)s.vals.a3="";
-  }
-  s.msg=s.op[i]?"テープを分けて見たよ。式をえらぼう。":"分けるのをやめたよ。この問題の式と答えも消えたよ。";
+  if(s.op[i])s.seen[i]=true;
+  s.msg=s.op[i]?"テープを分けて見たよ。式をえらぼう。":"分けるのをやめたよ。";
  });
  document.querySelectorAll("[data-expr]").forEach(b=>b.onclick=upd(()=>{
   s.expr[i]=b.dataset.expr;
@@ -461,15 +456,15 @@ function render(){
 function check(){
  const missing=[];
  QS.forEach((q,i)=>{
-  if(!s.op[i])missing.push(q.tab+"のテープを分ける操作");
+  if(!s.seen[i])missing.push(q.tab+"のテープを分ける操作");
   else if(!s.expr[i])missing.push(q.tab+"の式");
   else if(i===0&&(s.vals.a1n===""||s.vals.a1d===""))missing.push(q.tab+"の答え");
   else if(i===1&&s.vals.a2==="")missing.push(q.tab+"の答え");
   else if(i===2&&s.vals.a3==="")missing.push(q.tab+"の答え");
  });
  if(missing.length)return hint("ans","まだできていないところがあるよ："+missing.join("、")+"。タブをきりかえてやろう。");
- if(s.vals.a1n.includes(".")||s.vals.a1d.includes("."))
-  return hint("ans","問題1は小数ではなく、分数で答えよう。分子と分母に整数を入れよう。");
+ if(!Number.isInteger(num("a1n"))||!Number.isInteger(num("a1d")))
+  return hint("ans","問題1は分子と分母に整数を入れよう。");
  const okAll=s.expr.every(e=>e==="ok")&&equivFrac("a1n","a1d",3,5)
   &&Math.abs(num("a2")-21)<1e-9&&Math.abs(num("a3")-45)<1e-9;
  if(!okAll)

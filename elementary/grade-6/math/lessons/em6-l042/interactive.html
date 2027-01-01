@@ -329,7 +329,11 @@ const el={stage:document.getElementById("stage"),feedback:document.getElementByI
 function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
 let s;
 function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
-function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function hint(key,msg){s.warn=key;render();
+ if(key.startsWith("#")||key.startsWith("[")||key.startsWith(".")){
+  document.querySelectorAll(key).forEach(node=>node.classList.add("warn-box"));
+ }
+ setFeedback("wrong",msg);}
 function correct(html){setFeedback("correct",html);}
 function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
 function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
@@ -374,7 +378,7 @@ function bindTabs(){document.querySelectorAll("[data-tab]").forEach(b=>b.onclick
 
 const NAMES={n:"分子",d:"分母"};
 function start(){
- s={warn:null,selSlot:null,msg:"",vals:{n:"",d:""},pin:null,ticks:false};
+ s={warn:null,selSlot:null,msg:"",vals:{n:"",d:""},pin:null,ticks:false,seen:false};
  setFeedback(null,"");render();
 }
 function tapeHtml(color,label,len,pinKey){
@@ -415,16 +419,18 @@ function render(){
   s.msg="ピンを置いたよ。そのテープを1と見てくらべよう。";
  }));
  on("tickBtn",()=>{
-  s.ticks=!s.ticks;
+  s.ticks=!s.ticks;if(s.ticks)s.seen=true;
   s.msg=s.ticks?"両方のテープに4mごとの目盛りをつけたよ。何区間分かを数えよう。":"目盛りを消したよ。";
  });
 }
 function check(){
- if(!s.pin)return hint("ans","まだピンが置かれていないよ。もとにする長さのテープにピンを置こう。");
- if(!s.ticks)return hint("ans","まだ目盛りがついていないよ。両方に4mごとの目盛りをつけよう。");
- if(s.vals.n.includes(".")||s.vals.d.includes("."))
-  return hint("ans","小数ではなく、分数で答えよう。分子と分母に整数を入れよう。");
- if(s.vals.n===""||s.vals.d==="")return hint("ans","まだ分子と分母が入っていないよ。□をタップして数字を入れよう。");
+ if(!s.pin)return hint("[data-pin]","まだピンが置かれていないよ。もとにする長さのテープにピンを置こう。");
+ if(!s.seen)return hint("#tickBtn","まだ目盛りがついていないよ。両方に4mごとの目盛りをつけよう。");
+ for(const id of ["n","d"]){
+  const target='[data-slot="'+id+'"]';
+  if(!s.vals[id])return hint(target,(id==="n"?"分子":"分母")+"を入れよう。");
+  if(!Number.isInteger(num(id))||num(id)<=0)return hint(target,"分子と分母に正の整数を入れよう。");
+ }
  if(s.pin!=="blue"||!equivFrac("n","d",3,4))
   return wrongBulk("何倍かは、くらべられる長さ ÷ もとにする長さだよ。ピンと目盛りの区間を見直そう。");
  return correct("せいかい！青いテープ16mを1と見ると、4mの区間が4つ分だよ。"

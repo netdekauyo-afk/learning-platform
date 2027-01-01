@@ -329,7 +329,11 @@ const el={stage:document.getElementById("stage"),feedback:document.getElementByI
 function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
 let s;
 function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
-function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function hint(key,msg){s.warn=key;render();
+ if(key.startsWith("#")||key.startsWith("[")||key.startsWith(".")){
+  document.querySelectorAll(key).forEach(node=>node.classList.add("warn-box"));
+ }
+ setFeedback("wrong",msg);}
 function correct(html){setFeedback("correct",html);}
 function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
 function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
@@ -417,9 +421,9 @@ function render(){
   r.onchange=()=>{s.warn=null;setFeedback(null,"");s.msg="青いテープのはしを合わせたよ。";render();};}
 }
 function check(){
- if(!s.divided)return hint("ans","まだ赤いテープを4等分していないよ。「赤を4等分する」をタップしよう。");
- if(s.pos===0)return hint("ans","まだ青いテープをすべらせていないよ。＋やスライダーで、青のはしを赤の区間に合わせよう。");
- if(s.vals.ans==="")return hint("ans","まだ青いテープの長さが入っていないよ。□をタップして数字を入れよう。");
+ if(!s.divided)return hint("#divideBtn","まだ赤いテープを4等分していないよ。「赤を4等分する」をタップしよう。");
+ if(s.pos===0)return hint(".stepper,#posRange","まだ青いテープをすべらせていないよ。＋やスライダーで、青のはしを赤の区間に合わせよう。");
+ if(s.vals.ans==="")return hint("[data-slot]","まだ青いテープの長さが入っていないよ。□をタップして数字を入れよう。");
  if(s.pos!==3||Math.abs(num("ans")-120)>1e-9)
   return wrongBulk("青いテープが赤の何区間分になっているかと、式の計算を見直そう。");
  return correct("せいかい！赤いテープ160cmを4等分した1区間は40cmで、その3区間分が青いテープだよ。"

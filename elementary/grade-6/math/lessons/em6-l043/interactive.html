@@ -329,7 +329,11 @@ const el={stage:document.getElementById("stage"),feedback:document.getElementByI
 function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
 let s;
 function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
-function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function hint(key,msg){s.warn=key;render();
+ if(key.startsWith("#")||key.startsWith("[")||key.startsWith(".")){
+  document.querySelectorAll(key).forEach(node=>node.classList.add("warn-box"));
+ }
+ setFeedback("wrong",msg);}
 function correct(html){setFeedback("correct",html);}
 function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
 function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
@@ -379,7 +383,7 @@ const EXPRS=[
  {id:"divr",html:"24 ÷ "+fr(5,2),w:16}
 ];
 function start(){
- s={warn:null,selSlot:null,msg:"",vals:{ans:""},split:false,gather:false,expr:null};
+ s={warn:null,selSlot:null,msg:"",vals:{ans:""},split:false,gather:false,seen:false,expr:null};
  setFeedback(null,"");render();
 }
 function tapeHtml(){
@@ -408,13 +412,13 @@ function render(){
   +'<button type="button" class="mini-btn'+(s.split?" is-selected":"")+'" id="splitBtn" aria-pressed="'+s.split+'">'+(s.split?"分けるのをやめる":"24mを2つ分に分ける")+'</button>'
   +'<button type="button" class="mini-btn'+(s.gather?" is-selected":"")+'" id="gatherBtn" aria-pressed="'+s.gather+'"'+(s.split?"":" disabled")+'>'+(s.gather?"そろえるのをやめる":"5つ分をそろえる")+'</button>'
   +'</div>'
-  +(s.split?"":'<div class="g-note">先に24mを2つ分に分けよう</div>')
+  +(s.split||s.seen?"":'<div class="g-note">先に24mを2つ分に分けよう</div>')
   +'</div>'
   +warnWrap('<div class="panel"><div class="panel-title">式をえらぼう</div>'
   +'<div class="cand">'
-  +EXPRS.map(e=>'<button type="button" class="mini-btn'+(s.expr===e.id?" is-selected":"")+'" data-expr="'+e.id+'" aria-pressed="'+(s.expr===e.id)+'"'+(s.gather?"":" disabled")+'>'+e.html+'</button>').join("")
+  +EXPRS.map(e=>'<button type="button" class="mini-btn'+(s.expr===e.id?" is-selected":"")+'" data-expr="'+e.id+'" aria-pressed="'+(s.expr===e.id)+'"'+(s.seen?"":" disabled")+'>'+e.html+'</button>').join("")
   +'</div>'
-  +(s.gather?"":'<div class="g-note">5つ分をそろえてから式をえらぼう</div>')
+  +(s.seen?"":'<div class="g-note">5つ分をそろえてから式をえらぼう</div>')
   +'<div class="exprline"><span>全体は</span>'+slotHtml("ans","全体の長さ")+'<span>m</span></div></div>',"ans");
  if(s.msg)h+='<div class="msg">'+s.msg+'</div>';
  el.stage.innerHTML=h;
@@ -422,13 +426,13 @@ function render(){
  bindPad();
  on("splitBtn",()=>{
   s.split=!s.split;
-  if(!s.split){s.gather=false;s.expr=null;s.vals.ans="";}
-  s.msg=s.split?"24mを2つ分に分けたよ。1つ分の長さが見えたね。":"分けるのをやめたよ。式と答えも消えたよ。";
+  if(!s.split)s.gather=false;
+  s.msg=s.split?"24mを2つ分に分けたよ。1つ分の長さが見えたね。":"分けるのをやめたよ。";
  });
  on("gatherBtn",()=>{
   s.gather=!s.gather;
-  if(!s.gather){s.expr=null;s.vals.ans="";}
-  s.msg=s.gather?"5つ分をそろえたよ。全体は1つ分の何倍かな。式をえらぼう。":"そろえるのをやめたよ。式と答えも消えたよ。";
+  if(s.gather)s.seen=true;
+  s.msg=s.gather?"5つ分をそろえたよ。全体は1つ分の何倍かな。式をえらぼう。":"そろえるのをやめたよ。";
  });
  document.querySelectorAll("[data-expr]").forEach(b=>b.onclick=upd(()=>{
   s.expr=b.dataset.expr;
@@ -436,10 +440,10 @@ function render(){
  }));
 }
 function check(){
- if(!s.split)return hint("ans","まだ24mを2つ分に分けていないよ。「24mを2つ分に分ける」をタップしよう。");
- if(!s.gather)return hint("ans","まだ5つ分をそろえていないよ。「5つ分をそろえる」をタップしよう。");
- if(!s.expr)return hint("ans","まだ式がえらばれていないよ。式をえらぼう。");
- if(s.vals.ans==="")return hint("ans","まだ全体の長さが入っていないよ。□をタップして数字を入れよう。");
+ if(!s.split&&!s.seen)return hint("#splitBtn","まだ24mを2つ分に分けていないよ。「24mを2つ分に分ける」をタップしよう。");
+ if(!s.seen)return hint("#gatherBtn","まだ5つ分をそろえていないよ。「5つ分をそろえる」をタップしよう。");
+ if(!s.expr)return hint("[data-expr]","まだ式がえらばれていないよ。式をえらぼう。");
+ if(s.vals.ans==="")return hint("[data-slot]","まだ全体の長さが入っていないよ。□をタップして数字を入れよう。");
  if(s.expr!=="div"||Math.abs(num("ans")-60)>1e-9)
   return wrongBulk("全体は24mの部分より長くなるはずだよ。えらんだ式で求まる長さの帯を見直そう。");
  return correct("せいかい！24mを2つ分に分けると1つ分は12mで、全体はその5つ分だよ。"

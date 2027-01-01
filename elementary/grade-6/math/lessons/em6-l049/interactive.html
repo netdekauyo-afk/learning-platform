@@ -378,14 +378,14 @@ function padHtml(names){
 function bindPad(){
  document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{s.selSlot=b.dataset.slot;}));
  document.querySelectorAll("[data-digit]").forEach(b=>b.onclick=upd(()=>{
-  if(!s.selSlot)return;
+  if(!s.selSlot||!el.stage.querySelector('[data-slot="'+s.selSlot+'"]'))return;
   const before=s.vals[s.selSlot];
   if(b.dataset.digit==="."&&before.includes("."))return;
   if(b.dataset.digit==="."&&before===""){s.vals[s.selSlot]="0.";}
   else if(before.length<7)s.vals[s.selSlot]+=b.dataset.digit;
   if(s.vals[s.selSlot]!==before&&s.onValChange)s.onValChange(s.selSlot);
  }));
- on("padDel",()=>{if(!s.selSlot)return;const before=s.vals[s.selSlot];s.vals[s.selSlot]=before.slice(0,-1);if(s.vals[s.selSlot]!==before&&s.onValChange)s.onValChange(s.selSlot);});
+ on("padDel",()=>{if(!s.selSlot||!el.stage.querySelector('[data-slot="'+s.selSlot+'"]'))return;const before=s.vals[s.selSlot];s.vals[s.selSlot]=before.slice(0,-1);if(s.vals[s.selSlot]!==before&&s.onValChange)s.onValChange(s.selSlot);});
 }
 function num(id){const v=parseFloat(s.vals[id]);return isFinite(v)?v:NaN;}
 function tabsHtml(labels){
@@ -393,7 +393,7 @@ function tabsHtml(labels){
  labels.forEach((l,i)=>{h+='<button type="button" class="mini-btn'+(s.tab===i?" is-selected":"")+'" data-tab="'+i+'" aria-pressed="'+(s.tab===i)+'">'+l+'</button>';});
  return h+'</div>';
 }
-function bindTabs(){document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.tab=parseInt(b.dataset.tab);s.msg="";}));}
+function bindTabs(){document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.selSlot=null;s.tab=parseInt(b.dataset.tab);s.msg="";}));}
 
 const ITEMS=[
  {id:"relay",tab:"① リレー",short:"リレー",title:"3人のリレーの順番",
@@ -455,7 +455,7 @@ function render(){
   s.place[it.id]=b.dataset.place;s.msg="箱に入れたよ。";
  }));
  document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=upd(()=>{
-  s.tab=ITEMS.findIndex(x=>x.id===b.dataset.goto);s.msg="";
+  s.selSlot=null;s.tab=ITEMS.findIndex(x=>x.id===b.dataset.goto);s.msg="";
  }));
 }
 function check(){

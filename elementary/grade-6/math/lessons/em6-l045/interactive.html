@@ -405,7 +405,7 @@ function figHtml(){
  return g+'</svg>';
 }
 function render(){
- let h='<div class="panel"><div class="panel-title">試合をするチームを結ぼう</div>'
+ let h='<div class="panel'+(s.warn==="teams"?" warn-box":"")+'"><div class="panel-title">試合をするチームを結ぼう</div>'
   +figHtml()
   +'<div class="g-note">'+(s.sel?teamBy(s.sel).name+"チームをえらんだよ。相手の丸をタップしよう":"丸をタップして、1つ目のチームをえらぼう")+'</div>';
  if(s.lines.length){
@@ -431,7 +431,7 @@ function render(){
     s.msg="その2つのチームはもう結ばれているよ。重なった線は、試合としては数えないよ。";
    }else{
     s.lines.push(k);
-    if(s.dup===k)s.dup=null;
+    s.dup=null;
     s.msg="線で結んだよ。ほかの組み合わせも結ぼう。";
    }
    s.sel=null;
@@ -452,7 +452,7 @@ function render(){
 }
 function check(){
  if(s.lines.length<6)
-  return hint("ans","まだ結んでいない組み合わせがあるよ。どの2つのチームも1回ずつ結ぼう。");
+  return hint("teams","まだ結んでいない組み合わせがあるよ。どの2つのチームも1回ずつ結ぼう。");
  if(s.vals.ans==="")return hint("ans","まだ試合数が入っていないよ。□をタップして数字を入れよう。");
  if(Math.abs(num("ans")-6)>1e-9)
   return wrongBulk("結んだ線を数え直そう。重なった線は数えないよ。");
