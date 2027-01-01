@@ -490,8 +490,9 @@ function correctBox(v){return v<10?0:v<20?1:v<30?2:3;}
 function check(){
  const rest=s.placed.filter(p=>p===null).length;
  if(rest>0)return hint("fig","札があと"+rest+"枚残っているよ。全部の札を箱に入れよう。");
- if(["f0","f1","f2","f3","total"].some(id=>s.vals[id]===""))
-  return hint("calc","度数と合計の□に、全部数を入れよう。");
+ if(["f0","f1","f2","f3"].some(id=>s.vals[id]===""))
+  return hint("fig","それぞれの階級の度数の□に数を入れよう。");
+ if(s.vals.total==="")return hint("calc","度数の合計の□に数を入れよう。");
  const boundaryWrong=CARDS.some((v,i)=>[10,20,30].includes(v)&&s.placed[i]!==correctBox(v));
  if(boundaryWrong)
   return hint("fig","境目の数に気をつけよう。階級は、下のはしの数をふくんで、上のはしの数をふくまないよ。境目の札の置き場所を見直そう。");

@@ -451,7 +451,7 @@ function figPrism(){
  g+='<polygon points="'+P(A)+' '+P(A2)+' '+P(B2)+' '+P(B)+'" fill="rgba(92,200,255,.16)" stroke="#8AA3BC" stroke-width="2"/>';
  g+='<polygon points="'+P(A2)+' '+P(B2)+' '+P(C2)+'" fill="rgba(255,255,255,.06)" stroke="#fff" stroke-width="2.5"/>';
  g+='<polygon points="'+P(A)+' '+P(B)+' '+P(C)+'" fill="'+(s.overlay?"rgba(62,156,87,.75)":"rgba(92,200,255,.30)")+'" stroke="#fff" stroke-width="2.5"/>';
- if(s.overlay)g+='<text x="88" y="176">底面</text>';
+ if(s.overlay)g+='<g pointer-events="none"><path d="M48 210 L90 158" stroke="white" stroke-width="1.6"/><circle cx="90" cy="158" r="3" fill="white"/><text x="10" y="220" style="font-size:17px">底面</text></g>';
  const edge=(id,p,q,label,lx,ly)=>{
   const sel=s.edge===id;
   return '<g class="tap" data-edge="'+id+'" tabindex="0" role="button" aria-label="'+label+'の辺'+(sel?"。えらんである":"")+'">'
@@ -482,12 +482,12 @@ function render(){
  bindPad();
  document.querySelectorAll("[data-diag]").forEach(g=>g.onclick=upd(()=>{s.diag=g.dataset.diag;}));
  document.querySelectorAll("[data-edge]").forEach(g=>g.onclick=upd(()=>{s.edge=g.dataset.edge;}));
- on("overlayBtn",()=>{s.overlay=!s.overlay;});
+ on("overlayBtn",()=>{s.overlay=!s.overlay;if(s.overlay)s.seenoverlay=true;});
  bindSvgKeys(".tap");
 }
 function check(){
  if(s.diag===null)return hint("diag","長方形の対角線をタップしてえらぼう。");
- if(!s.overlay)return hint("prism","底面を手前の三角形の面に重ねよう。");
+ if(!s.seenoverlay)return hint("prism","底面を手前の三角形の面に重ねよう。");
  if(s.edge===null)return hint("prism","三角形の面と面の間をつなぐ辺をタップしてえらぼう。");
  if(s.vals.base===""||s.vals.vol==="")return hint("calc","底面積と体積の□に、全部数を入れよう。");
  const ok=s.diag==="a"&&s.edge==="10"&&near("base",12)&&near("vol",120);

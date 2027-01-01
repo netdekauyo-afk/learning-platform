@@ -512,7 +512,7 @@ function render(){
  el.stage.innerHTML=h+(s.msg?'<div class="msg">'+s.msg+'</div>':"");
  el.controls.innerHTML=padHtml(NAMES);
  bindPad();bindSvgKeys("[data-bar]");
- on("levelBtn",()=>{s.leveled=!s.leveled;s.msg="";});
+ on("levelBtn",()=>{s.leveled=!s.leveled;if(s.leveled)s.seenleveled=true;s.msg="";});
  document.querySelectorAll("[data-pin]").forEach(b=>b.onclick=upd(()=>{s.pinMode=b.dataset.pin;s.msg="";}));
  document.querySelectorAll("[data-bar]").forEach(b=>b.onclick=upd(()=>{
   const parts=b.dataset.bar.split("-"),gname=parts[0],idx=parseInt(parts[1]);
@@ -523,7 +523,7 @@ function render(){
  document.querySelectorAll("[data-judge]").forEach(b=>b.onclick=upd(()=>{s.judge=b.dataset.judge;}));
 }
 function check(){
- if(!s.leveled)return hint("fig","ならして平均の線を引いてみよう。");
+ if(!s.seenleveled)return hint("fig","ならして平均の線を引いてみよう。");
  for(const k of Object.keys(PINLAB))
   if(s.pins[k]===null)return hint("pins",PINLAB[k]+"にピンを置こう。");
  if(["aMean","bMean","aRange","bRange"].some(id=>s.vals[id]===""))

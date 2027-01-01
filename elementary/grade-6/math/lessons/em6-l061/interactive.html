@@ -349,6 +349,7 @@ svg.fig text{font-size:14px}
 .pairchip{border:2.5px solid var(--yellow);border-radius:999px;padding:7px 16px;font-weight:900;background:rgba(244,201,93,.15);font-size:1.1rem}
 .methodbtn{text-align:left;line-height:1.35}
 svg.fig text{font-size:14px}
+@media(max-width:540px){.choicegrid .methodbtn{flex-basis:100%;overflow-wrap:anywhere}}
 </style>
 </head>
 <body>
@@ -428,18 +429,18 @@ function start(){
  setFeedback(null,"");render();
 }
 function figA(){
- const cx=132,cy=138,R=102,r=68,ix=s.innerIn?cx:292;
+ const cx=114,cy=138,R=102,r=68,ix=s.innerIn?cx:296;
  let g='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="rgba(92,200,255,.45)" stroke="#fff" stroke-width="2.5"/>';
  if(s.exprA==="circ"){
   g+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(R+7)+'" fill="none" stroke="#F4C95D" stroke-width="5" stroke-dasharray="10 7"/>';
-  g+='<text x="'+cx+'" y="24" text-anchor="middle" fill="#F4C95D">まわりの長さ</text>';
+  g+='<text x="'+cx+'" y="24" text-anchor="middle" style="fill:#F4C95D">まわりの長さ</text>';
  }
  g+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+R*0.707)+'" y2="'+(cy-R*0.707)+'" stroke="#fff" stroke-width="2.5"/>';
- g+='<text x="'+(cx-92)+'" y="'+(cy-64)+'">6cm</text>';
+ g+='<text x="'+(cx+66)+'" y="'+(cy-99)+'">6cm</text>';
  g+='<g class="tap" id="innerTap" tabindex="0" role="button" aria-label="内側の円。タップすると'+(s.innerIn?"外へもどる":"真ん中へ入る")+'">'
    +'<circle cx="'+ix+'" cy="'+cy+'" r="'+r+'" fill="'+(s.innerIn?"#132030":"rgba(244,201,93,.55)")+'" stroke="#F4C95D" stroke-width="3"/>'
    +'<line x1="'+ix+'" y1="'+cy+'" x2="'+(ix+r*0.707)+'" y2="'+(cy+r*0.707)+'" stroke="#fff" stroke-width="2.5"/>'
-   +'<text x="'+(ix+30)+'" y="'+(cy+48)+'">4cm</text>'
+   +'<text x="'+(ix-49)+'" y="'+(cy+24)+'">4cm</text>'
    +'<circle cx="'+ix+'" cy="'+cy+'" r="4.5" fill="#fff"/></g>';
  g+='<circle cx="'+cx+'" cy="'+cy+'" r="4.5" fill="#fff"/>';
  const state=s.innerIn?"内側の円が真ん中に入って、ドーナツの形になっている。":"内側の円はまだ外にある。";
@@ -450,8 +451,8 @@ function figB(){
  let g='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="rgba(255,255,255,.05)" stroke="#fff" stroke-width="2.5" stroke-dasharray="'+(s.folded?"7 6":"0")+'"/>';
  g+='<path d="M'+(cx-R)+','+cy+' A'+R+','+R+' 0 0 1 '+(cx+R)+','+cy+' Z" fill="rgba(92,200,255,.55)" stroke="#fff" stroke-width="2.5"/>';
  if(s.folded){
-  g+='<path d="M'+(cx-R)+','+cy+' A'+R+','+R+' 0 0 1 '+(cx+R)+','+cy+' Z" fill="rgba(244,201,93,.45)" stroke="#F4C95D" stroke-width="2.5" transform="translate(0,-10)"/>';
-  g+='<text x="'+cx+'" y="'+(cy-52)+'" text-anchor="middle">折った半分が重なっている</text>';
+  g+='<path d="M'+(cx-R)+','+cy+' A'+R+','+R+' 0 0 1 '+(cx+R)+','+cy+' Z" fill="rgba(244,201,93,.45)" stroke="#F4C95D" stroke-width="2.5"/>';
+  g+='<text x="'+cx+'" y="'+(cy-52)+'" text-anchor="middle" style="paint-order:stroke;stroke:#132030;stroke-width:4px">重なった半円</text>';
  }
  g+='<g class="tap" id="foldTap" tabindex="0" role="button" aria-label="円の下半分。タップすると'+(s.folded?"開く":"半分に折る")+'">'
    +'<path d="M'+(cx-R)+','+cy+' A'+R+','+R+' 0 0 0 '+(cx+R)+','+cy+' Z" fill="rgba(255,255,255,.02)"/></g>';
@@ -486,8 +487,8 @@ function render(){
  el.stage.innerHTML=h+(s.msg?'<div class="msg">'+s.msg+'</div>':"");
  el.controls.innerHTML=padHtml(NAMES);
  bindPad();bindTabs();
- const toggleInner=()=>{s.innerIn=!s.innerIn;};
- const toggleFold=()=>{s.folded=!s.folded;};
+ const toggleInner=()=>{s.innerIn=!s.innerIn;if(s.innerIn)s.seeninnerIn=true;};
+ const toggleFold=()=>{s.folded=!s.folded;if(s.folded)s.seenfolded=true;};
  on("innerBtn",toggleInner);on("foldBtn",toggleFold);
  const it=document.getElementById("innerTap");if(it)it.onclick=upd(toggleInner);
  const ft=document.getElementById("foldTap");if(ft)ft.onclick=upd(toggleFold);
@@ -500,10 +501,10 @@ function render(){
  }));
 }
 function check(){
- if(!s.innerIn){s.tab=0;return hint("figA","ドーナツの形では、内側の円を真ん中へ入れよう。");}
+ if(!s.seeninnerIn){s.tab=0;return hint("figA","ドーナツの形では、内側の円を真ん中へ入れよう。");}
  if(s.exprA===null){s.tab=0;return hint("calcA","ドーナツの形の面積を求める式をえらぼう。");}
  if(s.vals.ansA===""){s.tab=0;return hint("calcA","ドーナツの形の面積の□に数を入れよう。");}
- if(!s.folded){s.tab=1;return hint("figB","半円の形では、円を半分に折ろう。");}
+ if(!s.seenfolded){s.tab=1;return hint("figB","半円の形では、円を半分に折ろう。");}
  if(s.exprB===null){s.tab=1;return hint("calcB","半円の形の面積を求める式をえらぼう。");}
  if(s.vals.ansB===""){s.tab=1;return hint("calcB","半円の形の面積の□に数を入れよう。");}
  const ok=s.exprA==="ok"&&near("ansA",62.8)&&s.exprB==="ok"&&near("ansB",56.52);

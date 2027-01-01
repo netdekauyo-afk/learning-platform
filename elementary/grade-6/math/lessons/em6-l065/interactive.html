@@ -356,7 +356,7 @@ svg.fig text{font-size:14px}
 <section class="card" aria-label="小学6年算数・第65時限">
 <header class="header">
 <span id="badge" class="badge">小学6年算数・第65時限</span>
-<h1 id="question" class="question">よこ6cm、たて8cmの長方形から、右上のよこ3cm、たて4cmの長方形が欠けた形を底面とする角柱で、おく行きは5cmだよ。体積を求めよう。</h1>
+<h1 id="question" class="question">よこ8cm、たて6cmの長方形から、右上のよこ4cm、たて3cmの長方形が欠けた形を底面とする角柱で、おく行きは5cmだよ。体積を求めよう。</h1>
 <p id="guide" class="guide">分け方をえらんで色分けし、分け方に合う式をえらぼう。</p>
 </header>
 <div id="stage" class="stage"></div>
@@ -422,15 +422,15 @@ function choiceBtn(attr,val,label,sel){return '<button type="button" class="mini
 const NAMES={face:"前の面の面積",vol:"体積"};
 const SPLITS=[["v","たてに分ける"],["h","よこに分ける"],["o","大きな長方形から引く"]];
 const EXPRS={
- v:[["w1","6×8＋3×4"],["ok","（6−3）×8＋3×4"],["w2","3×4＋3×4"]],
- h:[["w1","6×4＋6×4"],["w2","6×5＋3×4"],["ok","6×4＋3×4"]],
- o:[["ok","6×8−3×4"],["w1","6×8＋3×4"],["w2","（6−3）×（8−4）"]]};
+ v:[["w1","8×6＋4×3"],["ok","（8−4）×6＋4×3"],["w2","4×3＋4×3"]],
+ h:[["w1","8×3＋8×3"],["w2","8×5＋4×3"],["ok","8×3＋4×3"]],
+ o:[["ok","8×6−4×3"],["w1","8×6＋4×3"],["w2","（8−4）×（6−3）"]]};
 function start(){
  s={warn:null,selSlot:null,msg:"",split:null,expr:null,vals:{face:"",vol:""}};
  setFeedback(null,"");render();
 }
 function fig65(){
- const x=86,y=52,sc=31,W=6*sc,H=8*sc,nw=3*sc,nh=4*sc,dx=42,dy=-26;
+ const x=62,y=54,sc=28,W=8*sc,H=6*sc,nw=4*sc,nh=3*sc,dx=42,dy=-26;
  const L=(ox,oy)=>[[ox,oy],[ox+W-nw,oy],[ox+W-nw,oy+nh],[ox+W,oy+nh],[ox+W,oy+H],[ox,oy+H]]
    .map(p=>p[0]+","+p[1]).join(" ");
  let g='<polygon points="'+L(x+dx,y+dy)+'" fill="rgba(255,255,255,.05)" stroke="#8AA3BC" stroke-width="2"/>';
@@ -453,15 +453,15 @@ function fig65(){
   g+='<polygon points="'+L(x,y)+'" fill="rgba(92,200,255,.35)"/>';
  }
  g+='<polygon points="'+L(x,y)+'" fill="none" stroke="#fff" stroke-width="2.5"/>';
- g+='<text x="'+(x+W/2)+'" y="'+(y+H+28)+'" text-anchor="middle">6cm</text>';
- g+='<text x="'+(x-12)+'" y="'+(y+H/2)+'" text-anchor="end">8cm</text>';
- g+='<text x="'+(x+(W-nw)/2)+'" y="'+(y-12)+'" text-anchor="middle">3cm</text>';
- g+='<text x="'+(x+W+12)+'" y="'+(y+nh/2)+'">4cm</text>';
- g+='<text x="'+(x+W-nw/2)+'" y="'+(y+nh/2)+'" text-anchor="middle">欠けた部分</text>';
- g+='<text x="'+(x+W+2)+'" y="'+(y+H+28)+'">おく行き5cm</text>';
+ g+='<text x="'+(x+W/2)+'" y="'+(y+H+28)+'" text-anchor="middle">8cm</text>';
+ g+='<text x="'+(x-12)+'" y="'+(y+H/2)+'" text-anchor="end">6cm</text>';
+ g+='<text x="'+(x+W-nw/2)+'" y="'+(y-36)+'" text-anchor="middle">4cm</text>';
+ g+='<text x="'+(x+W+12)+'" y="'+(y+nh/2)+'">3cm</text>';
+ g+='<text x="'+(x+W-nw/2)+'" y="'+(y+nh/2)+'" text-anchor="middle" style="paint-order:stroke;stroke:#192839;stroke-width:4px">欠けた部分</text>';
+ g+='<text x="'+(x+W-13)+'" y="'+(y+H+28)+'">おく行き5cm</text>';
  const state=s.split==="v"?"たてに分けて色分けしてある。":s.split==="h"?"よこに分けて色分けしてある。"
   :s.split==="o"?"大きな長方形と欠けた部分が色分けしてある。":"分け方はまだえらんでいない。";
- return '<svg class="fig" viewBox="0 0 372 352" role="img" aria-label="よこ6cm、たて8cmの長方形から右上のよこ3cm、たて4cmが欠けた形を底面とする角柱の図。おく行きは5cm。'+state+'">'+g+'</svg>';
+ return '<svg class="fig" viewBox="0 0 372 274" role="img" aria-label="よこ8cm、たて6cmの長方形から右上のよこ4cm、たて3cmが欠けた形を底面とする角柱の図。おく行きは5cm。'+state+'">'+g+'</svg>';
 }
 function render(){
  let h=warnWrap('<div class="panel"><div class="panel-title">前の面の分け方をえらぼう</div>'
@@ -480,10 +480,10 @@ function render(){
  el.controls.innerHTML=padHtml(NAMES);
  bindPad();
  document.querySelectorAll("[data-split]").forEach(b=>b.onclick=upd(()=>{
-  if(s.split!==b.dataset.split){s.split=b.dataset.split;s.expr=null;s.vals={face:"",vol:""};s.selSlot=null;}
+  if(s.split!==b.dataset.split){s.split=b.dataset.split;s.expr=null;s.selSlot=null;}
  }));
  document.querySelectorAll("[data-expr]").forEach(b=>b.onclick=upd(()=>{
-  if(s.expr!==b.dataset.expr){s.expr=b.dataset.expr;s.vals={face:"",vol:""};s.selSlot=null;}
+  if(s.expr!==b.dataset.expr){s.expr=b.dataset.expr;s.selSlot=null;}
  }));
 }
 function check(){

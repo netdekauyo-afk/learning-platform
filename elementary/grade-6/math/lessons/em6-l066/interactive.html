@@ -460,7 +460,7 @@ function halfEnd(cx,cy,r,flip,fill,stroke,dash){
 function fig66(){
  let g="";
  if(s.tab===0){
-  const cy=s.combined?105:78, cy2=s.combined?105:158;
+  const cy=s.combined?105:82, cy2=s.combined?105:196;
   g+='<path d="M70,'+(cy-52)+' L268,'+(cy-52)+' L268,'+(cy+52)+' L70,'+(cy+52)+' Z" fill="rgba(92,200,255,.16)" stroke="none"/>';
   g+='<line x1="70" y1="'+(cy-52)+'" x2="268" y2="'+(cy-52)+'" stroke="#5CC8FF" stroke-width="2.5"/>';
   g+='<line x1="70" y1="'+(cy+52)+'" x2="268" y2="'+(cy+52)+'" stroke="#5CC8FF" stroke-width="2.5"/>';
@@ -471,8 +471,8 @@ function fig66(){
   g+='<line x1="70" y1="'+(cy2+52)+'" x2="268" y2="'+(cy2+52)+'" stroke="#F4C95D" stroke-width="2.5"/>';
   g+=halfEnd(70,cy2,52,true,"rgba(244,201,93,.5)","#fff",false);
   g+=halfEnd(268,cy2,52,true,"none","#F4C95D",true);
-  g+='<line x1="70" y1="222" x2="268" y2="222" stroke="#fff" stroke-width="2"/><text x="169" y="240" text-anchor="middle">長さ10cm</text>';
-  g+='<text x="34" y="110" text-anchor="middle">直</text><text x="34" y="130" text-anchor="middle">径</text><text x="34" y="150" text-anchor="middle">8cm</text>';
+  g+='<line x1="70" y1="262" x2="268" y2="262" stroke="#fff" stroke-width="2"/><text x="169" y="284" text-anchor="middle">長さ10cm</text>';
+  g+='<text x="76" y="19" text-anchor="middle" style="font-size:17px">直径8cm</text>';
  }else{
   const layers=s.stacked?7:1;
   for(let i=layers-1;i>=0;i--){
@@ -488,7 +488,7 @@ function fig66(){
  }
  const state=s.tab===0?(s.combined?"2つの半分が合わさって、元の円柱にもどっている。":"2つの半分は、はなれている。")
   :(s.stacked?"半円の底面が長さの分だけ積み上がっている。":"半円の底面が1枚だけ置いてある。");
- return '<svg class="fig" viewBox="0 0 360 248" role="img" aria-label="直径8cm、長さ10cmの半円柱の図。'+state+'">'+g+'</svg>';
+ return '<svg class="fig" viewBox="0 0 360 296" role="img" aria-label="直径8cm、長さ10cmの半円柱の図。'+state+'">'+g+'</svg>';
 }
 function render(){
  let h='<div class="panel"><div class="panel-title">2つの見方を切りかえよう</div>'
@@ -508,13 +508,13 @@ function render(){
  el.stage.innerHTML=h+(s.msg?'<div class="msg">'+s.msg+'</div>':"");
  el.controls.innerHTML=padHtml(NAMES);
  bindPad();bindTabs();
- on("combineBtn",()=>{s.combined=!s.combined;});
- on("stackBtn",()=>{s.stacked=!s.stacked;});
+ on("combineBtn",()=>{s.combined=!s.combined;if(s.combined)s.seencombined=true;});
+ on("stackBtn",()=>{s.stacked=!s.stacked;if(s.stacked)s.seenstacked=true;});
  document.querySelectorAll("[data-expr]").forEach(b=>b.onclick=upd(()=>{s.expr=parseInt(b.dataset.expr);}));
 }
 function check(){
- if(!s.combined)return hint("fig","「2つ合わせて元にもどす」の見方で、もう半分を合わせてみよう。");
- if(!s.stacked)return hint("fig","「半円の底面積を積み上げる」の見方で、半円を積み上げてみよう。");
+ if(!s.seencombined)return hint("fig","「2つ合わせて元にもどす」の見方で、もう半分を合わせてみよう。");
+ if(!s.seenstacked)return hint("fig","「半円の底面積を積み上げる」の見方で、半円を積み上げてみよう。");
  if(s.expr===null)return hint("calc","体積の式をえらぼう。");
  if(s.vals.ans==="")return hint("calc","体積の答えを□に入れよう。");
  if(!((s.expr===2||s.expr===3)&&near("ans",251.2)))

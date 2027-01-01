@@ -429,7 +429,7 @@ function figPlain(){
  g+='<ellipse cx="180" cy="64" rx="88" ry="26" fill="rgba(92,200,255,.45)" stroke="#fff" stroke-width="2.5"/>';
  g+='<line x1="180" y1="64" x2="268" y2="64" stroke="#F4C95D" stroke-width="3.5"/>';
  g+='<circle cx="180" cy="64" r="4.5" fill="#fff"/>';
- g+='<text x="208" y="52">半径5cm</text>';
+ g+='<text x="198" y="26">半径5cm</text>';
  g+='<text x="282" y="142">高さ10cm</text>';
  return '<svg class="fig" viewBox="0 0 360 248" role="img" aria-label="半径5cm、高さ10cmの円柱の図。">'+g+'</svg>';
 }
@@ -460,7 +460,7 @@ function figScale(){
  g+='<ellipse cx="164" cy="54" rx="80" ry="24" fill="rgba(92,200,255,.45)" stroke="#fff" stroke-width="2.5"/>';
  g+='<line x1="164" y1="54" x2="244" y2="54" stroke="#F4C95D" stroke-width="3.5"/>';
  g+='<circle cx="164" cy="54" r="4.5" fill="#fff"/>';
- g+='<text x="84" y="34">半径5cm</text>';
+ g+='<text x="88" y="21">半径5cm</text>';
  const sx=292,y0=214,y1=54;
  g+='<line x1="'+sx+'" y1="'+y0+'" x2="'+sx+'" y2="'+y1+'" stroke="#F4C95D" stroke-width="4"/>';
  for(let i=0;i<=10;i++){
@@ -494,13 +494,13 @@ function render(){
  el.stage.innerHTML=h+(s.msg?'<div class="msg">'+s.msg+'</div>':"");
  el.controls.innerHTML=padHtml(NAMES);
  bindPad();
- document.querySelectorAll("[data-view]").forEach(b=>b.onclick=upd(()=>{s.view=b.dataset.view;}));
- on("finerBtn",()=>{if(s.sectors<32)s.sectors*=2;else s.msg="もう一番細かい分け方だよ。";});
+ document.querySelectorAll("[data-view]").forEach(b=>b.onclick=upd(()=>{s.view=b.dataset.view;if(s.view==="scale")s.seenScale=true;}));
+ on("finerBtn",()=>{if(s.sectors<32){s.sectors*=2;if(s.sectors===32)s.seen32=true;}else s.msg="もう一番細かい分け方だよ。";});
  on("coarserBtn",()=>{if(s.sectors>8)s.sectors/=2;else s.msg="もう一番大きな分け方だよ。";});
 }
 function check(){
- if(s.sectors<32){s.view="sector";return hint("fig","底面をもっと細かく分けて、ならべ直した形を見よう。");}
- if(s.view!=="scale")return hint("fig","高さの目盛りの図を表示して、高さをたしかめよう。");
+ if(!s.seen32){s.view="sector";return hint("fig","底面をもっと細かく分けて、ならべ直した形を見よう。");}
+ if(!s.seenScale)return hint("fig","高さの目盛りの図を表示して、高さをたしかめよう。");
  if(s.vals.base===""||s.vals.vol==="")return hint("calc","底面積と体積の□に、全部数を入れよう。");
  const ok=near("base",78.5)&&near("vol",785);
  if(!ok)return wrongBulk("底面の円の面積と、高さを取りちがえていないか見直そう。");

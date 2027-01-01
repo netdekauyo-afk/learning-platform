@@ -511,7 +511,7 @@ function render(){
   +'<button type="button" class="mini-btn" id="step10" '+(un?"":"disabled")+'>+10</button>'
   +'<button type="button" class="mini-btn" id="step50" '+(un?"":"disabled")+'>50まで</button>'
   +'<button type="button" class="mini-btn" id="stepBack" '+(un?"":"disabled")+'>19にもどす</button></div>'
-  +'<div class="panel-title">新しい平均を帯分数で入れよう</div>'
+  +'<div class="panel-title">50にしたときの平均を帯分数で入れよう</div>'
   +'<div class="slotrow">'+slotHtml("newInt","新しい平均の整数部分")+'<span>と</span>'
   +'<span class="ansfrac">'+slotHtml("newNum","新しい平均の分子")+'<span class="barline"></span>'+slotHtml("newDen","新しい平均の分母")+'</span></div>'
   +'<div class="panel-title">動いた代表値はどれかな</div>'
@@ -544,7 +544,7 @@ function render(){
   }
   s.middle=null;s.maxVal=19;s.moved=null;
  }));
- const setMax=v=>{s.maxVal=Math.max(19,Math.min(50,v));s.msg="";};
+ const setMax=v=>{s.maxVal=Math.max(19,Math.min(50,v));if(s.maxVal===50)s.seen50=true;s.msg="";};
  on("step1",()=>setMax(s.maxVal+1));
  on("step10",()=>setMax(s.maxVal+10));
  on("step50",()=>setMax(50));
@@ -559,11 +559,13 @@ function check(){
  if(s.middle===null)return hint("fig","真ん中だと思う札に印を付けよう。");
  if(["med","modeV","mean"].some(id=>s.vals[id]===""))
   return hint("calc","かえる前の3つの数を□に入れよう。");
- if(s.maxVal!==50)return hint("slide","最大の数を50まで動かそう。");
+ if(!s.seen50)return hint("slide","最大の数を50まで動かそう。");
  if(["newInt","newNum","newDen"].some(id=>s.vals[id]===""))
-  return hint("slide","新しい平均を帯分数で入れよう。");
+  return hint("slide","50にしたときの平均を帯分数で入れよう。");
  if(s.moved===null)return hint("slide","動いた代表値をえらぼう。");
  const sorted=s.placed.map(p=>CARDS[p]).every((v,i,a)=>i===0||a[i-1]<=v);
+ if(["newNum","newDen"].some(id=>!Number.isInteger(num(id))||num(id)<=0))return hint("slide","分子と分母には、0より大きい整数を入れよう。");
+ if(!Number.isInteger(num("newInt")))return hint("slide","帯分数の左には整数を入れよう。");
  const fracOk=near("newInt",18)&&num("newDen")>num("newNum")&&num("newNum")>0
   &&Math.abs(num("newNum")/num("newDen")-3/7)<1e-9;
  const ok=sorted&&s.middle===3&&near("med",14)&&near("modeV",12)&&near("mean",14)

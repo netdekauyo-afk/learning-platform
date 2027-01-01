@@ -472,13 +472,13 @@ function render(){
  el.stage.innerHTML=h+(s.msg?'<div class="msg">'+s.msg+'</div>':"");
  el.controls.innerHTML=padHtml(NAMES);
  bindPad();
- on("auxBtn",()=>{s.aux=!s.aux;});
+ on("auxBtn",()=>{s.aux=!s.aux;if(s.aux)s.seenaux=true;});
  document.querySelectorAll("[data-arrow]").forEach(g=>g.onclick=upd(()=>{s.arrow=g.dataset.arrow;}));
  document.querySelectorAll("[data-arrowbtn]").forEach(b=>b.onclick=upd(()=>{s.arrow=b.dataset.arrowbtn;}));
  bindSvgKeys(".tap");
 }
 function check(){
- if(!s.aux)return hint("fig","補助線を入れて、底面の形を見よう。");
+ if(!s.seenaux)return hint("fig","補助線を入れて、底面の形を見よう。");
  if(s.arrow===null)return hint("arrow","底面と底面の間を表す矢印をえらぼう。");
  if(s.vals.base===""||s.vals.vol==="")return hint("calc","底面積と体積の□に、全部数を入れよう。");
  const ok=s.arrow==="8"&&near("base",16)&&near("vol",128);
