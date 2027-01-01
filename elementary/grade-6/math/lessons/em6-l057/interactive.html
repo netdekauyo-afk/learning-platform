@@ -482,8 +482,9 @@ function check(){
  if(s.vals.tri===""||s.vals.inner===""||s.vals.side===""||s.vals.outer==="")
   return hint("calc","面積と1辺の□に、計算した数を入れよう。");
  if(s.range===null)return hint("calc","円の面積が、1辺10cmの正方形の何個分ぐらいかえらぼう。");
- if(!(near("tri",50)&&near("inner",200)&&near("side",20)&&near("outer",400)&&s.range===1))
+ if(!(near("tri",50)&&near("inner",200)&&near("side",20)&&near("outer",400)))
   return wrongBulk("三角形の面積と、正方形の1辺を見直そう。");
+ if(s.range!==1)return wrongBulk("円は内側の正方形より大きいかな。外側の正方形と比べるとどうかな。面積の範囲をえらび直そう。");
  return correct("せいかい！三角形1つは10×10÷2＝50cm²で、内側の正方形は50×4＝200cm²だよ。"
   +"<br>外側の正方形は1辺が20cmで、面積は400cm²だよ。"
   +"<br>円は内側の正方形より大きく、外側の正方形より小さいから、円の面積は200cm²より大きく400cm²より小さいね。"

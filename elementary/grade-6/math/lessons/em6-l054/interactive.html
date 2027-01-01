@@ -170,14 +170,14 @@ function padHtml(names){
 function bindPad(){
  document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{s.selSlot=b.dataset.slot;}));
  document.querySelectorAll("[data-digit]").forEach(b=>b.onclick=upd(()=>{
-  if(!s.selSlot)return;
+  if(!s.selSlot||!el.stage.querySelector('[data-slot="'+s.selSlot+'"]'))return;
   const before=s.vals[s.selSlot];
   if(b.dataset.digit==="."&&before.includes("."))return;
   if(b.dataset.digit==="."&&before===""){s.vals[s.selSlot]="0.";}
   else if(before.length<7)s.vals[s.selSlot]+=b.dataset.digit;
   if(s.vals[s.selSlot]!==before&&s.onValChange)s.onValChange(s.selSlot);
  }));
- on("padDel",()=>{if(!s.selSlot)return;const before=s.vals[s.selSlot];s.vals[s.selSlot]=before.slice(0,-1);if(s.vals[s.selSlot]!==before&&s.onValChange)s.onValChange(s.selSlot);});
+ on("padDel",()=>{if(!s.selSlot||!el.stage.querySelector('[data-slot="'+s.selSlot+'"]'))return;const before=s.vals[s.selSlot];s.vals[s.selSlot]=before.slice(0,-1);if(s.vals[s.selSlot]!==before&&s.onValChange)s.onValChange(s.selSlot);});
 }
 function num(id){const v=parseFloat(s.vals[id]);return isFinite(v)?v:NaN;}
 function tabsHtml(labels){
@@ -185,7 +185,7 @@ function tabsHtml(labels){
  labels.forEach((l,i)=>{h+='<button type="button" class="mini-btn'+(s.tab===i?" is-selected":"")+'" data-tab="'+i+'" aria-pressed="'+(s.tab===i)+'">'+l+'</button>';});
  return h+'</div>';
 }
-function bindTabs(){document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.tab=parseInt(b.dataset.tab);s.msg="";}));}
+function bindTabs(){document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.selSlot=null;s.tab=parseInt(b.dataset.tab);s.msg="";}));}
 function frac(n,d){return '<span class="frac" role="img" aria-label="'+d+'分の'+n+'"><span class="fn">'+n+'</span><span class="fd">'+d+'</span></span>';}
 
 
@@ -218,7 +218,7 @@ function render(){
   let cells="";
   for(let i=0;i<4;i++)cells+='<span class="pc on" aria-hidden="true"></span>';
   for(let i=0;i<s.add;i++)cells+='<span class="pc added" aria-hidden="true"></span>';
-  const width=(4+s.add)*15;
+  const width=(4+s.add)*12.5;
   const pnl='<div class="panel"><div class="panel-title"><ruby>乙<rt>おつ</rt></ruby>の町を元にもどそう</div>'
    +'<div class="g-note"><ruby>乙<rt>おつ</rt></ruby>の町の森林は36'+km2()+'で、町の面積の'+frac(4,5)+'だよ。下の図は森林の4区画分だよ。同じ大きさの区画を<ruby>継<rt>つ</rt></ruby>ぎ足して、町全体にもどそう。図の横の長さは、<ruby>甲<rt>こう</rt></ruby>の町と同じものさしだよ。</div>'
    +'<div class="barlab"><ruby>乙<rt>おつ</rt></ruby>の森林 36'+km2()+'（4区画）</div>'
@@ -242,13 +242,13 @@ function render(){
 }
 function check(){
  const paintedCount=s.painted.filter(Boolean).length;
- if(paintedCount===0){s.tab=0;return hint("townA","<ruby>甲<rt>こう</rt></ruby>の町の区画が、まだ1つもぬられていないよ。森林の分だけぬろう。");}
+ if(paintedCount===0){s.selSlot=null;s.tab=0;return hint("townA","<ruby>甲<rt>こう</rt></ruby>の町の区画が、まだ1つもぬられていないよ。森林の分だけぬろう。");}
  if(["aD1","aD2","aUnit","aX","aY","aForest"].some(id=>s.vals[id]==="")){
-  s.tab=0;return hint("townA","<ruby>甲<rt>こう</rt></ruby>の町の式と答えの□が、まだ空のところがあるよ。");
+  s.selSlot=null;s.tab=0;return hint("townA","<ruby>甲<rt>こう</rt></ruby>の町の式と答えの□が、まだ空のところがあるよ。");
  }
- if(s.add===0){s.tab=1;return hint("townB","<ruby>乙<rt>おつ</rt></ruby>の図に、まだ区画が<ruby>継<rt>つ</rt></ruby>ぎ足されていないよ。町全体にもどるように<ruby>継<rt>つ</rt></ruby>ぎ足そう。");}
+ if(s.add===0){s.selSlot=null;s.tab=1;return hint("townB","<ruby>乙<rt>おつ</rt></ruby>の図に、まだ区画が<ruby>継<rt>つ</rt></ruby>ぎ足されていないよ。町全体にもどるように<ruby>継<rt>つ</rt></ruby>ぎ足そう。");}
  if(["bD1","bD2","bUnit","bX","bY","bTown"].some(id=>s.vals[id]==="")){
-  s.tab=1;return hint("townB","<ruby>乙<rt>おつ</rt></ruby>の町の式と答えの□が、まだ空のところがあるよ。");
+  s.selSlot=null;s.tab=1;return hint("townB","<ruby>乙<rt>おつ</rt></ruby>の町の式と答えの□が、まだ空のところがあるよ。");
  }
  const aOk=paintedCount===3&&num("aD1")===60&&num("aD2")===5&&num("aUnit")===12
   &&((num("aX")===12&&num("aY")===3)||(num("aX")===3&&num("aY")===12))&&num("aForest")===36;

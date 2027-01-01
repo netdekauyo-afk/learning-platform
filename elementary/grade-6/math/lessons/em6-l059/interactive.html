@@ -423,7 +423,7 @@ const TATE=["直径","半径","半径の半分"];
 const YOKO=["円周","半径の半分","円周の半分"];
 function start(){
  s={warn:null,selSlot:null,msg:"",vals:{areaA:"",areaB:""},
-    stage:0,tate:null,yoko:null,cardA:null,cardB:null};
+    seen64:false,stage:0,tate:null,yoko:null,cardA:null,cardB:null};
  setFeedback(null,"");render();
 }
 function divN(){return s.stage===0?8:8*Math.pow(2,s.stage-1);}
@@ -479,7 +479,7 @@ function circleFig(kind){
  let g='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="rgba(92,200,255,.14)" stroke="#5CC8FF" stroke-width="3"/>';
  if(kind==="A"){
   g+='<line x1="'+cx+'" y1="'+cy+'" x2="'+cx+'" y2="'+(cy-r)+'" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 4"/>'
-    +'<text x="'+(cx+8)+'" y="'+(cy-r/2+5)+'">半径6cm</text>';
+    +'<text x="'+cx+'" y="123" text-anchor="middle">半径6cm</text>';
  }else{
   g+='<line x1="'+(cx-r)+'" y1="'+cy+'" x2="'+(cx+r)+'" y2="'+cy+'" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 4"/>'
     +'<text x="'+cx+'" y="'+(cy+r+22)+'" text-anchor="middle">直径10cm</text>';
@@ -525,7 +525,7 @@ function render(){
  el.stage.innerHTML=h+(s.msg?'<div class="msg">'+s.msg+'</div>':"");
  el.controls.innerHTML=padHtml(NAMES);
  bindPad();
- on("divNext",()=>{if(s.stage<4)s.stage++;});
+ on("divNext",()=>{if(s.stage<4)s.stage++;if(s.stage===4)s.seen64=true;});
  on("divBack",()=>{if(s.stage>0)s.stage--;});
  document.querySelectorAll("[data-tate]").forEach(b=>b.onclick=upd(()=>{s.tate=parseInt(b.dataset.tate);}));
  document.querySelectorAll("[data-yoko]").forEach(b=>b.onclick=upd(()=>{s.yoko=parseInt(b.dataset.yoko);}));
@@ -533,7 +533,7 @@ function render(){
  document.querySelectorAll("[data-cardb]").forEach(b=>b.onclick=upd(()=>{s.cardB=parseInt(b.dataset.cardb);}));
 }
 function check(){
- if(s.stage<4)return hint("div","64等分まで、細かく分けて並べかえてみよう。");
+ if(!s.seen64)return hint("div","64等分まで、細かく分けて並べかえてみよう。");
  if(s.tate===null||s.yoko===null)return hint("div","たてとよこの長さが何にあたるか、両方えらぼう。");
  if(s.cardA===null)return hint("calcA","半径6cmの円で、公式で2回かける長さのカードをえらぼう。");
  if(s.vals.areaA==="")return hint("calcA","半径6cmの円の面積を□に入れよう。");

@@ -170,14 +170,14 @@ function padHtml(names){
 function bindPad(){
  document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{s.selSlot=b.dataset.slot;}));
  document.querySelectorAll("[data-digit]").forEach(b=>b.onclick=upd(()=>{
-  if(!s.selSlot)return;
+  if(!s.selSlot||!el.stage.querySelector('[data-slot="'+s.selSlot+'"]'))return;
   const before=s.vals[s.selSlot];
   if(b.dataset.digit==="."&&before.includes("."))return;
   if(b.dataset.digit==="."&&before===""){s.vals[s.selSlot]="0.";}
   else if(before.length<7)s.vals[s.selSlot]+=b.dataset.digit;
   if(s.vals[s.selSlot]!==before&&s.onValChange)s.onValChange(s.selSlot);
  }));
- on("padDel",()=>{if(!s.selSlot)return;const before=s.vals[s.selSlot];s.vals[s.selSlot]=before.slice(0,-1);if(s.vals[s.selSlot]!==before&&s.onValChange)s.onValChange(s.selSlot);});
+ on("padDel",()=>{if(!s.selSlot||!el.stage.querySelector('[data-slot="'+s.selSlot+'"]'))return;const before=s.vals[s.selSlot];s.vals[s.selSlot]=before.slice(0,-1);if(s.vals[s.selSlot]!==before&&s.onValChange)s.onValChange(s.selSlot);});
 }
 function num(id){const v=parseFloat(s.vals[id]);return isFinite(v)?v:NaN;}
 function tabsHtml(labels){
@@ -185,7 +185,7 @@ function tabsHtml(labels){
  labels.forEach((l,i)=>{h+='<button type="button" class="mini-btn'+(s.tab===i?" is-selected":"")+'" data-tab="'+i+'" aria-pressed="'+(s.tab===i)+'">'+l+'</button>';});
  return h+'</div>';
 }
-function bindTabs(){document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.tab=parseInt(b.dataset.tab);s.msg="";}));}
+function bindTabs(){document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.selSlot=null;s.tab=parseInt(b.dataset.tab);s.msg="";}));}
 function frac(n,d){return '<span class="frac" role="img" aria-label="'+d+'分の'+n+'"><span class="fn">'+n+'</span><span class="fd">'+d+'</span></span>';}
 
 
@@ -276,10 +276,10 @@ function render(){
  }));
 }
 function check(){
- if(s.records.length<4){s.tab=0;return hint("numbers","3けたの整数の記録がまだ全部ではないよ。百の位の数字を変えて、残りも探して記録しよう。");}
- if(s.vals.ans1===""){s.tab=0;return hint("numbers","記録した整数の数を数えて、□に何通りか入れよう。");}
- if(Object.keys(s.pairs).length<10){s.tab=1;return hint("matches","対戦表に、まだ書いていない対戦があるよ。全部の対戦に○を書こう。");}
- if(s.vals.ans2===""){s.tab=1;return hint("matches","○の数を数えて、□に何試合か入れよう。");}
+ if(s.records.length<4){s.selSlot=null;s.tab=0;return hint("numbers","3けたの整数の記録がまだ全部ではないよ。百の位の数字を変えて、残りも探して記録しよう。");}
+ if(s.vals.ans1===""){s.selSlot=null;s.tab=0;return hint("numbers","記録した整数の数を数えて、□に何通りか入れよう。");}
+ if(Object.keys(s.pairs).length<10){s.selSlot=null;s.tab=1;return hint("matches","対戦表に、まだ書いていない対戦があるよ。全部の対戦に○を書こう。");}
+ if(s.vals.ans2===""){s.selSlot=null;s.tab=1;return hint("matches","○の数を数えて、□に何試合か入れよう。");}
  if(num("ans1")!==4||num("ans2")!==10)return wrongBulk("記録した数と○の数を数え直そう。");
  return correct("せいかい！3けたの整数は102・120・201・210の4通りだね。百の位は1か2の2通り、そのあとは残りの数字の並び方で決まるよ。"
   +"<br>総当たりの試合は、対戦表の片側の○を数えて10試合だね。");

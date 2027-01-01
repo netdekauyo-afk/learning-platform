@@ -170,14 +170,14 @@ function padHtml(names){
 function bindPad(){
  document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{s.selSlot=b.dataset.slot;}));
  document.querySelectorAll("[data-digit]").forEach(b=>b.onclick=upd(()=>{
-  if(!s.selSlot)return;
+  if(!s.selSlot||!el.stage.querySelector('[data-slot="'+s.selSlot+'"]'))return;
   const before=s.vals[s.selSlot];
   if(b.dataset.digit==="."&&before.includes("."))return;
   if(b.dataset.digit==="."&&before===""){s.vals[s.selSlot]="0.";}
   else if(before.length<7)s.vals[s.selSlot]+=b.dataset.digit;
-  if(s.vals[s.selSlot]!==before&&s.onValChange)s.onValChange(s.selSlot);
+  if(s.vals[s.selSlot]!==before&&s.onValChange)s.onValChange(s.selSlot,before);
  }));
- on("padDel",()=>{if(!s.selSlot)return;const before=s.vals[s.selSlot];s.vals[s.selSlot]=before.slice(0,-1);if(s.vals[s.selSlot]!==before&&s.onValChange)s.onValChange(s.selSlot);});
+ on("padDel",()=>{if(!s.selSlot||!el.stage.querySelector('[data-slot="'+s.selSlot+'"]'))return;const before=s.vals[s.selSlot];s.vals[s.selSlot]=before.slice(0,-1);if(s.vals[s.selSlot]!==before&&s.onValChange)s.onValChange(s.selSlot,before);});
 }
 function num(id){const v=parseFloat(s.vals[id]);return isFinite(v)?v:NaN;}
 function tabsHtml(labels){
@@ -185,14 +185,16 @@ function tabsHtml(labels){
  labels.forEach((l,i)=>{h+='<button type="button" class="mini-btn'+(s.tab===i?" is-selected":"")+'" data-tab="'+i+'" aria-pressed="'+(s.tab===i)+'">'+l+'</button>';});
  return h+'</div>';
 }
-function bindTabs(){document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.tab=parseInt(b.dataset.tab);s.msg="";}));}
+function bindTabs(){document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.selSlot=null;s.tab=parseInt(b.dataset.tab);s.msg="";}));}
 function frac(n,d){return '<span class="frac" role="img" aria-label="'+d+'分の'+n+'"><span class="fn">'+n+'</span><span class="fd">'+d+'</span></span>';}
 
 
 const NAMES={gum0:"ガムの数",gum1:"ガムの数",gum2:"ガムの数",gum3:"ガムの数",gum4:"ガムの数",gum5:"ガムの数",ansA:"アメの数",ansG:"ガムの数"};
 function start(){
  s={tab:0,warn:null,selSlot:null,msg:"",vals:{gum0:"",gum1:"",gum2:"",gum3:"",gum4:"",gum5:"",ansA:"",ansG:""},markRow:null,ex:0,markEx:null};
- s.onValChange=id=>{if(id.indexOf("gum")===0)s.markRow=null;};
+ s.onValChange=(id,before)=>{
+  if(id==="gum"+s.markRow&&(s.vals[id]===""||Number(before)!==num(id)))s.markRow=null;
+ };
  setFeedback(null,"");render();
 }
 function candyHtml(kind){
@@ -206,7 +208,7 @@ function render(){
   let rows="";
   for(let i=0;i<=5;i++){
    const g=s.vals["gum"+i];
-   const tot=g===""?"—":(20*i+40*parseInt(g))+" 円";
+   const tot=g===""?"—":Number.isInteger(Number(g))?(20*i+40*Number(g))+" 円":"整数で入力";
    rows+='<tr><td>'+i+' こ</td><td>'+slotHtml("gum"+i,"ガムの数")+'</td><td>'+tot+'</td>'
     +'<td><button type="button" class="mini-btn markbtn'+(s.markRow===i?" is-selected":"")+'" data-markrow="'+i+'" aria-pressed="'+(s.markRow===i)+'" aria-label="アメ'+i+'この行に印をつける">'+(s.markRow===i?"★ 印":"印")+'</button></td></tr>';
   }
@@ -251,13 +253,16 @@ function render(){
 }
 function check(){
  for(let i=0;i<=5;i++){
-  if(s.vals["gum"+i]===""){s.tab=0;return hint("table","表のアメ"+i+"この行のガムの数がまだ空だよ。0こから順に全部の行を調べよう。");}
+  if(s.vals["gum"+i]===""){s.selSlot=null;s.tab=0;return hint("table","表のアメ"+i+"この行のガムの数がまだ空だよ。0こから順に全部の行を調べよう。");}
  }
- if(s.markRow===null){s.tab=0;return hint("table","表で140円になる行に、まだ印がついていないよ。");}
- if(s.markEx===null){s.tab=1;return hint("exchange","交<ruby>換<rt>かん</rt></ruby>して140円になったところに、まだ印がついていないよ。交<ruby>換<rt>かん</rt></ruby>しながら金額の変わり方を見よう。");}
- if(s.vals.ansA===""||s.vals.ansG===""){s.tab=2;return hint("answer","答えのアメの数とガムの数を□に入れよう。");}
+ for(let i=0;i<=5;i++)if(!Number.isInteger(num("gum"+i))){
+  s.selSlot=null;s.tab=0;return hint("table","アメ"+i+"この行を見直そう。ガムの数は整数で入れよう。");
+ }
+ if(s.markRow===null){s.selSlot=null;s.tab=0;return hint("table","表で140円になる行に、まだ印がついていないよ。");}
+ if(s.markEx===null){s.selSlot=null;s.tab=1;return hint("exchange","交<ruby>換<rt>かん</rt></ruby>して140円になったところに、まだ印がついていないよ。交<ruby>換<rt>かん</rt></ruby>しながら金額の変わり方を見よう。");}
+ if(s.vals.ansA===""||s.vals.ansG===""){s.selSlot=null;s.tab=2;return hint("answer","答えのアメの数とガムの数を□に入れよう。");}
  let ok=s.markRow===3&&s.markEx===2&&num("ansA")===3&&num("ansG")===2;
- for(let i=0;i<=5;i++)if(parseInt(s.vals["gum"+i])!==5-i)ok=false;
+ for(let i=0;i<=5;i++)if(num("gum"+i)!==5-i)ok=false;
  if(!ok)return wrongBulk("合計が5こになっているか、金額を計算し直そう。");
  return correct("せいかい！表ではアメ3こ・ガム2この行が 20×3＋40×2＝140 円になるね。"
   +"<br>全部アメの100円から、1回交<ruby>換<rt>かん</rt></ruby>するごとに20円ふえるから、140円になるのは2回交<ruby>換<rt>かん</rt></ruby>したときで、アメ3こ・ガム2こだね。");

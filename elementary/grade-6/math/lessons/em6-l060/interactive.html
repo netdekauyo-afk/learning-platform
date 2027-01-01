@@ -396,14 +396,14 @@ function padHtml(names){
 function bindPad(){
  document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{s.selSlot=b.dataset.slot;}));
  document.querySelectorAll("[data-digit]").forEach(b=>b.onclick=upd(()=>{
-  if(!s.selSlot)return;
+  if(!s.selSlot||!el.stage.querySelector('[data-slot="'+s.selSlot+'"]'))return;
   const before=s.vals[s.selSlot];
   if(b.dataset.digit==="."&&before.includes("."))return;
   if(b.dataset.digit==="."&&before===""){s.vals[s.selSlot]="0.";}
   else if(before.length<7)s.vals[s.selSlot]+=b.dataset.digit;
   if(s.vals[s.selSlot]!==before&&s.onValChange)s.onValChange(s.selSlot);
  }));
- on("padDel",()=>{if(!s.selSlot)return;const before=s.vals[s.selSlot];s.vals[s.selSlot]=before.slice(0,-1);if(s.vals[s.selSlot]!==before&&s.onValChange)s.onValChange(s.selSlot);});
+ on("padDel",()=>{if(!s.selSlot||!el.stage.querySelector('[data-slot="'+s.selSlot+'"]'))return;const before=s.vals[s.selSlot];s.vals[s.selSlot]=before.slice(0,-1);if(s.vals[s.selSlot]!==before&&s.onValChange)s.onValChange(s.selSlot);});
 }
 function num(id){const v=parseFloat(s.vals[id]);return isFinite(v)?v:NaN;}
 function near(id,target){return Math.abs(num(id)-target)<1e-9;}
@@ -426,7 +426,7 @@ const METHODS=[
  ["B","弓形2つ分を合わせる"]];
 function start(){
  s={warn:null,selSlot:null,msg:"",vals:{qArea:"",sqArea:"",triArea:"",bowArea:"",leaf:""},
-    layerA:false,layerB:false,method:null};
+    seenBoth:false,layerA:false,layerB:false,method:null};
  setFeedback(null,"");render();
 }
 function fig60(){
@@ -488,12 +488,12 @@ function render(){
  el.stage.innerHTML=h+(s.msg?'<div class="msg">'+s.msg+'</div>':"");
  el.controls.innerHTML=padHtml(NAMES);
  bindPad();
- on("layerA",()=>{s.layerA=!s.layerA;});
- on("layerB",()=>{s.layerB=!s.layerB;});
- document.querySelectorAll("[data-method]").forEach(b=>b.onclick=upd(()=>{s.method=b.dataset.method;}));
+ on("layerA",()=>{s.layerA=!s.layerA;if(s.layerA&&s.layerB)s.seenBoth=true;});
+ on("layerB",()=>{s.layerB=!s.layerB;if(s.layerA&&s.layerB)s.seenBoth=true;});
+ document.querySelectorAll("[data-method]").forEach(b=>b.onclick=upd(()=>{s.selSlot=null;s.method=b.dataset.method;}));
 }
 function check(){
- if(!s.layerA||!s.layerB)return hint("fig","左下と右上の四分円を、両方ぬって重なりを見よう。");
+ if(!s.seenBoth)return hint("fig","左下と右上の四分円を、両方ぬって重なりを見よう。");
  if(s.method===null)return hint("calc","式の考え方をえらぼう。");
  const need=s.method==="B"?["qArea","triArea","bowArea","leaf"]:["qArea","sqArea","leaf"];
  if(need.some(id=>s.vals[id]===""))return hint("calc","計算の□に、全部数を入れよう。");

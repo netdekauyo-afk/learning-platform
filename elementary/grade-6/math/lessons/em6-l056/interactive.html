@@ -396,14 +396,14 @@ function padHtml(names){
 function bindPad(){
  document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{s.selSlot=b.dataset.slot;}));
  document.querySelectorAll("[data-digit]").forEach(b=>b.onclick=upd(()=>{
-  if(!s.selSlot)return;
+  if(!s.selSlot||!el.stage.querySelector('[data-slot="'+s.selSlot+'"]'))return;
   const before=s.vals[s.selSlot];
   if(b.dataset.digit==="."&&before.includes("."))return;
   if(b.dataset.digit==="."&&before===""){s.vals[s.selSlot]="0.";}
   else if(before.length<7)s.vals[s.selSlot]+=b.dataset.digit;
   if(s.vals[s.selSlot]!==before&&s.onValChange)s.onValChange(s.selSlot);
  }));
- on("padDel",()=>{if(!s.selSlot)return;const before=s.vals[s.selSlot];s.vals[s.selSlot]=before.slice(0,-1);if(s.vals[s.selSlot]!==before&&s.onValChange)s.onValChange(s.selSlot);});
+ on("padDel",()=>{if(!s.selSlot||!el.stage.querySelector('[data-slot="'+s.selSlot+'"]'))return;const before=s.vals[s.selSlot];s.vals[s.selSlot]=before.slice(0,-1);if(s.vals[s.selSlot]!==before&&s.onValChange)s.onValChange(s.selSlot);});
 }
 function num(id){const v=parseFloat(s.vals[id]);return isFinite(v)?v:NaN;}
 function near(id,target){return Math.abs(num(id)-target)<1e-9;}
@@ -412,7 +412,7 @@ function tabsHtml(labels){
  labels.forEach((l,i)=>{h+='<button type="button" class="mini-btn'+(s.tab===i?" is-selected":"")+'" data-tab="'+i+'" aria-pressed="'+(s.tab===i)+'">'+l+'</button>';});
  return h+'</div>';
 }
-function bindTabs(){document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.tab=parseInt(b.dataset.tab);s.msg="";}));}
+function bindTabs(){document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.selSlot=null;s.tab=parseInt(b.dataset.tab);s.msg="";}));}
 function frac(n,d){return '<span class="frac" role="img" aria-label="'+d+'分の'+n+'"><span class="fn" aria-hidden="true">'+n+'</span><span class="fd" aria-hidden="true">'+d+'</span></span>';}
 function bindSvgKeys(sel){document.querySelectorAll(sel).forEach(g=>{g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();g.dispatchEvent(new MouseEvent("click",{bubbles:true}));}});});}
 function choiceBtn(attr,val,label,sel){return '<button type="button" class="mini-btn'+(sel?" is-selected":"")+'" data-'+attr+'="'+val+'" aria-pressed="'+!!sel+'">'+label+'</button>';}
@@ -427,10 +427,8 @@ function start(){
     qx:null,qy:null,tapped:false,xcard:null,recip:null,partners:[false,false,false],
     onValChange(id){
      if(id==="qx"||id==="qy"){
-      let v=s.vals[id].replace(".","");
-      if(v.length>1)v=v.slice(-1);
-      s.vals[id]=v;
-      const n=v===""?null:parseInt(v);
+      const value=num(id);
+      const n=Number.isInteger(value)?value:null;
       if(id==="qx")s.qx=(n!==null&&n>=0&&n<=6)?n:null;else s.qy=(n!==null&&n>=0&&n<=6)?n:null;
      }
     }};
@@ -512,6 +510,7 @@ function render(){
  }));
 }
 function incomplete56(){
+ if(s.tapped&&(s.qx===null||s.qy===null))return[0,"点Qの座標は0から6までの整数で入れよう。"];
  if(!s.tapped||s.qx===null||s.qy===null)return[0,"1つ目の小問で、図の点をタップして点Qを置こう。"];
  if(s.xcard===null)return[1,"2つ目の小問で、xに入れる数のカードをえらぼう。"];
  if(s.vals.mid===""||s.vals.total==="")return[1,"2つ目の小問の□に、計算の答えを入れよう。"];
@@ -523,7 +522,7 @@ function incomplete56(){
 }
 function check(){
  const inc=incomplete56();
- if(inc){s.tab=inc[0];return hint("p"+inc[0],inc[1]);}
+ if(inc){s.selSlot=null;s.tab=inc[0];return hint("p"+inc[0],inc[1]);}
  const fn=num("fn"),fd=num("fd");
  const fracOk=Number.isInteger(fn)&&Number.isInteger(fd)&&fd>0&&fn>0&&Math.abs(fn/fd-5/6)<1e-9;
  const okAll=s.qx===1&&s.qy===2&&s.xcard===6&&near("mid",30)&&near("total",37)

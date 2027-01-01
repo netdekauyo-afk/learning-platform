@@ -110,7 +110,7 @@ ruby rt{font-size:.55em;font-weight:700}
 .shapebtn.sel{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(244,201,93,.45)}
 .shapebtn small{font-size:.68rem;line-height:1.15}
 .shapebtn svg{width:100%;max-width:150px;height:auto;display:block}
-.bigshape{width:min(300px,88vw);height:auto;display:block;margin:0 auto}
+.bigshape{width:min(300px,100%);height:auto;display:block;margin:0 auto}
 .classgrid{display:grid;grid-template-columns:64px repeat(2,minmax(0,1fr));gap:5px;align-items:stretch}
 .classgrid .chead{display:flex;align-items:center;justify-content:center;font-weight:900;text-align:center;font-size:.9rem;border:1.5px solid var(--border);border-radius:10px;padding:6px 2px;background:rgba(255,255,255,.04)}
 .classgrid .ccell{border:2px solid var(--border);border-radius:10px;padding:6px 4px;min-height:64px;display:flex;flex-direction:column;gap:4px;align-items:center;background:rgba(255,255,255,.03)}
@@ -123,6 +123,13 @@ ruby rt{font-size:.55em;font-weight:700}
 .catbtns .mini-btn.is-selected{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.45)}
 .oxrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
 .oxrow .mini-btn{flex:1 1 110px;min-height:50px}
+.mobileGroups{display:none}
+@media(max-width:520px){
+ .panel .classgrid{display:none}
+ .mobileGroups{display:grid;gap:8px}
+ .mobileGroups .chip{white-space:nowrap}
+ .mobileGroups .ccell{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+}
 </style>
 </head>
 <body>
@@ -272,7 +279,7 @@ function render(){
    +'<div class="chead"></div><div class="chead">点対<ruby>称<rt>しょう</rt></ruby> ○</div><div class="chead">点対<ruby>称<rt>しょう</rt></ruby> ×</div>'
    +'<div class="chead">線対<ruby>称<rt>しょう</rt></ruby> ○</div>'+cellHtml(2)+cellHtml(0)
    +'<div class="chead">線対<ruby>称<rt>しょう</rt></ruby> ×</div>'+cellHtml(1)+cellHtml(3)
-   +'</div></div>';
+   +'</div><div class="mobileGroups">'+["線対称だけ","点対称だけ","両方とも","どちらもなし"].map((label,i)=>'<div><div class="chead">'+label+'</div>'+cellHtml(i)+'</div>').join("")+'</div></div>';
   const pnl='<div class="panel"><div class="panel-title">形を1まいえらんで調べよう</div>'
    +'<div class="shapegrid">'+grid+'</div>'
    +'<div class="panel-title">'+sh.name+'</div>'
