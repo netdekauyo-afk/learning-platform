@@ -41,7 +41,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .g-note{text-align:center;font-weight:800;font-size:.92rem}
 .warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
 svg.fig{width:100%;height:auto;display:block}
-svg text{font-family:inherit;font-weight:900;fill:#fff}
+svg text:not([fill]){fill:#fff}
+svg text{font-family:inherit;font-weight:900}
 .slot{min-width:64px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
 .slot.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
 .slot small{font-size:.62rem;display:block;line-height:1.15;font-weight:800}
@@ -384,6 +385,7 @@ svg .dotc{cursor:pointer}
 svg .dotc:focus{outline:none;stroke:#F4C95D;stroke-width:4}
 svg .hitrect{cursor:pointer}
 svg .hitrect:focus{outline:none;stroke:#F4C95D;stroke-width:3}
+@media(max-width:440px){.stepper{gap:4px;flex-wrap:nowrap}.stepper .xval{font-size:1rem;min-width:44px}.stepper .mini-btn{min-width:48px;font-size:1rem;padding-inline:5px}}
 </style>
 </head>
 <body>
@@ -487,7 +489,7 @@ function render(){
  });
  if(s.selScore!==null){
   const x=xOf(s.selScore);
-  svg+='<line x1="'+x+'" y1="34" x2="'+x+'" y2="'+BASE+'" stroke="#F4C95D" stroke-width="2.5" stroke-dasharray="5 4"/>';
+  svg+='<line x1="'+x+'" y1="34" x2="'+x+'" y2="'+BASE+'" stroke="#F4C95D" stroke-width="2.5" stroke-dasharray="5 4" pointer-events="none"/>';
   svg+='<text x="'+x+'" y="26" font-size="13" text-anchor="middle" fill="#F4C95D">'+s.selScore+'点</text>';
  }
  for(let v=40;v<=80;v+=5){

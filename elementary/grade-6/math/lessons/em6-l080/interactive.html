@@ -500,6 +500,7 @@ function render(){
   +'<div class="exprbig">候補のシロップは '+c.sy+'×'+c.k+' ＝ '+slotHtml("r"+s.view,"候補のシロップの量")+' mL</div>'
   +'<div class="g-note">比の値は、ドリンクAが '+frac(20,60)+'、候補が '+frac(c.sy,c.wa)+' だよ。</div>'
   +'</div>';
+ h=warnWrap(h,"record");
  h+=warnWrap('<div class="panel"><div class="panel-title">ドリンクAと等しい比を、全部えらぼう</div>'
   +'<div class="pickbtns" role="group" aria-label="等しい比の候補">'
   +CAND.map((d,i)=>'<button type="button" class="mini-btn'+(s.picks[i]?" is-selected":"")+'" data-pick="'+i+'" aria-pressed="'+s.picks[i]+'" aria-label="シロップ'+d.sy+'対水'+d.wa+'を等しい比として'+(s.picks[i]?"えらんでいる":"えらんでいない")+'">'+d.sy+'：'+d.wa+'</button>').join("")
@@ -511,7 +512,7 @@ function render(){
 }
 function check(){
  const missing=CAND.filter((d,i)=>s.vals["r"+i]==="").map(d=>d.sy+"："+d.wa);
- if(missing.length)return hint("pick","候補 "+missing.join("、")+" のシロップの量がまだ記録できていないよ。水をそろえて比べよう。");
+ if(missing.length){s.selSlot=null;s.view=CAND.findIndex((d,i)=>s.vals["r"+i]==="");return hint("record","候補 "+missing.join("、")+" のシロップの量がまだ記録できていないよ。水をそろえて比べよう。");}
  if(!s.picks.some(p=>p))return hint("pick","等しいと思う比をえらぼう。");
  const recOk=[80,90,80,80].every((v,i)=>near("r"+i,v));
  const pickOk=s.picks[0]&&!s.picks[1]&&s.picks[2]&&s.picks[3];

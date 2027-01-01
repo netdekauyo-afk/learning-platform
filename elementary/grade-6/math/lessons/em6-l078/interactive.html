@@ -433,7 +433,7 @@ const el={stage:document.getElementById("stage"),feedback:document.getElementByI
 function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
 let s;
 function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
-function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function hint(key,msg){s.selSlot=null;s.tab=Number(key.slice(1))-1;s.warn=key;render();setFeedback("wrong",msg);}
 function correct(html){setFeedback("correct",html);}
 function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
 function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
@@ -469,7 +469,7 @@ function tabsHtml(labels){
  labels.forEach((l,i)=>{h+='<button type="button" class="mini-btn'+(s.tab===i?" is-selected":"")+'" data-tab="'+i+'" aria-pressed="'+(s.tab===i)+'">'+l+'</button>';});
  return h+'</div>';
 }
-function bindTabs(){document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.tab=parseInt(b.dataset.tab);s.msg="";}));}
+function bindTabs(){document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.selSlot=null;s.tab=parseInt(b.dataset.tab);s.msg="";}));}
 function frac(n,d){return '<span class="frac" role="img" aria-label="'+d+'分の'+n+'"><span class="fn" aria-hidden="true">'+n+'</span><span class="fd" aria-hidden="true">'+d+'</span></span>';}
 function bindSvgKeys(sel){document.querySelectorAll(sel).forEach(g=>{g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();g.dispatchEvent(new MouseEvent("click",{bubbles:true}));}});});}
 function choiceBtn(attr,val,label,sel){return '<button type="button" class="mini-btn'+(sel?" is-selected":"")+'" data-'+attr+'="'+val+'" aria-pressed="'+!!sel+'">'+label+'</button>';}
@@ -497,7 +497,7 @@ function render(){
   +tabsHtml(["小問1 円の面積","小問2 三角柱の体積","小問3 中央値","小問4 買い物の内わけ"])+'</div>';
  if(s.tab===0){
   h+=warnWrap('<div class="panel"><div class="panel-title">半径4cmの円の面積</div>'
-   +'<svg class="fig" viewBox="0 0 360 210" role="img" aria-label="半径4cmの円。中心から円の上まで線が引いてある"><circle cx="180" cy="100" r="78" fill="rgba(92,200,255,.35)" stroke="#fff" stroke-width="3"/><line x1="180" y1="100" x2="180" y2="22" stroke="#F4C95D" stroke-width="4"/><circle cx="180" cy="100" r="5" fill="#fff"/><text x="196" y="66">半径4cm</text></svg>'
+   +'<svg class="fig" viewBox="0 0 360 210" role="img" aria-label="半径4cmの円。中心から円の上まで線が引いてある"><circle cx="180" cy="100" r="78" fill="rgba(92,200,255,.35)" stroke="#fff" stroke-width="3"/><line x1="180" y1="100" x2="180" y2="22" stroke="#F4C95D" stroke-width="4"/><circle cx="180" cy="100" r="5" fill="#fff"/><text x="180" y="137" text-anchor="middle">半径4cm</text></svg>'
    +'<div class="cand">'+EX1.map((e,i)=>'<button type="button" class="mini-btn'+(s.expr1===i?" is-selected":"")+'" data-ex1="'+i+'" aria-pressed="'+(s.expr1===i)+'">'+e+'</button>').join("")+'</div>'
    +'<div class="slotrow"><span>面積は</span>'+slotHtml("a1","円の面積")+'</div>'
    +'<div class="g-note">単位の札をえらぼう</div>'+unitBtns("unit1",UN1,s.unit1)+'</div>',"q1");
@@ -536,7 +536,7 @@ function render(){
    }
    q+='</div>';
   }
-  q+='<div class="slotrow"><span>50円の品</span>'+slotHtml("c50","50円の品の個数")+'<span>こ、80円の品</span>'+slotHtml("c80","80円の品の個数")+'<span>こ</span></div></div>';
+  q+='<div class="slotrow"><span>50円の品</span>'+slotHtml("c50","50円の品の個数")+'<span>こ</span></div><div class="slotrow"><span>80円の品</span>'+slotHtml("c80","80円の品の個数")+'<span>こ</span></div></div>';
   h+=warnWrap(q,"q4");
  }
  el.stage.innerHTML=h+(s.msg?'<div class="msg">'+s.msg+'</div>':"");

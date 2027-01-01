@@ -399,7 +399,7 @@ svg .barrect:focus{outline:none;stroke:#F4C95D;stroke-width:4}
 .cyl{width:74px;border:3px solid #fff;border-top:none;border-radius:0 0 10px 10px;display:flex;flex-direction:column-reverse;overflow:hidden;background:rgba(255,255,255,.04)}
 .cyl .fillw{background:#5CC8FF;width:100%}
 .cyl .fills{background:#F4C95D;width:100%}
-.cyl .fillo{background:#3E9C87;width:100%}
+.cyl .fillo{background:#5CC8FF;width:100%}
 .sortslot small{white-space:nowrap}
 .pickbtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .pickbtns .mini-btn{min-height:56px;font-size:1.15rem}
@@ -491,9 +491,11 @@ function enteredBar(id1,id2,name1,name2,color1,color2){
  const x=parseFloat(s.vals[id1]),y=parseFloat(s.vals[id2]);
  if(!(x>0&&y>0))return '<div class="g-note">2つの□に数字カードを入れると、入れた比の帯が見えるよ。</div>';
  const p=x/(x+y)*100;
+ const narrow=Math.min(p,100-p)<25;
+ const left=name1+" "+x,right=name2+" "+y;
  return '<div class="ratiobar" role="img" aria-label="入れた比の帯。'+name1+'の部分が'+s.vals[id1]+'、'+name2+'の部分が'+s.vals[id2]+'の割合">'
-  +'<div class="'+color1+'" style="width:'+p+'%">'+name1+' '+s.vals[id1]+'</div>'
-  +'<div class="'+color2+'" style="width:'+(100-p)+'%">'+name2+' '+s.vals[id2]+'</div></div>';
+  +'<div class="'+color1+'" style="width:'+p+'%">'+(narrow?'':left)+'</div>'
+  +'<div class="'+color2+'" style="width:'+(100-p)+'%">'+(narrow?'':right)+'</div></div>'+(narrow?'<div class="g-note">'+left+' ： '+right+'</div>':'');
 }
 function render(){
  let h='<div class="panel"><div class="panel-title">メスシリンダーの量を見よう</div>'

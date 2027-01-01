@@ -41,7 +41,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .g-note{text-align:center;font-weight:800;font-size:.92rem}
 .warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
 svg.fig{width:100%;height:auto;display:block}
-svg text{font-family:inherit;font-weight:900;fill:#fff}
+svg text:not([fill]){fill:#fff}
+svg text{font-family:inherit;font-weight:900}
 .slot{min-width:64px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
 .slot.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
 .slot small{font-size:.62rem;display:block;line-height:1.15;font-weight:800}
@@ -384,6 +385,7 @@ svg .dotc{cursor:pointer}
 svg .dotc:focus{outline:none;stroke:#F4C95D;stroke-width:4}
 svg .hitrect{cursor:pointer}
 svg .hitrect:focus{outline:none;stroke:#F4C95D;stroke-width:3}
+@media(max-width:440px){.stepper{gap:4px;flex-wrap:nowrap}.stepper .xval{font-size:1rem;min-width:44px}.stepper .mini-btn{min-width:48px;font-size:1rem;padding-inline:5px}}
 </style>
 </head>
 <body>
@@ -495,13 +497,13 @@ function barSvg(){
   const x1=Math.min(...xs)-6,x2=Math.max(...xs)+41;
   const yTop=Math.min(...tops),yBot=Math.max(...tops);
   svg+='<rect x="'+x1+'" y="'+yTop+'" width="'+(x2-x1)+'" height="'+Math.max(yBot-yTop,3)+'" fill="rgba(244,139,130,.30)" stroke="#F48B82" stroke-width="2.5" pointer-events="none"/>';
-  svg+='<text x="'+((x1+x2)/2)+'" y="'+(yTop-6)+'" font-size="12" text-anchor="middle" fill="#F48B82" pointer-events="none">差</text>';
+  svg+='<text x="'+((x1+x2)/2)+'" y="'+(yTop-12)+'" font-size="12" text-anchor="middle" fill="#F48B82" pointer-events="none">差</text>';
  }
  return svg+'</svg>';
 }
 function lineSvg(){
- const yOf=v=>140-(v-28)*14,xs=[104,238];
- let svg='<svg class="fig" viewBox="0 0 340 172" role="img" aria-label="別の資料による8月の平均の最高気温の折れ線。前年と今年の点を置くよ">';
+ const yOf=v=>152-(v-28)*14,xs=[104,238];
+ let svg='<svg class="fig" viewBox="0 0 340 184" role="img" aria-label="別の資料による8月の平均の最高気温の折れ線。前年と今年の点を置くよ">';
  [28,30,32,34,36].forEach(g=>{
   svg+='<line x1="40" y1="'+yOf(g)+'" x2="320" y2="'+yOf(g)+'" stroke="rgba(255,255,255,.35)" stroke-width="1"/>';
   svg+='<text x="35" y="'+(yOf(g)+4)+'" font-size="11" text-anchor="end">'+g+'</text>';
@@ -510,7 +512,7 @@ function lineSvg(){
  if(s.points[0]!==null&&s.points[1]!==null)
   svg+='<line x1="'+xs[0]+'" y1="'+yOf(s.points[0])+'" x2="'+xs[1]+'" y2="'+yOf(s.points[1])+'" stroke="#F4C95D" stroke-width="3.5"/>';
  YEARS.forEach((yr,y)=>{
-  svg+='<text x="'+xs[y]+'" y="162" font-size="13" text-anchor="middle">'+yr+'</text>';
+  svg+='<text x="'+xs[y]+'" y="174" font-size="13" text-anchor="middle">'+yr+'</text>';
   if(s.points[y]!==null){
    svg+='<circle cx="'+xs[y]+'" cy="'+yOf(s.points[y])+'" r="9" fill="#F4C95D" stroke="#fff" stroke-width="2.5"/>';
    svg+='<text x="'+xs[y]+'" y="'+(yOf(s.points[y])-15)+'" font-size="13" text-anchor="middle">'+s.points[y]+'℃</text>';

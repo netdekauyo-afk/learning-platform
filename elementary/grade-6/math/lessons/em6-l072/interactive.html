@@ -471,13 +471,13 @@ function remaining(g){return GROUPS[g].data.map((v,i)=>i).filter(i=>!s.paired[g]
 function plotSvg(g){
  const data=GROUPS[g].data,AXIS=118;
  const xOf=v=>24+v*29.2;
- let svg='<svg class="fig" viewBox="0 0 340 150" role="img" aria-label="'+GROUPS[g].name+'のドットプロット。記録は'+data.join("冊、")+'冊だよ">';
+ let svg='<svg class="fig" viewBox="0 0 340 174" role="img" aria-label="'+GROUPS[g].name+'のドットプロット。記録は'+data.join("冊、")+'冊だよ">';
  if(s.band[g]&&s.band[g].length===2){
   const x1=xOf(data[s.band[g][0]]),x2=xOf(data[s.band[g][1]]);
-  svg+='<rect x="'+Math.min(x1,x2)+'" y="126" width="'+Math.abs(x2-x1)+'" height="11" fill="rgba(244,201,93,.55)" stroke="#F4C95D" stroke-width="2"/>';
+  svg+='<rect x="'+Math.min(x1,x2)+'" y="151" width="'+Math.abs(x2-x1)+'" height="11" fill="rgba(244,201,93,.55)" stroke="#F4C95D" stroke-width="2"/>';
  }else if(s.band[g]&&s.band[g].length===1){
   const x=xOf(data[s.band[g][0]]);
-  svg+='<line x1="'+x+'" y1="124" x2="'+x+'" y2="140" stroke="#F4C95D" stroke-width="4"/>';
+  svg+='<line x1="'+x+'" y1="149" x2="'+x+'" y2="165" stroke="#F4C95D" stroke-width="4"/>';
  }
  for(let v=0;v<=10;v++){
   svg+='<line x1="'+xOf(v)+'" y1="'+AXIS+'" x2="'+xOf(v)+'" y2="'+(AXIS+6)+'" stroke="#fff" stroke-width="2"/>';
@@ -502,8 +502,8 @@ function render(){
   const rem=remaining(g).length;
   return '<div class="panel"><div class="panel-title">'+gr.name+'（12人）</div>'+plotSvg(g)
    +'<div class="g-note">対にしていない人はあと'+rem+'人、印は'+s.marks[g].length+'人、帯は'+(s.band[g]&&s.band[g].length===2?"引いたよ":"まだだよ")+'</div>'
-   +'<div class="slotrow"><span>合計</span>'+slotHtml(gr.pre+"Sum",NAMES[gr.pre+"Sum"])+'<span>冊　平均</span>'+slotHtml(gr.pre+"Mean",NAMES[gr.pre+"Mean"])+'<span>冊</span></div>'
-   +'<div class="slotrow"><span>中央値</span>'+slotHtml(gr.pre+"Med",NAMES[gr.pre+"Med"])+'<span>冊　最大と最小の差</span>'+slotHtml(gr.pre+"Range",NAMES[gr.pre+"Range"])+'<span>冊</span></div>'
+   +'<div class="slotrow"><span>合計</span>'+slotHtml(gr.pre+"Sum",NAMES[gr.pre+"Sum"])+'<span>冊</span></div><div class="slotrow"><span>平均</span>'+slotHtml(gr.pre+"Mean",NAMES[gr.pre+"Mean"])+'<span>冊</span></div>'
+   +'<div class="slotrow"><span>中央値</span>'+slotHtml(gr.pre+"Med",NAMES[gr.pre+"Med"])+'<span>冊</span></div><div class="slotrow"><span>最大と最小の差</span>'+slotHtml(gr.pre+"Range",NAMES[gr.pre+"Range"])+'<span>冊</span></div>'
    +'</div>';
  }).join(""),"fig");
  const judges=[["all","平均も中央値も広がりも、同じくらいと言える"],

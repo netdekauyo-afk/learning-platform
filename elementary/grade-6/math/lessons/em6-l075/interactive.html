@@ -467,23 +467,23 @@ function start(){
 function remaining(){return DATA.map((v,i)=>i).filter(i=>!s.erased[i]);}
 function plotSvg(){
  const AXIS=118,xOf=v=>24+(v-3)*36.5;
- let svg='<svg class="fig" viewBox="0 0 340 158" role="img" aria-label="記録のドットプロット。記録は'+DATA.join("回、")+'回だよ">';
+ let svg='<svg class="fig" viewBox="0 0 340 178" role="img" aria-label="記録のドットプロット。記録は'+DATA.join("回、")+'回だよ">';
  if(s.colVal!==null){
   const n=DATA.filter(v=>v===s.colVal).length;
   svg+='<rect x="'+(xOf(s.colVal)-17)+'" y="'+(104-(n-1)*27-17)+'" width="34" height="'+((n-1)*27+34)+'" fill="none" stroke="#F48B82" stroke-width="3" stroke-dasharray="6 4"/>';
  }
  if(s.interval.length===2){
   const a=Math.min(...s.interval),b=Math.max(...s.interval);
-  svg+='<rect x="'+xOf(a)+'" y="130" width="'+(xOf(b)-xOf(a))+'" height="12" fill="rgba(92,200,255,.45)" stroke="#5CC8FF" stroke-width="2"/>';
-  svg+='<circle cx="'+xOf(a)+'" cy="136" r="6" fill="#fff" stroke="#5CC8FF" stroke-width="2.5"/>';
-  svg+='<circle cx="'+xOf(b)+'" cy="136" r="6" fill="#132030" stroke="#fff" stroke-width="2.5"/>';
+  svg+='<rect x="'+xOf(a)+'" y="154" width="'+(xOf(b)-xOf(a))+'" height="12" fill="rgba(92,200,255,.45)" stroke="#5CC8FF" stroke-width="2"/>';
+  svg+='<circle cx="'+xOf(a)+'" cy="160" r="6" fill="#fff" stroke="#5CC8FF" stroke-width="2.5"/>';
+  svg+='<circle cx="'+xOf(b)+'" cy="160" r="6" fill="#132030" stroke="#fff" stroke-width="2.5"/>';
  }else if(s.interval.length===1){
-  svg+='<line x1="'+xOf(s.interval[0])+'" y1="128" x2="'+xOf(s.interval[0])+'" y2="144" stroke="#5CC8FF" stroke-width="4"/>';
+  svg+='<line x1="'+xOf(s.interval[0])+'" y1="152" x2="'+xOf(s.interval[0])+'" y2="168" stroke="#5CC8FF" stroke-width="4"/>';
  }
  for(let v=3;v<=11;v++){
   svg+='<line x1="'+xOf(v)+'" y1="'+AXIS+'" x2="'+xOf(v)+'" y2="'+(AXIS+6)+'" stroke="#fff" stroke-width="2"/>';
   svg+='<text x="'+xOf(v)+'" y="'+(AXIS+8)+'" font-size="0" text-anchor="middle"></text>';
-  svg+='<rect class="hitrect" tabindex="0" role="button" data-tick="'+v+'" x="'+(xOf(v)-16)+'" y="20" width="32" height="'+(AXIS-14)+'" fill="transparent" aria-label="'+v+'回の列"/>';
+  svg+='<rect class="hitrect" tabindex="0" role="button" data-tick="'+v+'" x="'+(xOf(v)-16)+'" y="20" width="32" height="151" fill="transparent" aria-label="'+v+'回の列"/>';
  }
  svg+='<line x1="10" y1="'+AXIS+'" x2="332" y2="'+AXIS+'" stroke="#fff" stroke-width="2.5"/>';
  const seen={};
@@ -507,13 +507,13 @@ function render(){
   +'<div class="g-note">消していない点はあと'+rem+'個'
   +(s.centerIdx===null?"、真ん中の印はまだだよ。":"、真ん中に印を付けたよ。")
   +(s.colVal===null?"列の囲みはまだだよ。":"列は"+s.colVal+"回を囲んだよ。")
-  +(s.interval.length===2?"区間は"+Math.min(...s.interval)+"回から"+Math.max(...s.interval)+"回まで囲んだよ。":"区間の囲みはまだだよ。")
+  +(s.interval.length===2?"区間は"+Math.min(...s.interval)+"回以上"+Math.max(...s.interval)+"回未満だよ。":"区間の囲みはまだだよ。")
   +'</div>'
   +'<div class="rowbtns"><button type="button" class="mini-btn" id="restoreBtn">点を全部もどす</button></div>'
   +'</div>',"fig");
  h+=warnWrap('<div class="panel"><div class="panel-title">□に数を入れよう</div>'
-  +'<div class="slotrow"><span>最大</span>'+slotHtml("maxV",NAMES.maxV)+'<span>回　最小</span>'+slotHtml("minV",NAMES.minV)+'<span>回</span></div>'
-  +'<div class="slotrow"><span>中央値</span>'+slotHtml("medV",NAMES.medV)+'<span>回　<ruby>最頻値<rt>さいひんち</rt></ruby></span>'+slotHtml("modeV",NAMES.modeV)+'<span>回</span></div>'
+  +'<div class="slotrow"><span>最大</span>'+slotHtml("maxV",NAMES.maxV)+'<span>回</span></div><div class="slotrow"><span>最小</span>'+slotHtml("minV",NAMES.minV)+'<span>回</span></div>'
+  +'<div class="slotrow"><span>中央値</span>'+slotHtml("medV",NAMES.medV)+'<span>回</span></div><div class="slotrow"><span><ruby>最頻値<rt>さいひんち</rt></ruby></span>'+slotHtml("modeV",NAMES.modeV)+'<span>回</span></div>'
   +'<div class="slotrow"><span>5回以上8回未満は</span>'+slotHtml("cnt",NAMES.cnt)+'<span>人</span></div>'
   +'</div>',"ans");
  el.stage.innerHTML=h+(s.msg?'<div class="msg">'+s.msg+'</div>':"");
@@ -549,7 +549,7 @@ function tapInterval(v){
  else s.interval=[s.interval[0],v];
 }
 function check(){
- if(s.centerIdx===null)return hint("fig","両はしから点を消して、残った真ん中の点に印を付けよう。");
+ if(s.centerIdx===null)return hint("fig","「両はしから消す」で左右の端を1つずつ消して、最後の1点をタップしよう。");
  if(s.colVal===null)return hint("fig","一番高い列を囲もう。「一番高い列を囲む」で列をタップしよう。");
  if(s.interval.length!==2)return hint("fig","5回以上8回未満の区間を囲もう。「区間を囲む」で、区間のはしを2か所タップしよう。");
  if(Object.keys(s.vals).some(id=>s.vals[id]===""))

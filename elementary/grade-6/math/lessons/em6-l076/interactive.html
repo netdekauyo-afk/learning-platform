@@ -489,7 +489,7 @@ function render(){
   +'<div class="g-note">調べる順番は自由だよ。行をタップすると、その行の残りが見えるよ。</div>';
  for(let i=0;i<=4;i++){
   const cost=i*100, rest=420-cost;
-  h+='<div class="investrow"><button type="button" class="mini-btn'+(s.seen[i]?" is-selected":"")+'" data-row="'+i+'" aria-pressed="'+s.seen[i]+'" aria-label="ペン'+i+'本の行を調べる。'+(s.seen[i]?"ペン代は"+cost+"円、残りは"+rest+"円。":"まだ調べていない。")+'">ペン '+i+'本'+(s.seen[i]?"（調べた）":"を調べる")+'</button>';
+  h+='<div class="investrow'+((s.warn==="unseen"&&!s.seen[i])||(s.warn==="uncls"&&s.seen[i]&&s.cls[i]===null)?" warn-box":"")+'"><button type="button" class="mini-btn'+(s.seen[i]?" is-selected":"")+'" data-row="'+i+'" aria-pressed="'+s.seen[i]+'" aria-label="ペン'+i+'本の行を調べる。'+(s.seen[i]?"ペン代は"+cost+"円、残りは"+rest+"円。":"まだ調べていない。")+'">ペン '+i+'本'+(s.seen[i]?"（調べた）":"を調べる")+'</button>';
   if(s.seen[i]){
    h+='<div class="barlabels"><span>ペン代 '+cost+'円</span><span>残り '+rest+'円</span></div>'
     +'<div class="moneybar" role="img" aria-label="420円のうち、ペン代が'+cost+'円、残りが'+rest+'円の帯"><div class="segp" style="width:'+(cost/420*100)+'%"></div><div class="segr" style="width:'+(rest/420*100)+'%"></div></div>'
@@ -502,7 +502,7 @@ function render(){
  h+='</div>';
  h+=warnWrap('<div class="panel"><div class="panel-title">答えを入れよう</div>'
   +'<div class="slotrow"><span>買い方は</span>'+slotHtml("ways","買い方の通り数")+'<span>通り</span></div>'
-  +'<div class="slotrow"><span>その買い方は、ペン</span>'+slotHtml("pen","ペンの本数")+'<span>本と、消しゴム</span>'+slotHtml("era","消しゴムの個数")+'<span>こ</span></div></div>',"ans");
+  +'<div class="slotrow"><span>その買い方は、ペン</span>'+slotHtml("pen","ペンの本数")+'<span>本</span></div><div class="slotrow"><span>消しゴム</span>'+slotHtml("era","消しゴムの個数")+'<span>こ</span></div></div>',"ans");
  el.stage.innerHTML=h+(s.msg?'<div class="msg">'+s.msg+'</div>':"");
  el.controls.innerHTML=padHtml(NAMES);bindPad();
  document.querySelectorAll("[data-row]").forEach(b=>b.onclick=upd(()=>{s.seen[parseInt(b.dataset.row)]=true;}));
@@ -511,8 +511,8 @@ function render(){
 function check(){
  const unseen=[],uncls=[];
  for(let i=0;i<=4;i++){if(!s.seen[i])unseen.push("ペン"+i+"本");else if(s.cls[i]===null)uncls.push("ペン"+i+"本");}
- if(unseen.length)return hint("ans",unseen.join("、")+"の行がまだ調べていないよ。全部の行を調べよう。");
- if(uncls.length)return hint("ans",uncls.join("、")+"の行がまだ分けていないよ。残りで消しゴムがちょうど買えるか、えらぼう。");
+ if(unseen.length)return hint("unseen",unseen.join("、")+"の行がまだ調べていないよ。全部の行を調べよう。");
+ if(uncls.length)return hint("uncls",uncls.join("、")+"の行がまだ分けていないよ。残りで消しゴムがちょうど買えるか、えらぼう。");
  if(s.vals.ways===""||s.vals.pen===""||s.vals.era==="")return hint("ans","答えの□を全部入れよう。");
  const want=[1,2,2,0,2];
  if(!(s.cls.every((c,i)=>c===want[i])&&near("ways",1)&&near("pen",3)&&near("era",2)))
