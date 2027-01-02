@@ -171,7 +171,7 @@ function render(){
  const t=TABS[s.tab],st=s.st[s.tab];
  const tabs='<div class="tabs3" role="tablist" aria-label="式の切りかえ">'+TABS.map((x,i)=>'<button type="button" class="mini-btn'+(s.tab===i?" is-selected":"")+'" data-tab="'+i+'" aria-pressed="'+(s.tab===i)+'">'+x.expr+'</button>').join("")+'</div>';
  const total=Object.keys(st.marksA).length+Object.keys(st.marksB).length;
- let strip='<div class="digitstrip" style="grid-template-columns:20px repeat(4,minmax(0,1fr) 20px)">';
+ let strip='<div class="digitstrip" style="grid-template-columns:26px repeat(4,minmax(0,1fr) 26px)">';
  for(let gpos=0;gpos<=4;gpos++){
   const glabel=gpos===0?"1472の左はし、数字1の左に小数点を置く":gpos===4?"1472の右はし、数字2の右に小数点を置く":"数字"+"1472"[gpos-1]+"と数字"+"1472"[gpos]+"の間に小数点を置く";
   strip+='<button type="button" class="gapbtn'+(st.point===gpos?" has":"")+'" data-gap="'+gpos+'" aria-pressed="'+(st.point===gpos)+'" aria-label="'+glabel+(st.point===gpos?"。いま小数点がある":"")+'">'+(st.point===gpos?".":"")+'</button>';

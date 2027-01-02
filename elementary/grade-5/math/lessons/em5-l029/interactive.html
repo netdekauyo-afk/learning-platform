@@ -121,19 +121,22 @@ function start(){
 function tapeSvg(){
  const x0=42,maxw=252,w=maxw*s.tape/2.5,y=34;
  let g="";
- if(s.expr==="300×2.5"){
-  g+='<rect x="'+x0+'" y="'+(y+58)+'" width="'+(maxw*0.62)+'" height="34" fill="rgba(244,201,93,.35)" stroke="#F4C95D" stroke-width="1.6" stroke-dasharray="6 4"/>';
-  g+='<text x="'+x0+'" y="'+(y+112)+'" font-size="13" fill="#F4C95D">300円の分が2.5本分になる図</text>';
- }
  g+='<rect x="'+x0+'" y="'+y+'" width="'+w+'" height="40" fill="rgba(92,200,255,.8)" stroke="#0D1622" stroke-width="1.6"/>';
- if(s.expr==="2.5÷300"){
-  for(let i=1;i<12;i++)g+='<line x1="'+(x0+w*i/12)+'" y1="'+y+'" x2="'+(x0+w*i/12)+'" y2="'+(y+40)+'" stroke="#0D1622" stroke-width="1.2"/>';
-  g+='<text x="'+x0+'" y="'+(y+64)+'" font-size="13" fill="#F4C95D">2.5mを300に分ける図</text>';
- }
  const price=Math.abs(s.tape-2.5)<1e-9?"300円":"";
  g+='<text x="'+(x0+w/2)+'" y="'+(y+26)+'" text-anchor="middle" font-size="15">'+s.tape.toFixed(1).replace(".0","")+'m'+(price?"　"+price:"")+'</text>';
  g+='<text x="'+x0+'" y="20" font-size="13">リボンのテープ図</text>';
  if(Math.abs(s.tape-2.5)>=1e-9)g+='<text x="302" y="20" text-anchor="end" font-size="13">もとは2.5mで300円</text>';
+ if(s.expr){
+  const mul=s.expr==="300×2.5",rev=s.expr==="2.5÷300";
+  const label=mul?"300円を2.5倍すると、代金は増えるよ":rev?"2.5mを300等分したうちの1つ分":"2.5mを0.5mずつに分けた図";
+  g+='<text x="172" y="99" text-anchor="middle" font-size="13">'+label+'</text>';
+  const n=mul?3:rev?300:5;
+  for(let i=0;i<n;i++){
+   const u=maxw/(mul?2.5:n);
+   g+='<rect x="'+(x0+i*u)+'" y="108" width="'+(mul&&i===2?u/2:u)+'" height="18" fill="#F4C95D" stroke="#101928" stroke-width="'+(rev?0.32:1.5)+'"/>';
+  }
+  g+='<text x="172" y="144" text-anchor="middle" font-size="12">'+(mul?"300円　　　300円　　 半分":rev?"1円あたりの長さ（m）になるよ":"1mは何区画分かな？")+'</text>';
+ }
  const aria="リボンのテープ図。もとは2.5メートルで300円。いまの長さは"+s.tape+"メートル。"+(s.expr?"えらんだ式は"+s.expr+"。":"式はまだえらんでいない。");
  return '<svg class="fig" viewBox="0 0 344 150" role="img" aria-label="'+aria+'">'+g+'</svg>';
 }

@@ -119,7 +119,7 @@ function fmt(digits,pos){
  return fp?ip+"."+fp:ip;
 }
 function start(){
- s={warn:null,pos1:2,pos4:1,val2:"1",ans3:12,halfLine:false,keep:{s1:false,s2:false,s3:false,s4:false}};
+ s={warn:null,pos1:2,pos4:1,val2:"1",ans3:12,halfLine:false,seen:false,done:{},keep:{s1:false,s2:false,s3:false,s4:false}};
  setFeedback(null,"");render();
 }
 function barSvg(){
@@ -164,21 +164,21 @@ function render(){
   '<button type="button" class="mini-btn" id="p4L" '+(s.pos4<=0?"disabled":"")+' aria-label="4まい目の答えの小数点を左へ動かす'+(s.pos4<=0?"。もう左はしで、これ以上動かせない":"")+'">小数点を左へ'+(s.pos4<=0?"（もう左はし）":"")+'</button>'
   +'<button type="button" class="mini-btn" id="p4R" '+(s.pos4>=2?"disabled":"")+' aria-label="4まい目の答えの小数点を右へ動かす'+(s.pos4>=2?"。もう右はしで、これ以上動かせない":"")+'">小数点を右へ'+(s.pos4>=2?"（もう右はし）":"")+'</button>',"s4");
  el.stage.innerHTML=warnWrap(p1,"s1")+warnWrap(p2,"s2")+warnWrap(p3,"s3")+warnWrap(p4,"s4");
- on("p1L",()=>{if(s.pos1>0)s.pos1--;s.keep.s1=false;});
- on("p1R",()=>{if(s.pos1<3)s.pos1++;s.keep.s1=false;});
- on("zAdd",()=>{if(s.val2.length<4)s.val2+="0";s.keep.s2=false;});
- on("zDel",()=>{if(s.val2.length>1&&s.val2.endsWith("0"))s.val2=s.val2.slice(0,-1);s.keep.s2=false;});
- on("halfBtn",()=>{s.halfLine=!s.halfLine;});
- on("a3minus",()=>{if(s.ans3>1)s.ans3--;s.keep.s3=false;});
- on("a3plus",()=>{if(s.ans3<13)s.ans3++;s.keep.s3=false;});
- on("p4L",()=>{if(s.pos4>0)s.pos4--;s.keep.s4=false;});
- on("p4R",()=>{if(s.pos4<2)s.pos4++;s.keep.s4=false;});
+ on("p1L",()=>{if(s.pos1>0)s.pos1--;s.keep.s1=false;s.done.s1=true;});
+ on("p1R",()=>{if(s.pos1<3)s.pos1++;s.keep.s1=false;s.done.s1=true;});
+ on("zAdd",()=>{if(s.val2.length<4)s.val2+="0";s.keep.s2=false;s.done.s2=true;});
+ on("zDel",()=>{if(s.val2.length>1&&s.val2.endsWith("0"))s.val2=s.val2.slice(0,-1);s.keep.s2=false;s.done.s2=true;});
+ on("halfBtn",()=>{s.halfLine=!s.halfLine;s.seen=true;});
+ on("a3minus",()=>{if(s.ans3>1)s.ans3--;s.keep.s3=false;s.done.s3=true;});
+ on("a3plus",()=>{if(s.ans3<13)s.ans3++;s.keep.s3=false;s.done.s3=true;});
+ on("p4L",()=>{if(s.pos4>0)s.pos4--;s.keep.s4=false;s.done.s4=true;});
+ on("p4R",()=>{if(s.pos4<2)s.pos4++;s.keep.s4=false;s.done.s4=true;});
  document.querySelectorAll("[data-keep]").forEach(b=>b.onclick=upd(()=>{s.keep[b.dataset.keep]=!s.keep[b.dataset.keep];}));
 }
 function check(){
- if(!s.keep.s4)return hint("s4","4まい目は、直すか、そのまま残すかをまだ決めていないよ。合っていると思ったら「そのまま残す」をタップしよう。");
- if(!s.halfLine)return hint("s3","3まい目で、「8に半分の線を引く」ボタンをまだおしていないよ。おして、8の半分の長さと答えのバーをくらべてから、もう一度たしかめよう。");
- const ok=fmt("432",s.pos1)==="4.32"&&s.val2==="10"&&s.halfLine&&s.ans3===4&&fmt("02",s.pos4)==="0.2";
+ for(let i=1;i<=4;i++){const k="s"+i;if(!s.keep[k]&&!s.done[k])return hint(k,i+"まい目の答えを直すか、合っていると思ったら「そのまま残す」をタップしよう。");}
+ if(!s.seen)return hint("s3","3まい目で、「8に半分の線を引く」ボタンをまだおしていないよ。おして、8の半分の長さと答えのバーをくらべてから、もう一度たしかめよう。");
+ const ok=fmt("432",s.pos1)==="4.32"&&s.val2==="10"&&s.seen&&s.ans3===4&&fmt("02",s.pos4)==="0.2";
  if(ok)return correct("せいかい！3.6×1.2は36×12=432の小数点を2けた分もどして4.32。2.5×4は25×4=100を10でわって10で、右はしの0がいるね。8×0.5は8の半分で4。0.4×0.5=0.2はそのままで合っていたね。答えの大きさを見ると、まちがいに気づけるよ。");
  wrongBulk("それぞれの答えの大きさが、もとの数とくらべて合っているか見直そう。");
 }

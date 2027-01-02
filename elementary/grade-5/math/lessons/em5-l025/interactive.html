@@ -186,8 +186,9 @@ function cubeSvg(){
   g+='<rect x="130" y="90" width="84" height="84" fill="none" stroke="#466A8C" stroke-width="2" stroke-dasharray="7 6"/>';
   g+='<text x="172" y="138" text-anchor="middle" font-size="22">？</text>';
  }else{
-  const w=n*cell,h=Math.max(L,1)*cell,y0=yBase-h;
+  const w=n*cell,h=L*cell,y0=yBase-h;
   // side face
+  if(L>0)
   g+='<path d="M'+(x0+w)+' '+y0+' L'+(x0+w+dx)+' '+(y0+dy)+' L'+(x0+w+dx)+' '+(yBase+dy)+' L'+(x0+w)+' '+yBase+' Z" fill="rgba(92,200,255,.28)" stroke="#fff" stroke-width="2"/>';
   // top face with n divisions along width and depth
   g+='<path d="M'+x0+' '+y0+' L'+(x0+dx)+' '+(y0+dy)+' L'+(x0+w+dx)+' '+(y0+dy)+' L'+(x0+w)+' '+y0+' Z" fill="rgba(244,201,93,.4)" stroke="#fff" stroke-width="2"/>';
@@ -197,12 +198,14 @@ function cubeSvg(){
    g+='<line x1="'+(x0+dx*t)+'" y1="'+(y0+dy*t)+'" x2="'+(x0+w+dx*t)+'" y2="'+(y0+dy*t)+'" stroke="#0D1622" stroke-width="1.2"/>';
   }
   // front face
+  if(L>0){
   g+='<rect x="'+x0+'" y="'+y0+'" width="'+w+'" height="'+h+'" fill="rgba(92,200,255,.5)" stroke="#fff" stroke-width="2"/>';
   for(let i=1;i<n;i++)g+='<line x1="'+(x0+i*cell)+'" y1="'+y0+'" x2="'+(x0+i*cell)+'" y2="'+yBase+'" stroke="#0D1622" stroke-width="1.2"/>';
-  for(let j=1;j<Math.max(L,1);j++)g+='<line x1="'+x0+'" y1="'+(y0+j*cell)+'" x2="'+(x0+w)+'" y2="'+(y0+j*cell)+'" stroke="#0D1622" stroke-width="1.2"/>';
+  for(let j=1;j<L;j++)g+='<line x1="'+x0+'" y1="'+(y0+j*cell)+'" x2="'+(x0+w)+'" y2="'+(y0+j*cell)+'" stroke="#0D1622" stroke-width="1.2"/>';
+  }
   g+='<text x="'+(x0+w/2)+'" y="'+(yBase+24)+'" text-anchor="middle" font-size="15">一辺0.3cm</text>';
  }
- const aria="立方体の図。一辺"+n+"区間で、"+L+"だん重ねてある。上の面は"+n+"×"+n+"のマスに分かれている。";
+ const aria="立方体の図。一辺"+n+"区間で、"+L+"だん重ねてある。"+(L?"上の面":"底面")+"は"+n+"×"+n+"のマスに分かれている。";
  return '<svg class="fig" viewBox="0 0 344 228" role="img" aria-label="'+aria+'">'+g+'</svg>';
 }
 function divBtns(list,cur,attr){
@@ -236,7 +239,7 @@ function render(){
    '<div class="slotrow"><span>体積</span>'+slotHtml("cm3",NAMES.cm3)+'<span>cm³</span></div></div>',"cubeAns");
  }
  el.stage.innerHTML=tabs+body+'<div class="padbar">'+padHtml(NAMES,true)+'</div>';
- document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.tab=parseInt(b.dataset.tab,10);}));
+ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.selSlot=null;s.tab=parseInt(b.dataset.tab,10);}));
  document.querySelectorAll("[data-count]").forEach(b=>b.onclick=upd(()=>{
   const p=b.dataset.count.split(":"),kind=p[0],d=parseInt(p[1],10);
   if(kind==="w")s.w=Math.max(0,Math.min(27,s.w+d));
@@ -261,7 +264,7 @@ function check(){
  if(s.divC===null)miss.push([1,"cubeAns","体積で何でわるかのえらび"]);
  if(s.vals.cm3==="")miss.push([1,"cubeAns","体積（cm³）の□"]);
  if(miss.length){
-  s.tab=miss[0][0];
+  s.selSlot=null;s.tab=miss[0][0];
   return hint(miss[0][1],"まだできていないところがあるよ："+miss.map(m=>m[2]).join("、")+"。タブを切りかえてやってから、もう一度たしかめよう。");
  }
  const ok=s.w===24&&s.h===15&&numEq(s.vals.mm2,360)&&s.divA===100&&decEq(s.vals.cm2,3.6)&&

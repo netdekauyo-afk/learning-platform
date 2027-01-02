@@ -148,7 +148,7 @@ function decEq(v,n){return v!==""&&!isNaN(parseFloat(v))&&Math.abs(parseFloat(v)
 const NAMES={a:"はじめの数を10倍した数",b:"あとの数を10倍した数",prod:"かけ算の答え",fin:"はりがねの重さ"};
 const DIVS=[10,1000,100,1];
 function start(){
- s={warn:null,pressed:false,divisor:null,selSlot:null,vals:{a:"",b:"",prod:"",fin:""}};
+ s={warn:null,pressed:false,seen:false,divisor:null,selSlot:null,vals:{a:"",b:"",prod:"",fin:""}};
  setFeedback(null,"");render();
 }
 function diagram(){
@@ -187,7 +187,7 @@ function render(){
   "何でわるかをえらぶと、わったあとの大きさが黄色くなるよ";
  el.stage.innerHTML=
   warnWrap('<div class="panel"><div class="panel-title">1　両方を10倍する</div>'+
-   '<div class="rowbtns"><button type="button" id="pressBtn" class="mini-btn'+(s.pressed?" is-selected":"")+'" aria-pressed="'+s.pressed+'">両方を10倍する</button></div>'+
+   '<div class="rowbtns"><button type="button" id="pressBtn" class="mini-btn'+(s.pressed?" is-selected":"")+'" aria-pressed="'+s.pressed+'">'+(s.pressed?"もとの図にもどす":"両方を10倍する")+'</button></div>'+
    diagram()+'<div class="g-note">'+cap+'</div></div>',"press")+
   warnWrap('<div class="panel"><div class="panel-title">2　10倍した数どうしのかけ算</div>'+
    '<div class="slotrow">'+slotHtml("a",NAMES.a)+'<span>×</span>'+slotHtml("b",NAMES.b)+'<span>＝</span>'+slotHtml("prod",NAMES.prod)+'</div></div>',"slots")+
@@ -196,13 +196,13 @@ function render(){
   warnWrap('<div class="panel"><div class="panel-title">4　はりがねの重さ</div>'+
    '<div class="slotrow"><span>2.3×1.4＝</span>'+slotHtml("fin",NAMES.fin)+'<span>g</span></div></div>',"fin")+
   '<div class="padbar">'+padHtml(NAMES,true)+'</div>';
- on("pressBtn",()=>{s.pressed=!s.pressed;});
+ on("pressBtn",()=>{s.pressed=!s.pressed;s.seen=true;});
  document.querySelectorAll("[data-div]").forEach(b=>b.onclick=upd(()=>{s.divisor=parseInt(b.dataset.div,10);}));
  bindPad();
 }
 function check(){
  const miss=[];
- if(!s.pressed)miss.push(["press","「両方を10倍する」ボタン"]);
+ if(!s.seen)miss.push(["press","「両方を10倍する」ボタン"]);
  if(s.vals.a===""||s.vals.b===""||s.vals.prod==="")miss.push(["slots","10倍した数どうしのかけ算の□"]);
  if(s.divisor===null)miss.push(["divisor","何でわるかのえらび"]);
  if(s.vals.fin==="")miss.push(["fin","はりがねの重さの□"]);

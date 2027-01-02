@@ -142,7 +142,7 @@ function render(){
   +'<div class="g-note">300にかける数</div><div class="chips" role="group" aria-label="300にかける倍率">'+chips("ma",s.multA,"300")+'</div>'
   +'<div class="g-note">2.5にかける数</div><div class="chips" role="group" aria-label="2.5にかける倍率">'+chips("mb",s.multB,"2.5")+'</div>'
   +'<div class="exprbig" aria-label="いまの式 '+expr+'">'+expr+'</div>'
-  +'<div class="slotrow"><span>商</span>'+slotHtml("q","商")+'</div></div>';
+  +'<div class="slotrow"><span>商</span>'+warnWrap(slotHtml("q","商"),"q")+'</div></div>';
  el.stage.innerHTML=warnWrap(panel,"mult")+warnWrap(padHtml(NAMES),"pad");
  document.querySelectorAll("[data-ma]").forEach(b=>b.onclick=upd(()=>{s.multA=parseInt(b.dataset.ma,10);}));
  document.querySelectorAll("[data-mb]").forEach(b=>b.onclick=upd(()=>{s.multB=parseInt(b.dataset.mb,10);}));
@@ -153,7 +153,7 @@ function check(){
   const miss=[];if(s.multA===null)miss.push("300");if(s.multB===null)miss.push("2.5");
   return hint("mult",miss.join("と")+"の倍率がまだ決まっていないよ。倍率のカードをタップしよう。");
  }
- if(s.vals.q==="")return hint("pad","商がまだ入っていないよ。□をタップして数字を入れよう。");
+ if(s.vals.q==="")return hint("q","商がまだ入っていないよ。□をタップして数字を入れよう。");
  const ok=s.multA===s.multB&&s.multA>1&&numEq(s.vals.q,120);
  if(ok)return correct("せいかい！わる数もわられる数も同じ数だけ大きくすると商は変わらないから、300÷2.5は3000÷25にしても、30000÷250にしても、商は120だね。整数同士の計算に直すと計算しやすくなるよ。");
  wrongBulk("2つのバーの長さがそろっているか、直した式が整数同士になっているか見直そう。");

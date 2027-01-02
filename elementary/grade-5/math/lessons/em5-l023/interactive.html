@@ -88,6 +88,12 @@ ruby rt{font-size:.55em;font-weight:700}
 .reading s{color:var(--wrong)}
 .stepbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .stepbtns .mini-btn{flex:1 1 76px;min-height:48px}
+@media(max-width:500px){
+ .digitstrip:has([data-cell="4"]){grid-auto-flow:column;grid-auto-columns:1fr;grid-template-columns:none!important;row-gap:2px}
+ .digitstrip:has([data-cell="4"]) .digitbtn{grid-row:1;grid-column:var(--column);width:185%;justify-self:center;font-size:1.15rem}
+ .digitstrip:has([data-cell="4"]) .gapbtn{grid-row:2;grid-column:var(--column);width:185%;justify-self:center;min-height:44px}
+ .digitstrip:has([data-cell="4"]){padding-inline:9px}
+}
 </style>
 </head>
 <body>
@@ -170,20 +176,20 @@ function render(){
  const tabs='<div class="tabs3" role="tablist" aria-label="式の切りかえ">'+TABS.map((x,i)=>'<button type="button" class="mini-btn'+(s.tab===i?" is-selected":"")+'" data-tab="'+i+'" aria-pressed="'+(s.tab===i)+'">'+x.expr+'</button>').join("")+'</div>';
  const leftAdded=st.cells.filter(c=>c.added==="L").length;
  const rightAdded=st.cells.filter(c=>c.added==="R").length;
- let strip='<div class="digitstrip" style="grid-template-columns:18px repeat('+st.cells.length+',minmax(0,1fr) 18px)">';
+ let strip='<div class="digitstrip" style="grid-template-columns:24px repeat('+st.cells.length+',minmax(0,1fr) 24px)">';
  for(let gpos=0;gpos<=st.cells.length;gpos++){
   const glabel="左から"+(gpos+1)+"番目のすき間、"+(gpos===0?"左はしの数字"+st.cells[0].d+"の左に小数点を置く":gpos===st.cells.length?"右はしの数字"+st.cells[gpos-1].d+"の右に小数点を置く":"数字"+st.cells[gpos-1].d+"と数字"+st.cells[gpos].d+"の間に小数点を置く");
-  strip+='<button type="button" class="gapbtn'+(st.point===gpos?" has":"")+'" data-gap="'+gpos+'" aria-pressed="'+(st.point===gpos)+'" aria-label="'+glabel+(st.point===gpos?"。いま小数点がある":"")+'">'+(st.point===gpos?".":"")+'</button>';
+  strip+='<button type="button" class="gapbtn'+(st.point===gpos?" has":"")+'" style="--column:'+(2*gpos+1)+'" data-gap="'+gpos+'" aria-pressed="'+(st.point===gpos)+'" aria-label="'+glabel+(st.point===gpos?"。いま小数点がある":"")+'">'+(st.point===gpos?".":"")+'</button>';
   if(gpos<st.cells.length){
    const c=st.cells[gpos];
-   strip+='<button type="button" class="digitbtn'+(c.slashed?" slashed":"")+'" data-cell="'+gpos+'" aria-pressed="'+c.slashed+'" aria-label="左から'+(gpos+1)+'番目の数字'+c.d+(c.added?"、足した0":"")+(c.slashed?"、ななめの線がある":"")+'">'+c.d+'</button>';
+   strip+='<button type="button" class="digitbtn'+(c.slashed?" slashed":"")+'" style="--column:'+(2*gpos+2)+'" data-cell="'+gpos+'" aria-pressed="'+c.slashed+'" aria-label="左から'+(gpos+1)+'番目の数字'+c.d+(c.added?"、足した0":"")+(c.slashed?"、ななめの線がある":"")+'">'+c.d+'</button>';
   }
  }
  strip+='</div>';
  el.stage.innerHTML=tabs+
   '<div class="panel"><div class="bigexpr">'+t.expr+'</div>'+
   '<div class="g-note">整数どうしでは　'+t.intExpr+'</div></div>'+
-  warnWrap('<div class="panel"><div class="panel-title">小数点を置いて、0を足したり消したりしよう</div>'+strip+
+  warnWrap('<div class="panel"><div class="panel-title">小数点を置こう。必要な0を足し、小数の最後に続く0は全部消そう。</div>'+strip+
    '<div class="reading">'+readingHtml(st)+'</div>'+
    '<div class="g-note">数字の間をタップすると小数点、数字をタップすると、ななめの線がついたり消えたりするよ</div>'+
    '<div class="stepbtns">'+
@@ -215,7 +221,7 @@ function tabOk(t,st){
  }
  const intPart=st.cells.slice(0,st.point).filter(c=>!c.slashed).map(c=>c.d).join("");
  const fracPart=st.cells.slice(st.point).filter(c=>!c.slashed).map(c=>c.d).join("");
- if(intPart==="")return false;
+ if(!intPart || /^0[0-9]/.test(intPart) || fracPart.endsWith("0"))return false;
  const v=parseFloat(fracPart?intPart+"."+fracPart:intPart);
  return Math.abs(v-t.ans)<1e-9;
 }
@@ -231,8 +237,8 @@ function check(){
   return hint("strip"+miss[0][0],"まだできていないところがあるよ："+miss.map(m=>m[1]).join("、")+"。タブを切りかえてやってから、もう一度たしかめよう。");
  }
  const ok=TABS.every((t,i)=>tabOk(t,s.st[i]));
- if(ok)return correct("せいかい！2.5×0.4は、100に小数点を置くと1.00になって、最後の0を消すと1だね。0.18×0.5は、90に0を足して0.090にして、位をそろえるまん中の0は残し、最後の0だけ消すと0.09だね。4×3.14は、1256に小数点を置いて12.56だね。足す0と消す0は、役目がちがうよ。");
- wrongBulk("小数点の右がわのけた数と、線を引いた0が最後の0かどうかを見直そう。");
+ if(ok)return correct("せいかい！2.5×0.4は、100に小数点を置くと1.00になって、最後の0を2つとも消すと1だね。0.18×0.5は、90に0を足して0.090にして、位をそろえるまん中の0は残し、最後の0だけ消すと0.09だね。4×3.14は、1256に小数点を置いて12.56だね。足す0と消す0は、役目がちがうよ。");
+ wrongBulk("小数点の位置を見直そう。小数の最後に続く0には全部線を引き、左に足しすぎた0は「左の0をとる」でもどそう。");
 }
 
 el.checkBtn.onclick=()=>check();
