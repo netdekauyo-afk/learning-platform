@@ -41,7 +41,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .g-note{text-align:center;font-weight:800;font-size:.92rem}
 .warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
 svg.fig{width:100%;height:auto;display:block}
-svg text{font-family:inherit;font-weight:900;fill:#fff}
+svg text{font-family:inherit;font-weight:900}svg text:not([fill]){fill:#fff}
 .slot{min-width:64px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
 .slot.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
 .slot small{font-size:.62rem;display:block;line-height:1.15;font-weight:800}
@@ -126,8 +126,8 @@ function figSvg(){
  if(s.arcs[t]){
   g+='<path d="'+arcPath(B,info.rB*SC,-72,72)+'" fill="none" stroke="#F4C95D" stroke-width="3" stroke-dasharray="7 5"/>';
   g+='<path d="'+arcPath(D,info.rD*SC,108,252)+'" fill="none" stroke="#5CC8FF" stroke-width="3" stroke-dasharray="7 5"/>';
-  g+='<text x="14" y="26" font-size="12" fill="#F4C95D">Bから'+info.rB+'cm</text>';
-  g+='<text x="262" y="26" font-size="12" fill="#5CC8FF">Dから'+info.rD+'cm</text>';
+  g+='<text x="14" y="-6" font-size="12" fill="#F4C95D">Bから'+info.rB+'cm</text>';
+  g+='<text x="262" y="-6" font-size="12" fill="#5CC8FF">Dから'+info.rD+'cm</text>';
  }
  const pA=s.placed.A?CAND.A[s.placed.A]:null,pC=s.placed.C?CAND.C[s.placed.C]:null;
  if(s.connected&&pA&&pC){
@@ -137,7 +137,7 @@ function figSvg(){
   labs.forEach(L=>{
    const mx=(L[0][0]+L[1][0])/2,my=(L[0][1]+L[1][1])/2;
    const dx=mx-cen[0],dy=my-cen[1],mm=Math.hypot(dx,dy)||1;
-   g+='<text x="'+(mx+dx/mm*15-13).toFixed(1)+'" y="'+(my+dy/mm*15+4).toFixed(1)+'" font-size="13">'+L[2]+'cm</text>';
+   g+='<text x="'+(mx+dx/mm*23-13).toFixed(1)+'" y="'+(my+dy/mm*23+4).toFixed(1)+'" font-size="13">'+L[2]+'cm</text>';
   });
  }else{
   if(pA)g+='<line x1="'+pA[0]+'" y1="'+pA[1]+'" x2="'+B[0]+'" y2="'+B[1]+'" stroke="#FFFFFF" stroke-width="2"/><line x1="'+pA[0]+'" y1="'+pA[1]+'" x2="'+D[0]+'" y2="'+D[1]+'" stroke="#FFFFFF" stroke-width="2"/>';
@@ -155,14 +155,14 @@ function figSvg(){
   if(pair[1]&&pair[0]!==t){
    g+='<circle cx="'+pair[1][0].toFixed(1)+'" cy="'+pair[1][1].toFixed(1)+'" r="7" fill="#5CC8FF" stroke="#0D1622" stroke-width="2"/>';
   }
-  if(pair[1]){const ly=pair[1][1]<42?pair[1][1]+24:pair[1][1]+(pair[1][1]<140?-16:26);
+  if(pair[1]){const ly=pair[1][1]+(pair[1][1]<140?-16:26);
    g+='<text x="'+(pair[1][0]-5).toFixed(1)+'" y="'+ly.toFixed(1)+'" font-size="15">'+pair[0]+'</text>';}
  });
  g+='<circle cx="'+B[0]+'" cy="'+B[1]+'" r="4" fill="#FFFFFF"/><circle cx="'+D[0]+'" cy="'+D[1]+'" r="4" fill="#FFFFFF"/>';
  g+='<text x="'+(B[0]-18)+'" y="'+(B[1]+6)+'" font-size="15">B</text><text x="'+(D[0]+8)+'" y="'+(D[1]+6)+'" font-size="15">D</text>';
  const sideName=v=>v==="up"?"上側":v==="down"?"下側":"まだ";
  const aria="対角線BDは7cm。ちょう点Aは"+sideName(s.placed.A)+"、ちょう点Cは"+sideName(s.placed.C)+"に決まっている。"+(s.connected?"周を結んだ四角形が出ている。":"まだ周を結んでいない。");
- return '<svg class="fig" viewBox="0 0 340 294" role="img" aria-label="'+aria+'">'+g+'</svg>';
+ return '<svg class="fig" viewBox="0 -30 340 344" role="img" aria-label="'+aria+'">'+g+'</svg>';
 }
 function render(){
  const tabs=["A","C"].map(k=>'<button type="button" class="mini-btn'+(s.target===k?" is-selected":"")+'" data-target="'+k+'" aria-pressed="'+(s.target===k)+'">ちょう点'+k+'を決める</button>').join("");

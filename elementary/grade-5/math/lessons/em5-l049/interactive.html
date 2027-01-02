@@ -41,7 +41,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .g-note{text-align:center;font-weight:800;font-size:.92rem}
 .warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
 svg.fig{width:100%;height:auto;display:block}
-svg text{font-family:inherit;font-weight:900;fill:#fff}
+svg text{font-family:inherit;font-weight:900}svg text:not([fill]){fill:#fff}
 .slot{min-width:64px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px solid var(--border);background:var(--surface);font-size:1.35rem;font-weight:900;cursor:pointer;color:var(--text)}
 .slot.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
 .slot small{font-size:.62rem;display:block;line-height:1.15;font-weight:800}
@@ -70,7 +70,7 @@ ruby rt{font-size:.55em;font-weight:700}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 .tabs .mini-btn{flex:1 1 56px;padding-inline:4px}
 .lbl{font-weight:900;text-align:center;font-size:.95rem}
-</style>
+svg.fig polygon,svg.fig text,svg.fig circle:not(.focusring){pointer-events:none}</style>
 </head>
 <body>
 <main class="app">
@@ -117,7 +117,7 @@ const METHODS=[
  {mark:"②",name:"2つの辺と間の角",info:"2つの辺と、その間の角を使って作るよ。起点・角の大きさ・向き・長さをえらぼう。"},
  {mark:"③",name:"1つの辺と両はしの角",info:"1つの辺と両はしの角を使って作るよ。Aの角・Bの角・向きをえらぼう。"}
 ];
-function freshM(){return {center:null,r:null,arcs:[],side:null,start:null,ang:null,angB:null,dir:null,len:null,overlay:false,measure:false,checked:false};}
+function freshM(){return {center:null,r:null,arcs:[],side:null,start:null,ang:null,angB:null,dir:null,len:null,overlay:false,measure:false,checked:new Set()};}
 function start(){s={warn:null,method:0,m:[freshM(),freshM(),freshM()],msg:""};setFeedback(null,"");render();}
 function arcInter(m){
  if(m.arcs.length<2)return null;
@@ -128,7 +128,7 @@ function arcInter(m){
  if(h2<0)return null;
  const h=Math.sqrt(h2),ux=(c2[0]-c1[0])/d,uy=(c2[1]-c1[1])/d;
  const mx=c1[0]+a*ux,my=c1[1]+a*uy;
- return {up:[mx-h*uy,my-h*ux],down:[mx+h*uy,my+h*ux]};
+ return {up:[mx,my-h],down:[mx,my+h]};
 }
 function rayDir(start,ang,dir){
  if(start==="A")return dir==="up"?ang:-ang;
@@ -150,6 +150,10 @@ function pointC(i){
  if(t<=0)return null;
  return [A[0]+t*u[0],A[1]+t*u[1]];
 }
+function shapeKey(i){
+ const c=pointC(i);
+ return c?c.map(v=>v.toFixed(4)).join(","):"";
+}
 function sidesOk(i){
  const C=pointC(i);if(!C)return false;
  return Math.abs(dist(A,C)/SC-6)<0.01&&Math.abs(dist(B,C)/SC-6)<0.01;
@@ -170,7 +174,7 @@ function figSvg(){
    g+='<path d="'+arcPath(c,a.r*SC,seg[0],seg[1])+'" fill="none" stroke="'+col+'" stroke-width="3" stroke-dasharray="7 5"/>';
    for(let d=seg[0];d<=seg[1];d+=5){const q=pt(c,a.r*SC,d);addPt(q[0],q[1],4);}
    const lp=pt(c,a.r*SC,a.center==="A"?85:95);
-   const lx=Math.max(2,Math.min(282,lp[0]-24)),ly=Math.max(14,lp[1]+j*17);
+   const lx=j===0?8:248,ly=-24;
    addPt(lx,ly-14,2);addPt(lx+72,ly+4,2);
    g+='<text x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" font-size="12" fill="'+col+'">'+a.center+'から'+a.r+'cm</text>';
   });
@@ -211,13 +215,6 @@ function figSvg(){
    g+='<text x="'+(lp[0]-14).toFixed(1)+'" y="'+(lp[1]+4).toFixed(1)+'" font-size="13">'+m.angB+'°</text>';
   }
  }
- if(C&&m.overlay){
-  const up=C[1]<A[1],h=6*SC*Math.sqrt(3)/2;
-  const G=[(A[0]+B[0])/2,A[1]+(up?-h:h)];
-  addPt(G[0],G[1],6);addPt(6,(up?304:18)-14,2);addPt(86,(up?304:18)+4,2);
-  g+='<polygon points="'+poly([A,B,G])+'" fill="rgba(62,156,135,.16)" stroke="#3E9C87" stroke-width="3" stroke-dasharray="7 5"/>';
-  g+='<text x="8" y="'+(up?304:18)+'" font-size="12" fill="#3E9C87">正三角形の型</text>';
- }
  if(C){
   addPt(C[0],C[1],30);
   g+='<polygon points="'+poly([A,B,C])+'" fill="rgba(92,200,255,.18)" stroke="#FFFFFF" stroke-width="2.5"/>';
@@ -225,12 +222,19 @@ function figSvg(){
   g+='<text x="'+(C[0]-5).toFixed(1)+'" y="'+(C[1]+(C[1]<A[1]?-14:24)).toFixed(1)+'" font-size="15">C</text>';
   if(m.measure){
    const mAC=[(A[0]+C[0])/2,(A[1]+C[1])/2],mBC=[(B[0]+C[0])/2,(B[1]+C[1])/2];
-   addPt(mAC[0]-54,mAC[1]-14,2);addPt(mAC[0]+16,mAC[1]+4,2);addPt(mBC[0]+6,mBC[1]-14,2);addPt(mBC[0]+78,mBC[1]+4,2);
-   g+='<text x="'+(mAC[0]-52).toFixed(1)+'" y="'+mAC[1].toFixed(1)+'" font-size="13">AC='+f1(dist(A,C)/SC)+'cm</text>';
+   addPt(mAC[0]-76,mAC[1]-14,2);addPt(mAC[0]+16,mAC[1]+4,2);addPt(mBC[0]+6,mBC[1]-14,2);addPt(mBC[0]+78,mBC[1]+4,2);
+   g+='<text x="'+(mAC[0]-74).toFixed(1)+'" y="'+mAC[1].toFixed(1)+'" font-size="13">AC='+f1(dist(A,C)/SC)+'cm</text>';
    g+='<text x="'+(mBC[0]+8).toFixed(1)+'" y="'+mBC[1].toFixed(1)+'" font-size="13">BC='+f1(dist(B,C)/SC)+'cm</text>';
   }
  }
  g+='<line x1="'+A[0]+'" y1="'+A[1]+'" x2="'+B[0]+'" y2="'+B[1]+'" stroke="#FFFFFF" stroke-width="3.5"/>';
+ if(C&&m.overlay){
+  const up=C[1]<A[1],h=6*SC*Math.sqrt(3)/2;
+  const G=[(A[0]+B[0])/2,A[1]+(up?-h:h)];
+  addPt(G[0],G[1],6);addPt(6,(up?42:282)-14,2);addPt(86,(up?42:282)+4,2);
+  g+='<polygon points="'+poly([A,B,G])+'" fill="none" stroke="#3E9C87" stroke-width="4" stroke-dasharray="7 5"/>';
+  g+='<text x="8" y="'+(up?42:282)+'" font-size="12" fill="#77E3C2" stroke="#16283C" stroke-width="4" paint-order="stroke">正三角形の型</text>';
+ }
  g+='<text x="138" y="'+(A[1]+22)+'" font-size="13">AB=6cm</text>';
  g+='<circle cx="'+A[0]+'" cy="'+A[1]+'" r="4" fill="#FFFFFF"/><circle cx="'+B[0]+'" cy="'+B[1]+'" r="4" fill="#FFFFFF"/>';
  g+='<text x="'+(A[0]-18)+'" y="'+(A[1]+6)+'" font-size="15">A</text><text x="'+(B[0]+8)+'" y="'+(B[1]+6)+'" font-size="15">B</text>';
@@ -267,7 +271,7 @@ function render(){
  }
  const sum=METHODS.map((mm,j)=>{
   const C=pointC(j);
-  return '<span class="sumchip">'+mm.mark+"："+(C?(s.m[j].checked?"型で確かめた":"点Cが決まった"):"まだ")+'</span>';
+  return '<span class="sumchip">'+mm.mark+"："+(C?(s.m[j].checked.has(shapeKey(j))?"型で確かめた":"点Cが決まった"):"まだ")+'</span>';
  }).join("");
  const panel='<div class="panel"><div class="panel-title">AB=6cmの正三角形を、3つの作り方で作ろう</div>'
   +'<div class="tabs" role="group" aria-label="作り方をえらぶ">'+tabs+'</div>'
@@ -295,7 +299,7 @@ function render(){
  on("measBtn",()=>{m.measure=!m.measure;s.msg=m.measure&&!pointC(i)?"点Cが決まると、辺の長さが出るよ。":"";});
  on("ovBtn",()=>{
   if(!pointC(i)){s.msg="点Cが決まってから、型を重ねよう。";return;}
-  m.overlay=!m.overlay;if(m.overlay)m.checked=true;s.msg=m.overlay?"緑の線が正三角形の型だよ。ズレはあるかな。":"";
+  m.overlay=!m.overlay;if(m.overlay)m.checked.add(shapeKey(i));s.msg=m.overlay?"緑の線が正三角形の型だよ。ズレはあるかな。":"";
  });
  bindTaps();
 }
@@ -303,7 +307,7 @@ function check(){
  const miss=[];
  METHODS.forEach((mm,j)=>{
   if(!pointC(j))miss.push(mm.mark+"の点C");
-  else if(!s.m[j].checked)miss.push(mm.mark+"の型での確かめ");
+  else if(!s.m[j].checked.has(shapeKey(j)))miss.push(mm.mark+"の型での確かめ");
  });
  if(miss.length)return hint("main","まだ終わっていないところがあるよ："+miss.join("、")+"。");
  if(METHODS.every((mm,j)=>sidesOk(j)))

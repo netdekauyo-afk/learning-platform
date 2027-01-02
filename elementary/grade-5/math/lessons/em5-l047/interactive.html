@@ -77,8 +77,8 @@ ruby rt{font-size:.55em;font-weight:700}
 <section class="card" aria-label="しょう5 さんすう だい47じげん">
 <header class="header">
 <span id="badge" class="badge">しょう5 さんすう・だい47じげん</span>
-<h1 id="question" class="question">5つの四角形は、対角線ACとBDのどちらで折ったり回したりすると重なるかな。</h1>
-<p id="guide" class="guide">形と対角線と重ね方をえらんで「重ねてみる」をおそう。どの形も、ACとBDの両方を調べよう。「折る」と「回す」の両方も試そう。</p>
+<h1 id="question" class="question">5つの四角形は、対角線ACとBDのどちらで折るか、対角線のまん中を中心に180°回すと重なるかな。</h1>
+<p id="guide" class="guide">形と対角線と重ね方をえらんで「重ねてみる」をおそう。どの形も、ACとBDの両方を調べよう。折るか回すか、どちらかで重なれば、その対角線を答えに入れよう。両方の操作を試そう。</p>
 </header>
 <div id="stage" class="stage"></div>
 <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
@@ -140,8 +140,8 @@ function figSvg(){
  const T=p=>[170+(p[0]-cx)*sc,118-(p[1]-cy)*sc];
  const P=f.pts.map(T);
  let g="";
- if(gp)g+='<polygon points="'+poly(gp.map(T))+'" fill="rgba(244,201,93,.14)" stroke="#F4C95D" stroke-width="3" stroke-dasharray="7 5"/>';
  g+='<polygon points="'+poly(P)+'" fill="rgba(92,200,255,.16)" stroke="#FFFFFF" stroke-width="2.5"/>';
+ if(gp)g+='<polygon points="'+poly(gp.map(T))+'" fill="rgba(244,201,93,.14)" stroke="#F4C95D" stroke-width="3" stroke-dasharray="7 5"/>';
  const i1=s.diag==="AC"?0:1,i2=s.diag==="AC"?2:3;
  g+='<line x1="'+P[i1][0]+'" y1="'+P[i1][1]+'" x2="'+P[i2][0]+'" y2="'+P[i2][1]+'" stroke="#F4C95D" stroke-width="3"/>';
  const cen=[P.reduce((a,p)=>a+p[0],0)/4,P.reduce((a,p)=>a+p[1],0)/4];

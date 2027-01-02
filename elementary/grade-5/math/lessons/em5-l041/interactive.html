@@ -70,6 +70,7 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--yellow);cursor:p
 .taggrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .taggrid .mini-btn{min-height:48px;padding-inline:1px;font-size:.95rem}
 @media(max-width:420px){.taggrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:410px){.slotrow{gap:3px;flex-wrap:nowrap}.slotrow .slot{min-width:0;flex:1;padding-inline:1px;overflow-wrap:anywhere}}
 </style>
 </head>
 <body>
@@ -104,7 +105,7 @@ function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'<
 function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
 function slotHtml(id,label){
  const v=s.vals[id];
- return '<button type="button" class="slot'+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
+ return '<button type="button" class="slot'+(s.warn==="pad"&&v===""?" warn-box":"")+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
 }
 function padHtml(names){
  let h='<div class="padbar"><div class="g-note">'+(s.selSlot?names[s.selSlot]+"に入れる数字をえらぼう":"□をタップして数字を入れよう")+'</div><div class="pad">';
@@ -141,7 +142,7 @@ function bindSlider(id,setter,figFn,labelId,labelFn){
 const NAMES={a:"式の左",b:"式の右",ans:"倍率"};
 function start(){s={warn:null,mult:1,vals:{a:"",b:"",ans:""},selSlot:null};setFeedback(null,"");render();}
 function figSvg(){
- const x0=64,sc=48,blueEnd=x0+5*sc,strEnd=x0+2*s.mult*sc;
+ const x0=64,sc=33,blueEnd=x0+5*sc,strEnd=x0+2*s.mult*sc;
  let g='<text x="2" y="48" font-size="13">赤 2m</text>';
  g+='<rect x="'+x0+'" y="28" width="'+(2*sc)+'" height="30" fill="rgba(244,139,130,.9)" stroke="#0D1622"/>';
  g+='<text x="2" y="98" font-size="13">青 5m</text>';
@@ -171,7 +172,7 @@ function render(){
   +'<div class="rowbtns"><button type="button" class="mini-btn" id="mMinus" '+(s.mult<=0.5?"disabled":"")+' aria-label="倍率を0.5下げる">0.5倍 下げる</button>'
   +'<button type="button" class="mini-btn" id="mPlus" '+(s.mult>=4?"disabled":"")+' aria-label="倍率を0.5上げる">0.5倍 上げる</button></div>'
   +'<div class="slotrow">'+slotHtml("a","式の左")+'<span>÷</span>'+slotHtml("b","式の右")+'<span>＝</span>'+slotHtml("ans","倍率")+'<span>倍</span></div></div>';
- el.stage.innerHTML=warnWrap(panel,"main")+warnWrap(padHtml(NAMES),"pad");
+ el.stage.innerHTML=warnWrap(panel,"main")+padHtml(NAMES);
  bindSlider("multRange",v=>{s.mult=v;},figSvg,"multLabel",()=>"いまは赤の"+fmt(s.mult)+"倍");
  on("mMinus",()=>{if(s.mult>0.5)s.mult-=0.5;});
  on("mPlus",()=>{if(s.mult<4)s.mult+=0.5;});

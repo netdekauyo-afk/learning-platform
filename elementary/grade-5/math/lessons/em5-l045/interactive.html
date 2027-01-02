@@ -151,14 +151,14 @@ function start(){
  setFeedback(null,"");render();
 }
 function pts(a,b,rot,flip,ox,oy){
- const sc=15;let p=[[0,0],[a*sc,0],[0,-b*sc]];
+ const sc=14;let p=[[0,0],[a*sc,0],[0,-b*sc]];
  p=p.map(function(q){let x=flip?-q[0]:q[0],y=q[1];
   for(let i=0;i<rot;i++){const t=x;x=-y;y=t;}
   return [ox+x,oy+y];});
  return p.map(function(q){return q[0]+","+q[1];}).join(" ");
 }
 function figSvg(){
- const ox=104,oy=155;
+ const ox=128,oy=180;
  let g='<text x="30" y="30" font-size="15">ア（3、4）</text>';
  g+='<polygon points="'+pts(3,4,0,false,ox,oy)+'" fill="rgba(255,255,255,.08)" stroke="#FFFFFF" stroke-width="3"/>';
  g+='<polyline points="'+(ox+13)+','+oy+' '+(ox+13)+','+(oy-13)+' '+ox+','+(oy-13)+'" fill="none" stroke="#F4C95D" stroke-width="2.5"/>';
@@ -177,7 +177,7 @@ function figSvg(){
  if(!st.over)g+='<text x="196" y="30" font-size="15">'+s.cur+'</text>';
  else g+='<text x="30" y="52" font-size="13">'+s.cur+'をアに重ねているよ</text>';
  const aria="直角三角形アと、"+s.cur+"の図。"+s.cur+"は"+(st.over?"直角の角をアに重ねて置いてある":"アの右に置いてある")+"。";
- return '<svg class="fig" viewBox="0 0 344 286" role="img" aria-label="'+aria+'">'+g+'</svg>';
+ return '<svg class="fig" viewBox="0 0 344 302" role="img" aria-label="'+aria+'">'+g+'</svg>';
 }
 function render(){
  const curBtns=KEYS.map(function(k){

@@ -104,7 +104,7 @@ function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'<
 function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
 function slotHtml(id,label){
  const v=s.vals[id];
- return '<button type="button" class="slot'+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
+ return '<button type="button" class="slot'+(s.warn==="pad"&&v===""?" warn-box":"")+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
 }
 function padHtml(names){
  let h='<div class="padbar"><div class="g-note">'+(s.selSlot?names[s.selSlot]+"に入れる数字をえらぼう":"□をタップして数字を入れよう")+'</div><div class="pad">';
@@ -149,7 +149,6 @@ function figSvg(){
  g+='<text x="'+x0+'" y="76" font-size="13">青い6つ分が、元の0.6倍</text>';
  g+='<text x="'+x0+'" y="104" font-size="13">3mのバー</text>';
  g+='<rect x="'+x0+'" y="112" width="'+(3*sc)+'" height="30" fill="rgba(62,156,135,.85)" stroke="#0D1622"/>';
- g+='<line x1="'+threeEnd+'" y1="18" x2="'+threeEnd+'" y2="150" stroke="#F4C95D" stroke-width="3" stroke-dasharray="6 4"/>';
  const diff=Math.abs(sixEnd-threeEnd);
  if(diff>1){
   const gx=Math.min(sixEnd,threeEnd);
@@ -158,6 +157,8 @@ function figSvg(){
  }else{
   g+='<text x="'+x0+'" y="168" font-size="13">6つ分の右はしが、3mの右はしに合っているよ</text>';
  }
+ g+='<line x1="'+threeEnd+'" y1="18" x2="'+threeEnd+'" y2="59" stroke="#F4C95D" stroke-width="3" stroke-dasharray="6 4"/>';
+ g+='<line x1="'+threeEnd+'" y1="83" x2="'+threeEnd+'" y2="150" stroke="#F4C95D" stroke-width="3" stroke-dasharray="6 4"/>';
  const rel=diff<=1?"3mとちょうど同じ長さ":(sixEnd<threeEnd?"3mより短い":"3mより長い");
  const aria="10等分した元のテープと3メートルのバーの図。元の長さはいま"+fmt(s.orig)+"メートルで、青い6つ分は"+rel+"。";
  return '<svg class="fig" viewBox="0 0 344 182" role="img" aria-label="'+aria+'">'+g+'</svg>';
@@ -170,7 +171,7 @@ function render(){
   +'<div class="rowbtns"><button type="button" class="mini-btn" id="oMinus" '+(s.orig<=2?"disabled":"")+' aria-label="元のテープを0.5メートル短くする">0.5m 短くする</button>'
   +'<button type="button" class="mini-btn" id="oPlus" '+(s.orig>=8?"disabled":"")+' aria-label="元のテープを0.5メートル長くする">0.5m 長くする</button></div>'
   +'<div class="slotrow"><span>元の長さ</span>'+slotHtml("ans","元の長さ")+'<span>m</span></div></div>';
- el.stage.innerHTML=warnWrap(panel,"main")+warnWrap(padHtml(NAMES),"pad");
+ el.stage.innerHTML=warnWrap(panel,"main")+padHtml(NAMES);
  bindSlider("origRange",v=>{s.orig=v;},figSvg,"origLabel",()=>"元のテープは、いま"+fmt(s.orig)+"m");
  on("oMinus",()=>{if(s.orig>2)s.orig-=0.5;});
  on("oPlus",()=>{if(s.orig<8)s.orig+=0.5;});

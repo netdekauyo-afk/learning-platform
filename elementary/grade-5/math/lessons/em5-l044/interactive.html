@@ -70,6 +70,7 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--yellow);cursor:p
 .taggrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .taggrid .mini-btn{min-height:48px;padding-inline:1px;font-size:.95rem}
 @media(max-width:420px){.taggrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:480px){.flow{gap:3px;flex-wrap:nowrap}.flowbox,.cardslot{min-width:0;padding-inline:3px}.flowbox{flex:1}.cardslot{width:74px}.slotrow{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:5px}.slotrow .slot{min-width:0;padding-inline:2px;overflow-wrap:anywhere}.slotrow [data-slot=D]{grid-column:2/4}}
 </style>
 </head>
 <body>
@@ -104,7 +105,7 @@ function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'<
 function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
 function slotHtml(id,label){
  const v=s.vals[id];
- return '<button type="button" class="slot'+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
+ return '<button type="button" class="slot'+(s.warn==="pad"&&v===""?" warn-box":"")+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
 }
 function padHtml(names){
  let h='<div class="padbar"><div class="g-note">'+(s.selSlot?names[s.selSlot]+"に入れる数字をえらぼう":"□をタップして数字を入れよう")+'</div><div class="pad">';
@@ -144,7 +145,7 @@ function start(){s={warn:null,mode:"fwd",cards:{fwd:[null,null],rev:[null,null],
 function midVal(){const c=s.cards[s.mode];return c[0]===null?null:8*c[0];}
 function cVal(){const c=s.cards[s.mode];if(s.mode==="dir")return c[0]===null?null:8*c[0];return(c[0]===null||c[1]===null)?null:8*c[0]*c[1];}
 function barRow(y,label,val,max,ticks,color){
- const x0=64,w=252;let g='<text x="2" y="'+(y+20)+'" font-size="12">'+label+'</text>';
+ const x0=96,w=220;let g='<text x="2" y="'+(y+20)+'" font-size="12">'+label+'</text>';
  g+='<rect x="'+x0+'" y="'+y+'" width="'+w+'" height="26" fill="rgba(255,255,255,.06)" stroke="#466A8C"/>';
  if(val!==null){
   const bw=Math.min(val/max*w,w);
@@ -162,9 +163,9 @@ function barRow(y,label,val,max,ticks,color){
 }
 function figSvg(){
  const midLabel=s.mode==="dir"?"とちゅうなし":(s.mode==="fwd"?"Bのめもり":"とちゅうのめもり");
- let g=barRow(14,midLabel,s.mode==="dir"?null:midVal(),20,[0,5,10,15,20],"rgba(92,200,255,.85)");
+ let g=s.mode==="dir"?'<text x="16" y="50" font-size="14">直通ではAからCへ進むよ</text>':barRow(14,midLabel,midVal(),20,[0,5,10,15,20],"rgba(92,200,255,.85)");
  g+=barRow(96,"Cのめもり",cVal(),40,[0,10,20,30,40],"rgba(62,156,135,.85)");
- g+='<text x="64" y="172" font-size="12">BとCでは、めもりの1つ分がちがうよ</text>';
+ g+='<text x="64" y="172" font-size="12">'+(s.mode==="dir"?"Cのめもりは10ずつだよ":"上は5ずつ、下は10ずつだよ")+'</text>';
  const modeName=s.mode==="fwd"?"正しい順":(s.mode==="rev"?"逆の順":"直通");
  let aria="BとCのバーの図。いまは"+modeName+"のみちすじで、";
  aria+=s.mode==="dir"?"とちゅうのバーはない。":(midVal()===null?"とちゅうのバーはまだ出ていない。":"とちゅうのバーは"+fmt(midVal())+"まで出ている。");
@@ -194,8 +195,8 @@ function render(){
   +'<div class="chips" role="group" aria-label="倍率の札">'+cardBtns+'</div>'
   +figSvg()
   +'<div class="slotrow"><span>B</span>'+slotHtml("B","B")+'<span>C</span>'+slotHtml("C","C")+'<span>直通</span>'+slotHtml("D","直通の倍率")+'<span>倍</span></div></div>';
- el.stage.innerHTML=warnWrap(panel,"main")+warnWrap(padHtml(NAMES),"pad");
- document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=upd(()=>{s.mode=b.dataset.mode;s.selCard=0;}));
+ el.stage.innerHTML=warnWrap(panel,"main")+padHtml(NAMES);
+ document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=upd(()=>{s.mode=b.dataset.mode;s.selCard=0;s.selSlot=null;}));
  document.querySelectorAll("[data-card]").forEach(b=>b.onclick=upd(()=>{s.selCard=parseInt(b.dataset.card,10);}));
  document.querySelectorAll("[data-cardval]").forEach(b=>b.onclick=upd(()=>{
   s.cards[s.mode][s.selCard]=parseFloat(b.dataset.cardval);
