@@ -255,7 +255,7 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--yellow);cursor:p
 <header class="header">
 <span id="badge" class="badge">しょう6 さんすう・だい19じげん</span>
 <h1 id="question" class="question"><span class="frac"><span class="fn">5</span><span class="fd">12</span></span>×4 を計算しよう。</h1>
-<p id="guide" class="guide">先に12と4を4で割って長さを比べ、次に<span class="frac"><span class="fn">5</span><span class="fd">12</span></span>を4本つないでまとめよう。答えは帯分数でも仮分数でもよいよ。</p>
+<p id="guide" class="guide">先に12と4を4で割って長さを比べ、次に<span class="frac"><span class="fn">5</span><span class="fd">12</span></span>を4本つないでまとめよう。答えは約分して、帯分数か仮分数で入れよう。</p>
 </header>
 <div id="stage" class="stage"></div>
 <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
@@ -391,6 +391,7 @@ function check(){
  const intv=s.vals.int===""?0:num("int"),n=num("num"),d=num("den");
  const total=intv*d+n;
  if(total*3===5*d){
+  if(gcd(n,d)>1)return hint("ans","大きさは合っているよ。まだ約分できるから、分子と分母を同じ数で割ってみよう。");
   return correct("せいかい！"+fr(5,12)+"×4は、"+fr(1,12)+"が5×4＝20こ分で"+fr(20,12)+"だね。"
    +"<br>4マス1組の"+fr(1,3)+"が5組あるから"+fr(5,3)+"、帯分数では1と"+fr(2,3)+"だよ。"
    +"<br>先に12と4を4で割っても、長さは同じままだね。");
