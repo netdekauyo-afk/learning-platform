@@ -60,6 +60,7 @@ ruby rt{font-size:.55em;font-weight:700}
 .cand .mini-btn{min-height:52px;font-size:1.05rem}
 .msg{text-align:center;font-weight:900;color:var(--yellow);min-height:1.4em}
 .eqbig{font-weight:900;font-size:clamp(1.2rem,5vw,1.6rem);text-align:center}
+@media(max-width:390px){.slotrow{gap:3px}.slotrow .slot{min-width:0;padding-inline:3px;min-inline-size:54px}.pointslot{width:10px}}
 </style>
 </head>
 <body>
@@ -99,7 +100,7 @@ function padHtml(names){
  let h='<div class="padbar"><div class="g-note">'+(s.selSlot?names[s.selSlot]+"に入れる数字をえらぼう":"□をタップして数字を入れよう")+'</div><div class="pad">';
  for(let d=1;d<=9;d++)h+='<button type="button" class="mini-btn" data-digit="'+d+'">'+d+'</button>';
  h+='<button type="button" class="mini-btn" data-digit="0">0</button>';
- h+='<button type="button" class="mini-btn" data-digit=".">.</button>';
+ h+='<button type="button" class="mini-btn" data-digit="." '+(s.selSlot&&!s.selSlot.endsWith("r")?"disabled":"")+'>.</button>';
  h+='<button type="button" class="mini-btn" id="padDel">けす</button></div></div>';
  return h;
 }
@@ -107,6 +108,7 @@ function bindPad(){
  document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{s.selSlot=b.dataset.slot;}));
  document.querySelectorAll("[data-digit]").forEach(b=>b.onclick=upd(()=>{
   if(!s.selSlot)return;
+  if(!s.selSlot.endsWith("r")){if(b.dataset.digit!==".")s.vals[s.selSlot]=b.dataset.digit;return;}
   const cur=s.vals[s.selSlot];
   if(b.dataset.digit==="."&&(cur.includes(".")||cur===""))return;
   if(cur.length<7)s.vals[s.selSlot]+=b.dataset.digit;

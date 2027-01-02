@@ -93,7 +93,7 @@ function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'<
 function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
 function slotHtml(id,label){
  const v=s.vals[id];
- return '<button type="button" class="slot'+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
+ return '<button type="button" class="slot'+(s.warn==="pad"&&v===""?" warn-box":"")+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
 }
 function padHtml(names){
  let h='<div class="padbar"><div class="g-note">'+(s.selSlot?names[s.selSlot]+"に入れる数字をえらぼう":"□をタップして数字を入れよう")+'</div><div class="pad">';
@@ -122,8 +122,9 @@ const CANDS=[{n:6,r:7},{n:6,r:0.7},{n:5,r:3}];
 function start(){s={warn:null,selSlot:null,cand:null,linked:false,tried:false,msg:"",vals:{n:"",r:""}};setFeedback(null,"");render();}
 function figSvg(){
  const x0=22,W=300;
+ const pick=CANDS[s.cand],unitSize=pick?(W-(s.linked?0:5*pick.n))/Math.max(14.5,pick.n*2.3+Math.max(pick.r,s.tried?2.3:0)):W/14.5;
  let g='<text x="'+x0+'" y="16" font-size="12">元のテープ 14.5m</text>';
- g+='<rect x="'+x0+'" y="24" width="'+W+'" height="26" fill="rgba(255,255,255,.06)" stroke="#FFFFFF" stroke-width="1.8"/>';
+ g+='<rect x="'+x0+'" y="24" width="'+(14.5*unitSize)+'" height="26" fill="rgba(255,255,255,.06)" stroke="#FFFFFF" stroke-width="1.8"/>';
  let aria="14.5mのテープの図。";
  if(s.cand===null){
   g+='<text x="'+x0+'" y="82" font-size="12">こうほをえらぶと、下に図が出るよ</text>';
@@ -132,13 +133,13 @@ function figSvg(){
  }
  const c=CANDS[s.cand],total=c.n*2.3+c.r;
  if(!s.linked){
-  const unit=12.5;let x=x0;
+  const unit=unitSize;let x=x0;
   for(let i=0;i<c.n;i++){
    g+='<rect x="'+x+'" y="66" width="'+(2.3*unit)+'" height="26" fill="rgba(92,200,255,.85)" stroke="#0D1622"/>';
    g+='<text x="'+(x+3)+'" y="84" font-size="10">2.3</text>';x+=2.3*unit+5;
   }
   g+='<rect x="'+x+'" y="66" width="'+Math.min(c.r*unit,344-x-4)+'" height="26" fill="rgba(244,139,130,.9)"/>';
-  g+='<text x="'+x+'" y="112" font-size="12">あまり '+c.r+'m</text>';
+  g+='<text x="'+Math.min(242,x)+'" y="112" font-size="12">あまり '+c.r+'m</text>';
   aria+="こうほは"+c.n+"本あまり"+c.r+"m。2.3mの分とあまりが、まだつながっていない。";
   if(s.tried){
    const fits=c.r>=2.3;
@@ -148,7 +149,7 @@ function figSvg(){
   }
   return '<svg class="fig" viewBox="0 0 344 148" role="img" aria-label="'+aria+'">'+g+'</svg>';
  }
- const sc=W/Math.max(14.5,total);let x=x0;
+ const sc=unitSize;let x=x0;
  g+='<text x="'+x0+'" y="70" font-size="12">つなげた図</text>';
  for(let i=0;i<c.n;i++){
   g+='<rect x="'+x+'" y="78" width="'+(2.3*sc)+'" height="28" fill="rgba(92,200,255,.85)" stroke="#0D1622"/>';
@@ -180,7 +181,7 @@ function render(){
   +'<div class="rowbtns"><button type="button" class="mini-btn" id="linkBtn">つなげてくらべる</button>'
   +'<button type="button" class="mini-btn" id="tryBtn">あまりからもう1本切れるか試す</button></div>'
   +'<div class="slotrow">'+slotHtml("n","本数")+'<span>本あまり</span>'+slotHtml("r","あまり m")+'<span>m</span></div></div>';
- el.stage.innerHTML=warnWrap(panel,"main")+warnWrap(padHtml(NAMES),"pad");
+ el.stage.innerHTML=warnWrap(panel,"main")+padHtml(NAMES);
  document.querySelectorAll("[data-cand]").forEach(b=>b.onclick=upd(()=>{
   const i=parseInt(b.dataset.cand,10);
   if(s.cand!==i){s.cand=i;s.linked=false;s.tried=false;}

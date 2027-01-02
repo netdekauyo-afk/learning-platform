@@ -93,7 +93,7 @@ function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'<
 function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
 function slotHtml(id,label){
  const v=s.vals[id];
- return '<button type="button" class="slot'+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
+ return '<button type="button" class="slot'+(s.warn==="pad"&&v===""?" warn-box":"")+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
 }
 function padHtml(names){
  let h='<div class="padbar"><div class="g-note">'+(s.selSlot?names[s.selSlot]+"に入れる数字をえらぼう":"□をタップして数字を入れよう")+'</div><div class="pad">';
@@ -165,7 +165,7 @@ function render(){
   +svgB()+'<div class="msg" aria-live="polite">'+s.msgB+'</div>'
   +'<div class="rowbtns"><button type="button" class="mini-btn" id="placeBtn">2.4mを置く</button><button type="button" class="mini-btn" id="halfBtn">半分の1.2mを置く</button><button type="button" class="mini-btn" id="placeBackBtn">1つもどす</button></div>'
   +'<div class="slotrow">'+slotHtml("b","何倍")+'<span>倍</span></div></div>';
- el.stage.innerHTML=warnWrap(pA,"a")+warnWrap(pB,"b")+warnWrap(padHtml(NAMES),"pad");
+ el.stage.innerHTML=warnWrap(pA,"a")+warnWrap(pB,"b")+padHtml(NAMES);
  document.querySelectorAll("[data-ma]").forEach(b=>b.onclick=upd(()=>{s.modeA=b.dataset.ma;}));
  document.querySelectorAll("[data-mb]").forEach(b=>b.onclick=upd(()=>{s.modeB=b.dataset.mb;}));
  on("pourBtn",()=>{if(s.pours>=12)s.msgA="もうたくさん入れたよ。図を見直そう。";else{s.pours++;s.msgA="";}});

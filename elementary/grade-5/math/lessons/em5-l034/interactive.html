@@ -58,6 +58,7 @@ svg text{font-family:inherit;font-weight:900;fill:#fff}
 .rankcell small{font-size:.62rem;font-weight:800}
 @media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}}
 ruby rt{font-size:.55em;font-weight:700}
+@media(max-width:390px){.slotrow{gap:3px}.slotrow .slot{min-width:0;padding-inline:3px;min-inline-size:54px}.pointslot{width:10px}}
 </style>
 </head>
 <body>
@@ -92,13 +93,13 @@ function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'<
 function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
 function slotHtml(id,label){
  const v=s.vals[id];
- return '<button type="button" class="slot'+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
+ return '<button type="button" class="slot'+(s.warn==="pad"&&v===""?" warn-box":"")+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
 }
 function padHtml(names){
  let h='<div class="padbar"><div class="g-note">'+(s.selSlot?names[s.selSlot]+"に入れる数字をえらぼう":"□をタップして数字を入れよう")+'</div><div class="pad">';
  for(let d=1;d<=9;d++)h+='<button type="button" class="mini-btn" data-digit="'+d+'">'+d+'</button>';
  h+='<button type="button" class="mini-btn" data-digit="0">0</button>';
- h+='<button type="button" class="mini-btn" data-digit=".">.</button>';
+ h+='<button type="button" class="mini-btn" data-digit="." disabled hidden>.</button>';
  h+='<button type="button" class="mini-btn" id="padDel">けす</button></div></div>';
  return h;
 }
@@ -106,9 +107,7 @@ function bindPad(){
  document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{s.selSlot=b.dataset.slot;}));
  document.querySelectorAll("[data-digit]").forEach(b=>b.onclick=upd(()=>{
   if(!s.selSlot)return;
-  const cur=s.vals[s.selSlot];
-  if(b.dataset.digit==="."&&(cur.includes(".")||cur===""))return;
-  if(cur.length<7)s.vals[s.selSlot]+=b.dataset.digit;
+  if(b.dataset.digit!==".")s.vals[s.selSlot]=b.dataset.digit;
  }));
  on("padDel",()=>{if(s.selSlot)s.vals[s.selSlot]=s.vals[s.selSlot].slice(0,-1);});
 }
@@ -131,33 +130,33 @@ function pointX(base,mult){
 function figSvg(){
  // divisor digits centers 58,84 (original point 71); dividend digits 150,182,214 (original point 166)
  let g="";
- const movedA=pointX(166,s.multA),movedB=pointX(71,s.multB);
+ const movedA=pointX(166,s.multA);
  // quotient boxes above dividend ones/tenths digits (centers 182,214)
  g+='<text x="104" y="42" font-size="13">商</text>';
- [182,214].forEach((cx,i)=>{
+ const shift=s.multA===100?32:0;
+ [182+shift,214+shift].forEach((cx,i)=>{
   const v=i===0?s.vals.q1:s.vals.q2;
-  g+='<rect x="'+(cx-15)+'" y="18" width="30" height="34" rx="6" fill="rgba(255,255,255,.08)" stroke="#FFFFFF" stroke-width="1.6"/>';
+  g+='<rect x="'+(cx-13)+'" y="18" width="26" height="34" rx="6" fill="rgba(255,255,255,.08)" stroke="#FFFFFF" stroke-width="1.6"/>';
   g+='<text x="'+cx+'" y="43" text-anchor="middle" font-size="17">'+(v===""?"□":v)+'</text>';
  });
  const qx={left:160,mid:198,right:236};
- if(s.pointPos)g+='<circle cx="'+qx[s.pointPos]+'" cy="46" r="4.5" fill="#F4C95D"/>';
+ if(s.pointPos)g+='<circle cx="'+(qx[s.pointPos]+shift)+'" cy="46" r="4.5" fill="#F4C95D"/>';
  if(movedA!==null)g+='<line x1="'+movedA+'" y1="56" x2="'+movedA+'" y2="122" stroke="#F4C95D" stroke-width="1.8" stroke-dasharray="5 4"/>';
  // bracket
- g+='<path d="M132 66 L244 66" stroke="#FFFFFF" stroke-width="2.5" fill="none"/>';
+ g+='<path d="M132 66 L270 66" stroke="#FFFFFF" stroke-width="2.5" fill="none"/>';
  g+='<path d="M132 66 Q118 92 132 118" stroke="#FFFFFF" stroke-width="2.5" fill="none"/>';
- // divisor
- g+='<text x="58" y="108" text-anchor="middle" font-size="20">2</text>';
- g+='<text x="84" y="108" text-anchor="middle" font-size="20">1</text>';
- g+='<circle cx="71" cy="106" r="3" fill="#FFFFFF"/>';
- if(movedB!==null&&movedB!==71)g+='<circle cx="'+movedB+'" cy="106" r="4.5" fill="#F4C95D"/>';
+ const divisor=trimNum(2.1*(s.multB||1));
+ g+='<text x="108" y="108" text-anchor="end" font-size="20">'+divisor+'</text>';
+ if(s.multB>1)g+='<circle cx="114" cy="106" r="3" fill="#F4C95D"/>';
  // dividend
  g+='<text x="150" y="108" text-anchor="middle" font-size="20">6</text>';
  g+='<text x="182" y="108" text-anchor="middle" font-size="20">7</text>';
  g+='<text x="214" y="108" text-anchor="middle" font-size="20">2</text>';
- g+='<circle cx="166" cy="106" r="3" fill="#FFFFFF"/>';
+ if(!s.multA||s.multA===1)g+='<circle cx="166" cy="106" r="3" fill="#FFFFFF"/>';
  if(movedA!==null&&movedA!==166)g+='<circle cx="'+movedA+'" cy="106" r="4.5" fill="#F4C95D"/>';
- g+='<text x="44" y="134" font-size="12">わる数 2.1</text>';
- g+='<text x="150" y="134" font-size="12">わられる数 6.72</text>';
+ if(shift)g+='<text x="246" y="108" text-anchor="middle" font-size="20">0</text>';
+ g+='<text x="44" y="134" font-size="12">もとの数 2.1</text>';
+ g+='<text x="150" y="134" font-size="12">もとの数 6.72</text>';
  const posName={left:"商の数字の左はし",mid:"商の2つの数字の間",right:"商の数字の右はし"};
  const aria="6.72わる2.1の筆算の図。商の数字は左が"+(s.vals.q1===""?"空":s.vals.q1)+"、右が"+(s.vals.q2===""?"空":s.vals.q2)+"。商の小数点は"+(s.pointPos?posName[s.pointPos]:"まだ決まっていない")+"。"+(s.multA===null?"わられる数の小数点はまだ動いていない。":"わられる数の小数点は黄色の点の所へ動いている。");
  return '<svg class="fig" viewBox="0 0 344 144" role="img" aria-label="'+aria+'">'+g+'</svg>';
@@ -176,7 +175,7 @@ function render(){
   +'<div class="slotrow">'+slotHtml("q1","左の数字")+slotHtml("q2","右の数字")+'</div>'
   +'<div class="g-note">商の小数点の位置をえらぼう</div>'
   +'<div class="chips" role="group" aria-label="商の小数点の位置">'+posBtns+'</div></div>';
- el.stage.innerHTML=warnWrap(panel1,"mult")+warnWrap(panel2,"fig")+warnWrap(padHtml(NAMES),"pad");
+ el.stage.innerHTML=warnWrap(panel1,"mult")+warnWrap(panel2,"fig")+padHtml(NAMES);
  document.querySelectorAll("[data-ma]").forEach(b=>b.onclick=upd(()=>{s.multA=parseInt(b.dataset.ma,10);}));
  document.querySelectorAll("[data-mb]").forEach(b=>b.onclick=upd(()=>{s.multB=parseInt(b.dataset.mb,10);}));
  document.querySelectorAll("[data-point]").forEach(b=>b.onclick=upd(()=>{s.pointPos=b.dataset.point;}));

@@ -93,7 +93,7 @@ function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'<
 function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
 function slotHtml(id,label){
  const v=s.vals[id];
- return '<button type="button" class="slot'+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
+ return '<button type="button" class="slot'+(s.warn==="pad"&&v===""?" warn-box":"")+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
 }
 function padHtml(names){
  let h='<div class="padbar"><div class="g-note">'+(s.selSlot?names[s.selSlot]+"に入れる数字をえらぼう":"□をタップして数字を入れよう")+'</div><div class="pad">';
@@ -120,9 +120,9 @@ function fmt(n){return String(Math.round(n*100)/100);}
 const NAMES={n:"切れた本数",r:"あまりの長さ"};
 function start(){s={warn:null,selSlot:null,cuts:0,chip:null,msg:"",vals:{n:"",r:""}};setFeedback(null,"");render();}
 function tapeSvg(){
- const x0=22,W=300,scale=W/5.7;
+ const x0=22,W=300,scale=W/Math.max(5.7,s.cuts*0.8+(s.chip||0));
  let g='<text x="'+x0+'" y="16" font-size="12">元のテープ 5.7m</text>';
- g+='<rect x="'+x0+'" y="24" width="'+W+'" height="30" fill="rgba(255,255,255,.06)" stroke="#FFFFFF" stroke-width="1.8"/>';
+ g+='<rect x="'+x0+'" y="24" width="'+(scale*5.7)+'" height="30" fill="rgba(255,255,255,.06)" stroke="#FFFFFF" stroke-width="1.8"/>';
  for(let i=0;i<s.cuts;i++){
   g+='<rect x="'+(x0+i*0.8*scale)+'" y="24" width="'+(0.8*scale)+'" height="30" fill="rgba(92,200,255,.85)" stroke="#0D1622"/>';
   g+='<text x="'+(x0+i*0.8*scale+4)+'" y="44" font-size="11">0.8</text>';
@@ -161,7 +161,7 @@ function render(){
   +'<div class="g-note">あまりの「1」は、元の小数点にそろえると何mかな。えらんで、上の図でくらべよう</div>'
   +'<div class="chips" role="group" aria-label="あまりの1の大きさ">'+chips+'</div>'
   +'<div class="slotrow">'+slotHtml("n","本数")+'<span>本あまり</span>'+slotHtml("r","あまり m")+'<span>m</span></div></div>';
- el.stage.innerHTML=warnWrap(panel,"main")+warnWrap(padHtml(NAMES),"pad");
+ el.stage.innerHTML=warnWrap(panel,"main")+padHtml(NAMES);
  on("cutBtn",()=>{if(s.cuts>=7){s.msg="のこりは0.8mより短くて、もう切れないよ。";}else{s.cuts++;s.msg="";}});
  on("uncutBtn",()=>{if(s.cuts<=0){s.msg="まだ切っていないよ。";}else{s.cuts--;s.msg="";}});
  document.querySelectorAll("[data-chip]").forEach(b=>b.onclick=upd(()=>{s.chip=parseFloat(b.dataset.chip);s.msg="";}));

@@ -92,7 +92,7 @@ function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'<
 function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
 function slotHtml(id,label){
  const v=s.vals[id];
- return '<button type="button" class="slot'+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
+ return '<button type="button" class="slot'+(s.warn==="pad"&&v===""?" warn-box":"")+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
 }
 function padHtml(names){
  let h='<div class="padbar"><div class="g-note">'+(s.selSlot?names[s.selSlot]+"に入れる数字をえらぼう":"□をタップして数字を入れよう")+'</div><div class="pad">';
@@ -123,8 +123,8 @@ function start(){
 }
 function figSvg(){
  const x0=42,maxw=260,len=s.tape/10,price=30*s.tape;
- const tw=maxw*len/1.5,pw=maxw*price/480;
- const x1m=x0+maxw/1.5,x240=x0+maxw*240/480;
+ const tw=maxw*len/1.6,pw=maxw*price/480;
+ const x1m=x0+maxw/1.6,x240=x0+maxw*240/480;
  let g='<text x="2" y="52" font-size="13">ひも</text>';
  g+='<line x1="'+x1m+'" y1="18" x2="'+x1m+'" y2="72" stroke="#F4C95D" stroke-width="2" stroke-dasharray="5 4"/>';
  g+='<text x="'+x1m+'" y="14" text-anchor="middle" font-size="13" fill="#F4C95D">1m</text>';
@@ -158,7 +158,7 @@ function render(){
   +'<div class="g-note">0.8にかける数</div><div class="chips" role="group" aria-label="0.8にかける倍率">'+chips("mb",s.multB,"0.8")+'</div>'
   +'<div class="exprbig" aria-label="いまの式 '+expr+'">'+expr+'</div>'
   +'<div class="slotrow"><span>1mのねだん</span>'+slotHtml("q","ねだん")+'<span>円</span></div></div>';
- el.stage.innerHTML=warnWrap(panel1,"pred")+warnWrap(panel2,"tape")+warnWrap(panel3,"mult")+warnWrap(padHtml(NAMES),"pad");
+ el.stage.innerHTML=warnWrap(panel1,"pred")+warnWrap(panel2,"tape")+warnWrap(panel3,"mult")+padHtml(NAMES);
  document.querySelectorAll("[data-pred]").forEach(b=>b.onclick=upd(()=>{s.pred=b.dataset.pred;}));
  on("tapeMinus",()=>{if(s.tape>4)s.tape--;});
  on("tapePlus",()=>{if(s.tape<14)s.tape++;});

@@ -92,7 +92,7 @@ function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'<
 function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
 function slotHtml(id,label){
  const v=s.vals[id];
- return '<button type="button" class="slot'+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
+ return '<button type="button" class="slot'+(s.warn==="pad"&&v===""?" warn-box":"")+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
 }
 function padHtml(names){
  let h='<div class="padbar"><div class="g-note">'+(s.selSlot?names[s.selSlot]+"に入れる数字をえらぼう":"□をタップして数字を入れよう")+'</div><div class="pad">';
@@ -132,13 +132,13 @@ function figSvg(){
  if(rem>0)g+='<rect x="'+x0+'" y="18" width="'+(maxw*rem/60)+'" height="30" fill="rgba(92,200,255,.8)" stroke="#0D1622" stroke-width="1.6"/>';
  g+='<text x="'+(x0+maxw/2)+'" y="39" text-anchor="middle" font-size="14">のこり '+trimNum(rem)+'L</text>';
  const x60=x0+maxw*60/160;
- g+='<text x="2" y="92" font-size="12">はい</text>';
- g+='<line x1="'+x60+'" y1="62" x2="'+x60+'" y2="112" stroke="#F4C95D" stroke-width="2" stroke-dasharray="5 4"/>';
- g+='<text x="'+x60+'" y="58" text-anchor="middle" font-size="12" fill="#F4C95D">60はい</text>';
- if(cups>0)g+='<rect x="'+x0+'" y="70" width="'+(maxw*cups/160)+'" height="30" fill="rgba(62,156,135,.85)" stroke="#0D1622" stroke-width="1.6"/>';
+ g+='<text x="2" y="102" font-size="12">はい</text>';
+ if(cups>0)g+='<rect x="'+x0+'" y="80" width="'+(maxw*cups/160)+'" height="30" fill="rgba(62,156,135,.85)" stroke="#0D1622" stroke-width="1.6"/>';
+ g+='<line x1="'+x60+'" y1="72" x2="'+x60+'" y2="122" stroke="#F4C95D" stroke-width="2" stroke-dasharray="5 4"/>';
+ g+='<text x="'+x60+'" y="68" text-anchor="middle" font-size="12" style="fill:#F4C95D">60はい</text>';
  const rel=cups>60?"60はいの線をこえている":(cups===60?"60はいの線の所まで来ている":(cups>0?"まだ60はいの線にとどいていない":"まだ取っていない"));
  const aria=size+"リットルの容器の図。水ののこりは"+trimNum(rem)+"リットル。10はい分を"+b+"回取って、はいのバーは"+rel+"。";
- return '<svg class="fig" viewBox="0 0 344 116" role="img" aria-label="'+aria+'">'+g+'</svg>';
+ return '<svg class="fig" viewBox="0 0 344 128" role="img" aria-label="'+aria+'">'+g+'</svg>';
 }
 function render(){
  const tabs=SIZES.map(v=>{
@@ -166,7 +166,7 @@ function render(){
   +'<div class="chips" role="group" aria-label="容器のカード">'+cards+'</div></div>';
  const slotRows=SIZES.map(v=>'<div class="slotrow"><span>'+v+'L</span>'+slotHtml(SLOT[String(v)],"はいの数")+'<span>はい</span></div>').join("");
  const panel3='<div class="panel"><div class="panel-title">それぞれ何はいになるかな</div>'+slotRows+'</div>';
- el.stage.innerHTML=warnWrap(panel1,"explore")+warnWrap(panel2,"rank")+warnWrap(panel3,"pad")+warnWrap(padHtml(NAMES),"pad");
+ el.stage.innerHTML=warnWrap(panel1,"explore")+warnWrap(panel2,"rank")+panel3+padHtml(NAMES);
  document.querySelectorAll("[data-sel]").forEach(b2=>b2.onclick=upd(()=>{s.sel=b2.dataset.sel;}));
  on("take10",()=>{const sz=parseFloat(s.sel);if(s.bundles[s.sel]<maxBundles(sz))s.bundles[s.sel]++;});
  on("back10",()=>{if(s.bundles[s.sel]>0)s.bundles[s.sel]--;});

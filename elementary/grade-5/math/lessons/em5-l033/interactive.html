@@ -92,7 +92,7 @@ function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'<
 function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
 function slotHtml(id,label){
  const v=s.vals[id];
- return '<button type="button" class="slot'+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
+ return '<button type="button" class="slot'+(s.warn==="pad"&&v===""?" warn-box":"")+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
 }
 function padHtml(names){
  let h='<div class="padbar"><div class="g-note">'+(s.selSlot?names[s.selSlot]+"に入れる数字をえらぼう":"□をタップして数字を入れよう")+'</div><div class="pad">';
@@ -118,12 +118,12 @@ function trimNum(n){return Number.isInteger(n)?String(n):String(Math.round(n*100
 
 const NAMES={a1:"7.2を直した数",a2:"2.4を直した数",aq:"7.2mのテープの本数",b1:"5.6を直した数",b2:"0.8を直した数",bq:"5.6mのテープの本数"};
 function start(){
- s={warn:null,tickA:false,tickB:false,piecesA:0,piecesB:0,vals:{a1:"",a2:"",aq:"",b1:"",b2:"",bq:""},selSlot:null};
+ s={warn:null,tickA:false,seenA:false,tickB:false,seenB:false,piecesA:0,piecesB:0,vals:{a1:"",a2:"",aq:"",b1:"",b2:"",bq:""},selSlot:null};
  setFeedback(null,"");render();
 }
 function slot2(id,small){
  const v=s.vals[id];
- return '<button type="button" class="slot'+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+NAMES[id]+'を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+small+'</small></button>';
+ return '<button type="button" class="slot'+(s.warn==="pad"&&v===""?" warn-box":"")+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+NAMES[id]+'を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+small+'</small></button>';
 }
 function figSvg(total,piece,pieces,tick){
  const x0=36,tw=200,pw=tw*piece/total,y=30,h=32;
@@ -161,9 +161,9 @@ function probPanel(key,total,piece,pieces,tick,ids,maxPieces){
 function render(){
  const pA=probPanel("a",7.2,2.4,s.piecesA,s.tickA,["a1","a2","aq"],4);
  const pB=probPanel("b",5.6,0.8,s.piecesB,s.tickB,["b1","b2","bq"],8);
- el.stage.innerHTML=warnWrap(pA,"panelA")+warnWrap(pB,"panelB")+warnWrap(padHtml(NAMES),"pad");
- on("aTick",()=>{s.tickA=!s.tickA;});
- on("bTick",()=>{s.tickB=!s.tickB;});
+ el.stage.innerHTML=warnWrap(pA,"panelA")+warnWrap(pB,"panelB")+padHtml(NAMES);
+ on("aTick",()=>{s.tickA=!s.tickA;s.seenA=true;});
+ on("bTick",()=>{s.tickB=!s.tickB;s.seenB=true;});
  on("aPlus",()=>{if(s.piecesA<4)s.piecesA++;});
  on("aMinus",()=>{if(s.piecesA>0)s.piecesA--;});
  on("bPlus",()=>{if(s.piecesB<8)s.piecesB++;});
@@ -178,8 +178,8 @@ function isEquivPair(v1,v2,total,piece){
  return a>0&&b>0&&Math.abs(a/b-total/piece)<1e-9;
 }
 function check(){
- if(!s.tickA)return hint("panelA","7.2mのテープに目もりがまだついていないよ。「目もりをつける」をタップしよう。");
- if(!s.tickB)return hint("panelB","5.6mのテープに目もりがまだついていないよ。「目もりをつける」をタップしよう。");
+ if(!s.seenA)return hint("panelA","7.2mのテープに目もりがまだついていないよ。「目もりをつける」をタップしよう。");
+ if(!s.seenB)return hint("panelB","5.6mのテープに目もりがまだついていないよ。「目もりをつける」をタップしよう。");
  if(Math.abs(s.piecesA*2.4-7.2)>1e-9)return hint("panelA","7.2mのテープが、ちょうどいっぱいになっていないよ。1本分をならべたりもどしたりして合わせよう。");
  if(Math.abs(s.piecesB*0.8-5.6)>1e-9)return hint("panelB","5.6mのテープが、ちょうどいっぱいになっていないよ。1本分をならべたりもどしたりして合わせよう。");
  const empty=Object.keys(NAMES).filter(k=>s.vals[k]==="");
@@ -192,7 +192,7 @@ function check(){
   const tapes=[];
   if(notDmA)tapes.push("7.2mと2.4m");
   if(notDmB)tapes.push("5.6mと0.8m");
-  const key=(notDmA&&notDmB)?"pad":(notDmA?"panelA":"panelB");
+  const key=notDmA?"panelA":"panelB";
   return hint(key,tapes.join("と")+"の式が、まだdmに直した数になっていないよ。0.1mの目もりを数えて、それぞれdmの数に直してから入れよう。");
  }
  const ok=dmA&&numEq(s.vals.aq,3)&&dmB&&numEq(s.vals.bq,7);

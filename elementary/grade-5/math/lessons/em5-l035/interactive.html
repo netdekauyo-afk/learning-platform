@@ -58,6 +58,7 @@ svg text{font-family:inherit;font-weight:900;fill:#fff}
 .rankcell small{font-size:.62rem;font-weight:800}
 @media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}}
 ruby rt{font-size:.55em;font-weight:700}
+@media(max-width:390px){.slotrow{gap:3px}.slotrow .slot{min-width:0;padding-inline:3px;min-inline-size:54px}.pointslot{width:10px}}
 </style>
 </head>
 <body>
@@ -92,13 +93,13 @@ function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'<
 function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
 function slotHtml(id,label){
  const v=s.vals[id];
- return '<button type="button" class="slot'+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
+ return '<button type="button" class="slot'+(s.warn==="pad"&&v===""?" warn-box":"")+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';
 }
 function padHtml(names){
  let h='<div class="padbar"><div class="g-note">'+(s.selSlot?names[s.selSlot]+"に入れる数字をえらぼう":"□をタップして数字を入れよう")+'</div><div class="pad">';
  for(let d=1;d<=9;d++)h+='<button type="button" class="mini-btn" data-digit="'+d+'">'+d+'</button>';
  h+='<button type="button" class="mini-btn" data-digit="0">0</button>';
- h+='<button type="button" class="mini-btn" data-digit=".">.</button>';
+ h+='<button type="button" class="mini-btn" data-digit="." disabled hidden>.</button>';
  h+='<button type="button" class="mini-btn" id="padDel">けす</button></div></div>';
  return h;
 }
@@ -106,9 +107,7 @@ function bindPad(){
  document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{s.selSlot=b.dataset.slot;}));
  document.querySelectorAll("[data-digit]").forEach(b=>b.onclick=upd(()=>{
   if(!s.selSlot)return;
-  const cur=s.vals[s.selSlot];
-  if(b.dataset.digit==="."&&(cur.includes(".")||cur===""))return;
-  if(cur.length<7)s.vals[s.selSlot]+=b.dataset.digit;
+  if(b.dataset.digit!==".")s.vals[s.selSlot]=b.dataset.digit;
  }));
  on("padDel",()=>{if(s.selSlot)s.vals[s.selSlot]=s.vals[s.selSlot].slice(0,-1);});
 }
@@ -123,7 +122,7 @@ function start(){
 }
 function slot2(id,small){
  const v=s.vals[id];
- return '<button type="button" class="slot'+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+NAMES[id]+'を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+small+'</small></button>';
+ return '<button type="button" class="slot'+(s.warn==="pad"&&v===""?" warn-box":"")+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+NAMES[id]+'を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+small+'</small></button>';
 }
 function moveChips(id,cur,label){
  return [[0,"動かさない"],[1,"右へ1つ"],[2,"右へ2つ"]].map(m=>'<button type="button" class="mini-btn'+(cur===m[0]?" is-selected":"")+'" data-'+id+'="'+m[0]+'" aria-pressed="'+(cur===m[0])+'" aria-label="'+label+'の小数点を'+m[1]+'動かす">'+m[1]+'</button>').join("");
@@ -164,7 +163,7 @@ function render(){
   +'<div class="slotrow">'+pt("left")+slot2("qb1","左の数字")+pt("mid")+slot2("qb2","右の数字")+pt("right")+'</div>'
   +'<div class="g-note">商の小数点の位置をえらぼう</div>'
   +'<div class="chips" role="group" aria-label="商の小数点の位置">'+posBtns+'</div></div>';
- el.stage.innerHTML=warnWrap(panelA,"panelA")+warnWrap(panelB,"panelB")+warnWrap(padHtml(NAMES),"pad");
+ el.stage.innerHTML=warnWrap(panelA,"panelA")+warnWrap(panelB,"panelB")+padHtml(NAMES);
  document.querySelectorAll("[data-movea]").forEach(b=>b.onclick=upd(()=>{s.moveA=parseInt(b.dataset.movea,10);}));
  document.querySelectorAll("[data-moveb]").forEach(b=>b.onclick=upd(()=>{s.moveB=parseInt(b.dataset.moveb,10);}));
  document.querySelectorAll("[data-pointb]").forEach(b=>b.onclick=upd(()=>{s.pointB=b.dataset.pointb;}));
