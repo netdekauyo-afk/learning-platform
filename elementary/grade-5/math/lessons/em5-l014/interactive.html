@@ -100,37 +100,37 @@ function choiceBtns(attr,items,cur){return items.map(([k,name])=>'<button type="
 
 function start(){s={warn:null,selSlot:null,view:"front",visited:{front:true,side:false,top:false},filled:false,triedFill:false,vals:{ans:""}};setFeedback(null,"");render();}
 function figSvg(){let g="";const hatch=s.filled?"rgba(244,201,93,.85)":"rgba(244,139,130,.28)",hl=s.filled?"#F4C95D":"#F48B82";
- if(s.view==="front"){const sc=52,ox=88,oy=52;
+ if(s.view==="front"){const sc=52,ox=110,oy=52;
   g+='<rect x="'+ox+'" y="'+oy+'" width="'+(4*sc)+'" height="'+(5*sc)+'" fill="rgba(92,200,255,.55)" stroke="#FFFFFF" stroke-width="3.5"/>';
   g+='<rect x="'+(ox+sc)+'" y="'+oy+'" width="'+(3*sc)+'" height="'+(2*sc)+'" fill="'+hatch+'" stroke="'+hl+'" stroke-width="3" stroke-dasharray="8 5"/>';
-  g+='<text x="'+(ox+2.5*sc)+'" y="'+(oy+sc+6)+'" text-anchor="middle" font-size="16">'+(s.filled?"うめた部分":"へこみ")+'</text>';
+  g+='<text x="'+(ox+2.5*sc)+'" y="'+(oy+sc+6)+'" text-anchor="middle" style="fill:'+(s.filled?"#102030":"#fff")+'" font-size="16">'+(s.filled?"うめた部分":"へこみ")+'</text>';
   g+='<text x="'+(ox+2*sc)+'" y="'+(oy-14)+'" text-anchor="middle" font-size="17">よこ4cm</text>';
   g+='<text x="'+(ox-12)+'" y="'+(oy+2.5*sc+6)+'" text-anchor="end" font-size="17">高さ5cm</text>';
   g+='<text x="'+(ox+2.5*sc)+'" y="'+(oy+5*sc+30)+'" text-anchor="middle" font-size="15">へこみのよこ3cm・高さ2cm</text>';
- }else if(s.view==="side"){const sc=52,ox=88,oy=52;
+ }else if(s.view==="side"){const sc=52,ox=110,oy=52;
   g+='<polygon points="'+ox+','+(oy+2*sc)+' '+(ox+sc)+','+(oy+2*sc)+' '+(ox+sc)+','+oy+' '+(ox+3*sc)+','+oy+' '+(ox+3*sc)+','+(oy+5*sc)+' '+ox+','+(oy+5*sc)+'" fill="rgba(92,200,255,.55)" stroke="#FFFFFF" stroke-width="3.5"/>';
   g+='<rect x="'+ox+'" y="'+oy+'" width="'+sc+'" height="'+(2*sc)+'" fill="'+hatch+'" stroke="'+hl+'" stroke-width="3" stroke-dasharray="8 5"/>';
-  g+='<text x="'+(ox+0.5*sc)+'" y="'+(oy+sc+6)+'" text-anchor="middle" font-size="14">'+(s.filled?"うめた":"欠け")+'</text>';
+  g+='<text x="'+(ox+0.5*sc)+'" y="'+(oy+sc+6)+'" text-anchor="middle" style="fill:'+(s.filled?"#102030":"#fff")+'" font-size="14">'+(s.filled?"うめた":"欠け")+'</text>';
   g+='<text x="'+(ox+1.5*sc)+'" y="'+(oy-14)+'" text-anchor="middle" font-size="17">おくゆき3cm</text>';
   g+='<text x="'+(ox-12)+'" y="'+(oy+2.5*sc+6)+'" text-anchor="end" font-size="17">高さ5cm</text>';
-  g+='<text x="'+ox+'" y="'+(oy+5*sc+30)+'" font-size="15">左が手前、右がおく</text>';
- }else{const sc=52,ox=88,oy=62;
+  g+='<text x="'+ox+'" y="'+(oy+5*sc+30)+'" font-size="15">左が手前（欠けのおくゆき1cm）</text>';
+ }else{const sc=52,ox=134,oy=62;
   g+='<rect x="'+ox+'" y="'+oy+'" width="'+(4*sc)+'" height="'+(3*sc)+'" fill="rgba(92,200,255,.55)" stroke="#FFFFFF" stroke-width="3.5"/>';
   g+='<rect x="'+(ox+sc)+'" y="'+(oy+2*sc)+'" width="'+(3*sc)+'" height="'+sc+'" fill="'+hatch+'" stroke="'+hl+'" stroke-width="3" stroke-dasharray="8 5"/>';
-  g+='<text x="'+(ox+2.5*sc)+'" y="'+(oy+2.5*sc+6)+'" text-anchor="middle" font-size="16">'+(s.filled?"うめた部分":"へこみ")+'</text>';
+  g+='<text x="'+(ox+2.5*sc)+'" y="'+(oy+2.5*sc+6)+'" text-anchor="middle" style="fill:'+(s.filled?"#102030":"#fff")+'" font-size="16">'+(s.filled?"うめた部分":"へこみ")+'</text>';
   g+='<text x="'+(ox+2*sc)+'" y="'+(oy-14)+'" text-anchor="middle" font-size="17">よこ4cm</text>';
   g+='<text x="'+(ox-12)+'" y="'+(oy+1.5*sc+6)+'" text-anchor="end" font-size="17">おくゆき3cm</text>';
-  g+='<text x="'+(ox+2*sc)+'" y="'+(oy+3*sc+30)+'" text-anchor="middle" font-size="15">下が手前、上がおく</text>';
+  g+='<text x="'+(ox+2*sc)+'" y="'+(oy+3*sc+30)+'" text-anchor="middle" font-size="15">下が手前（欠けのおくゆき1cm）</text>';
  }
  const viewName={front:"前から",side:"横（右）から",top:"上から"}[s.view];
  const aria="立体を"+viewName+"見た図。よこ4cm、おくゆき3cm、高さ5cmの直方体の、手前右上がよこ3cm、おくゆき1cm、高さ2cm切り取られている。"+(s.filled?"欠けを黄色でうめて表示している。":"欠けは赤い点線で表示している。");
- return '<svg class="fig" viewBox="0 0 370 '+(s.view==="top"?282:372)+'" role="img" aria-label="'+aria+'">'+g+'</svg>';
+ return '<svg class="fig" viewBox="0 0 416 '+(s.view==="top"?282:372)+'" role="img" aria-label="'+aria+'">'+g+'</svg>';
 }
 function render(){
  el.stage.innerHTML='<div class="panel"><div class="panel-title">見方を変えて、欠けた部分を確かめよう</div>'+
   warnWrap('<div class="tabs3">'+choiceBtns("view",[["front","前から"],["side","横から"],["top","上から"]],s.view)+'</div>',"views")+figSvg()+
-  '<div class="rowbtns"><button type="button" class="mini-btn'+(s.filled?" is-selected":"")+'" id="fillBtn" aria-pressed="'+s.filled+'">'+(s.filled?"欠けを元にもどす":"欠けをうめて見る")+'</button></div>'+
-  warnWrap('<div class="slotrow">残った立体の体積は '+slotHtml("ans","体積")+' cm³</div>',"vals")+'</div>'+
+  warnWrap('<div class="rowbtns"><button type="button" class="mini-btn'+(s.filled?" is-selected":"")+'" id="fillBtn" aria-pressed="'+s.filled+'">'+(s.filled?"欠けを元にもどす":"欠けをうめて見る")+'</button></div>',"fill")+
+  warnWrap('<div class="slotrow">残った立体の体積は '+'<span style="display:inline-flex;gap:5px;align-items:center">'+slotHtml("ans","体積")+' cm³</span></div>',"vals")+'</div>'+
   '<div class="padbar">'+padHtml({ans:"残りの体積"})+'</div>';
  document.querySelectorAll("[data-view]").forEach(b=>b.onclick=upd(()=>{s.view=b.dataset.view;s.visited[s.view]=true;}));
  on("fillBtn",()=>{s.filled=!s.filled;s.triedFill=true;});
@@ -139,7 +139,7 @@ function render(){
 function check(){
  const notVisited=[["front","前から"],["side","横から"],["top","上から"]].filter(([k])=>!s.visited[k]).map(([,n])=>n);
  if(notVisited.length)return hint("views","まだ見ていない見方があるよ："+notVisited.join("、")+"。3つの見方で、欠けた部分の形を確かめよう。");
- if(!s.triedFill)return hint("views","「欠けをうめて見る」を、まだタップしていないよ。うめた形と欠けた形をくらべてみよう。");
+ if(!s.triedFill)return hint("fill","「欠けをうめて見る」を、まだタップしていないよ。うめた形と欠けた形をくらべてみよう。");
  if(s.vals.ans==="")return hint("vals","体積の□がまだ空だよ。図を見て考えよう。");
  if(num(s.vals.ans)===54)return correct("せいかい！欠けをうめると、よこ4cm・おくゆき3cm・高さ5cmの直方体で、体積は4×3×5＝60cm³だね。切り取った部分はよこ3cm・おくゆき1cm・高さ2cmで、3×1×2＝6cm³。だから残りは60−6＝54cm³だよ。前・横・上から見て、欠けの3つの長さを確かめたのがポイントだね。");
  wrongBulk("前・横・上の図で、欠けた部分のよこ・おくゆき・高さを見直そう。");

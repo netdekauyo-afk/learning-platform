@@ -71,7 +71,7 @@ table.prices .slot{min-width:56px;min-height:48px;font-size:1.1rem}
 </style></head><body>
 <main class="app"><section class="card" aria-label="しょう5 さんすう だい15じげん">
 <header class="header"><span id="badge" class="badge">しょう5 さんすう・だい15じげん</span>
-<h1 id="question" class="question">帯を売る店が2つあるよ。Aは1mで120円。Bは1mで120円に、つつみの代金50円が1回だけ付くよ。1m・2m・3mの代金はそれぞれ何円かな。長さと代金が比例しているのは、どちらかな。</h1><p id="guide" class="guide">「1m分をふやす」で帯を長くして、AとBを重ねてくらべよう。代金の表を全部入れて、比例している方をえらぼう。</p></header>
+<h1 id="question" class="question">帯を売る店が2つあるよ。Aは1mで120円。Bは1mで120円に、つつみの代金50円が1回だけ付くよ。1m・2m・3mの代金はそれぞれ何円かな。長さと代金が比例しているのは、どちらかな。</h1><p id="guide" class="guide">「1m分をふやす」で帯を長くして、AとBの左はしをそろえてくらべよう。代金の表を全部入れて、比例している方をえらぼう。</p></header>
 <div id="stage" class="stage"></div>
 <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
 <div id="controls" class="controls"></div>
@@ -102,33 +102,34 @@ function start(){s={warn:null,selSlot:null,len:0,maxLen:0,overlay:false,triedOve
 function bandSvg(){
  const sc=78,ox=44;let g="";
  const row=(y,label,isB)=>{let h=label?'<text x="'+ox+'" y="'+(y-10)+'" font-size="16">'+label+'</text>':"";
-  for(let i=0;i<s.len;i++){h+='<rect x="'+(ox+i*sc)+'" y="'+y+'" width="'+sc+'" height="34" fill="'+(isB?"rgba(244,201,93,.75)":"rgba(92,200,255,.75)")+'" stroke="#0D1622" stroke-width="2"/>';h+='<text x="'+(ox+i*sc+sc/2)+'" y="'+(y+23)+'" text-anchor="middle" font-size="15">1m</text>';}
+  for(let i=0;i<s.len;i++){h+='<rect x="'+(ox+i*sc)+'" y="'+y+'" width="'+sc+'" height="34" fill="'+(isB?"rgba(244,201,93,.75)":"rgba(92,200,255,.75)")+'" stroke="#0D1622" stroke-width="2"/>';h+='<text x="'+(ox+i*sc+sc/2)+'" y="'+(y+23)+'" text-anchor="middle" font-size="15" style="fill:#0d1622">1m</text>';}
   if(s.len===0)h+='<text x="'+ox+'" y="'+(y+23)+'" font-size="15">まだ帯がないよ</text>';
-  if(isB&&s.len>0){h+='<rect x="'+(ox+s.len*sc+8)+'" y="'+y+'" width="52" height="34" fill="rgba(244,139,130,.8)" stroke="#0D1622" stroke-width="2"/><text x="'+(ox+s.len*sc+34)+'" y="'+(y+23)+'" text-anchor="middle" font-size="14">つつみ</text>';}
+  if(isB&&s.len>0){h+='<rect x="'+(ox+s.len*sc+8)+'" y="'+y+'" width="52" height="34" fill="rgba(244,139,130,.8)" stroke="#0D1622" stroke-width="2"/><text x="'+(ox+s.len*sc+34)+'" y="'+(y+23)+'" text-anchor="middle" font-size="14" style="fill:#0d1622">つつみ</text>';}
   return h;};
- if(s.overlay){g+=row(56,"AとBを重ねてくらべる（上がA、下がB）",false);g+=row(126,"",true);g+='<line x1="'+ox+'" y1="44" x2="'+ox+'" y2="172" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="6 5"/><text x="'+ox+'" y="196" font-size="15">左はしをそろえて重ねているよ</text>';}
+ if(s.overlay){g+=row(56,"左はしをそろえた図（上A・下B）",false);g+=row(126,"",true);g+='<line x1="'+ox+'" y1="44" x2="'+ox+'" y2="172" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="6 5"/><text x="'+ox+'" y="196" font-size="15">つつみの代金はいつも1回分だよ</text>';}
  else{g+=row(56,"Aの帯",false);g+=row(140,"Bの帯（つつみは1回だけ）",true);}
- const aria="長さ"+s.len+"mの帯の図。Aの帯は1mの部分が"+s.len+"個、Bの帯も同じ長さで、つつみが1回分付いている。"+(s.overlay?"AとBを左はしをそろえて重ねている。":"");
+ const aria="長さ"+s.len+"mの帯の図。Aの帯は1mの部分が"+s.len+"個、Bの帯も同じ長さ。"+(s.overlay?"AとBの左はしをそろえている。":"");
  return '<svg class="fig" viewBox="0 0 344 212" role="img" aria-label="'+aria+'">'+g+'</svg>';
 }
 function render(){
+ if(s.overlay&&s.len>0)s.triedOverlay=true;
  const names={a1:"A・1m",a2:"A・2m",a3:"A・3m",b1:"B・1m",b2:"B・2m",b3:"B・3m"};
  el.stage.innerHTML='<div class="panel"><div class="panel-title">いまの長さ：'+s.len+'m</div>'+bandSvg()+
-  warnWrap('<div class="rowbtns"><button type="button" class="mini-btn" id="addBtn">1m分をふやす</button><button type="button" class="mini-btn" id="subBtn">1m分をへらす</button><button type="button" class="mini-btn'+(s.overlay?" is-selected":"")+'" id="ovBtn" aria-pressed="'+s.overlay+'">'+(s.overlay?"重ねるのをやめる":"AとBを重ねてくらべる")+'</button></div>',"band")+'</div>'+
+  warnWrap('<div class="rowbtns"><button type="button" class="mini-btn" id="addBtn">1m分をふやす</button><button type="button" class="mini-btn" id="subBtn">1m分をへらす</button><button type="button" class="mini-btn'+(s.overlay?" is-selected":"")+'" id="ovBtn" '+(s.len===0?"disabled":"")+' aria-pressed="'+s.overlay+'">'+(s.overlay?"元の表示にもどす":"AとBをそろえてくらべる")+'</button></div>',"band")+'</div>'+
   '<div class="panel"><div class="panel-title">代金を入れよう（円）</div>'+
   warnWrap('<table class="prices"><tr><th></th><th>1m</th><th>2m</th><th>3m</th></tr><tr><th>A</th><td>'+slotHtml("a1","A・1m")+'</td><td>'+slotHtml("a2","A・2m")+'</td><td>'+slotHtml("a3","A・3m")+'</td></tr><tr><th>B</th><td>'+slotHtml("b1","B・1m")+'</td><td>'+slotHtml("b2","B・2m")+'</td><td>'+slotHtml("b3","B・3m")+'</td></tr></table>',"vals")+'</div>'+
   '<div class="panel"><div class="panel-title">長さと代金が比例しているのは、どちらかな</div>'+
   warnWrap('<div class="choices">'+choiceBtns("choice",[["bOnly","Bだけ"],["aOnly","Aだけ"],["both","どちらも"],["neither","どちらもちがう"]],s.choice)+'</div>',"choice")+'</div>'+
   '<div class="padbar">'+padHtml(names)+'</div>';
  on("addBtn",()=>{s.len=Math.min(3,s.len+1);s.maxLen=Math.max(s.maxLen,s.len);});
- on("subBtn",()=>{s.len=Math.max(0,s.len-1);});
- on("ovBtn",()=>{s.overlay=!s.overlay;s.triedOverlay=true;});
+ on("subBtn",()=>{s.len=Math.max(0,s.len-1);if(!s.len)s.overlay=false;});
+ on("ovBtn",()=>{s.overlay=!s.overlay;});
  document.querySelectorAll("[data-choice]").forEach(b=>b.onclick=upd(()=>{s.choice=b.dataset.choice;}));
  bindPad();
 }
 function check(){
  if(s.maxLen<3)return hint("band","帯を3mまで、まだ作っていないよ。「1m分をふやす」で、1m・2m・3mと作ってみよう。");
- if(!s.triedOverlay)return hint("band","AとBを重ねてくらべるタップを、まだしていないよ。重ねて、ちがいを見てみよう。");
+ if(!s.triedOverlay)return hint("band","AとBをそろえてくらべるボタンをおして、つつみの分に注目しよう。");
  if(Object.values(s.vals).some(v=>v===""))return hint("vals","代金の表に、まだ空の□があるよ。全部入れてからたしかめよう。");
  if(!s.choice)return hint("choice","比例している方を、まだえらんでいないよ。");
  const ok=num(s.vals.a1)===120&&num(s.vals.a2)===240&&num(s.vals.a3)===360&&num(s.vals.b1)===170&&num(s.vals.b2)===290&&num(s.vals.b3)===410&&s.choice==="aOnly";

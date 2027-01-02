@@ -42,7 +42,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .g-note{text-align:center;font-weight:800;font-size:.92rem}
 .warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
 svg.fig{width:100%;height:auto;display:block}
-svg text{font-family:inherit;font-weight:900;fill:#fff}
+svg text{font-family:inherit;font-weight:900}svg text:not([fill]){fill:#fff}
 .legend{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-weight:800;font-size:.88rem}
 .sw{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:4px;vertical-align:-2px;border:1.5px solid #fff}
 .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
@@ -80,7 +80,7 @@ ruby rt{font-size:.55em;font-weight:700}
 <header class="header">
 <span id="badge" class="badge">しょう5 さんすう・だい20じげん</span>
 <h1 id="question" class="question">50に数をかけた答えは、50より大きくなるかな、等しくなるかな、小さくなるかな。カードを3つの箱に仕分けしよう。</h1>
-<p id="guide" class="guide">それぞれのカードで、3つの箱のどれかをタップしよう。全部仕分けしてから「たしかめる」をおすと、バーが実行されて50の線とくらべられるよ。</p>
+<p id="guide" class="guide">それぞれのカードで、3つの箱のどれかをタップしよう。全部仕分けしてから「たしかめる」をおすと、棒が表示されて50の線とくらべられるよ。</p>
 </header>
 <div id="stage" class="stage"></div>
 <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
@@ -144,7 +144,7 @@ function barsSvg(){
  g+='<line x1="'+px(50)+'" y1="8" x2="'+px(50)+'" y2="212" stroke="#F4C95D" stroke-width="3" stroke-dasharray="6 4"/>';
  g+='<text x="'+px(50)+'" y="232" text-anchor="middle" font-size="15" fill="#F4C95D">50の線</text>';
  g+='<text x="'+x0+'" y="232" text-anchor="middle" font-size="13">0</text>';
- const aria="実行したバーの図。黄色い点線が50の線で、それぞれのバーが線をこえているか、手前で止まっているか、ぴったりかが見える。";
+ const aria="計算結果の棒の図。黄色い点線が50の線で、それぞれのバーが線をこえているか、手前で止まっているか、ぴったりかが見える。";
  return '<svg class="fig" viewBox="0 0 344 242" role="img" aria-label="'+aria+'">'+g+'</svg>';
 }
 function render(){
@@ -154,8 +154,8 @@ function render(){
  }).join("");
  el.stage.innerHTML=
   warnWrap('<div style="display:flex;flex-direction:column;gap:10px">'+rows+'</div>',"cards")+
-  (s.executed?'<div class="panel"><div class="panel-title">実行したバー（50の線とくらべよう）</div>'+barsSvg()+'</div>':
-   '<div class="panel"><div class="g-note">全部のカードを仕分けしてから「たしかめる」をおすと、バーが実行されるよ</div></div>');
+  (s.executed?'<div class="panel"><div class="panel-title">計算結果の棒（50の線とくらべよう）</div>'+barsSvg()+'</div>':
+   '<div class="panel"><div class="g-note">全部のカードを仕分けしてから「たしかめる」をおすと、棒が表示されるよ</div></div>');
  document.querySelectorAll("[data-card]").forEach(b=>b.onclick=upd(()=>{s.assign[b.dataset.card]=b.dataset.box;s.executed=false;}));
 }
 function check(){
@@ -167,7 +167,7 @@ function check(){
  if(ok){
   return correct("せいかい！50×1.4と50×2.0は、かける数が1より大きいから50より大きくなって、バーが50の線をこえるね。50×1は50と等しくて、バーが線にぴったり。50×0.8と50×0.2は、かける数が1より小さいから50より小さくなって、バーは線の手前で止まるよ。かける数が1より大きいか小さいかで、答えの大きさが決まるね。");
  }
- setFeedback("wrong","まだ合っていないカードがあるよ。下のバーが50の線をこえているか、手前で止まっているか、ぴったりかを見て、仕分けを見直そう。直したら、もう一度たしかめよう。");
+ setFeedback("wrong","まだ合っていないカードがあるよ。上の図の棒が50の線をこえているか、手前で止まっているか、ぴったりかを見て、仕分けを見直そう。直したら、もう一度たしかめよう。");
 }
 
 el.checkBtn.onclick=()=>check();

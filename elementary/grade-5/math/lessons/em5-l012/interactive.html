@@ -71,7 +71,7 @@ table.prices .slot{min-width:56px;min-height:48px;font-size:1.1rem}
 </style></head><body>
 <main class="app"><section class="card" aria-label="しょう5 さんすう だい12じげん">
 <header class="header"><span id="badge" class="badge">しょう5 さんすう・だい12じげん</span>
-<h1 id="question" class="question">単位工場で、1m・1m²・1m³・1kLの関係を調べよう。3kLは、何Lで、何m³かな。</h1><p id="guide" class="guide">辺・面・立体・容積の順に進もう。それぞれのところで□に数字を入れて、「100の札」の使い方もえらんでから、つぎへ進もう。図のcmの目もりは代表だけかいてあるよ。</p></header>
+<h1 id="question" class="question">単位工場で、1m・1m²・1m³・1kLの関係を調べよう。3kLは、何Lで、何m³かな。</h1><p id="guide" class="guide">辺・面・立体・容積の順に進もう。それぞれのところで□に数字を入れて、「100の札」の使い方もえらんでから、つぎへ進もう。図の目もりは10cmごとだよ。</p></header>
 <div id="stage" class="stage"></div>
 <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
 <div id="controls" class="controls"></div>
@@ -102,11 +102,11 @@ const STAGES=["edge","face","cube","you"];
 function start(){s={warn:null,selSlot:null,stage:"edge",unlocked:1,vals:{edge:"",face:"",cube:"",kl:"",litre:"",l3:"",m3:""},cards:{edge:null,face:null,cube:null}};setFeedback(null,"");render();}
 function stageFilled(st){if(st==="edge")return s.vals.edge!==""&&s.cards.edge;if(st==="face")return s.vals.face!==""&&s.cards.face;if(st==="cube")return s.vals.cube!==""&&s.cards.cube;return s.vals.kl!==""&&s.vals.litre!==""&&s.vals.l3!==""&&s.vals.m3!=="";}
 function figSvg(){let g="";
- if(s.stage==="edge"){g+='<line x1="32" y1="90" x2="312" y2="90" stroke="#FFFFFF" stroke-width="4"/>';for(let i=0;i<=10;i++){const x=32+i*28;g+='<line x1="'+x+'" y1="78" x2="'+x+'" y2="102" stroke="#5CC8FF" stroke-width="2.5"/>';}g+='<text x="172" y="56" text-anchor="middle" font-size="18">1mの辺</text><text x="172" y="136" text-anchor="middle" font-size="16">cmの目もりを、代表だけかいています</text>';}
- else if(s.stage==="face"){const ox=92,oy=24,sz=160;g+='<rect x="'+ox+'" y="'+oy+'" width="'+sz+'" height="'+sz+'" fill="rgba(92,200,255,.35)" stroke="#FFFFFF" stroke-width="3.5"/>';for(let i=1;i<8;i++){g+='<line x1="'+(ox+i*sz/8)+'" y1="'+oy+'" x2="'+(ox+i*sz/8)+'" y2="'+(oy+sz)+'" stroke="#5CC8FF" stroke-width="1.5"/>';g+='<line x1="'+ox+'" y1="'+(oy+i*sz/8)+'" x2="'+(ox+sz)+'" y2="'+(oy+i*sz/8)+'" stroke="#5CC8FF" stroke-width="1.5"/>';}g+='<text x="172" y="212" text-anchor="middle" font-size="17">1辺1mの正方形（面積1m²）</text><text x="172" y="236" text-anchor="middle" font-size="15">cmの目もりは代表だけ（まん中は省略）</text>';}
- else if(s.stage==="cube"){g+='<polygon points="92,196 92,76 212,76 212,196" fill="rgba(92,200,255,.35)" stroke="#FFFFFF" stroke-width="3"/><polygon points="92,76 132,36 252,36 212,76" fill="rgba(92,200,255,.55)" stroke="#FFFFFF" stroke-width="3"/><polygon points="212,76 252,36 252,156 212,196" fill="rgba(92,200,255,.2)" stroke="#FFFFFF" stroke-width="3"/>';for(let i=1;i<6;i++){g+='<line x1="'+(92+i*20)+'" y1="76" x2="'+(92+i*20)+'" y2="196" stroke="#5CC8FF" stroke-width="1.3"/>';g+='<line x1="92" y1="'+(76+i*20)+'" x2="212" y2="'+(76+i*20)+'" stroke="#5CC8FF" stroke-width="1.3"/>';}g+='<text x="172" y="228" text-anchor="middle" font-size="17">1辺1mの立方体（体積1m³）</text>';}
- else{g+='<polygon points="72,196 72,86 192,86 192,196" fill="rgba(92,200,255,.3)" stroke="#FFFFFF" stroke-width="3"/><polygon points="72,86 112,46 232,46 192,86" fill="rgba(92,200,255,.5)" stroke="#FFFFFF" stroke-width="3"/><polygon points="192,86 232,46 232,156 192,196" fill="rgba(92,200,255,.18)" stroke="#FFFFFF" stroke-width="3"/><rect x="72" y="126" width="120" height="70" fill="rgba(62,156,135,.55)"/><text x="132" y="168" text-anchor="middle" font-size="17">水</text><text x="172" y="228" text-anchor="middle" font-size="16">1m³の入れものに水をいっぱい入れる</text>';}
- const aria={edge:"1mの辺にcmの目もりを代表だけかいた図。",face:"1辺1mの正方形にcmの目もりを代表だけかいた図。",cube:"1辺1mの立方体の図。",you:"1m³の入れものに水を入れた図。"}[s.stage];
+ if(s.stage==="edge"){g+='<line x1="32" y1="90" x2="312" y2="90" stroke="#FFFFFF" stroke-width="4"/>';for(let i=0;i<=10;i++){const x=32+i*28;g+='<line x1="'+x+'" y1="78" x2="'+x+'" y2="102" stroke="#5CC8FF" stroke-width="2.5"/>';}g+='<text x="172" y="56" text-anchor="middle" font-size="18">1mの辺</text><text x="172" y="136" text-anchor="middle" font-size="16">1目もりは10cm</text>';}
+ else if(s.stage==="face"){const ox=92,oy=24,sz=160;g+='<rect x="'+ox+'" y="'+oy+'" width="'+sz+'" height="'+sz+'" fill="rgba(92,200,255,.35)" stroke="#FFFFFF" stroke-width="3.5"/>';for(let i=1;i<10;i++){g+='<line x1="'+(ox+i*sz/10)+'" y1="'+oy+'" x2="'+(ox+i*sz/10)+'" y2="'+(oy+sz)+'" stroke="#5CC8FF" stroke-width="1.5"/>';g+='<line x1="'+ox+'" y1="'+(oy+i*sz/10)+'" x2="'+(ox+sz)+'" y2="'+(oy+i*sz/10)+'" stroke="#5CC8FF" stroke-width="1.5"/>';}g+='<text x="172" y="212" text-anchor="middle" font-size="17">1辺1mの正方形（面積1m²）</text><text x="172" y="236" text-anchor="middle" font-size="15">1マスはたて・よこ10cm</text>';}
+ else if(s.stage==="cube"){g+='<polygon points="92,196 92,76 212,76 212,196" fill="rgba(92,200,255,.35)" stroke="#FFFFFF" stroke-width="3"/><polygon points="92,76 132,36 252,36 212,76" fill="rgba(92,200,255,.55)" stroke="#FFFFFF" stroke-width="3"/><polygon points="212,76 252,36 252,156 212,196" fill="rgba(92,200,255,.2)" stroke="#FFFFFF" stroke-width="3"/>';for(let i=1;i<10;i++){g+='<line x1="'+(92+i*12)+'" y1="76" x2="'+(92+i*12)+'" y2="196" stroke="#5CC8FF" stroke-width="1.3"/>';g+='<line x1="92" y1="'+(76+i*12)+'" x2="212" y2="'+(76+i*12)+'" stroke="#5CC8FF" stroke-width="1.3"/>';}g+='<text x="172" y="228" text-anchor="middle" font-size="17">1辺1mの立方体（体積1m³）</text>';}
+ else{g+='<polygon points="72,196 72,86 192,86 192,196" fill="rgba(92,200,255,.3)" stroke="#FFFFFF" stroke-width="3"/><polygon points="72,86 112,46 232,46 192,86" fill="rgba(62,156,135,.75)" stroke="#FFFFFF" stroke-width="3"/><polygon points="192,86 232,46 232,156 192,196" fill="rgba(92,200,255,.18)" stroke="#FFFFFF" stroke-width="3"/><rect x="72" y="86" width="120" height="110" fill="rgba(62,156,135,.55)"/><text x="132" y="168" text-anchor="middle" font-size="17">水</text><text x="172" y="228" text-anchor="middle" font-size="16">1m³の入れものに水をいっぱい入れる</text>';}
+ const aria={edge:"1mの辺に10cmごとの目もりをかいた図。",face:"1辺1mの正方形に10cmごとの目もりをかいた図。",cube:"1辺1mの立方体の図。",you:"1m³の入れものに水を入れた図。"}[s.stage];
  return '<svg class="fig" viewBox="0 0 344 '+(s.stage==="edge"?160:252)+'" role="img" aria-label="'+aria+'">'+g+'</svg>';
 }
 function render(){
@@ -122,18 +122,18 @@ function render(){
  el.stage.innerHTML='<div class="panel"><div class="panel-title">単位工場：辺 → 面 → 立体 → 容積の順に進もう</div><div class="tabs">'+tabs+'</div>'+figSvg()+body+
   (idx<3?'<div class="rowbtns"><button type="button" class="mini-btn" id="nextBtn">つぎへ（'+stageNames[STAGES[idx+1]]+'）</button></div>':"")+'</div>'+
   '<div class="padbar">'+padHtml(names)+'</div>';
- document.querySelectorAll("[data-stage]").forEach(b=>b.onclick=upd(()=>{s.stage=b.dataset.stage;}));
+ document.querySelectorAll("[data-stage]").forEach(b=>b.onclick=upd(()=>{s.selSlot=null;s.stage=b.dataset.stage;}));
  document.querySelectorAll("[data-card]").forEach(b=>b.onclick=upd(()=>{s.cards[s.stage]=b.dataset.card;}));
  const nb=document.getElementById("nextBtn");
- if(nb)nb.onclick=()=>{if(!stageFilled(s.stage)){return hint(s.vals[s.stage]===""?"vals":"card","ここの□とえらぶところが、まだ終わっていないよ。入れてからつぎへ進もう。");}s.unlocked=Math.max(s.unlocked,idx+2);s.stage=STAGES[idx+1];s.warn=null;setFeedback(null,"");render();};
+ if(nb)nb.onclick=()=>{if(!stageFilled(s.stage)){return hint(s.vals[s.stage]===""?"vals":"card","空いている□に数字を入れるか、100の札の使い方をえらぼう。");}s.unlocked=Math.max(s.unlocked,idx+2);s.selSlot=null;s.stage=STAGES[idx+1];s.warn=null;setFeedback(null,"");render();};
  bindPad();
 }
 function check(){
  const stageNames={edge:"辺",face:"面",cube:"立体",you:"容積"};
- for(const st of STAGES){if(!stageFilled(st)){s.stage=st;s.unlocked=Math.max(s.unlocked,STAGES.indexOf(st)+1);return hint("vals","「"+stageNames[st]+"」のところが、まだ終わっていないところがあるよ。□とえらぶところを見直そう。");}}
+ for(const st of STAGES){if(!stageFilled(st)){s.selSlot=null;s.stage=st;s.unlocked=Math.max(s.unlocked,STAGES.indexOf(st)+1);const needCard=st!=="you"&&s.vals[st]!=="";return hint(needCard?"card":"vals","「"+stageNames[st]+"」で、"+(needCard?"100の札の使い方をえらぼう。":"空いている□に数字を入れよう。"));}}
  const ok=num(s.vals.edge)===100&&s.cards.edge==="mul"&&num(s.vals.face)===10000&&s.cards.face==="2"&&num(s.vals.cube)===1000000&&s.cards.cube==="3"&&num(s.vals.kl)===1&&num(s.vals.litre)===1000&&num(s.vals.l3)===3000&&num(s.vals.m3)===3;
  if(ok)return correct("せいかい！1m＝100cmだから、辺では「100の札」を1回かけるよ。面積はたてとよこの2方向だから100×100＝10000で、1m²＝10000cm²。体積は3方向だから100×100×100＝1000000で、1m³＝1000000cm³だね。1m³の水は1kLで、1000L。だから3kLは1000×3＝3000Lで、3m³だよ。方向の数だけ「100の札」を重ねるのがポイントだね。");
- wrongBulk("辺・面・立体で、「100の札」を何回重ねるか見直そう。");
+ wrongBulk("辺・面・立体で100をかける回数と、1kLを何Lに直したかを見直そう。");
 }
 
 el.checkBtn.onclick=()=>check();el.resetBtn.onclick=()=>start();el.replayBtn.onclick=()=>start();start();

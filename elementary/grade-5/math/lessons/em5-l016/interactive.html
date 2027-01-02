@@ -42,7 +42,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .g-note{text-align:center;font-weight:800;font-size:.92rem}
 .warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
 svg.fig{width:100%;height:auto;display:block}
-svg text{font-family:inherit;font-weight:900;fill:#fff}
+svg text{font-family:inherit;font-weight:900}svg text:not([fill]){fill:#fff}
 .legend{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-weight:800;font-size:.88rem}
 .sw{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:4px;vertical-align:-2px;border:1.5px solid #fff}
 .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
@@ -145,10 +145,12 @@ function linesSvg(key,target){
   g+='<text x="'+((px(cx)+px(cx+v))/2)+'" y="47" text-anchor="middle" font-size="13" fill="#0D1622">'+(v===1?"1m":"半分")+'</text>';
   cx+=v;
  });
+ g+='<line x1="'+px(1)+'" y1="62" x2="'+px(1)+'" y2="146" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="4 4" opacity=".6"/>';
+ g+='<line x1="'+px(tot)+'" y1="62" x2="'+px(tot)+'" y2="146" stroke="#F4C95D" stroke-width="1.5" stroke-dasharray="4 4" opacity=".8"/>';
  g+='<line x1="'+x0+'" y1="62" x2="'+x1+'" y2="62" stroke="#FFFFFF" stroke-width="2.5"/>';
  for(let i=0;i<=4;i++){
   g+='<line x1="'+px(i)+'" y1="56" x2="'+px(i)+'" y2="68" stroke="#FFFFFF" stroke-width="2"/>';
-  g+='<text x="'+px(i)+'" y="86" text-anchor="middle" font-size="14">'+i+'</text>';
+  g+='<text x="'+px(i)+'" y="86" style="paint-order:stroke;stroke:#102030;stroke-width:4px" text-anchor="middle" font-size="14">'+i+'</text>';
  }
  // 目標の点
  g+='<line x1="'+px(target)+'" y1="26" x2="'+px(target)+'" y2="68" stroke="#F48B82" stroke-width="2.5" stroke-dasharray="5 4"/>';
@@ -156,7 +158,7 @@ function linesSvg(key,target){
  // いまの点（長さ）
  g+='<circle cx="'+px(tot)+'" cy="62" r="6" fill="#F4C95D" stroke="#0D1622" stroke-width="2"/>';
  // 重さの線 (y=128)
- g+='<text x="36" y="108" font-size="15">重さ（g）</text>';
+ g+='<text x="36" y="108" style="paint-order:stroke;stroke:#102030;stroke-width:4px" font-size="15">重さ（g）</text>';
  cx=0;
  arr.forEach(v=>{
   g+='<rect x="'+px(cx)+'" y="116" width="'+(px(cx+v)-px(cx))+'" height="20" fill="'+(v===1?"rgba(92,200,255,.55)":"rgba(244,201,93,.55)")+'" stroke="#0D1622" stroke-width="1.5"/>';
@@ -168,9 +170,7 @@ function linesSvg(key,target){
  }
  g+='<text x="'+px(0)+'" y="170" text-anchor="middle" font-size="14">0</text>';
  g+='<text x="'+px(1)+'" y="170" text-anchor="middle" font-size="14">80</text>';
- g+='<line x1="'+px(1)+'" y1="62" x2="'+px(1)+'" y2="146" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="4 4" opacity=".6"/>';
  g+='<circle cx="'+px(tot)+'" cy="146" r="6" fill="#F4C95D" stroke="#0D1622" stroke-width="2"/>';
- g+='<line x1="'+px(tot)+'" y1="62" x2="'+px(tot)+'" y2="146" stroke="#F4C95D" stroke-width="1.5" stroke-dasharray="4 4" opacity=".8"/>';
  const aria="長さと重さの2本の数直線。0がそろっていて、1mのところが80gに対応している。いま写しを足して、長さの点は"+tot+"mのところにある。赤い点線が目標の"+target+"m。";
  return '<svg class="fig" viewBox="0 0 344 182" role="img" aria-label="'+aria+'">'+g+'</svg>';
 }

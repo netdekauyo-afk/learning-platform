@@ -42,7 +42,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .g-note{text-align:center;font-weight:800;font-size:.92rem}
 .warn-box{outline:2.5px dashed var(--wrong);outline-offset:2px;border-radius:12px;background:var(--wrong-bg)}
 svg.fig{width:100%;height:auto;display:block}
-svg text{font-family:inherit;font-weight:900;fill:#fff}
+svg text{font-family:inherit;font-weight:900}svg text:not([fill]){fill:#fff}
 .legend{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-weight:800;font-size:.88rem}
 .sw{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:4px;vertical-align:-2px;border:1.5px solid #fff}
 .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
@@ -146,7 +146,7 @@ function tapeSvg(){
   g+='<text x="'+px(i)+'" y="90" text-anchor="middle" font-size="14">'+i+'</text>';
  });
  g+='<circle cx="'+px(s.tape)+'" cy="66" r="6" fill="#F4C95D" stroke="#0D1622" stroke-width="2"/>';
- g+='<text x="'+px(s.tape)+'" y="47" text-anchor="middle" font-size="15" fill="#0D1622">'+s.tape+'m</text>';
+ g+='<text x="'+(px(s.tape)-8)+'" y="47" text-anchor="end" font-size="15" fill="#0D1622">'+s.tape+'m</text>';
  // 代金の線: 1m=80円 に対応する位置。めもりは式で書く
  g+='<text x="30" y="118" font-size="15">代金（円）</text>';
  g+='<line x1="'+x0+'" y1="140" x2="'+x1+'" y2="140" stroke="#FFFFFF" stroke-width="2.5"/>';
@@ -190,7 +190,7 @@ function check(){
  if(exprOk&&s.range==="mid"){
   return correct("せいかい！1mで80円だから、2.4mの代金は80×2.4（円）という式になるね。テープをのばすと、2.4mの点は2mと3mの間にあるから、代金も80×2＝160円より大きく、80×3＝240円より小さいと分かるよ。計算する前に、だいたいの大きさを見ておくと安心だね。");
  }
- wrongBulk("テープの点が、2mと3mのどちら側にあるか見直そう。");
+ wrongBulk("1mの代金に何m分をかけるか、2.4mの点がどの目もりの間にあるかを見直そう。");
 }
 
 el.checkBtn.onclick=()=>check();

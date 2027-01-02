@@ -71,7 +71,7 @@ table.prices .slot{min-width:56px;min-height:48px;font-size:1.1rem}
 </style></head><body>
 <main class="app"><section class="card" aria-label="しょう5 さんすう だい11じげん">
 <header class="header"><span id="badge" class="badge">しょう5 さんすう・だい11じげん</span>
-<h1 id="question" class="question">1m角のわくがあるよ。箱A（よこ50cm・たて50cm・高さ50cm）と箱B（よこ50cm・たて25cm・高さ20cm）を、同じ向きのまま、すきまなく入れるよ。それぞれ何箱入るかな。</h1><p id="guide" class="guide">箱Aと箱Bを切りかえて、よこ・たて・だんの数を変えながら置いてみよう。はみ出した分は黄色になるよ。いっぱい入る置き方が見つかったら、1だんの箱の数と全部の箱の数を入れよう。</p></header>
+<h1 id="question" class="question">1辺が1mの立方体のわくがあるよ。箱A（よこ50cm・たて50cm・高さ50cm）と箱B（よこ50cm・たて25cm・高さ20cm）を、同じ向きのまま、すきまなく入れるよ。それぞれ何箱入るかな。</h1><p id="guide" class="guide">箱Aと箱Bを切りかえて、よこ・たて・だんの数を変えながら置いてみよう。はみ出した分は黄色になるよ。いっぱい入る置き方が見つかったら、1だんの箱の数と全部の箱の数を入れよう。</p></header>
 <div id="stage" class="stage"></div>
 <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
 <div id="controls" class="controls"></div>
@@ -94,7 +94,7 @@ function num(v){return v===""?null:parseInt(v,10);}
 function slotHtml(id,label){const v=s.vals[id];return '<button type="button" class="slot'+(s.selSlot===id?" sel":"")+'" data-slot="'+id+'" aria-label="'+label+'の数字を入れる場所。いまは'+(v===""?"空":v)+'">'+(v===""?"□":v)+'<small>'+label+'</small></button>';}
 function padHtml(names){let h='<div class="g-note">'+(s.selSlot?names[s.selSlot]+"に入れる数字をえらぼう":"□をタップして数字を入れよう")+'</div><div class="pad">';for(let d=1;d<=9;d++)h+='<button type="button" class="mini-btn" data-digit="'+d+'">'+d+'</button>';h+='<button type="button" class="mini-btn" data-digit="0">0</button><button type="button" class="mini-btn" id="padDel">けす</button></div>';return h;}
 function bindPad(){document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{s.selSlot=b.dataset.slot;}));document.querySelectorAll("[data-digit]").forEach(b=>b.onclick=upd(()=>{if(!s.selSlot)return;if(s.vals[s.selSlot].length<7)s.vals[s.selSlot]+=b.dataset.digit;}));on("padDel",()=>{if(s.selSlot)s.vals[s.selSlot]=s.vals[s.selSlot].slice(0,-1);});}
-function stepper(id,label,val,unit){return '<div class="stepper"><button type="button" class="mini-btn" id="'+id+'Minus" aria-label="'+label+'を1つへらす">−</button><div class="stepval">'+label+'：'+val+(unit||"個")+'</div><button type="button" class="mini-btn" id="'+id+'Plus" aria-label="'+label+'を1つふやす">＋</button></div>';}
+function stepper(id,label,val,unit){return '<div class="stepper"><button type="button" class="mini-btn" id="'+id+'Minus" aria-label="'+label+'を1つへらす">−</button><div class="stepval">'+label+'<br>'+val+(unit||"個")+'</div><button type="button" class="mini-btn" id="'+id+'Plus" aria-label="'+label+'を1つふやす">＋</button></div>';}
 function choiceBtns(attr,items,cur){return items.map(([k,name])=>'<button type="button" class="mini-btn'+(cur===k?" is-selected":"")+'" data-'+attr+'="'+k+'" aria-pressed="'+(cur===k)+'">'+name+'</button>').join("");}
 
 
@@ -107,7 +107,7 @@ function figSvg(){
  g+='<text x="'+(ox+50*sc)+'" y="'+(oy-10)+'" text-anchor="middle" font-size="16">よこ1m</text>';
  g+='<text x="'+(ox-10)+'" y="'+(oy+50*sc+6)+'" text-anchor="end" font-size="16">たて1m</text>';
  const floorBottom=oy+Math.max(100,p.tate*b.tate)*sc;const hy=floorBottom+64+Math.max(100,p.dan*b.takasa)*sc;
- g+='<text x="'+ox+'" y="'+(floorBottom+34)+'" font-size="16">横から見た図（だんの様子）</text>';
+ g+='<text x="'+ox+'" y="'+(floorBottom+34)+'" font-size="16">高さの見本（1列分）</text>';
  g+='<line x1="'+ox+'" y1="'+hy+'" x2="'+(ox+100*sc)+'" y2="'+hy+'" stroke="#FFFFFF" stroke-width="3"/>';
  for(let i=0;i<p.dan;i++){const inside=(i+1)*b.takasa<=100;g+='<rect x="'+(ox+25*sc)+'" y="'+(hy-(i+1)*b.takasa*sc)+'" width="'+(50*sc)+'" height="'+(b.takasa*sc)+'" fill="'+(inside?"rgba(92,200,255,.75)":"rgba(244,201,93,.8)")+'" stroke="#0D1622" stroke-width="2"/>';}
  g+='<line x1="'+ox+'" y1="'+(hy-100*sc)+'" x2="'+(ox+100*sc)+'" y2="'+(hy-100*sc)+'" stroke="#F4C95D" stroke-width="2.5" stroke-dasharray="7 5"/>';
@@ -120,21 +120,21 @@ function render(){
  const slots=s.tab==="A"?'<div class="slotrow">Aは、1だんに '+slotHtml("aDan","Aの1だん")+' 箱、全部で '+slotHtml("aAll","Aの全部")+' 箱</div>':'<div class="slotrow">Bは、1だんに '+slotHtml("bDan","Bの1だん")+' 箱、全部で '+slotHtml("bAll","Bの全部")+' 箱</div>';
  el.stage.innerHTML='<div class="panel"><div class="panel-title">箱'+s.tab+' '+BOX[s.tab].name+'</div>'+
   '<div class="tabs" style="grid-template-columns:repeat(2,minmax(0,1fr))">'+choiceBtns("tab",[["A","箱Aを置く"],["B","箱Bを置く"]],s.tab)+'</div>'+figSvg()+
-  warnWrap(stepper("putYoko","よこにならべる",p.yoko)+stepper("putTate","たてにならべる",p.tate)+stepper("putDan","だんを重ねる",p.dan,"だん"),"put")+
+  warnWrap(stepper("putYoko","よこ",p.yoko)+stepper("putTate","たて",p.tate)+stepper("putDan","高さ",p.dan,"だん"),"put")+
   warnWrap(slots,"vals")+'</div>'+
   '<div class="panel"><div class="panel-title">AとB、両方ともわくにいっぱい入れたとき、箱全体の体積はどうなるかな</div>'+
   warnWrap('<div class="choices3">'+choiceBtns("choice",[["aBig","Aの方が大きい"],["same","同じ"],["bBig","Bの方が大きい"]],s.choice)+'</div>',"choice")+'</div>'+
   '<div class="padbar">'+padHtml(names)+'</div>';
- document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.tab=b.dataset.tab;}));
+ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.selSlot=null;s.tab=b.dataset.tab;}));
  document.querySelectorAll("[data-choice]").forEach(b=>b.onclick=upd(()=>{s.choice=b.dataset.choice;}));
  const lim={yoko:4,tate:6,dan:7};
  [["putYoko","yoko"],["putTate","tate"],["putDan","dan"]].forEach(([id,k])=>{on(id+"Minus",()=>{s.put[s.tab][k]=Math.max(0,s.put[s.tab][k]-1);});on(id+"Plus",()=>{s.put[s.tab][k]=Math.min(lim[k],s.put[s.tab][k]+1);});});
  bindPad();
 }
 function check(){
- for(const t of ["A","B"]){const p=s.put[t];if(p.yoko===0||p.tate===0||p.dan===0){s.tab=t;const missing=[["yoko","よこ"],["tate","たて"],["dan","だん"]].filter(([k])=>p[k]===0).map(([,n])=>n);return hint("put","箱"+t+"が、まだ置かれていない方向があるよ："+missing.join("、")+"。＋と−で置き方を決めて、図がどうなるか見てみよう。");}}
- if(s.vals.aDan===""||s.vals.aAll===""){s.tab="A";return hint("vals","Aの□が、まだ空のところがあるよ。置いた図から数えよう。");}
- if(s.vals.bDan===""||s.vals.bAll===""){s.tab="B";return hint("vals","Bの□が、まだ空のところがあるよ。置いた図から数えよう。");}
+ for(const t of ["A","B"]){const p=s.put[t];if(p.yoko===0||p.tate===0||p.dan===0){s.selSlot=null;s.tab=t;const missing=[["yoko","よこ"],["tate","たて"],["dan","だん"]].filter(([k])=>p[k]===0).map(([,n])=>n);return hint("put","箱"+t+"が、まだ置かれていない方向があるよ："+missing.join("、")+"。＋と−で置き方を決めて、図がどうなるか見てみよう。");}}
+ if(s.vals.aDan===""||s.vals.aAll===""){s.selSlot=null;s.tab="A";return hint("vals","Aの□が、まだ空のところがあるよ。置いた図から数えよう。");}
+ if(s.vals.bDan===""||s.vals.bAll===""){s.selSlot=null;s.tab="B";return hint("vals","Bの□が、まだ空のところがあるよ。置いた図から数えよう。");}
  if(!s.choice)return hint("choice","体積くらべの答えが、まだえらばれていないよ。");
  const putOk=s.put.A.yoko===2&&s.put.A.tate===2&&s.put.A.dan===2&&s.put.B.yoko===2&&s.put.B.tate===4&&s.put.B.dan===5;
  const numsOk=num(s.vals.aDan)===4&&num(s.vals.aAll)===8&&num(s.vals.bDan)===8&&num(s.vals.bAll)===40;

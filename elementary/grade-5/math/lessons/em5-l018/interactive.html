@@ -153,7 +153,7 @@ function tapeSvg(){
  });
  const len=(s.segs/10).toFixed(1);
  g+='<text x="26" y="126" font-size="15">ならべた区間：'+s.segs+'区間（'+len+'m分）</text>';
- const aria="2.4mのリボンが0.1mの区間に分かれている。いま"+s.segs+"区間の区間がならんでいて、"+len+"m分。2.4mより先は黄色。";
+ const aria="2.4mのリボンが0.1mの区間に分かれている。いま"+s.segs+"区間がならんでいて、"+len+"m分。2.4mより先は黄色。";
  return '<svg class="fig" viewBox="0 0 344 138" role="img" aria-label="'+aria+'">'+g+'</svg>';
 }
 function render(){
@@ -189,7 +189,7 @@ function check(){
  if(numEq(s.vals.unit,8)&&numEq(s.vals.total,192)&&s.div==="d10"){
   return correct("せいかい！0.1mは1mの10分の1だから、1区間の代金は80÷10＝8円。2.4mは0.1mの区間が24こ分だから、8×24＝192円だね。80×24＝1920と計算したら、2.4を24にするために10倍していた分を、最後に10でわって192にもどすよ。");
  }
- wrongBulk("区間の数と、1区間の代金を見直そう。");
+ wrongBulk("区間の数と1区間の代金、2.4を24にした分をどうもどすかを見直そう。");
 }
 
 el.checkBtn.onclick=()=>check();
