@@ -279,7 +279,7 @@ const HEX=[[1,3],[3,1],[6,2],[7,5],[5,7],[2,6]];
 const PINS={P:[3,4],Q:[4,4],R:[5,4]};
 function X(x){return 40+x*35;} function Y(y){return 320-y*35;}
 function ptsStr(a){return a.map(p=>X(p[0])+","+Y(p[1])).join(" ");}
-function start(){s={warn:null,pin:null,rotated:false,mark:null,msg:""};setFeedback(null,"");render();}
+function start(){s={warn:null,pin:null,rotated:false,seenRotated:false,mark:null,msg:""};setFeedback(null,"");render();}
 function placeAt(x,y){s.mark=[x,y];s.msg="Aの着く所に印を付けたよ。印はタップで移せるよ。";}
 function render(){
  let h='<div class="panel"><div class="panel-title">ななめの六角形</div>';
@@ -312,12 +312,12 @@ function render(){
  if(s.msg)h+='<div class="msg">'+s.msg+'</div>';
  el.stage.innerHTML=warnWrap(h,"main");el.controls.innerHTML="";
  document.querySelectorAll("[data-pin]").forEach(b=>b.onclick=upd(()=>{s.pin=b.dataset.pin;s.msg="ピン"+s.pin+"を差したよ。";}));
- on("rotBtn",()=>{if(!s.pin){s.msg="先にピンの場所をえらぼう。";return;}s.rotated=!s.rotated;s.msg=s.rotated?"うすく写した形を、ピンのまわりに半回転したよ。":"うすく写した形を外したよ。";});
+ on("rotBtn",()=>{if(!s.pin){s.msg="先にピンの場所をえらぼう。";return;}s.rotated=!s.rotated;if(s.rotated)s.seenRotated=true;s.msg=s.rotated?"うすく写した形を、ピンのまわりに半回転したよ。":"うすく写した形を外したよ。";});
  bindGridPts();
 }
 function check(){
  if(!s.pin)return hint("main","ピンを差す場所、P・Q・Rのどれかをえらぼう。");
- if(!s.rotated)return hint("main","うすく写して半回転するボタンをおして、重なるか見よう。");
+ if(!s.seenRotated)return hint("main","うすく写して半回転するボタンをおして、重なるか見よう。");
  if(!s.mark)return hint("main","半回転したときAが着く所の交点をタップして、印を付けよう。");
  if(s.pin==="Q"&&s.mark[0]===7&&s.mark[1]===5)
   return correct("せいかい！ピンはQだね。Qのまわりに半回転すると、うすく写した六角形が元の六角形にぴったり重なるよ。<br>Aは向かい側の頂点に着くね。半回転してぴったり重なる形を、点<ruby>対称<rt>たいしょう</rt></ruby>な形というよ。");

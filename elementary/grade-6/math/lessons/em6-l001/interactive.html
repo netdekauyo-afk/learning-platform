@@ -306,7 +306,7 @@ function eq(id,target){const v=num(id);return isFinite(v)&&Math.abs(v-target)<1e
 
 
 const NAMES={h:"高さ",trap:"台形の面積",para:"平行四辺形の面積"};
-function start(){s={warn:null,selSlot:null,msg:"",seg:null,copy:false,moved:false,vals:{h:"",trap:"",para:""}};setFeedback(null,"");render();}
+function start(){s={warn:null,selSlot:null,msg:"",seg:null,copy:false,seenCopy:false,moved:false,seenMoved:false,vals:{h:"",trap:"",para:""}};setFeedback(null,"");render();}
 function mainFig(){
  let h='<svg class="fig" viewBox="0 0 360 152" role="img" aria-label="平行な2本の直線の間に台形と平行四辺形。台形の上底4cm、下底8cm、平行四辺形の底辺5cm、直線のはば6cm。'+(s.seg?"えらんだ線が黄色で示されている":"まだ線はえらばれていない")+'">';
  h+='<line x1="16" y1="42" x2="344" y2="42" stroke="#8AA3BC" stroke-width="2.5"/><line x1="16" y1="120" x2="344" y2="120" stroke="#8AA3BC" stroke-width="2.5"/>';
@@ -372,14 +372,14 @@ function render(){
  el.stage.innerHTML=h;
  el.controls.innerHTML=padHtml(NAMES);
  document.querySelectorAll("[data-seg]").forEach(b=>b.onclick=upd(()=>{s.seg=b.dataset.seg;s.msg="えらんだ線を黄色で示したよ。";}));
- on("copyBtn",()=>{s.copy=!s.copy;s.msg=s.copy?"台形を半回転させてつないだよ。できた形を見よう。":"つないだ台形をはずしたよ。";});
- on("moveBtn",()=>{s.moved=!s.moved;s.msg=s.moved?"三角形を反対側へ移したよ。できた形を見よう。":"三角形をもとにもどしたよ。";});
+ on("copyBtn",()=>{s.copy=!s.copy;if(s.copy)s.seenCopy=true;s.msg=s.copy?"台形を半回転させてつないだよ。できた形を見よう。":"つないだ台形をはずしたよ。";});
+ on("moveBtn",()=>{s.moved=!s.moved;if(s.moved)s.seenMoved=true;s.msg=s.moved?"三角形を反対側へ移したよ。できた形を見よう。":"三角形をもとにもどしたよ。";});
  bindPad();
 }
 function check(){
  if(!s.seg)return hint("seg","高さにあたる線をえらぼう。");
- if(!s.copy)return hint("trap","台形をもう1つ作って、半回転させてつないでみよう。");
- if(!s.moved)return hint("para","平行四辺形のはしの三角形を、反対側へ移してみよう。");
+ if(!s.seenCopy)return hint("trap","台形をもう1つ作って、半回転させてつないでみよう。");
+ if(!s.seenMoved)return hint("para","平行四辺形のはしの三角形を、反対側へ移してみよう。");
  if(s.vals.h==="")return hint("ans","高さの数字を入れよう。");
  if(s.vals.trap==="")return hint("ans","台形の面積の数字を入れよう。");
  if(s.vals.para==="")return hint("ans","平行四辺形の面積の数字を入れよう。");

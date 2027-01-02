@@ -309,7 +309,7 @@ const NAMES={ad:"ADの左右の長さ",be:"BEの左右の長さ"};
 function px(x){return 36+36*x;}
 function py(y){return 324-36*y;}
 const P={A:[1,1],B:[2,5],C:[4,7],E:[6,5],D:[7,1]};
-function start(){s={warn:null,selSlot:null,msg:"",join:false,square:false,band:false,perpAD:null,perpBE:null,vals:{ad:"",be:""}};setFeedback(null,"");render();}
+function start(){s={warn:null,selSlot:null,msg:"",join:false,seenJoin:false,square:false,seenSquare:false,band:false,seenBand:false,perpAD:null,perpBE:null,vals:{ad:"",be:""}};setFeedback(null,"");render();}
 function fig(){
  let h='<svg class="fig" viewBox="0 0 360 360" role="img" aria-label="方眼の上の家の形の五角形。まん中のたての線がじく。'+(s.join?"対応する点を結んだ線が出ている。":"")+(s.square?"直角の印が出ている。":"")+(s.band?"左右の長さの帯が出ている。":"")+'">';
  for(let i=0;i<=8;i++){
@@ -364,17 +364,17 @@ function render(){
  if(s.msg)h+='<div class="msg">'+s.msg+'</div>';
  el.stage.innerHTML=h;
  el.controls.innerHTML=padHtml(NAMES);
- on("joinBtn",()=>{s.join=!s.join;s.msg=s.join?"対応する点AとD、BとEを結んだよ。":"結んだ線を消したよ。";});
- on("squareBtn",()=>{s.square=!s.square;s.msg=s.square?"交わるところに直角定規を当てたよ。印を見よう。":"直角定規をはずしたよ。";});
- on("bandBtn",()=>{s.band=!s.band;s.msg=s.band?"青と黄色の帯の長さを比べよう。白い線は1マスごとの目印だよ。":"長さの帯を消したよ。";});
+ on("joinBtn",()=>{s.join=!s.join;if(s.join)s.seenJoin=true;s.msg=s.join?"対応する点AとD、BとEを結んだよ。":"結んだ線を消したよ。";});
+ on("squareBtn",()=>{s.square=!s.square;if(s.square)s.seenSquare=true;s.msg=s.square?"交わるところに直角定規を当てたよ。印を見よう。":"直角定規をはずしたよ。";});
+ on("bandBtn",()=>{s.band=!s.band;if(s.band)s.seenBand=true;s.msg=s.band?"青と黄色の帯の長さを比べよう。白い線は1マスごとの目印だよ。":"長さの帯を消したよ。";});
  document.querySelectorAll("[data-perp-ad]").forEach(b=>b.onclick=upd(()=>{s.perpAD=b.dataset.perpAd;s.msg="ADについての考えをえらんだよ。";}));
  document.querySelectorAll("[data-perp-be]").forEach(b=>b.onclick=upd(()=>{s.perpBE=b.dataset.perpBe;s.msg="BEについての考えをえらんだよ。";}));
  bindPad();
 }
 function check(){
- if(!s.join)return hint("fig","対応する点を結んでみよう。");
- if(!s.square)return hint("fig","交わるところに直角定規を当ててみよう。");
- if(!s.band)return hint("fig","左右の長さの帯を比べてみよう。");
+ if(!s.seenJoin)return hint("fig","対応する点を結んでみよう。");
+ if(!s.seenSquare)return hint("fig","交わるところに直角定規を当ててみよう。");
+ if(!s.seenBand)return hint("fig","左右の長さの帯を比べてみよう。");
  if(!s.perpAD)return hint("ans","辺ADと<ruby>軸<rt>じく</rt></ruby>の交わりかたをえらぼう。");
  if(!s.perpBE)return hint("ans","線分BEと<ruby>軸<rt>じく</rt></ruby>の交わりかたをえらぼう。");
  if(s.vals.ad==="")return hint("ans","ADの左右のマスの数を入れよう。");

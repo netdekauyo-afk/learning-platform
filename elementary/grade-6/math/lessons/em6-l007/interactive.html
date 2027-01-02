@@ -278,7 +278,7 @@ function bindGridPts(){document.querySelectorAll("[data-gx]").forEach(b=>{const 
 const HEX=[["A",1,4],["B",5,7],["C",8,6],["D",9,4],["E",5,1],["F",2,2]];
 const NAMES={ad:"ADの半分の長さ",be:"BEの半分の長さ"};
 function X(x){return 30+x*30;} function Y(y){return 270-y*30;}
-function start(){s={warn:null,ad:false,be:false,pin:null,selSlot:null,vals:{ad:"",be:""},msg:""};setFeedback(null,"");render();}
+function start(){s={warn:null,ad:false,seenAd:false,be:false,seenBe:false,pin:null,selSlot:null,vals:{ad:"",be:""},msg:""};setFeedback(null,"");render();}
 function placeAt(x,y){s.pin=[x,y];s.msg="中心のピンを置いたよ。ピンはタップで移せるよ。";}
 function render(){
  let aria="方眼の上の六角形ABCDEF。";
@@ -308,13 +308,13 @@ function render(){
  h=warnWrap(h,"main")+warnWrap(h2,"slots");
  if(s.msg)h+='<div class="msg">'+s.msg+'</div>';
  el.stage.innerHTML=h;el.controls.innerHTML=padHtml(NAMES);
- on("adBtn",()=>{s.ad=!s.ad;s.msg=s.ad?"AとDに糸を張ったよ。目盛りを見よう。":"AとDの糸を外したよ。";});
- on("beBtn",()=>{s.be=!s.be;s.msg=s.be?"BとEに糸を張ったよ。目盛りを見よう。":"BとEの糸を外したよ。";});
+ on("adBtn",()=>{s.ad=!s.ad;if(s.ad)s.seenAd=true;s.msg=s.ad?"AとDに糸を張ったよ。目盛りを見よう。":"AとDの糸を外したよ。";});
+ on("beBtn",()=>{s.be=!s.be;if(s.be)s.seenBe=true;s.msg=s.be?"BとEに糸を張ったよ。目盛りを見よう。":"BとEの糸を外したよ。";});
  bindGridPts();bindPad();
 }
 function check(){
- if(!s.ad)return hint("main","AとDに糸を張って見よう。");
- if(!s.be)return hint("main","BとEにも糸を張って見よう。");
+ if(!s.seenAd)return hint("main","AとDに糸を張って見よう。");
+ if(!s.seenBe)return hint("main","BとEにも糸を張って見よう。");
  if(!s.pin)return hint("main","糸の交わる所の交点をタップして、中心にピンを置こう。");
  if(s.vals.ad==="")return hint("slots","AとDについて、中心から両はしまでのマスの数を入れよう。");
  if(s.vals.be==="")return hint("slots","BとEについて、中心から両はしまでのマスの数を入れよう。");

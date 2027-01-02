@@ -307,7 +307,7 @@ function eq(id,target){const v=num(id);return isFinite(v)&&Math.abs(v-target)<1e
 
 function px(x){return 36+36*x;}
 function py(y){return 324-36*y;}
-function start(){s={warn:null,selSlot:null,msg:"",axis:null,folded:false,pt:null};setFeedback(null,"");render();}
+function start(){s={warn:null,selSlot:null,msg:"",axis:null,folded:false,seenFolded:false,pt:null};setFeedback(null,"");render();}
 function fig(){
  const arrow=[[4,8],[1,5],[3,5],[3,1],[5,1],[5,5],[7,5]];
  const left=[[4,8],[1,5],[3,5],[3,1],[4,1]];
@@ -354,7 +354,7 @@ function render(){
  document.querySelectorAll("[data-axis]").forEach(b=>b.onclick=upd(()=>{s.axis=b.dataset.axis;s.msg="えらんだ<ruby>軸<rt>じく</rt></ruby>を黄色の線で示したよ。";}));
  on("foldBtn",()=>{
   if(!s.axis){s.msg="先に<ruby>軸<rt>じく</rt></ruby>をえらぼう。";return;}
-  s.folded=!s.folded;s.msg=s.folded?"左半分を<ruby>倒<rt>たお</rt></ruby>して重ねたよ。右半分と重なるか見よう。":"<ruby>倒<rt>たお</rt></ruby>した図を消したよ。";
+  s.folded=!s.folded;if(s.folded)s.seenFolded=true;s.msg=s.folded?"左半分を<ruby>倒<rt>たお</rt></ruby>して重ねたよ。右半分と重なるか見よう。":"<ruby>倒<rt>たお</rt></ruby>した図を消したよ。";
  });
  document.querySelectorAll("[data-pt]").forEach(c=>c.onclick=upd(()=>{
   const p=c.dataset.pt.split(",").map(Number);
@@ -363,7 +363,7 @@ function render(){
 }
 function check(){
  if(!s.axis)return hint("axis","<ruby>対称<rt>たいしょう</rt></ruby>の<ruby>軸<rt>じく</rt></ruby>をえらぼう。");
- if(!s.folded)return hint("axis","左半分を<ruby>倒<rt>たお</rt></ruby>して、右半分に重なるか確かめよう。");
+ if(!s.seenFolded)return hint("axis","左半分を<ruby>倒<rt>たお</rt></ruby>して、右半分に重なるか確かめよう。");
  if(!s.pt)return hint("fig","点Aの相手の点を、交点をタップして置こう。");
  if(s.axis==="v"&&s.pt.x===7&&s.pt.y===5)
   return correct("せいかい！<ruby>対称<rt>たいしょう</rt></ruby>の<ruby>軸<rt>じく</rt></ruby>はまん中のたての線だね。"
