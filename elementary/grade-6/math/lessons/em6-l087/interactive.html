@@ -450,7 +450,7 @@ const el={stage:document.getElementById("stage"),feedback:document.getElementByI
 function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
 let s;
 function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
-function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function hint(key,msg){s.warn=key;render();if(key==="over")document.getElementById("overBtn").classList.add("warn-box");setFeedback("wrong",msg);}
 function correct(html){setFeedback("correct",html);}
 function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
 function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
@@ -504,7 +504,7 @@ function start(){s={warn:null,selSlot:null,msg:"",view:0,over:[false,false,false
  seen:[false,false,false,false],picks:[false,false,false,false]};setFeedback(null,"");render();}
 function fig87(){
  const c=CAND[s.view],u=36,x0=72,yb=172;
- let h='<svg class="fig" viewBox="0 0 320 216" role="img" aria-label="候補'+c.n+'の長方形。たて'+c.h+'センチメートル、横'+c.w+'センチメートル'
+ let h='<svg class="fig" viewBox="-12 0 332 216" role="img" aria-label="候補'+c.n+'の長方形。たて'+c.h+'センチメートル、横'+c.w+'センチメートル'
    +(s.over[s.view]?"。元の長方形を左下に重ね、対角線をのばしてある":"")+'">';
  for(let gx=0;gx<=6;gx++)h+='<line x1="'+(x0+gx*u)+'" y1="20" x2="'+(x0+gx*u)+'" y2="'+yb+'" stroke="rgba(255,255,255,.14)" stroke-width="1"/>';
  for(let gy=0;gy<=4;gy++)h+='<line x1="'+x0+'" y1="'+(yb-gy*u)+'" x2="'+(x0+6*u)+'" y2="'+(yb-gy*u)+'" stroke="rgba(255,255,255,.14)" stroke-width="1"/>';
@@ -513,11 +513,11 @@ function fig87(){
   h+='<rect x="'+x0+'" y="'+(yb-2*u)+'" width="'+(3*u)+'" height="'+(2*u)+'" fill="rgba(244,201,93,.28)" stroke="#F4C95D" stroke-width="3" stroke-dasharray="7 5"/>';
   h+='<line x1="'+x0+'" y1="'+yb+'" x2="'+(x0+3*2.2*u)+'" y2="'+(yb-2*2.2*u)+'" stroke="#F4C95D" stroke-width="3.5" stroke-dasharray="8 5"/>';
   h+='<circle cx="'+(x0+c.w*u)+'" cy="'+(yb-c.h*u)+'" r="6" fill="#fff" stroke="#0D1622" stroke-width="2"/>';
-  h+='<text x="'+(x0+8)+'" y="'+(yb-8)+'" font-size="13">元</text>';
+  h+='<text x="'+(x0+60)+'" y="'+(yb-8)+'" font-size="13">元</text>';
  }
  h+='<text x="'+(x0+c.w*u/2)+'" y="'+(yb+24)+'" text-anchor="middle" font-size="15">横 '+c.w+'cm</text>';
  h+='<text x="'+(x0-8)+'" y="'+(yb-c.h*u/2)+'" text-anchor="end" font-size="15">たて '+c.h+'cm</text>';
- h+='<text x="'+(x0+c.w*u/2)+'" y="'+(yb-c.h*u/2+6)+'" text-anchor="middle" font-size="20">'+c.n+'</text>';
+ h+='<text x="'+(x0+c.w*u/2)+'" y="'+(yb-c.h*u-8)+'" text-anchor="middle" font-size="20">'+c.n+'</text>';
  return h+'</svg>';
 }
 function render(){
@@ -540,7 +540,8 @@ function render(){
 }
 function check(){
  const unseen=CAND.filter((c,i)=>!s.seen[i]).map(c=>c.n);
- if(unseen.length)return hint("pick","候補"+unseen.join("、")+"は、まだ元を重ねて対角線をのばしていないよ。");
+ if(unseen.length)s.view=s.seen.indexOf(false);
+ if(unseen.length)return hint("over","候補"+unseen.join("、")+"は、まだ元を重ねて対角線をのばしていないよ。");
  if(!s.picks.some(p=>p))return hint("pick","同じ形だと思う候補をえらぼう。");
  const ok=s.picks[0]&&!s.picks[1]&&!s.picks[2]&&s.picks[3];
  if(!ok)return wrongBulk("たてと横が、それぞれ何倍になっているか、対角線と角の位置を見直そう。");

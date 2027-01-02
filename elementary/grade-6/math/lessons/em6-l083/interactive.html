@@ -457,7 +457,7 @@ const el={stage:document.getElementById("stage"),feedback:document.getElementByI
 function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
 let s;
 function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
-function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function hint(key,msg){s.msg="";s.selSlot=null;s.warn=key;render();setFeedback("wrong",msg);}
 function correct(html){setFeedback("correct",html);}
 function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
 function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
@@ -549,7 +549,7 @@ function render(){
    const va=i===0?0.4:2/5,vb=i===0?1.2:3/4,tot=va+vb;
    h+='<div class="ratiobar" role="img" aria-label="はじめの比の帯"><div class="rs" style="width:'+(va/tot*100)+'%">前</div><div class="ro" style="width:'+(vb/tot*100)+'%">後ろ</div></div>'
     +warnWrap('<div class="rowbtns"><button type="button" class="mini-btn" id="alignBtn" aria-label="後ろを1にそろえる">後ろを1にそろえる</button></div>',"align")
-    +'<div class="g-note">まず、後ろの量を1にそろえて、前の量に印をつけよう。そのあとで倍率をえらぶよ。</div>';
+    +'<div class="g-note">後ろの量を1にそろえると、前の量に印がつくよ。そのあとで倍率をえらぶよ。</div>';
   }else{
    // normalized: second=1 (55% width), first = va
    h+='<div class="normwrap"><div class="normrow"><span class="normlab">青が前の量（印のところまで）、黄が後ろの量＝1</span>'
@@ -561,7 +561,7 @@ function render(){
     const ra=d.va*u.mult,rb=u.mult;
     const g0=gcd(d.vaN*u.mult,d.vaD),raDisp=(d.vaD/g0===1)?(d.vaN*u.mult/g0):frac(d.vaN*u.mult/g0,d.vaD/g0);
     h+='<div class="ratioexpr" role="img" aria-label="倍率をかけた比">'+raDisp+' ： '+rb+'</div>'
-     +'<div class="g-note">両方に '+u.mult+' をかけたよ。整数の比になっていて、もっと簡単にできないか見よう。</div>';
+     +'<div class="g-note">両方に '+u.mult+' をかけたよ。前も後ろも整数かな。両方を同じ2以上の整数でわって、もっと簡単にできるかな。</div>';
    }else{
     h+='<div class="g-note">前の量と1の両方に同じ数をかけて、簡単な整数の比になる倍率をえらぼう。</div>';
    }
@@ -587,17 +587,21 @@ function render(){
 }
 function gcd(a,b){return b?gcd(b,a%b):a;}
 function check(){
+ if(!s.picks.some(p=>p))s.tab=0;
  if(!s.picks.some(p=>p))return hint("pick","①で、等しいと思う札をえらぼう。");
  const notAligned=SUBS.map((d,i)=>s.subs[i].aligned?null:(i===0?"②":"③")).filter(Boolean);
+ if(notAligned.length)s.tab=1+s.subs.findIndex(u=>!u.aligned);
  if(notAligned.length)return hint("align",notAligned.join(" と ")+" で、まだ後ろを1にそろえていないよ。");
  const notMult=SUBS.map((d,i)=>s.subs[i].mult===null?(i===0?"②":"③"):null).filter(Boolean);
+ if(notMult.length)s.tab=1+s.subs.findIndex(u=>u.mult===null);
  if(notMult.length)return hint("mult",notMult.join(" と ")+" で、まだ倍率をえらんでいないよ。");
  // reducible integer result -> distinguish
- const reducible=SUBS.some((d,i)=>{const ra=d.va*s.subs[i].mult;
+ const reducible=SUBS.findIndex((d,i)=>{const ra=d.va*s.subs[i].mult;
   return Math.abs(ra-Math.round(ra))<1e-9&&gcd(Math.round(ra),s.subs[i].mult)>1;});
  const pickOk=s.picks[0]&&!s.picks[1]&&s.picks[2]&&s.picks[3];
  const subOk=SUBS.every((d,i)=>Math.abs(d.va*s.subs[i].mult-d.ansA)<1e-9&&s.subs[i].mult===d.ansB);
- if(reducible&&(pickOk||subOk===false))return hint("mult","整数の比にはなったけれど、まだもっと簡単にできるものがあるよ。倍率を見直そう。");
+ if(reducible>=0)s.tab=reducible+1;
+ if(reducible>=0)return hint("mult","整数の比にはなったけれど、まだもっと簡単にできるものがあるよ。倍率を見直そう。");
  if(!(pickOk&&subOk))return wrongBulk("後ろをそろえた帯の前の長さと、倍率をかけたあとの比を見直そう。");
  return correct("せいかい！12：18と等しい札は 2：3、4：6、8：12 で、比の値はどれも "+frac(2,3)+" だよ。6：4は値がちがうね。"
   +"<br>②0.4：1.2は、後ろを1にそろえると前は "+frac(1,3)+" になり、両方に3をかけて 1：3 だよ。"

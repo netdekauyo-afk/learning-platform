@@ -420,6 +420,7 @@ svg .barrect:focus{outline:none;stroke:#F4C95D;stroke-width:4}
 .stepperrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900}
 .stepperrow .mini-btn{min-width:52px;min-height:50px;font-size:1.3rem}
 .stepperrow .val{min-width:104px;text-align:center;font-size:1.15rem}
+.measures{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,162px),1fr));gap:6px}.measures div{padding:4px;font-weight:700}
 </style>
 </head>
 <body>
@@ -450,7 +451,7 @@ const el={stage:document.getElementById("stage"),feedback:document.getElementByI
 function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
 let s;
 function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
-function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function hint(key,msg){s.warn=key;render();document.querySelectorAll(key==="ruler"?"#rulerBtn":".stage .panel:last-child svg").forEach(e=>e.classList.add("warn-box"));setFeedback("wrong",msg);}
 function correct(html){setFeedback("correct",html);}
 function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
 function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
@@ -516,24 +517,23 @@ function edgeSet(pts){
  return es.sort().join("|");
 }
 const ECOL=["#5CC8FF","#F48B82","#F4C95D","#3E9C87"];
-function sideLabels(pts,px,py,u){
- let h="";
- for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length];
-  const mx=(px(a)+px(b))/2,my=(py(a)+py(b))/2;
-  const vert=a[0]===b[0];
-  h+='<text x="'+(vert?mx+8:mx)+'" y="'+(vert?my+4:my-6)+'" text-anchor="'+(vert?"start":"middle")+'" font-size="12" fill="'+ECOL[i%4]+'">よこ'+Math.abs(b[0]-a[0])+'・たて'+Math.abs(b[1]-a[1])+'</text>';}
- return h;
+function measures(pts){
+ if(!s.ruler)return "";
+ return '<div class="g-note">左下から反時計回りに数えたマス数</div><div class="measures">'+pts.map((a,i)=>{
+  const b=pts[(i+1)%pts.length];
+  return '<div style="border-left:6px solid '+ECOL[i]+'">'+(i+1)+'　よこ '+Math.abs(a[0]-b[0])+'・たて '+Math.abs(a[1]-b[1])+'</div>';
+ }).join("")+'</div>';
 }
 function origFig(){
- const u=30,ox=34,oy=112,pts=[[0,0],[3,0],[2,2],[0,2]];
+ const u=36,ox=88,oy=127,pts=[[0,0],[3,0],[2,2],[0,2]];
  const px=p=>ox+p[0]*u,py=p=>oy-p[1]*u;
- let h='<svg class="fig" viewBox="0 0 190 132" role="img" aria-label="元の台形。方眼の上に、左下の点から右へ3マス、上が2マスの台形">';
+ let h='<svg class="fig" viewBox="0 0 320 146" role="img" aria-label="元の台形。方眼の上に、左下の点から右へ3マス、上が2マスの台形">';
  for(let gx=0;gx<=4;gx++)h+='<line x1="'+(ox+gx*u)+'" y1="'+(oy-3*u)+'" x2="'+(ox+gx*u)+'" y2="'+oy+'" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>';
  for(let gy=0;gy<=3;gy++)h+='<line x1="'+ox+'" y1="'+(oy-gy*u)+'" x2="'+(ox+4*u)+'" y2="'+(oy-gy*u)+'" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>';
  h+='<polygon points="'+pts.map(p=>px(p)+","+py(p)).join(" ")+'" fill="rgba(92,200,255,.30)" stroke="#fff" stroke-width="3"/>';
  pts.forEach(p=>{h+='<circle cx="'+px(p)+'" cy="'+py(p)+'" r="5" fill="#fff"/>';});
- if(s.ruler)h+=sideLabels(pts,px,py,u);
- return h+'</svg>';
+ if(s.ruler)pts.forEach((a,i)=>{const b=pts[(i+1)%4];h+='<line x1="'+px(a)+'" y1="'+py(a)+'" x2="'+px(b)+'" y2="'+py(b)+'" stroke="'+ECOL[i]+'" stroke-width="4"/>';});
+ return h+'</svg>'+measures(pts);
 }
 function gridFig(){
  const u=36,ox=34,oy=196,pts=ordered();
@@ -546,7 +546,7 @@ function gridFig(){
   if(s.ruler){
    for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length];
     h+='<line x1="'+px(a)+'" y1="'+py(a)+'" x2="'+px(b)+'" y2="'+py(b)+'" stroke="'+ECOL[i%4]+'" stroke-width="4"/>';}
-   h+=sideLabels(pts,px,py,u);
+   
   }
  }else if(pts.length===2){
   h+='<line x1="'+px(pts[0])+'" y1="'+py(pts[0])+'" x2="'+px(pts[1])+'" y2="'+py(pts[1])+'" stroke="#fff" stroke-width="3"/>';
@@ -560,7 +560,7 @@ function gridFig(){
  }
  h+='<circle cx="'+ox+'" cy="'+oy+'" r="8" fill="#F48B82" stroke="#fff" stroke-width="2.5"/>';
  h+='<text x="'+(ox+2)+'" y="'+(oy+20)+'" font-size="12">左下はそのまま</text>';
- return h+'</svg>';
+ return h+'</svg>'+measures(pts);
 }
 function render(){
  let h='<div class="panel"><div class="panel-title">元の台形</div>'+origFig()+'</div>';
@@ -587,7 +587,7 @@ function render(){
 }
 function check(){
  if(s.placed.length<3)return hint("main","頂点があと"+(3-s.placed.length)+"つ足りないよ。方眼の点をタップして置こう。");
- if(!s.rulerDone)return hint("main","定規で辺のマス数をたしかめよう。");
+ if(!s.rulerDone)return hint("ruler","定規で辺のマス数をたしかめよう。");
  if(edgeSet(ordered())!==edgeSet(EXPECT))
   return wrongBulk("元の辺のよこ・たてのマス数と、自分の図の辺を見直そう。高さも忘れていないかな。");
  return correct("せいかい！下の辺は3マスから6マス、高さは2マスから4マス、上の辺は2マスから4マスになったよ。"

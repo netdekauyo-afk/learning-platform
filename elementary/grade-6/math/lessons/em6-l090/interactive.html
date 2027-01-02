@@ -450,7 +450,7 @@ const el={stage:document.getElementById("stage"),feedback:document.getElementByI
 function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
 let s;
 function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
-function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function hint(key,msg){s.warn=key;render();Object.keys(s.touched).filter(k=>!s.touched[k]).forEach(k=>document.getElementById("range-"+k).closest(".panel").classList.add("warn-box"));setFeedback("wrong",msg);}
 function correct(html){setFeedback("correct",html);}
 function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
 function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
@@ -518,18 +518,18 @@ function triFig(E,F,ea,fa,labels,baseLab,bw,bh){
   if(d.y>1e-9)L=Math.min(L,(bh-2-P.y)/d.y);if(d.y<-1e-9)L=Math.min(L,(2-P.y)/d.y);
   L=Math.max(L,0);
   return '<line x1="'+P.x+'" y1="'+P.y+'" x2="'+(P.x+d.x*L)+'" y2="'+(P.y+d.y*L)+'" stroke="#F4C95D" stroke-width="3"/>';};
- if(D&&D.x>8&&D.x<312&&D.y>8&&D.y<292){
+ if(D&&D.x>8&&D.x<312&&D.y>18&&D.y<292){
   h+='<polygon points="'+E.x+","+E.y+" "+F.x+","+F.y+" "+D.x+","+D.y+'" fill="rgba(92,200,255,.22)" stroke="none"/>';
   h+='<line x1="'+E.x+'" y1="'+E.y+'" x2="'+D.x+'" y2="'+D.y+'" stroke="#F4C95D" stroke-width="3"/>';
   h+='<line x1="'+F.x+'" y1="'+F.y+'" x2="'+D.x+'" y2="'+D.y+'" stroke="#F4C95D" stroke-width="3"/>';
   h+='<circle cx="'+D.x+'" cy="'+D.y+'" r="6" fill="#fff" stroke="#0D1622" stroke-width="2"/>';
-  h+='<text x="'+(D.x+10)+'" y="'+(D.y+2)+'" font-size="16">'+labels[0]+'</text>';
+  h+='<text x="'+(D.y>220?D.x-6:D.x>292?D.x-22:D.x+10)+'" y="'+(D.y>220?D.y-12:D.y+2)+'" font-size="16">'+labels[0]+'</text>';
  }else{
   h+=ray(E,d1)+ray(F,d2);
-  h+='<text x="160" y="30" text-anchor="middle" font-size="14">'+(D?"交点は図の外だよ":"2本の線は交わらないよ")+'</text>';
+  h+='<text x="160" y="30" text-anchor="middle" style="paint-order:stroke;stroke:#132030;stroke-width:5px" font-size="14">'+(D?"交点は図の外だよ":"2本の線は交わらないよ")+'</text>';
  }
  h+='<line x1="'+E.x+'" y1="'+E.y+'" x2="'+F.x+'" y2="'+F.y+'" stroke="#fff" stroke-width="4"/>';
- const arc=(P,a0,a1)=>{const r=28;return '<path d="M '+(P.x+r*Math.cos(rad(a0)))+' '+(P.y-r*Math.sin(rad(a0)))
+ const arc=(P,a0,a1)=>{const r=Math.min(28,(F.x-E.x)*0.3,D?Math.min(Math.hypot(D.x-E.x,D.y-E.y),Math.hypot(D.x-F.x,D.y-F.y))*0.65:28);return '<path d="M '+(P.x+r*Math.cos(rad(a0)))+' '+(P.y-r*Math.sin(rad(a0)))
    +' A '+r+' '+r+' 0 0 '+(a1>a0?0:1)+' '+(P.x+r*Math.cos(rad(a1)))+' '+(P.y-r*Math.sin(rad(a1)))
    +'" fill="none" stroke="#F48B82" stroke-width="3"/>';};
  h+=arc(E,0,ea)+arc(F,180,180-fa);
@@ -572,7 +572,7 @@ function render(){
  ["ef","ea","fa"].forEach(k=>{
   const r=document.getElementById("range-"+k);
   r.oninput=()=>{
-   s[k]=parseFloat(r.value);s.touched[k]=true;s.warn=null;setFeedback(null,"");
+   r.closest(".panel").classList.remove("warn-box");s[k]=parseFloat(r.value);s.touched[k]=true;s.warn=null;setFeedback(null,"");
    document.getElementById("fig90").innerHTML=fig90();
    document.getElementById("val-"+k).textContent=s[k]+(k==="ef"?"cm":"°");
   };

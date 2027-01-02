@@ -450,7 +450,7 @@ const el={stage:document.getElementById("stage"),feedback:document.getElementByI
 function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
 let s;
 function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
-function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function hint(key,msg){s.warn=key;render();document.querySelectorAll(Object.keys(s.ops).some(k=>!s.seen[k])?Object.keys(s.ops).filter(k=>!s.seen[k]).map(k=>"[data-op="+k+"]").join(","):".slot:where([aria-label*=空])").forEach(e=>e.classList.add("warn-box"));setFeedback("wrong",msg);}
 function correct(html){setFeedback("correct",html);}
 function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
 function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
@@ -500,7 +500,7 @@ function choiceBtn(attr,val,label,sel){return '<button type="button" class="mini
 
 const NAMES={de:"辺DEの長さ",ang:"角Dの大きさ"};
 function start(){s={warn:null,selSlot:null,msg:"",vals:{de:"",ang:""},
- ops:{overlay:false,copy:false,angle:false}};setFeedback(null,"");render();}
+ seen:{},ops:{overlay:false,copy:false,angle:false}};setFeedback(null,"");render();}
 function fig88(){
  const u=24,D={x:56,y:192},E={x:56+8*u,y:192},F={x:56,y:192-6*u};
  let h='<svg class="fig" viewBox="0 0 320 238" role="img" aria-label="三角形DEF。Dが左下、Eが右下、Fが左上'
@@ -510,7 +510,7 @@ function fig88(){
  if(s.ops.overlay){
   const B={x:56+4*u,y:192},C={x:56,y:192-3*u};
   h+='<polygon points="'+D.x+','+D.y+' '+B.x+','+B.y+' '+C.x+','+C.y+'" fill="rgba(244,201,93,.30)" stroke="#F4C95D" stroke-width="3" stroke-dasharray="7 5"/>';
-  h+='<text x="'+(B.x-4)+'" y="'+(B.y-10)+'" font-size="14">B</text><text x="'+(C.x+10)+'" y="'+(C.y+4)+'" font-size="14">C</text>';
+  h+='<text x="'+(B.x+4)+'" y="'+(B.y-10)+'" font-size="14">B</text><text x="'+(C.x-19)+'" y="'+(C.y+4)+'" font-size="14">C</text>';
  }
  if(s.ops.copy){
   h+='<line x1="'+D.x+'" y1="'+(D.y+14)+'" x2="'+(56+4*u)+'" y2="'+(D.y+14)+'" stroke="#F4C95D" stroke-width="7"/>';
@@ -520,7 +520,7 @@ function fig88(){
  }
  if(s.ops.angle){
   h+='<path d="M '+(D.x+40)+' '+D.y+' L '+(D.x+40)+' '+(D.y-40)+' L '+D.x+' '+(D.y-40)+'" fill="none" stroke="#F48B82" stroke-width="3.5"/>';
-  h+='<text x="'+(D.x+48)+'" y="'+(D.y-24)+'" font-size="13">角Aの写し</text>';
+  h+='<text x="'+(D.x-10)+'" y="'+(D.y-29)+'" font-size="13" text-anchor="end">角A</text>';
  }
  h+='<text x="'+(D.x-16)+'" y="'+(D.y+6)+'" font-size="17">D</text>';
  h+='<text x="'+(E.x+8)+'" y="'+(E.y+6)+'" font-size="17">E</text>';
@@ -528,10 +528,10 @@ function fig88(){
  return h+'</svg>';
 }
 function render(){
- const opBtn=(key,label)=>'<button type="button" class="mini-btn'+(s.ops[key]?" is-selected":"")+'" data-op="'+key+'" aria-pressed="'+s.ops[key]+'">'+label+(s.ops[key]?" ✓":"")+'</button>';
+ const opBtn=(key,label)=>'<button type="button" class="mini-btn'+(s.ops[key]?" is-selected":"")+'" data-op="'+key+'" aria-pressed="'+s.ops[key]+'">'+label+(s.seen[key]?" ✓":"")+'</button>';
  let h='<div class="panel"><div class="panel-title">2倍に拡大した三角形DEF</div>'+fig88()
   +'<div class="stepbtns" role="group" aria-label="重ねて調べる操作">'
-  +opBtn("overlay","AをDに重ねて拡大する")
+  +opBtn("overlay","元の三角形のAをDに重ねる")
   +opBtn("copy","ABの写しをDEに沿わせる")
   +opBtn("angle","角Aの写しを角Dに重ねる")
   +'</div>'
@@ -540,13 +540,13 @@ function render(){
   +'</div>';
  el.stage.innerHTML=h+(s.msg?'<div class="msg">'+s.msg+'</div>':"");
  el.controls.innerHTML=padHtml(NAMES);bindPad();
- document.querySelectorAll("[data-op]").forEach(b=>b.onclick=upd(()=>{const k=b.dataset.op;s.ops[k]=!s.ops[k];}));
+ document.querySelectorAll("[data-op]").forEach(b=>b.onclick=upd(()=>{const k=b.dataset.op;s.ops[k]=!s.ops[k];if(s.ops[k])s.seen[k]=true;}));
 }
 function check(){
  const miss=[];
- if(!s.ops.overlay)miss.push("AをDに重ねる操作");
- if(!s.ops.copy)miss.push("ABの写しをDEに沿わせる操作");
- if(!s.ops.angle)miss.push("角Aの写しを角Dに重ねる操作");
+ if(!s.seen.overlay)miss.push("AをDに重ねる操作");
+ if(!s.seen.copy)miss.push("ABの写しをDEに沿わせる操作");
+ if(!s.seen.angle)miss.push("角Aの写しを角Dに重ねる操作");
  if(miss.length)return hint("main","まだしていない操作があるよ。"+miss.join("、")+"をしよう。");
  if(s.vals.de===""||s.vals.ang==="")return hint("main","答えの□を全部入れよう。");
  if(!(near("de",8)&&near("ang",90)))

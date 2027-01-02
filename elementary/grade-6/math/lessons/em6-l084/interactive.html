@@ -517,7 +517,7 @@ function render(){
  }else{
   const w=40/s.div;
   h+='<div class="piecebar" role="img" aria-label="すの帯を'+s.div+'等分した図">'
-   +Array.from({length:s.div},()=>'<span class="piece" style="width:'+w+'%">'+SU+'</span>').join("")+'</div>';
+   +Array.from({length:s.div},()=>'<span class="piece" style="width:'+w+'%">'+(s.div>4?"":SU)+'</span>').join("")+'</div>';
  }
  h+=warnWrap('<div class="rowbtns" role="group" aria-label="すの帯を何等分するか">'
   +[2,3,4,5,6].map(k=>'<button type="button" class="mini-btn'+(s.div===k?" is-selected":"")+'" data-div="'+k+'" aria-pressed="'+(s.div===k)+'" aria-label="すの帯を'+k+'等分する">'+k+'等分</button>').join("")
@@ -529,7 +529,7 @@ function render(){
  }else{
   const w=40/s.div;
   h+='<div class="piecebar" role="img" aria-label="油のらんに小片が'+s.pieces+'つ並んでいる">'
-   +(s.pieces?Array.from({length:s.pieces},()=>'<span class="piece oilp" style="width:'+w+'%">油</span>').join(""):"")
+   +(s.pieces?Array.from({length:s.pieces},()=>'<span class="piece oilp" style="width:'+w+'%">'+(s.div>4?"":"油")+'</span>').join(""):"")
    +'</div>'
    +'<div class="g-note">油のらんの小片は '+s.pieces+' つだよ。</div>'
    +warnWrap('<div class="rowbtns">'
@@ -537,14 +537,14 @@ function render(){
     +'<button type="button" class="mini-btn" id="delBtn" '+(s.pieces?"":"disabled")+' aria-label="小片を1つへらす">小片を1つへらす</button>'
     +'</div>',"pieces");
  }
- h+='<div class="exprbig">油は '+slotHtml("oil","油の量")+' mL</div>'
+ h+=warnWrap('<div class="exprbig">油は '+slotHtml("oil","油の量")+' mL</div>',"oil")
   +'<div class="g-note">'+SU+'と油の比が 2：3 になるように、小片の数を決めよう。</div>'
   +'</div>';
  el.stage.innerHTML=h+(s.msg?'<div class="msg" role="status">'+s.msg+'</div>':"");
  el.controls.innerHTML=padHtml(NAMES);bindPad();
  document.querySelectorAll("[data-div]").forEach(b=>b.onclick=upd(()=>{
   const k=parseInt(b.dataset.div);
-  if(s.div!==k){s.div=k;s.pieces=0;s.vals.oil="";s.selSlot=null;s.msg=SU+"の帯を"+k+"等分したよ。小片と油の量は入れ直そう。";}
+  if(s.div!==k){s.div=k;s.pieces=0;s.selSlot=null;s.msg=SU+"の帯を"+k+"等分したよ。油の小片を並べよう。";}
   else s.msg="いまも"+k+"等分だよ。";
  }));
  on("addBtn",()=>{
@@ -556,7 +556,7 @@ function render(){
 function check(){
  if(s.div===null)return hint("div",SU+"の帯を何等分するか、まだえらんでいないよ。");
  if(s.pieces===0)return hint("pieces","油のらんに、まだ小片が並んでいないよ。");
- if(s.vals.oil==="")return hint("pieces","油の量がまだ入っていないよ。□をタップして数字を入れよう。");
+ if(s.vals.oil==="")return hint("oil","油の量がまだ入っていないよ。□をタップして数字を入れよう。");
  const ratioOk=Math.abs(s.pieces/s.div-3/2)<1e-9;
  if(!(ratioOk&&near("oil",60)))
   return wrongBulk(SU+"の小片の数と油の小片の数が、2：3の関係になっているか見直そう。");

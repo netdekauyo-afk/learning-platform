@@ -450,7 +450,7 @@ const el={stage:document.getElementById("stage"),feedback:document.getElementByI
 function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
 let s;
 function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
-function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function hint(key,msg){s.msg="";s.selSlot=null;s.warn=key;render();document.querySelectorAll(s.p[s.tab].tag<0?".targets":!s.p[s.tab].measured?"#measureBtn":".slot").forEach(e=>e.classList.add("warn-box"));setFeedback("wrong",msg);}
 function correct(html){setFeedback("correct",html);}
 function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
 function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
@@ -486,7 +486,7 @@ function tabsHtml(labels){
  labels.forEach((l,i)=>{h+='<button type="button" class="mini-btn'+(s.tab===i?" is-selected":"")+'" data-tab="'+i+'" aria-pressed="'+(s.tab===i)+'">'+l+'</button>';});
  return h+'</div>';
 }
-function bindTabs(){document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.tab=parseInt(b.dataset.tab);s.msg="";}));}
+function bindTabs(){document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=upd(()=>{s.selSlot=null;s.tab=parseInt(b.dataset.tab);s.msg="";}));}
 function frac(n,d){return '<span class="frac" role="img" aria-label="'+d+'分の'+n+'"><span class="fn" aria-hidden="true">'+n+'</span><span class="fd" aria-hidden="true">'+d+'</span></span>';}
 function bindSvgKeys(sel){document.querySelectorAll(sel).forEach(g=>{g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();g.dispatchEvent(new MouseEvent("click",{bubbles:true}));}});});}
 function choiceBtn(attr,val,label,sel){return '<button type="button" class="mini-btn'+(sel?" is-selected":"")+'" data-'+attr+'="'+val+'" aria-pressed="'+!!sel+'">'+label+'</button>';}
@@ -519,11 +519,11 @@ function render(){
    +'<span style="flex:'+q.cells[1]+' 1 0">'+q.labels[1]+' '+q.cells[1]+'つ分</span></div>';
  h+='<div class="tagtray">'+(st.tag<0?'<span class="tagchip">札「'+q.tag+'」</span><span class="g-note">この札を、合うところに置こう</span>'
    :'<span class="g-note">札「'+q.tag+'」を置いたよ。ちがうと思ったら、ほかのところをタップして移せるよ</span>')+'</div>';
- h+='<div class="brackets" role="group" aria-label="札を置くところ">';
+ h+='<div class="targets"><div class="brackets" role="group" aria-label="札を置くところ">';
  [0,1].forEach(i=>{h+='<button type="button" class="cardslot" style="flex:'+q.cells[i]+' 1 0" data-tag="'+i+'" aria-pressed="'+(st.tag===i)+'" aria-label="'+q.slots[i]+'に札を置く。いまは'+(st.tag===i?"置いてある":"置いていない")+'">'
    +(st.tag===i?"「"+q.tag+"」":"ここに置く")+'<small style="display:block;font-size:.68rem">'+q.slots[i]+'</small></button>';});
  h+='</div><div class="brackets"><button type="button" class="cardslot wide" data-tag="2" aria-pressed="'+(st.tag===2)+'" aria-label="'+q.slots[2]+'に札を置く。いまは'+(st.tag===2?"置いてある":"置いていない")+'">'
-   +(st.tag===2?"「"+q.tag+"」":"ここに置く")+'<small style="display:block;font-size:.68rem">'+q.slots[2]+'</small></button></div>';
+   +(st.tag===2?"「"+q.tag+"」":"ここに置く")+'<small style="display:block;font-size:.68rem">'+q.slots[2]+'</small></button></div></div>';
  h+='<div class="rowbtns"><button type="button" class="mini-btn" id="measureBtn">1つ分の帯を作ってはかる</button></div>';
  if(st.measured&&st.tag>=0){
   const one=q.tagVal/q.parts[st.tag],maxOne=q.tagVal/Math.min.apply(null,q.parts);
@@ -550,7 +550,7 @@ function check(){
   else if(!s.p[i].measured)miss.push(q.tab+"の1つ分がまだはかられていない");
   if(s.vals["a"+i]==="")miss.push(q.tab+"の答えの□が空");
  });
- if(miss.length)return hint("main","まだできていないところがあるよ。"+miss.join("。")+"。");
+ if(miss.length){s.tab=s.p.findIndex((p,i)=>p.tag<0||!p.measured||!s.vals["a"+i]);return hint("main","まだできていないところがあるよ。"+miss.join("。")+"。");}
  const ok=s.p[0].tag===0&&s.p[1].tag===2&&near("a0",30)&&near("a1",25);
  if(!ok)return wrongBulk("札の場所と、1つ分が何倍かを見直そう。");
  return correct("せいかい！①砂糖の2つ分が12gだから、1つ分は6g。しょうゆは5つ分で、6×5＝30gだよ。"

@@ -457,7 +457,7 @@ const el={stage:document.getElementById("stage"),feedback:document.getElementByI
 function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
 let s;
 function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
-function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function hint(key,msg){s.warn=key;render();if(key==="seg")document.querySelector(".segbar").classList.add("warn-box");setFeedback("wrong",msg);}
 function correct(html){setFeedback("correct",html);}
 function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
 function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
@@ -528,14 +528,14 @@ function render(){
   +'</div>',"div");
  h+='</div>';
  h+=warnWrap('<div class="panel"><div class="panel-title">兄と弟の金額を入れよう</div>'
-  +'<div class="slotrow">兄 '+slotHtml("ani","兄の金額")+' 円　弟 '+slotHtml("oto","弟の金額")+' 円</div>'
+  +'<div class="slotrow">兄 '+slotHtml("ani","兄の金額")+' 円</div><div class="slotrow">弟 '+slotHtml("oto","弟の金額")+' 円</div>'
   +'<div class="g-note">兄と弟の比が 3：2 になるように分けよう。</div></div>',"amt");
  el.stage.innerHTML=h+(s.msg?'<div class="msg" role="status">'+s.msg+'</div>':"");
  el.controls.innerHTML=padHtml(NAMES);bindPad();
  document.querySelectorAll("[data-div]").forEach(b=>b.onclick=upd(()=>{
   const k=parseInt(b.dataset.div);
-  if(s.div!==k){s.div=k;s.assign=Array(k).fill(0);s.vals={ani:"",oto:""};s.selSlot=null;
-   s.msg="帯を"+k+"等分したよ。兄と弟の色分けと金額は入れ直そう。";}
+  if(s.div!==k){s.div=k;s.assign=Array(k).fill(0);s.selSlot=null;
+   s.msg="帯を"+k+"等分したよ。兄と弟に色分けしよう。";}
   else s.msg="いまも"+k+"等分だよ。";
  }));
  document.querySelectorAll("[data-seg]").forEach(b=>b.onclick=upd(()=>{
@@ -546,7 +546,7 @@ function render(){
 function check(){
  if(s.div===null)return hint("div","帯を何等分するか、まだえらんでいないよ。");
  const rest=s.assign.filter(x=>x===0).length;
- if(rest>0)return hint("div","まだ決めていない部分が "+rest+" つあるよ。全部を兄か弟に分けよう。");
+ if(rest>0)return hint("seg","まだ決めていない部分が "+rest+" つあるよ。全部を兄か弟に分けよう。");
  if(s.vals.ani===""||s.vals.oto==="")return hint("amt","兄と弟の金額が、まだ入っていないところがあるよ。□をタップして数字を入れよう。");
  const aniN=s.assign.filter(x=>x===1).length,otoN=s.assign.filter(x=>x===2).length;
  const ratioOk=Math.abs(aniN/otoN-3/2)<1e-9;

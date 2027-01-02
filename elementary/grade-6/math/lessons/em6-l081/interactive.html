@@ -457,7 +457,7 @@ const el={stage:document.getElementById("stage"),feedback:document.getElementByI
 function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
 let s;
 function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
-function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function hint(key,msg){s.msg="";s.selSlot=null;s.warn=key;render();setFeedback("wrong",msg);}
 function correct(html){setFeedback("correct",html);}
 function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
 function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
@@ -511,7 +511,7 @@ function start(){s={warn:null,selSlot:null,msg:"",tab:0,subs:SUBS.map(d=>({a:d.a
 function dots(n,cls){let h='<div class="dotgrid" aria-hidden="true">';for(let i=0;i<n;i++)h+='<i class="'+cls+'"></i>';return h+'</div>';}
 function render(){
  const d=SUBS[s.tab],u=s.subs[s.tab];
- let h=tabsHtml(SUBS.map((x,i)=>x.label+(s.subs[i].ops?" ✓":"")));
+ let h=tabsHtml(SUBS.map((x,i)=>x.label+(gcd(s.subs[i].a,s.subs[i].b)===1?" ✓":"")));
  h+='<div class="panel"><div class="panel-title">'+d.label+' を、できるだけ簡単な整数の比にしよう</div>'
   +'<div class="ratioexpr" role="img" aria-label="いまの比は'+u.a+'対'+u.b+'">'+u.a+' ： '+u.b+'</div>'
   +'<div class="normwrap">'
@@ -532,16 +532,18 @@ function render(){
  document.querySelectorAll("[data-div]").forEach(b=>b.onclick=upd(()=>{
   const k=parseInt(b.dataset.div),u2=s.subs[s.tab];
   if(u2.a%k===0&&u2.b%k===0){u2.hist.push({a:u2.a,b:u2.b,k:k});u2.a/=k;u2.b/=k;u2.ops++;s.msg="両方を"+k+"でわったよ。いまは "+u2.a+"："+u2.b+" だよ。";}
-  else s.msg="÷"+k+" では、両方ともわりきれないよ。別の数をためそう。";
+  else s.msg="÷"+k+" では、わりきれない数があるよ。別の数をためそう。";
  }));
- on("undoBtn",()=>{const u2=s.subs[s.tab];const p=u2.hist.pop();if(p){u2.a=p.a;u2.b=p.b;s.msg="1つ前にもどしたよ。いまは "+u2.a+"："+u2.b+" だよ。";}});
- on("backBtn",()=>{const u2=s.subs[s.tab];u2.a=SUBS[s.tab].a0;u2.b=SUBS[s.tab].b0;u2.hist=[];s.msg="はじめの比にもどしたよ。";});
+ on("undoBtn",()=>{const u2=s.subs[s.tab];const p=u2.hist.pop();u2.ops=u2.hist.length;if(p){u2.a=p.a;u2.b=p.b;s.msg="1つ前にもどしたよ。いまは "+u2.a+"："+u2.b+" だよ。";}});
+ on("backBtn",()=>{const u2=s.subs[s.tab];u2.a=SUBS[s.tab].a0;u2.b=SUBS[s.tab].b0;u2.hist=[];u2.ops=0;s.msg="はじめの比にもどしたよ。";});
 }
 function gcd(a,b){return b?gcd(b,a%b):a;}
 function check(){
  const notYet=SUBS.filter((d,i)=>s.subs[i].ops===0).map(d=>d.label);
- if(notYet.length)return hint("div",notYet.join(" と ")+" がまだ操作できていないよ。タブを切りかえて、同じ数でわってみよう。");
+ if(notYet.length)s.tab=s.subs.findIndex(u=>!u.ops);
+ if(notYet.length)return hint("div",notYet.join(" と ")+" がまだ操作できていないよ。同じ数でわってみよう。");
  const done=s.subs.every(u=>gcd(u.a,u.b)===1);
+ if(!done)s.tab=s.subs.findIndex(u=>gcd(u.a,u.b)>1);
  if(!done)return hint("div","まだもっと簡単にできる比があるよ。両方をわりきれる数が残っていないか見直そう。");
  return correct("せいかい！18：24は両方を6でわって 3：4、15：25は両方を5でわって 3：5 だよ。"
   +"<br>比の前と後ろに同じ数をかけたり、同じ数でわったりしても、比は等しいままなんだね。"

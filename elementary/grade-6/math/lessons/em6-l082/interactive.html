@@ -427,6 +427,7 @@ svg .barrect:focus{outline:none;stroke:#F4C95D;stroke-width:4}
 .bracket{text-align:center;font-weight:900}
 .cardgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .cardgrid .mini-btn{min-height:56px;font-size:1.25rem}
+.ratioexpr{overflow-wrap:anywhere;min-width:0}.g-note{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -457,7 +458,7 @@ const el={stage:document.getElementById("stage"),feedback:document.getElementByI
 function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
 let s;
 function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
-function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function hint(key,msg){s.msg="";s.selSlot=null;s.warn=key;render();setFeedback("wrong",msg);}
 function correct(html){setFeedback("correct",html);}
 function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
 function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
@@ -530,7 +531,7 @@ function ariaVal(f,kind){
 function render(){
  const d=SUBS[s.tab],u=s.subs[s.tab];
  const va=u.a.n/u.a.d,vb=u.b.n/u.b.d,tot=va+vb;
- let h=tabsHtml(SUBS.map((x,i)=>(i===0?"① 0.6：1.5":"② "+frac(1,2)+"："+frac(2,3))+(s.subs[i].ops?" ✓":"")));
+ let h=tabsHtml(SUBS.map((x,i)=>(i===0?"① 0.6：1.5":"② "+frac(1,2)+"："+frac(2,3))+(s.subs[i].a.d===1&&s.subs[i].b.d===1&&gcd(s.subs[i].a.n,s.subs[i].b.n)===1?" ✓":"")));
  h+='<div class="panel"><div class="panel-title">'
   +(s.tab===0?"0.6：1.5 を、最も簡単な整数の比にしよう":frac(1,2)+"："+frac(2,3)+" を、最も簡単な整数の比にしよう")
   +'</div>'
@@ -553,6 +554,7 @@ function render(){
  bindTabs();
  document.querySelectorAll("[data-mul]").forEach(b=>b.onclick=upd(()=>{
   const k=parseInt(b.dataset.mul),u2=s.subs[s.tab];
+  if(![u2.a,u2.b].every(f=>Number.isSafeInteger(f.n*k))){s.msg="数が大きくなったよ。両方を同じ数でわるか、1つ前にもどそう。";return;}
   u2.hist.push("×"+k);u2.a=mulF(u2.a,k);u2.b=mulF(u2.b,k);u2.ops++;
   s.msg="両方に"+k+"をかけたよ。";
  }));
@@ -560,7 +562,7 @@ function render(){
   const k=parseInt(b.dataset.div),u2=s.subs[s.tab];
   if(u2.a.d!==1||u2.b.d!==1){s.msg="まだ整数の比になっていないよ。先に両方に同じ数をかけて整数にしよう。";return;}
   if(u2.a.n%k===0&&u2.b.n%k===0){u2.hist.push("÷"+k);u2.a=divF(u2.a,k);u2.b=divF(u2.b,k);u2.ops++;s.msg="両方を"+k+"でわったよ。";}
-  else s.msg="÷"+k+" では、両方ともわりきれないよ。別の数をためそう。";
+  else s.msg="÷"+k+" では、わりきれない数があるよ。別の数をためそう。";
  }));
  on("undoBtn",()=>{const u2=s.subs[s.tab];if(!u2.hist.length)return;u2.hist.pop();u2.ops=u2.hist.length;
   // recompute from start by replaying remaining ops
@@ -571,10 +573,13 @@ function render(){
 }
 function check(){
  const notYet=["①","②"].filter((label,i)=>s.subs[i].ops===0);
- if(notYet.length)return hint("op",notYet.join(" と ")+" がまだ操作できていないよ。タブを切りかえて進めよう。");
+ if(notYet.length)s.tab=s.subs.findIndex(u=>!u.ops);
+ if(notYet.length)return hint("op",notYet.join(" と ")+" がまだ操作できていないよ。表示中の問題から進めよう。");
  const notInt=s.subs.some(u=>u.a.d!==1||u.b.d!==1);
+ if(notInt)s.tab=s.subs.findIndex(u=>u.a.d!==1||u.b.d!==1);
  if(notInt)return hint("op","まだ整数の比になっていないものがあるよ。両方に同じ数をかけて、整数に直そう。");
  const notSimple=s.subs.some(u=>gcd(u.a.n,u.b.n)!==1);
+ if(notSimple)s.tab=s.subs.findIndex(u=>gcd(u.a.n,u.b.n)>1);
  if(notSimple)return hint("op","整数の比にはなったけれど、まだもっと簡単にできるものがあるよ。");
  const ok=s.subs[0].a.n===2&&s.subs[0].b.n===5&&s.subs[1].a.n===3&&s.subs[1].b.n===4;
  if(!ok)return wrongBulk("かけた数とわった数が、前と後ろで同じだったか見直そう。");
