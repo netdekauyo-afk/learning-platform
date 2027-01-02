@@ -70,7 +70,7 @@ ruby rt{font-size:.55em;font-weight:700}
 <header class="header">
 <span id="badge" class="badge">しょう5 さんすう・だい8じげん</span>
 <h1 id="question" class="question">ふたのない箱があるよ。外側の長さは、たて12cm・よこ12cm・高さ11cm。側板も底板も、厚さは1cmだよ。水をいっぱいに入れると、何cm³入るかな。何Lかな。</h1>
-<p id="guide" class="guide">上面図と断面図で、板の厚さの分を取りのぞいてみよう。はずした板は図でうすくなるよ。上のはしに板があるかどうかも考えてみよう。内側の長さが分かれば、水の体積が求められるね。</p>
+<p id="guide" class="guide">上面図と断面図で、外側の長さから板の厚さを引いて考えよう。板をはずすと図ではうすくなるよ。青い部分は元の箱に水が入る場所だよ。上のはしに板があるかどうかも考えてみよう。内側の長さが分かれば、水の体積が求められるね。</p>
 </header>
 <div id="stage" class="stage"></div>
 <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
@@ -87,7 +87,7 @@ ruby rt{font-size:.55em;font-weight:700}
 const el={stage:document.getElementById("stage"),feedback:document.getElementById("feedback"),controls:document.getElementById("controls"),checkBtn:document.getElementById("checkBtn"),resetBtn:document.getElementById("resetBtn"),replayBox:document.getElementById("replayBox"),replayBtn:document.getElementById("replayBtn")};
 function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
 let s;
-function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
+function upd(fn){return()=>{const before=JSON.stringify([s.lid,s.vals]);fn();if(before!==JSON.stringify([s.lid,s.vals])){s.solved=false;s.poured=false;}s.warn=null;setFeedback(null,"");render();};}
 function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
 function correct(html){setFeedback("correct",html);}
 function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
@@ -96,7 +96,7 @@ function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
 
 function start(){
  s={warn:null,selSlot:null,solved:false,poured:false,
-    removed:{left:false,right:false,front:false,back:false,bottom:false},
+    seen:{},removed:{left:false,right:false,front:false,back:false,bottom:false},
     lid:null,
     vals:{tate:"",yoko:"",takasa:"",vol:"",liter:""}};
  setFeedback(null,"");render();
@@ -109,9 +109,9 @@ function topSvg(){
  const ox=64,oy=30,size=12*U;
  const r=s.removed;
  let g="";
- // 内側（水の入るところ）：はずした板の分だけ広がる
- const ix=ox+(r.left?0:U), iy=oy+(r.back?0:U);
- const iw=size-(r.left?0:U)-(r.right?0:U), ih=size-(r.back?0:U)-(r.front?0:U);
+ // 内側（水の入るところ）：板を薄く表示しても内寸は一定
+ const ix=ox+U, iy=oy+U;
+ const iw=size-U-U, ih=size-U-U;
  g+='<rect x="'+ix+'" y="'+iy+'" width="'+iw+'" height="'+ih+'" fill="rgba(92,200,255,.55)" stroke="#5CC8FF" stroke-width="2"/>';
  // 側板（上=おく、下=手前、左、右）
  g+=boardRect(ox,oy,size,U,r.back);
@@ -129,10 +129,10 @@ function sectionSvg(){
  const ox=34,oy=30,w=12*U,h=11*U;
  const r=s.removed;
  let g="";
- // 内側の水：底板をはずすと下まで広がる。ふたがあると上1cm分へる
+ // 内側の水：底板の厚さを除く。ふたがあると上1cm分へる
  const topY=oy+(s.lid==="yes"?U:0);
- const botY=oy+h-(r.bottom?0:U);
- const ix=ox+(r.left?0:U), iw=w-(r.left?0:U)-(r.right?0:U);
+ const botY=oy+h-U;
+ const ix=ox+U, iw=w-U-U;
  g+='<rect x="'+ix+'" y="'+topY+'" width="'+iw+'" height="'+(botY-topY)+'" fill="rgba(92,200,255,.55)" stroke="#5CC8FF" stroke-width="2"/>';
  // 側板と底板
  g+=boardRect(ox,oy,U,h-U,r.left);
@@ -189,7 +189,7 @@ function render(){
   (s.poured?pourSvg():"")+
  '</div>'+
  '<div class="padbar">'+padHtml()+'</div>';
- document.querySelectorAll("[data-board]").forEach(b=>b.onclick=upd(()=>{s.removed[b.dataset.board]=!s.removed[b.dataset.board];}));
+ document.querySelectorAll("[data-board]").forEach(b=>b.onclick=upd(()=>{s.removed[b.dataset.board]=!s.removed[b.dataset.board];s.seen[b.dataset.board]=true;}));
  document.querySelectorAll("[data-lid]").forEach(b=>b.onclick=upd(()=>{s.lid=b.dataset.lid;}));
  document.getElementById("pourBtn").onclick=()=>{
   if(!s.solved){setFeedback("wrong","水を移す前に、まず内側の長さと体積を考えて「たしかめる」をおしてみよう。移した結果は、そのあとで見られるよ。");return;}
@@ -205,7 +205,7 @@ function render(){
 }
 function check(){
  const names={back:"おくの側板",front:"手前の側板",left:"左の側板",right:"右の側板",bottom:"底板"};
- const left=Object.keys(names).filter(k=>!s.removed[k]).map(k=>names[k]);
+ const left=Object.keys(names).filter(k=>!s.seen[k]).map(k=>names[k]);
  if(left.length)
   return hint("boards","まだはずしていない板があるよ："+left.join("、")+"。板の厚さの分を取りのぞいて、内側だけにしてみよう。");
  if(!s.lid)
@@ -214,7 +214,7 @@ function check(){
  if(emptyDims.length)return hint("dims","内側の長さの□が、まだ空のところがあるよ。外側の長さから、板の厚さの分を引いて考えよう。");
  const emptyVol=["vol","liter"].filter(k=>s.vals[k]==="");
  if(emptyVol.length)return hint("vol","水の体積の□が、まだ空のところがあるよ。内側のたて・よこ・高さから求めよう。");
- if(s.lid==="no"&&s.vals.tate==="10"&&s.vals.yoko==="10"&&s.vals.takasa==="10"&&s.vals.vol==="1000"&&s.vals.liter==="1"){
+ if(s.lid==="no"&&Number(s.vals.tate)===10&&Number(s.vals.yoko)===10&&Number(s.vals.takasa)===10&&Number(s.vals.vol)===1000&&Number(s.vals.liter)===1){
   s.solved=true;render();
   return correct("せいかい！たてとよこは、両側に側板があるから12−1−1＝10cm。高さは、底板の分だけ引いて、上は開いているから11−1＝10cmだね。内側は10×10×10＝1000cm³で、1000cm³は1Lだから、水は1000cm³、つまり1L入るよ。「水を1Lますへ移してみる」をおすと、ちょうどいっぱいになる様子が見られるよ。");
  }

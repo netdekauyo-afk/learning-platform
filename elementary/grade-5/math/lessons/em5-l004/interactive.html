@@ -106,7 +106,7 @@ ruby rt{font-size:.55em;font-weight:700}
 <section class="card" aria-label="しょう5 さんすう だい4じげん">
 <header class="header">
 <span id="badge" class="badge">しょう5 さんすう・だい4じげん</span>
-<h1 id="question" class="question">425mの帯があるよ。100分の1の長さと、1000分の1の長さは、それぞれ何mかな。</h1>
+<h1 id="question" class="question">425mの帯があるよ。10分の1、100分の1、1000分の1の長さは、それぞれ何mかな。</h1>
 <p id="guide" class="guide">帯を10等分した最初の区間をタップすると、その区間だけを大きく見られるよ。元の帯は上に残るから、対応を見くらべよう。長さの札は、大きく見てから書こう。</p>
 </header>
 <div id="stage" class="stage"></div>
@@ -140,9 +140,10 @@ const SLOTDEF=[
  {key:"t1000",label:"1000分の1の長さ",stage:3,places:["一の位","小数第一位","小数第二位","小数第三位"],dotAfter:0}
 ];
 function start(){
- s={warn:null,stage:0,sel:"t10-0",ans:{t10:["","",""],t100:["","",""],t1000:["","","",""]},note:""};
+ s={warn:null,stage:0,seen:0,sel:"t10-0",ans:{t10:["","",""],t100:["","",""],t1000:["","","",""]},note:""};
  setFeedback(null,"");render();}
 function barHtml(kind){
+ if(kind==="zoom"&&s.stage===3)return '<div class="bar" role="img" aria-label="元の帯の1000分の1"><div class="seg first" style="cursor:default;height:58px"></div></div>';
  // kind: "orig" 元の帯 / "zoom" 大きくした図
  let segs="";
  for(let i=0;i<10;i++){
@@ -159,8 +160,8 @@ function barHtml(kind){
 function figHtml(){
  let h='<div class="bar-label"><span>元の帯</span><span>425m</span></div>'+barHtml("orig");
  if(s.stage>=1){
-  h+='<div class="g-note">黄色い最初の区間を、下に大きくしてあるよ</div>'+
-     '<div class="arrow-down">↓ ×10大きく見る ↓</div>';
+  h+='<div class="g-note">最初の区間を選ぶたびに、表示を10倍にするよ</div>'+
+     '<div class="arrow-down">↓ 拡大した図 ↓</div>';
  }
  if(s.stage===0){
   h+='<div class="g-note">元の帯を10等分したよ。最初の区間（左はし）をタップすると、その区間だけを大きく見られるよ</div>';
@@ -171,7 +172,7 @@ function figHtml(){
      '<div class="g-note">'+(s.stage===1?"元の帯の黄色い区間と同じ長さを、大きくして見せている図だよ。":s.stage===2?"1回大きくした図の最初の区間を、さらに大きくして見せている図だよ。":"2回大きくした図の最初の区間を、さらに大きくして見せている図だよ。")+'</div>'+
      '<div class="g-note">'+(s.stage<3
        ? "この図も10等分してあるよ。青い最初の区間をタップすると、さらに大きく見られるよ"
-       : "ここまで大きくしたよ。青い最初の区間が、いちばん小さい区間だね")+'</div>'+
+       : "ここまで大きくしたよ。この帯全体が、元の帯の1000分の1の長さだよ")+'</div>'+
      '<div class="rowbtns"><button type="button" class="mini-btn" id="backBtn">1回もどる</button></div>';
  }
  if(s.note)h+='<div class="g-note">'+s.note+'</div>';
@@ -180,8 +181,8 @@ function figHtml(){
 function slotPanel(){
  let h="";
  SLOTDEF.forEach(d=>{
-  const unlocked=s.stage>=d.stage;
-  h+='<div class="choice-title">'+d.label+(unlocked?"":"（大きく見てから書こう）")+'</div>';
+  const unlocked=s.seen>=d.stage;
+  h+='<div class="choice-title">'+d.label+'</div>';
   if(!unlocked){h+='<div class="g-note">まだ書けないよ。区間を大きくしてからにしよう</div>';return;}
   let row='<div class="cardrow">';
   d.places.forEach((p,i)=>{
@@ -210,27 +211,28 @@ function render(){
    if(kind==="orig"&&s.stage===0)s.stage=1;
    else if(kind==="zoom"&&s.stage>=1&&s.stage<3)s.stage++;
    else if(kind==="orig"&&s.stage>=1)s.note="元の帯の最初の区間は、もう下に大きくしてあるよ。";
+   s.seen=Math.max(s.seen,s.stage);
  }));
  on("backBtn",()=>{s.stage=Math.max(0,s.stage-1);s.note="";});
  document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{s.sel=b.dataset.slot;}));
  document.querySelectorAll("[data-pad]").forEach(b=>b.onclick=upd(()=>{
    const parts=s.sel.split("-"),key=parts[0],i=Number(parts[1]);
    const def=SLOTDEF.find(d=>d.key===key);
-   if(s.stage<def.stage)return;
+   if(s.seen<def.stage)return;
    if(b.dataset.pad==="del"){s.ans[key][i]="";return;}
    s.ans[key][i]=b.dataset.pad;
    if(i<def.places.length-1)s.sel=key+"-"+(i+1);
  }));
 }
 function check(){
- if(s.stage<3)
+ if(s.seen<3)
   return hint("fig","まだ大きく見ていない区間があるよ。最初の区間をタップして、3回大きくするまで見てみよう。いまは"+s.stage+"回大きくしたところだよ。");
  const miss=SLOTDEF.filter(d=>s.ans[d.key].some(v=>v==="")).map(d=>d.label);
  if(miss.length)
   return hint("ans",miss.join("と")+"が、まだ全部書けていないよ。空いているますに数字を入れよう。");
  const v=SLOTDEF.map(d=>s.ans[d.key].join(""));
  if(v[0]==="425"&&v[1]==="425"&&v[2]==="0425"){
-  return correct("せいかい！10等分するたびに、小数点が左へ1つ動くね。425mの10分の1は42.5m、100分の1は2回分けて4.25m、1000分の1は3回分けて0.425mだよ。大きくした図の最初の区間が、元の帯の何分の1かを見ると分かるね。");
+  return correct("せいかい！10等分するたびに、小数点が左へ1つ動くね。425mの10分の1は42.5m、100分の1は2回分けて4.25m、1000分の1は3回分けて0.425mだよ。大きくした図の全体が、元の帯の何分の1かを考えよう。");
  }
  wrongBulk("10等分するたびに長さがどう変わるか、札の数を順に見直そう。");
 }

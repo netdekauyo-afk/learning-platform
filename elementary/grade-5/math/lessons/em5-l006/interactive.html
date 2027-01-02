@@ -62,6 +62,7 @@ svg text{font-family:inherit;font-weight:900;fill:#fff}
 .twoview .panel{padding:6px}
 @media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}}
 ruby rt{font-size:.55em;font-weight:700}
+@media(max-width:460px){.twoview{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -98,7 +99,7 @@ function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=upd(fn);}
 const DIM={A:{w:4,d:3,h:2},B:{w:5,d:2,h:2}};
 function total(k){return DIM[k].w*s[k].rows*s[k].layers;}
 function start(){
- s={warn:null,paired:false,bigger:null,selSlot:null,
+ s={warn:null,compared:false,paired:false,bigger:null,selSlot:null,
     A:{rows:0,layers:1},B:{rows:0,layers:1},
     vals:{volA:"",volB:"",diff:""}};
  setFeedback(null,"");render();
@@ -157,6 +158,7 @@ function padHtml(){
  return h;
 }
 function render(){
+ if(s.paired&&total("A")===24&&total("B")===20)s.compared=true;
  const pairBtn='<button type="button" class="mini-btn'+(s.paired?" is-selected":"")+'" id="pairBtn" aria-pressed="'+s.paired+'">'+(s.paired?"対にするのをやめる":"同じ個数どうしを対にする")+'</button>';
  const legend=s.paired?'<div class="legend"><span><span class="sw" style="background:#5CC8FF"></span>対になった積み木</span><span><span class="sw" style="background:#F4C95D"></span>のこった積み木</span></div>':"";
  el.stage.innerHTML=
@@ -195,13 +197,13 @@ function check(){
   return hint("buildA","直方体Aがまだ完成していないよ。たて"+DIM.A.d+"列ならべて、"+DIM.A.h+"だんまで重ねよう。いまは"+s.A.rows+"列・"+s.A.layers+"だんだよ。");
  if(s.B.rows<DIM.B.d||s.B.layers<DIM.B.h)
   return hint("buildB","直方体Bがまだ完成していないよ。たて"+DIM.B.d+"列ならべて、"+DIM.B.h+"だんまで重ねよう。いまは"+s.B.rows+"列・"+s.B.layers+"だんだよ。");
- if(!s.paired)
+ if(!s.compared)
   return hint("pair","AとBの同じ個数どうしを対にしてみよう。対にならずにのこる積み木が、ちがいの分だよ。");
  if(s.vals.volA==="")return hint("volA","Aの体積の□がまだ空だよ。積み木1個が1cm³だね。");
  if(s.vals.volB==="")return hint("volB","Bの体積の□がまだ空だよ。積み木1個が1cm³だね。");
- if(!s.bigger)return hint("bigger","どちらが大きいか、まだえらんでいないよ。黄色いのこりがあるほうを見てみよう。");
+ if(!s.bigger)return hint("bigger","どちらが大きいか、まだえらんでいないよ。対にしたときに黄色い積み木がのこるほうを見てみよう。");
  if(s.vals.diff==="")return hint("diff","何cm³大きいかの□がまだ空だよ。のこった積み木の個数を数えてみよう。");
- if(s.vals.volA==="24"&&s.vals.volB==="20"&&s.bigger==="A"&&s.vals.diff==="4"){
+ if(Number(s.vals.volA)===24&&Number(s.vals.volB)===20&&s.bigger==="A"&&Number(s.vals.diff)===4){
   return correct("せいかい！Aは1列4個が3列で1だん12個、それを2だん重ねて24個。積み木1個が1cm³だから、Aの体積は24cm³だね。Bは1列5個が2列で1だん10個、2だんで20個だから20cm³。同じ個数どうしを対にすると、Aに4個のこるね。だからAのほうが4cm³大きいよ。よこ4cmは積み木4個分、というように、長さ（cm）と個数を結び付けて数えられたね。");
  }
  wrongBulk("1列の個数、列の数、だんの数を順に数え直してみよう。");

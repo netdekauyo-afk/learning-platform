@@ -88,7 +88,7 @@ const el={stage:document.getElementById("stage"),feedback:document.getElementByI
 function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
 let s;
 function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
-function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function hint(key,msg){const v=({edge:"row",face:"face",all:"all"})[key];if(v){s.view=v;s.selSlot=null;}s.warn=key;render();setFeedback("wrong",msg);}
 function correct(html){setFeedback("correct",html);}
 function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
 function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
@@ -103,7 +103,7 @@ function start(){
 }
 function warehouseSvg(){
  const u=52,ox=82,oy=56; // 上から見た図。よこ3m・たて2m、1m角を置く
- const W=ox+4*u+30,H=oy+4*u+152;
+ const W=ox+4*u+30,H=oy+4*u+230;
  let g="";
  // 置いた1m角（倉庫からはみ出した分は黄色）
  for(let r=0;r<s.put.tate;r++)for(let c=0;c<s.put.yoko;c++){
@@ -116,15 +116,15 @@ function warehouseSvg(){
  g+='<rect x="'+ox+'" y="'+oy+'" width="'+(3*u)+'" height="'+(2*u)+'" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>';
  g+='<text x="'+(ox+1.5*u)+'" y="'+(oy-12)+'" text-anchor="middle" font-size="17">よこ3m</text>';
  g+='<text x="'+(ox-12)+'" y="'+(oy+u+6)+'" text-anchor="end" font-size="17">たて2m</text>';
- g+='<text x="'+ox+'" y="'+(oy+4*u+34)+'" font-size="16" font-weight="900">横から見た図（高さ）</text>';
+ g+='<text x="'+ox+'" y="'+(oy+4*u+34)+'" font-size="16" font-weight="900">高さの見本（1列分）</text>';
  // 高さの様子（横から見た図）
- const hy=oy+4*u+118;
+ const hy=oy+4*u+202;
  g+='<line x1="'+ox+'" y1="'+hy+'" x2="'+(ox+3*u)+'" y2="'+hy+'" stroke="#FFFFFF" stroke-width="3"/>';
  for(let i=0;i<s.put.takasa;i++){
   const inside=i<1;
-  g+='<rect x="'+(ox+u)+'" y="'+(hy-(i+1)*26)+'" width="'+u+'" height="26" fill="'+(inside?"rgba(92,200,255,.75)":"rgba(244,201,93,.75)")+'" stroke="#0D1622" stroke-width="2"/>';
+  g+='<rect x="'+(ox+u)+'" y="'+(hy-(i+1)*52)+'" width="'+u+'" height="52" fill="'+(inside?"rgba(92,200,255,.75)":"rgba(244,201,93,.75)")+'" stroke="#0D1622" stroke-width="2"/>';
  }
- g+='<line x1="'+ox+'" y1="'+(hy-26)+'" x2="'+(ox+3*u)+'" y2="'+(hy-26)+'" stroke="#F4C95D" stroke-width="2.5" stroke-dasharray="7 5"/>';
+ g+='<line x1="'+ox+'" y1="'+(hy-52)+'" x2="'+(ox+3*u)+'" y2="'+(hy-52)+'" stroke="#F4C95D" stroke-width="2.5" stroke-dasharray="7 5"/>';
  g+='<text x="'+(ox+3*u+8)+'" y="'+(hy-14)+'" font-size="15">高さ1m</text>';
  const aria="倉庫を上から見た図。よこ3m、たて2mのわくの中に、1m角をよこに"+s.put.yoko+"個、たてに"+s.put.tate+"個置いている。はみ出した分は黄色。高さの方向には"+s.put.takasa+"個重ねていて、黄色い点線が高さ1mのところ。";
  return '<svg class="fig" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+aria+'">'+g+'</svg>';
@@ -140,7 +140,7 @@ function cubeSvg(){
   for(let i=0;i<4;i++)g+=small(196+i*(size+3),y,size);
   g+='<line x1="36" y1="112" x2="308" y2="112" stroke="#FFFFFF" stroke-width="2.5"/>';
   g+='<text x="172" y="140" text-anchor="middle" font-size="17">1mの辺に、1cm角がならぶ</text>';
-  g+='<text x="172" y="44" text-anchor="middle" font-size="16">代表の列だけかいています（まん中は省略）</text>';
+  g+='<text x="172" y="44" text-anchor="middle" font-size="16">一列の両はし（まん中は省略）</text>';
  }else if(s.view==="face"){
   const size=24,ox=58,oy=22;
   for(let r=0;r<4;r++)for(let c=0;c<4;c++)g+=small(ox+c*(size+3),oy+r*(size+3),size);
@@ -206,7 +206,7 @@ function render(){
  on("putTatePlus",()=>{s.put.tate=Math.min(4,s.put.tate+1);});
  on("putTakasaMinus",()=>{s.put.takasa=Math.max(0,s.put.takasa-1);});
  on("putTakasaPlus",()=>{s.put.takasa=Math.min(3,s.put.takasa+1);});
- document.querySelectorAll("[data-view]").forEach(b=>b.onclick=upd(()=>{s.view=b.dataset.view;s.visited[s.view]=true;}));
+ document.querySelectorAll("[data-view]").forEach(b=>b.onclick=upd(()=>{s.selSlot=null;s.view=b.dataset.view;s.visited[s.view]=true;}));
  document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=upd(()=>{s.selSlot=b.dataset.slot;}));
  document.querySelectorAll("[data-digit]").forEach(b=>b.onclick=upd(()=>{
   if(!s.selSlot)return;
@@ -227,7 +227,7 @@ function check(){
  if(s.vals.faceCols===""||s.vals.faceCount==="")return hint("face","一面の□が、まだ空のところがあるよ。「一面を見る」で考えよう。");
  if(s.vals.layers===""||s.vals.total==="")return hint("all","全体の□が、まだ空のところがあるよ。「全体を見る」で考えよう。");
  const putOk=s.put.yoko===3&&s.put.tate===2&&s.put.takasa===1;
- const numsOk=s.vals.vol==="6"&&s.vals.edge==="100"&&s.vals.faceCols==="100"&&s.vals.faceCount==="10000"&&s.vals.layers==="100"&&s.vals.total==="1000000";
+ const numsOk=Number(s.vals.vol)===6&&Number(s.vals.edge)===100&&Number(s.vals.faceCols)===100&&Number(s.vals.faceCount)===10000&&Number(s.vals.layers)===100&&Number(s.vals.total)===1000000;
  if(putOk&&numsOk){
   return correct("せいかい！倉庫には1m角がよこに3個、たてに2個、高さに1個置けるから、3×2×1＝6個分で、体積は6m³だね。1m角の箱では、1m＝100cmだから1辺に1cm角が100個ならぶよ。一面は100列で100×100＝10000個、それを100だん重ねて10000×100＝1000000個。つまり1m³には1cm³が100万個入るね。辺の100個を、列の100、だんの100と重ねて数えたのがポイントだよ。");
  }

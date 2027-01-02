@@ -62,6 +62,7 @@ svg text{font-family:inherit;font-weight:900;fill:#fff}
 .twoview .panel{padding:6px}
 @media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}}
 ruby rt{font-size:.55em;font-weight:700}
+@media(max-width:470px){.slotrow{gap:4px}.slotrow .slot{min-width:42px;padding:4px 3px;font-size:1.1rem}.slotrow .slot small{font-size:12px}}
 </style>
 </head>
 <body>
@@ -114,7 +115,7 @@ function start(){
 }
 function figSvg(){
  const u=34,ox=86,oy=26; // 前から見た図。よこ6・高さ5、右上の切り取りはよこ2・高さ3
- const W=ox+6*u+76,H=oy+5*u+40;
+ const W=ox+6*u+90,H=oy+5*u+40;
  const X=c=>ox+c*u, Y=r=>oy+r*u; // r=0が上
  let g="";
  const rect=(x,y,w,h,fill,extra)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'" '+(extra||'stroke="#0D1622" stroke-width="2"')+'/>';
@@ -159,7 +160,7 @@ function padHtml(){
 }
 function blockHtml(prefix,block){
  return '<div class="choice-title">'+block.label+'（たて・よこ・高さの順は入れかえてもよい）</div>'+
- '<div class="slotrow">'+slotHtml(prefix+"1","長さ")+' × '+slotHtml(prefix+"2","長さ")+' × '+slotHtml(prefix+"3","長さ")+' ＝ '+slotHtml(prefix+"v","体積")+' cm³</div>';
+ '<div class="slotrow">'+slotHtml(prefix+"1","長さ")+' × '+slotHtml(prefix+"2","長さ")+' × '+slotHtml(prefix+"3","長さ")+'<span style="display:inline-flex;gap:5px;align-items:center">＝ '+slotHtml(prefix+"v","体積")+' cm³</span></div>';
 }
 function render(){
  const modeBtns=Object.keys(MODES).map(k=>
@@ -206,15 +207,14 @@ function check(){
  if(v.total==="")
   return hint("total","全体の体積の□がまだ空だよ。2つのブロックの体積を、"+(m.op==="＋"?"合わせ":"引いて")+"求めよう。");
  const direct=blockOk(v,"a",m.blocks[0])&&blockOk(v,"b",m.blocks[1]);
- const swapped=blockOk(v,"a",m.blocks[1])&&blockOk(v,"b",m.blocks[0]);
- if((direct||swapped)&&Number(v.total)===96){
+ if(direct&&Number(v.total)===96){
   const expl={
    yoko:"よこに切ると、下のブロックは6×4×2＝48cm³、上のブロックは4×4×3＝48cm³。合わせて48＋48＝96cm³だね。",
    tate:"たてに切ると、左のブロックは4×4×5＝80cm³、右下のブロックは2×4×2＝16cm³。合わせて80＋16＝96cm³だね。",
    ume:"切り取ったところをうめると全体は6×4×5＝120cm³、うめた部分は2×4×3＝24cm³。120−24＝96cm³だね。"};
   return correct("せいかい！"+expl[s.mode]+"どの求め方でも、直方体に分けるか、直方体から引くかして、たて×よこ×高さで求められるね。ほかの求め方に変えても、同じ答えになるか試してみよう。");
  }
- wrongBulk("分かれたブロックの長さが図と合っているか、おくゆき4cmも入れたか見直そう。");
+ wrongBulk("それぞれの欄の名前と図の部分が合っているか、おくゆき4cmも入れたか見直そう。");
 }
 el.checkBtn.onclick=()=>check();
 el.resetBtn.onclick=()=>start();

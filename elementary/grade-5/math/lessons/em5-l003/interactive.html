@@ -99,6 +99,7 @@ button.pcell{cursor:pointer;color:var(--text)}
 @media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}
 .slot{min-width:46px}.cardbtn{min-width:50px}.gapbtn{min-width:26px}.pcell{min-height:50px;font-size:1.35rem}}
 ruby rt{font-size:.55em;font-weight:700}
+.pcell{min-height:68px;flex-direction:column;justify-content:flex-end}.pcell .plabel{position:static;line-height:1.25;margin:auto 0}.pcell .pdigit{margin:0;min-height:1.35em;line-height:1.35}
 </style>
 </head>
 <body>
@@ -216,14 +217,14 @@ function check(){
  if(a.shift===0)notMoved.push("100倍の方");
  if(b.shift===0)notMoved.push("1000倍の方");
  if(notMoved.length){
-  s.target=a.shift===0?"x100":"x1000";
+  s.zeroSel=false;s.target=a.shift===0?"x100":"x1000";
   return hint("target",notMoved.join("と")+"は、まだ数字の組が動いていないよ。タブでえらんで、左へ送ってみよう。");}
  // 空いた位が読み方に□として残っている場合、その方を案内する
  const holeA=reading(a).includes("□"),holeB=reading(b).includes("□");
  if(holeA||holeB){
-  s.target=holeA?"x100":"x1000";
+  s.zeroSel=false;s.target=holeA?"x100":"x1000";
   return hint("zero",(holeA?"100倍の方":"1000倍の方")+"の読み方に□が残っているよ。空いた位に0のカードを置く必要がないか見てみよう。");}
- const okA=a.shift===2&&a.zeroCol===null;
+ const okA=a.shift===2&&(a.zeroCol===null||a.zeroCol===3);
  const okB=b.shift===3&&b.zeroCol===2;
  if(okA&&okB){
   return correct("せいかい！100倍は数字の組を2けた左へ送って36になるね。このとき0をおぎなう必要はないよ。1000倍は3けた左へ送るので、一の位が空いてしまう。そこに0を置いて360だね。小数点は動かさず、数字の位が上がっていくんだね。");
