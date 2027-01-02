@@ -428,6 +428,7 @@ svg .barrect:focus{outline:none;stroke:#F4C95D;stroke-width:4}
 .flowcard{min-width:74px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px dashed var(--yellow);background:var(--surface);font-size:1.15rem;font-weight:900;cursor:pointer;color:var(--text)}
 .copyrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900}
 .copyrow .mini-btn{min-height:50px;flex:1 1 120px}
+.missing-input{outline:2px dashed var(--wrong);outline-offset:1px}
 </style>
 </head>
 <body>
@@ -459,7 +460,14 @@ const el={stage:document.getElementById("stage"),feedback:document.getElementByI
 function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
 let s;
 function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
-function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function hint(key,msg){
+ s.warn=null;render();
+ const mark=selector=>el.stage.querySelectorAll(selector).forEach(e=>e.classList.add("missing-input"));
+ if(s.pred===null)mark(".pred");
+ s.cards.forEach((v,i)=>{if(v===null)mark('[data-cardslot="'+i+'"]');});
+ for(const [k,v] of Object.entries(s.vals))if(v==="")mark('[data-slot="'+k+'"]');
+ setFeedback("wrong",msg);
+}
 function correct(html){setFeedback("correct",html);}
 function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
 function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
@@ -527,9 +535,9 @@ function start(){s={warn:null,selSlot:null,msg:"",pred:null,cards:[null,null],
 function fig94(){
  let h='<svg class="fig" viewBox="0 0 320 170" role="img" aria-label="地図。2つの場所の間が4センチメートルで、1センチメートルごとの目盛りが付いている">';
  h+='<rect x="16" y="12" width="288" height="104" rx="10" fill="rgba(255,255,255,.05)" stroke="#466A8C" stroke-width="2"/>';
- h+='<path d="M 56 88 C 120 40, 200 96, 264 44" fill="none" stroke="#5CC8FF" stroke-width="4"/>';
- h+='<circle cx="56" cy="88" r="7" fill="#F4C95D"/><text x="40" y="112" font-size="14">学校</text>';
- h+='<circle cx="264" cy="44" r="7" fill="#F48B82"/><text x="252" y="32" font-size="14">駅</text>';
+ h+='<path d="M 60 66 L 260 66" fill="none" stroke="#5CC8FF" stroke-width="4"/>';
+ h+='<circle cx="60" cy="66" r="7" fill="#F4C95D"/><text x="46" y="96" font-size="14">学校</text>';
+ h+='<circle cx="260" cy="66" r="7" fill="#F48B82"/><text x="253" y="96" font-size="14">駅</text>';
  const x0=60,w=50;
  for(let i=0;i<4;i++){
   h+='<rect x="'+(x0+i*w)+'" y="128" width="'+w+'" height="16" fill="'+(i%2?"#5CC8FF":"#F4C95D")+'" stroke="#0D1622" stroke-width="1.5"/>';

@@ -428,6 +428,7 @@ svg .barrect:focus{outline:none;stroke:#F4C95D;stroke-width:4}
 .flowcard{min-width:74px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px dashed var(--yellow);background:var(--surface);font-size:1.15rem;font-weight:900;cursor:pointer;color:var(--text)}
 .copyrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900}
 .copyrow .mini-btn{min-height:50px;flex:1 1 120px}
+.missing-input{outline:2px dashed var(--wrong);outline-offset:1px}
 </style>
 </head>
 <body>
@@ -459,7 +460,13 @@ const el={stage:document.getElementById("stage"),feedback:document.getElementByI
 function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
 let s;
 function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
-function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function hint(key,msg){
+ s.warn=null;render();
+ const mark=selector=>el.stage.querySelectorAll(selector).forEach(e=>e.classList.add("missing-input"));
+ if(s.pred===null)mark(".pred");
+ for(const [v,t] of [["B",0],["C1",0],["C2",1],["D",1]])if(!s.pts[v])mark(s.tab===t?'[data-vert="'+v+'"]':'[data-tab="'+t+'"]');
+ setFeedback("wrong",msg);
+}
 function correct(html){setFeedback("correct",html);}
 function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
 function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
@@ -558,9 +565,9 @@ function gridFig91(){
  if(tab===1)h+=triLines(s.pts.D,s.pts.C2);
  if(tab===2){h+=triLines(s.pts.B,s.pts.C1)+triLines(s.pts.D,s.pts.C2);}
  h+=ptMark([0,0],"A'",-24,18,"#F4C95D");
- if(tab!==1&&s.pts.B)h+=ptMark(s.pts.B,"B'",8,18);
+ if(tab!==1&&s.pts.B)h+=ptMark(s.pts.B,"B'",8,-8);
  if(tab!==1&&s.pts.C1)h+=ptMark(s.pts.C1,"C'",10,-8);
- if(tab!==0&&s.pts.C2)h+=ptMark(s.pts.C2,"C'",10,20,"#F4C95D");
+ if(tab!==0&&s.pts.C2&&!(tab===2&&String(s.pts.C1)===String(s.pts.C2)))h+=ptMark(s.pts.C2,"C'",10,20,"#F4C95D");
  if(tab!==0&&s.pts.D)h+=ptMark(s.pts.D,"D'",-26,-8);
  if(tab<2){
   for(let x=0;x<=9;x++)for(let y=0;y<=7;y++){

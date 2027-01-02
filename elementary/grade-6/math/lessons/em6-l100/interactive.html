@@ -74,6 +74,7 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--yellow);cursor:p
 .legend i{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:4px;border:1.5px solid #fff}
 @media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}}
 ruby rt{font-size:.55em;font-weight:700}
+.missing-input{outline:2px dashed var(--wrong);outline-offset:1px}
 </style>
 </head>
 <body>
@@ -101,7 +102,13 @@ const el={stage:document.getElementById("stage"),feedback:document.getElementByI
 function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
 let s;
 function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
-function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function hint(key,msg){
+ s.warn=null;render();
+ const mark=selector=>el.stage.querySelectorAll(selector).forEach(e=>e.classList.add("missing-input"));
+ if(!s.slopeTouched)mark("[data-slope]");
+ for(const [k,v] of Object.entries(s.vals))if(v==="")mark('[data-slot="'+k+'"]');
+ setFeedback("wrong",msg);
+}
 function correct(html){setFeedback("correct",html);}
 function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。表や図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
 function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}

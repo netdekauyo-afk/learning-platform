@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>小学6年算数・第96時限 正方形の周りの長さと面積は比例する</title>
+<title>小学6年算数・第96時限 正方形の1辺に比例するのはどれかな</title>
 <style>
 :root{--bg:#0D1622;--card:#1A2A3D;--surface:#132030;--border:#466A8C;--text:#FFFFFF;--correct:#3E9C87;--correct-bg:rgba(62,156,135,.22);--wrong:#F48B82;--wrong-bg:rgba(244,139,130,.18);--block:#5CC8FF;--accent:#67B7FF;--yellow:#F4C95D}
 *,*::before,*::after{box-sizing:border-box}
@@ -74,6 +74,7 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--yellow);cursor:p
 .legend i{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:4px;border:1.5px solid #fff}
 @media(max-width:420px){.app{padding:8px}.card{padding:14px 10px;border-radius:14px;gap:12px}.stage{padding:10px 6px;gap:10px}}
 ruby rt{font-size:.55em;font-weight:700}
+.missing-input{outline:2px dashed var(--wrong);outline-offset:1px}
 </style>
 </head>
 <body>
@@ -81,7 +82,7 @@ ruby rt{font-size:.55em;font-weight:700}
 <section class="card" aria-label="小学6年算数・第96時限">
 <header class="header">
 <span id="badge" class="badge">小学6年算数・第96時限</span>
-<h1 id="question" class="question">正方形の1辺をx cm、周りの長さをy cm、面積をy cm²とするよ。スライダーでxを1から4まで変えて、周りの長さと面積の表を作り、それぞれyがxに比例するか判断しよう。</h1>
+<h1 id="question" class="question">正方形の1辺をx cm、周りの長さを調べるときはその長さ（cm）を、面積を調べるときは面積（cm²）をyとするよ。スライダーでxを1から4まで変えて、周りの長さと面積の表を作り、それぞれyがxに比例するか判断しよう。</h1>
 <p id="guide" class="guide">スライダーを動かすと、正方形の図と表の列が変わるよ。x=1の列とくらべて見よう。</p>
 </header>
 <div id="stage" class="stage"></div>
@@ -101,7 +102,13 @@ const el={stage:document.getElementById("stage"),feedback:document.getElementByI
 function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
 let s;
 function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
-function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function hint(key,msg){
+ s.warn=null;render();
+ const mark=selector=>el.stage.querySelectorAll(selector).forEach(e=>e.classList.add("missing-input"));
+ if(key==="seen")mark("#xRange");
+ else for(const k of ["jp","ja"])if(!s[k])mark('[data-judge^="'+k+':"]');
+ setFeedback("wrong",msg);
+}
 function correct(html){setFeedback("correct",html);}
 function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。表や図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
 function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
@@ -188,7 +195,7 @@ function render(){
  on("xMinus",()=>setX(s.x-1));
  on("xPlus",()=>setX(s.x+1));
  const r=document.getElementById("xRange");
- r.oninput=()=>{setX(parseInt(r.value));s.warn=null;setFeedback(null,"");
+ r.oninput=()=>{el.stage.querySelectorAll(".missing-input").forEach(e=>e.classList.remove("missing-input"));setX(parseInt(r.value));s.warn=null;setFeedback(null,"");
   document.getElementById("fig96").innerHTML=fig96();
   document.getElementById("tbl96").innerHTML=tbl96();
   document.getElementById("arrow96").innerHTML=arrow96();

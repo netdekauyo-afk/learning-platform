@@ -428,6 +428,7 @@ svg .barrect:focus{outline:none;stroke:#F4C95D;stroke-width:4}
 .flowcard{min-width:74px;min-height:52px;padding:4px 8px;border-radius:10px;border:2.5px dashed var(--yellow);background:var(--surface);font-size:1.15rem;font-weight:900;cursor:pointer;color:var(--text)}
 .copyrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:900}
 .copyrow .mini-btn{min-height:50px;flex:1 1 120px}
+.missing-input{outline:2px dashed var(--wrong);outline-offset:1px}
 </style>
 </head>
 <body>
@@ -459,7 +460,15 @@ const el={stage:document.getElementById("stage"),feedback:document.getElementByI
 function setFeedback(type,html){el.feedback.className="feedback";el.feedback.innerHTML="";if(type){el.feedback.classList.add("is-visible",type==="correct"?"is-correct":"is-wrong");el.feedback.innerHTML=html;}el.replayBox.classList.toggle("is-visible",type==="correct");if(type)el.feedback.scrollIntoView({block:"nearest"});}
 let s;
 function upd(fn){return()=>{fn();s.warn=null;setFeedback(null,"");render();};}
-function hint(key,msg){s.warn=key;render();setFeedback("wrong",msg);}
+function hint(key,msg){
+ s.warn=null;render();
+ const mark=selector=>el.stage.querySelectorAll(selector).forEach(e=>e.classList.add("missing-input"));
+ if(s.pred===null)mark(".pred");
+ if(!s.touchedAngle)mark("[data-ang]");
+ if(!s.measured&&!s.ruler)mark("#rulerBtn");
+ for(const [k,v] of Object.entries(s.vals))if(v==="")mark('[data-slot="'+k+'"]');
+ setFeedback("wrong",msg);
+}
 function correct(html){setFeedback("correct",html);}
 function wrongBulk(extra){setFeedback("wrong","まだ合っていないところがあるよ。図と自分のやり方を見直して、直してからもう一度たしかめよう。"+(extra||""));}
 function warnWrap(html,key){return s.warn===key?'<div class="warn-box">'+html+'</div>':html;}
@@ -533,24 +542,24 @@ function fig95(){
  for(let i=0;i<=5;i++)h+='<line x1="'+ex+'" y1="'+(ey-i*cell)+'" x2="'+tx+'" y2="'+(ey-i*cell)+'" stroke="#466A8C" stroke-width="1"/>';
  h+='<line x1="16" y1="'+gy+'" x2="304" y2="'+gy+'" stroke="#fff" stroke-width="3"/>';
  h+='<line x1="'+tx+'" y1="'+gy+'" x2="'+tx+'" y2="26" stroke="#3E9C87" stroke-width="6"/>';
- if(iy>=20)h+='<circle cx="'+tx+'" cy="'+(iy-16)+'" r="20" fill="rgba(62,156,135,.45)" stroke="#3E9C87" stroke-width="2"/>';
+ if(iy>=20)h+='<circle cx="'+tx+'" cy="'+Math.max(22,iy-16)+'" r="20" fill="rgba(62,156,135,.45)" stroke="#3E9C87" stroke-width="2"/>';
  h+='<line x1="'+ex+'" y1="'+ey+'" x2="'+tx+'" y2="'+ey+'" stroke="#fff" stroke-width="3" stroke-dasharray="7 5"/>';
- const lx=Math.min(tx+40,ex+250*Math.cos(rad)), ly=ey-(lx-ex)*Math.tan(rad);
+ const lx=Math.min(tx+40,ex+(ey-6)/Math.tan(rad)), ly=ey-(lx-ex)*Math.tan(rad);
  h+='<line x1="'+ex+'" y1="'+ey+'" x2="'+lx+'" y2="'+Math.max(ly,6)+'" stroke="#F4C95D" stroke-width="3"/>';
  if(iy>=20){
   h+='<line x1="'+tx+'" y1="'+ey+'" x2="'+tx+'" y2="'+iy+'" stroke="#F48B82" stroke-width="5"/>';
   h+='<circle cx="'+tx+'" cy="'+iy+'" r="5" fill="#fff"/>';
  }
  if(s.ruler){
-  h+='<line x1="'+(tx+16)+'" y1="'+ey+'" x2="'+(tx+16)+'" y2="'+(ey-5*cell)+'" stroke="#F4C95D" stroke-width="3"/>';
-  for(let i=0;i<=5;i++)h+='<line x1="'+(tx+16)+'" y1="'+(ey-i*cell)+'" x2="'+(tx+30)+'" y2="'+(ey-i*cell)+'" stroke="#F4C95D" stroke-width="2.5"/>';
+  h+='<line x1="'+(tx+16)+'" y1="'+ey+'" x2="'+(tx+16)+'" y2="'+(ey-8*cell)+'" stroke="#F4C95D" stroke-width="3"/>';
+  for(let i=0;i<=8;i++)h+='<line x1="'+(tx+16)+'" y1="'+(ey-i*cell)+'" x2="'+(tx+30)+'" y2="'+(ey-i*cell)+'" stroke="#F4C95D" stroke-width="2.5"/>';
   h+='<text x="'+(tx+38)+'" y="'+(ey-2*cell)+'" font-size="13">ものさし</text>';
  }
  const ar=34;
  h+='<path d="M '+(ex+ar)+' '+ey+' A '+ar+' '+ar+' 0 0 0 '+(ex+ar*Math.cos(rad))+' '+(ey-ar*Math.sin(rad))+'" fill="none" stroke="#F48B82" stroke-width="3"/>';
  h+='<circle cx="'+ex+'" cy="'+ey+'" r="6" fill="#F4C95D" stroke="#0D1622" stroke-width="2"/>';
  h+='<text x="18" y="'+(ey-8)+'" font-size="14">目</text>';
- h+='<text x="'+(ex+40)+'" y="'+(ey-10)+'" font-size="14">'+s.angle+'°</text>';
+ h+='<text x="'+(ex+64)+'" y="'+(ey-5)+'" font-size="14">'+s.angle+'°</text>';
  h+='<text x="'+((ex+tx)/2)+'" y="'+(gy+22)+'" font-size="14" text-anchor="middle">10m</text>';
  h+='<text x="14" y="'+(gy+22)+'" font-size="13">1.5m</text>';
  h+='<text x="'+(tx+8)+'" y="'+(gy+22)+'" font-size="14">木</text>';
